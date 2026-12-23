@@ -13,7 +13,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - The sim picked the right winner in 15 of 19 with the boards as first read, and 16 after misread star levels were corrected. All the misses were fights agrim won. Inside the sim's 90% range: length in 13 of 19, deaths 103 of 159, damage 130 of 201.
 - Four boards had wrong stars, so stars are now to be checked against the damage panel before predicting.
 - Fixed from it: Ashe gets no Mana from her flurries, and Sona's Heartsteel and K/DA effects.
-- Still open: agrim's front line dies too early in several fights, the Infernal Idol, Bard and Dr. Mundo do too little damage, and Smeech does too much.
+- Still open: the Infernal Idol, Bard and Dr. Mundo do too little damage, and Smeech does too much. agrim's front line seemed to die too early in the sim, but the real death times were misread (the Idol was mistaken for Braum), so rounds 3-1 to 4-6 are being read again.
 - agrim decided to drop rounds where items go on champions mid-fight. Five of the 24 fights were left out.
 
 **Second recording: 15 fights in two blind sets**
