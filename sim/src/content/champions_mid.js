@@ -100,7 +100,7 @@ export const MID = {
   },
   DA_Lulu19: {
     status: 'built', notes: ['Whimsy goes to the ally who has dealt the most damage and Wild Growth to the ally with the lowest share of Health. Both are guesses', 'Whimsy comes first (guess)'],
-    cast: { noTarget: true, run(S, u, _t, v) {
+    cast: { noTarget: true, time: 0.77, at: 0.45 / 0.77, run(S, u, _t, v) { // fourth recording: it lands at 0.45, Mana is back at 0.77
       const allies = S.allies(u).filter(a => a !== u); if (!allies.length) allies.push(u);
       if (u.stats.casts % 2) {
         const a = allies.sort((x, y) => y.stats.damage - x.stats.damage)[0], until = S.time + v('WhimsyDuration'), dmg = S.ap(u, v('WhimsyMagicDamageBonus'));
@@ -163,10 +163,11 @@ export const MID = {
     cast: { noTarget: true, run(S, u, _t, v) { S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); if (u.enraged) freshAttackSpeed(S, u, v('EnrageAS'), v('DecayOverSeconds')); } },
   },
   DA_Tristana19: {
-    status: 'built', notes: ['The bombs go off 0.25s apart, nearest enemy last'],
-    cast: { run(S, u, _t, v) {
+    status: 'built', notes: ['The nearest enemy gets the final blast, together with the second (guess)'],
+    cast: { time: 2.35, at: 0.73 / 2.35, run(S, u, _t, v) { // fourth recording: the first bomb goes off at 0.73, the others at about 1.1, Mana is back at 2.35
       const l = S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), 3).reverse();
-      repeat(S, u, l.length, 0.25, k => S.projectile(u, l[k], e => S.damage(u, e, (k === l.length - 1 ? v('FinalShotPercentOfNormalShot') : 1) * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical')));
+      const go = k => S.damage(u, l[k], (k === l.length - 1 ? v('FinalShotPercentOfNormalShot') : 1) * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical');
+      l.forEach((_, k) => (k ? later(S, u, 0.37, () => go(k)) : go(k)));
     } },
   },
 };

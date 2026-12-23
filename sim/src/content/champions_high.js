@@ -4,6 +4,7 @@
 import { N, X, Y, DIST, NEIGHBOURS, fromSeat } from '../hex.js';
 import { adjacent, live, volley, repeat, later, split, jumpTo, empower, healOver } from './kit.js';
 
+const away = (h, u) => Math.hypot(X[h] - u.x, Y[h] - u.y);
 const open = (S, u) => S.enemies(u).filter(e => S.targetable(e));
 /** The straight line, from any of these hexes through an enemy, that hits the most enemies. */
 function bestLine(S, u, hexes, length, count = () => 1) {
@@ -95,7 +96,7 @@ export const HIGH = {
   },
   DA_Aurora19: {
     status: 'built', notes: ['Her best line is the one that hits the most enemies from any free hex within 4', 'Enemies still go for the hex she blinks back to'],
-    cast: { run(S, u, _t, v) {
+    cast: { time: 1.8, at: 0.87 / 1.8, run(S, u, _t, v) { // fourth recording: the blast lands at 0.87, Mana is back at 1.8
       const hexes = [u.hex]; for (let h = 0; h < N; h++) if (S.grid[h] === -1 && DIST[u.hex][h] <= v('MaximumHexMove')) hexes.push(h);
       const b = bestLine(S, u, hexes, 99); if (!b) return; const big = b.hit.slice().sort((p, q) => q.hp - p.hp).slice(0, 2);
       for (const e of b.hit) S.damage(u, e, S.ap(u, v(big.includes(e) ? 'PrimaryDamageAP' : 'AOEDamageAP')), 'magic');
@@ -168,10 +169,10 @@ export const HIGH = {
       u.nails = new Map(); S.on(u, 'ampAgainst', e => v('BonusPercentPerNail') * (u.nails.get(e) ?? 0));
       S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('AP_DamageOnAttack')), 'magic', 'ability', { by: 'passive' }));
     },
-    cast: { run(S, u, t, v) {
+    cast: { time: 1.63, at: 0.45 / 1.63, run(S, u, t, v) { // fourth recording: nails at 0.45, 0.78 and 1.12, beside the target at 1.13, his hit at 1.27
       const l = S.enemiesNear(u, v('SearchHexRange')).filter(e => S.targetable(e)), far = l.length ? S.farthest(u, l) : t, line = S.onLine(u, far, S.dist(u, far)); if (!line.includes(far)) line.push(far);
-      repeat(S, u, 3, 0.1, () => { for (const e of line) if (!e.dead) { S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); u.nails.set(e, (u.nails.get(e) ?? 0) + 1); } });
-      later(S, u, 0.4, () => { const e = live(S, u, far); if (!e) return; jumpTo(S, u, e, 0.1); S.damage(u, e, S.ap(u, v('FinalAPDamage')), 'magic'); });
+      repeat(S, u, 3, 0.335, () => { for (const e of line) if (!e.dead) { S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); u.nails.set(e, (u.nails.get(e) ?? 0) + 1); } });
+      later(S, u, 0.68, () => { const e = live(S, u, far); if (!e) return; jumpTo(S, u, e, 0.1); later(S, u, 0.14, () => { if (!e.dead) S.damage(u, e, S.ap(u, v('FinalAPDamage')), 'magic'); }); });
     } },
   },
   DA_Mel19: {
@@ -300,8 +301,8 @@ export const HIGH = {
       S.on(u, 'start', () => { for (const a of S.allies(u)) if (a !== u) S.on(a, 'reduce', () => (!u.dead && S.time < v('UniqueTraitSeconds') && S.dist(a, u) <= v('UniqueTraitHexRange') ? v('UniqueTraitDR') : 0)); });
       S.onTeam(u.team, 'enemyDeath', e => { if (u.target === e) later(S, u, 0.1, () => { const n = S.nearest(u, open(S, u))[0]; if (n && S.dist(u, n) > S.range(u)) jumpTo(S, u, n); }); });
     },
-    cast: { run(S, u, t, v) {
-      later(S, u, 0.6, () => {
+    cast: { time: 2.07, at: 1.1 / 2.07, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, Mana is back at 2.07
+      later(S, u, 0.2, () => {
         const e = live(S, u, t); if (!e) return; const row = (e.hex / 7) | 0, l = S.enemies(u).filter(k => ((k.hex / 7) | 0) === row), few = l.length <= v('RefundManaNumEnemies');
         for (const k of l) S.damage(u, k, S.ap(u, v('RowDamageAP')) + S.ap(u, v('SplitDamageAP')) / l.length, 'magic'); if (few) S.gainMana(u, v('RefundManaAmount'), { grant: true });
       });
@@ -355,10 +356,10 @@ export const HIGH = {
     } },
   },
   DA_Mordekaiser19: {
-    status: 'built', notes: ['He casts once, since his new attacks last for the rest of the fight', 'The claw line is 3 hexes wide', 'The 40% Durability lasts 1.5s (guess)'],
-    cast: { time: 1.5, busy: 999, run(S, u, t, v) {
-      S.durability(u, v('Durability'), 1.5); const line = S.onLine(u, t, 99, 1.3), near = S.nearest(u, line, v('NumToYeet'));
-      for (const e of line) { S.damage(u, e, S.ap(u, v('YeetDamage')) * (near.includes(e) ? 1 + v('ClawBonusDamageAmp') : 1), 'magic'); if (near.includes(e) && !e.dead) { knock(S, u, e, v('StunDuration')); if (S.dist(u, e) > 1) { const h = S.freeHexBeside(e, u); if (h >= 0) S.dash(e, h, 0.4); } } }
+    status: 'built', notes: ['He casts once, since his new attacks last for the rest of the fight', 'The claw line is 5 hexes wide (read as at least 5)', 'The 40% Durability lasts 1.5s (guess)'],
+    cast: { time: 1.5, at: 0.78 / 1.5, busy: 999, run(S, u, t, v) {
+      S.durability(u, v('Durability'), 1.5); const line = S.onLine(u, t, 99, 2.5), near = S.nearest(u, line, v('NumToYeet'));
+      for (const e of line) { S.damage(u, e, S.ap(u, v('YeetDamage')) * (near.includes(e) ? 1 + v('ClawBonusDamageAmp') : 1), 'magic'); if (near.includes(e) && !e.dead) { knock(S, u, e, v('StunDuration')); if (S.dist(u, e) > 1) { const h = NEIGHBOURS[e.hex].filter(k => S.grid[k] === -1 && DIST[k][u.hex] < S.dist(u, e)).sort((p, q) => away(p, u) - away(q, u))[0]; if (h !== undefined) S.dash(e, h, 0.18); } } }
       S.mod(u, 'omnivamp', v('Omnivamp')); S.mod(u, 'range', v('RangeBonus'));
       S.on(u, 'attack', a => { a.kind = 'ability'; a.hits = k => { const at = k.hex; S.damage(u, k, S.ap(u, v('SlamDamage')), 'magic'); for (const e of S.enemiesNear(u, v('SlamRadius'), at)) if (e !== k) S.damage(u, e, S.ap(u, v('SlamAOE')), 'magic'); if (!u.dead) S.fire(u, 'hit', k, a); }; });
     } },
