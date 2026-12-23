@@ -520,3 +520,7 @@ test("Yunara's leftover orbs go to her next target when hers dies (agrim)", () =
   const next = foes.find(f => f !== first), orbs = S.log.filter(e => e.type === 'damage' && e.u === y.i && e.by === 'orb'), died = first.stats.diedAt, attack2 = S.log.find(e => e.type === 'damage' && e.v === next.i && e.by === 'attack' && e.u === y.i).t;
   assert.ok(orbs.filter(e => e.v === next.i && e.t > died && e.t < attack2).length >= 3); assert.equal(orbs.filter(e => e.t < attack2).length, 6);
 });
+test('The Infernal Idol: 35% more Health for each Rock star level, and enemies pick him like a Tank (third recording, 3-6)', () => {
+  const S = board({ options: { idol: { row: 3, col: 4 } }, units: [{ champion: 'Swain', star: 1, row: 2, col: 7 }, { champion: 'Olaf', star: 2, row: 3, col: 5 }, { champion: 'Camille', star: 1, row: 3, col: 3 }] }, wall);
+  const idol = S.units.find(u => u.name === 'Infernal Idol'); assert.equal(Math.round(idol.maxHp), Math.round(350 * 1.35 ** 4)); assert.equal(idol.role, 'Tank');
+});

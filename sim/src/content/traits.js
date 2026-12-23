@@ -100,11 +100,12 @@ export const TRAITS = {
       hop(i.tgt, i.raw * p, n, [i.tgt]);
     }));
   },
-  // The Infernal Idol's star level is the trait's step: 1-star with Rock (3) in 3-2, 2-star with Rock (4) in 4-2. His Health
-  // is a guess: 80% more per star like a champion, then 35% more per star level among the Rock champions.
+  // The Infernal Idol's star level is the trait's step. His Health grows 35% with each star level among the Rock champions, on top
+  // of each other: in 3-6 of the third recording Zoe's 551 takes him from 100% to 52%, which fits 1,163 (4 stars). Enemies pick him
+  // like a Tank: with that, everyone's Health in 3-6 follows the recording for its first 20 seconds.
   DA_DemonVision19: (S, { team, members, tier, opt }) => {
     if (opt.idolHex === undefined) return; const star = Math.min(3, tier), stars = members.reduce((n, m) => n + m.star, 0);
-    const u = S.addUnit({ ...IDOL, team, star, hex: opt.idolHex, hp: IDOL.hp * 1.8 ** (star - 1) * (1 + IDOL.hpPerStarLevel * stars), ad: IDOL.ad[star - 1], summoned: true });
+    const u = S.addUnit({ ...IDOL, team, star, hex: opt.idolHex, hp: IDOL.hp * (1 + IDOL.hpPerStarLevel) ** stars, ad: IDOL.ad[star - 1], summoned: true });
     S.on(u, 'attack', a => { if (u.attackCount % 3) return; a.hits = t => {
       const line = S.onLine(u, t, 2); if (!line.includes(t)) line.push(t);
       for (const e of line) S.damage(u, e, S.ad(u, IDOL.slam[star - 1]), 'physical', 'ability'); S.heal(u, u, S.ap(u, IDOL.slamHeal[star - 1]));
@@ -124,7 +125,7 @@ export const TRAITS = {
   DA_TrueDamage19: (S, { members, v, opt }) => { if ((opt.trueDamageSide ?? 'A') === 'A') each(members, u => S.on(u, 'dealt', i => { if ((i.kind === 'attack' || i.kind === 'ability') && i.type !== 'true') S.damage(u, i.tgt, i.dealt * v('SideB_BonusTDPercent') / S.otGrowth, 'true', 'trait', { by: 'True Damage' }); })); },
 };
 /** The Infernal Idol. Source: game-data/data/other_units.json. */
-const IDOL = { name: 'Infernal Idol', role: 'Summon', hp: 350, hpPerStarLevel: 0.35, ad: [40, 60, 110], slam: [50, 75, 115], slamHeal: [30, 50, 85], attackSpeed: 0.7, armor: 60, mr: 60, crit: 0.25, critDmg: 1.4, range: 1 };
+const IDOL = { name: 'Infernal Idol', role: 'Tank', hp: 350, hpPerStarLevel: 0.35, ad: [40, 60, 110], slam: [50, 75, 115], slamHeal: [30, 50, 85], attackSpeed: 0.7, armor: 60, mr: 60, crit: 0.25, critDmg: 1.4, range: 1 };
 /** Illbeats: percent of each stat for 0 to 10 Decibels. Source: game-data/data/traits.json, reward_tables. */
 const MIXER = {
   health: [0, 1.8, 3.6, 5.2, 6.8, 8.4, 10, 11.6, 13.2, 14.6, 16],
@@ -137,7 +138,7 @@ export const TRAIT_NOTES = {
   DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'Only works if the fight says where the instruments stand.',
   DA_IonicSpark19: 'Tier 5 and up gifts are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
   DA_GlitterBomb19: 'Hype level is 0 unless the fight says otherwise', DA_Virtuosos19: 'Bench rewards are ignored',
-  DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His Health is a guess, and his blast at Rock (5) and bolts at Rock (7) are not included',
+  DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',
   DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
   DA_Illbeats19: 'Decibels go to Health first unless the fight gives a mix (options.mixer)',
   DA_TrueDamage19: 'A-Side is assumed unless the fight says otherwise. Bonus is based on damage after defences (guess)', DA_Heartsteel19: 'A Bias upgrade only works if the fight names the Bias',
