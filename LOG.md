@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**The app**
+- The app now shows its version in the top bar, because agrim was playing an older sim than the one being tested and nobody could tell. The build takes it from git by itself ([how to read it](app/README.md#which-version-is-this)).
+- The live app moved to the current sim, with the second movement pass and the charms. Before this it ran the code from commit bb61f83, on the evening of December 23.
+- Pages built after the second movement pass opened broken, because the build couldn't pack a new kind of import in the engine. Fixed, and a test now plays every recorded fight with the packed engine.
+
 **Movement, second pass** ([evidence, and what's left](sim/STATUS.md#how-units-move))
 - Found that units don't stop between hexes, as this log said yesterday. The first frame in most rounds was read 0.05 to 0.15s after units set off, which made every place a little short. Added [a script](vod-fights/reader/routes.py) that corrects it.
 - Worked out who acts first: the rows nearest the middle, both teams alike (37 of 38 cases in 39 fights). Two fights from December 22 contradict it. Which of two equally short ways a unit takes is still only partly explained, so the sim picks at random some of the time.
