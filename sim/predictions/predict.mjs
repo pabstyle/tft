@@ -6,7 +6,7 @@ if(side==='A'||side==='B')sp.b.options={...(sp.b.options??{}),trueDamageSide:sid
 const FIRST={'3-2':{b:{idol:{row:1,col:5}}},'3-5':{a:{mixer:{health:5,ad:5}}},'4-2':{b:{idol:{row:2,col:5}}},'4-1':{b:{bling:408}},'4-5':{b:{bling:560}},'5-2':{b:{bling:560}},'5-1':{b:{seraphineForm:'Superstar'}}}; // Bling read off the record player; hidden in 5-2, so 4-5's number
 for(const x of ['3-6','4-1','4-2','4-3','4-5','4-6','5-1','5-2'])(FIRST[x]??={}).a={mixer:{health:10,ad:6}};
 // The third recording. Hype levels are the reward steps already passed. Seraphine: Superstar with four 3-star champions on the board, first form with none.
-const THIRD={'3-1':{b:{hypeLevel:2,hype:31}},'4-3':{b:{hypeLevel:4,hype:174}},'5-6':{b:{hypeLevel:5,hype:327,seraphineForm:'Superstar'}},'4-5':{b:{seraphineForm:'Superstar'}},'4-2':{b:{bling:45}}};
+const THIRD={'3-1':{b:{hypeLevel:2,hype:31}},'4-3':{b:{hypeLevel:4,hype:174}},'5-6':{b:{hypeLevel:5,hype:327,seraphineForm:'Rising Star'}},'4-5':{b:{seraphineForm:'Superstar'}},'4-2':{b:{bling:45}}};
 for(const x of ['5-5','5-6','6-1','6-2','6-5'])(THIRD[x]??={}).a={spotlight:{row:4,col:7},bardHorn:false};
 for(const x of ['5-5','5-6','6-1','6-2','6-5'])((THIRD[x]??={}).a??={}).contracts=['Zeri']; // who holds the contract isn't read: Zeri is a guess
 const EXTRA=third?THIRD:FIRST;
