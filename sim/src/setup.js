@@ -3,7 +3,7 @@ import { Fight } from './engine.js';
 import { fromSeat } from './hex.js';
 import { CHAMPIONS } from './content/champions.js';
 import { standinCast } from './content/standin.js';
-import { ITEMS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
+import { ITEMS, BOOSTS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
 import { TRAITS, TRAIT_NOTES, TRAIT_STEPS } from './content/traits.js';
 import { AUGMENTS, DUMMY, NO_FIGHT_EFFECT } from './content/augments.js';
 import { HEROES, strongest } from './content/heroes.js';
@@ -82,6 +82,10 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
         return { line, f, iv };
       };
       const effects = items.map(effectOf);
+      for (const it of (o.consumables ?? []).map(item)) { // used on this champion in an earlier round, so they take no item slot
+        if (!BOOSTS[it.id]) throw new Error(`${it.name} doesn't raise a champion's stats`);
+        effects.push({ line: BOOSTS[it.id].map(([stat, k, off = 0]) => [stat, it.values[k][0][1] - off]) });
+      }
       return { c, star, traits, effects, items, own, v, ability: run, hex: fromSeat(team, o.row, o.col) };
     });
     const active = [];
@@ -123,7 +127,7 @@ export function build(P, seed = 1, record = false, luck = null) {
     }
   });
   // Copies of a champion join once everyone is on the board. They hold his items, but don't count for traits.
-  const copies = P.teams.map(T => T.units.flatMap(p => (p.own?.copies ? p.own.copies(S, p.u, p.v, T.opt, T.team) : []).map(u => ({ ...p, u, effects: p.effects.filter((_, i) => p.items[i].group) }))));
+  const copies = P.teams.map(T => T.units.flatMap(p => (p.own?.copies ? p.own.copies(S, p.u, p.v, T.opt, T.team) : []).map(u => ({ ...p, u, effects: p.effects.filter((_, i) => p.items[i]?.group) }))));
   P.teams.forEach((T, team) => { for (const o of T.others) { // Training Dummies: hit like anyone else, but they aren't champions
     const k = 1.8 ** (o.star - 1), u = S.addUnit({ ...DUMMY, team, star: o.star, hex: o.hex, hp: DUMMY.hp * k, ad: DUMMY.ad * 1.5 ** (o.star - 1), items: o.items.map(i => i.name) });
     copies[team].push({ u, effects: o.items.map(i => ({ line: statLine(i.stats) })) });

@@ -176,6 +176,14 @@ function aura(S, u, r, kind, p) { const go = () => { for (const e of S.enemiesNe
 function burnOnHit(S, u, b, w, d) { S.on(u, 'dealt', i => { if (!direct(i)) return; S.applyDebuff(u, i.tgt, 'burn', b, d); S.applyDebuff(u, i.tgt, 'wound', w, d); }); }
 
 /** Items whose only effect outside their stats has nothing to do with fights. */
+/** Consumables that raise a champion's stats for good, by id: the stat, the value that holds it, and what to take off (1.15 is +15%). */
+export const BOOSTS = {
+  DA_HealthBooster18: [['flatHp', 'MaxHealth']], DA_AttackBooster18: [['ad', 'AttackDamage']], DA_AbilityBooster18: [['ap', 'AbilityPower']], DA_SpeedBooster18: [['as', 'AttackSpeed', 1]],
+  DA_ArmorMRBooster18: [['armor', 'Armor'], ['mr', 'MR']], DA_ManaRegenBooster18: [['manaRegen', 'ManaRegen']],
+  DA_IonicSpark19_SmallHPConsumable: [['pctHp', 'SmallHPPlusOne', 1]], DA_IonicSpark19_LargeHPConsumable: [['pctHp', 'LargeHPPlusOne', 1]], DA_IonicSpark19_SmallADConsumable: [['ad', 'SmallAD']],
+  DA_IonicSpark19_SmallAPConsumable: [['ap', 'SmallAP']], DA_IonicSpark19_LargeAPConsumable: [['ap', 'LargeAP']], DA_IonicSpark19_SmallASConsumable: [['as', 'SmallASPlusOne', 1]], DA_IonicSpark19_LargeASConsumable: [['as', 'LargeASPlusOne', 1]],
+  DA_IonicSpark19_SmallCritConsumable: [['crit', 'SmallCrit']], DA_IonicSpark19_LargeCritConsumable: [['crit', 'LargeCrit']], DA_IonicSpark19_SonaConsumable: [['ad', 'SonaADAP'], ['ap', 'SonaADAP']],
+};
 export const STATS_ONLY = new Set(['DA_TacticiansCape', 'DA_TacticiansCrown', 'DA_TacticiansShield', 'DA_ThiefsGloves', 'DA_Component_BFSword', 'DA_Component_ChainVest',
   'DA_Component_GiantsBelt', 'DA_Component_NeedlesslyLargeRod', 'DA_Component_NegatronCloak', 'DA_Component_RecurveBow', 'DA_Component_SparringGloves',
   'DA_Component_TearOfTheGoddess', 'DA_Component_Spatula', 'DA_Component_FryingPan']);
