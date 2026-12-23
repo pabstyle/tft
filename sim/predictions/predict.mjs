@@ -10,9 +10,9 @@ const THIRD={'3-1':{b:{hypeLevel:2,hype:31}},'4-3':{b:{hypeLevel:4,hype:174}},'5
 for(const x of ['5-5','5-6','6-1','6-2','6-5'])(THIRD[x]??={}).a={spotlight:{row:4,col:7}};
 for(const x of ['5-5','5-6','6-1','6-2','6-5'])((THIRD[x]??={}).a??={}).contracts=['Zeri']; // who holds the contract isn't read: Zeri is a guess
 for(const x of ['5-6','6-1','6-2','6-5'])THIRD[x].a.contractKills=4; // added after scoring: his 404 heal in 5-6 fits 3,060 Health before Pumped Up, 100 more than the board gives. Later rounds may have more
-// The fourth recording. 586 Hype is past seven reward steps; at 2-2 only one round has counted, so about 10. Three 3-star champions make Seraphine a Rising Star.
+// The fourth recording. 586 Hype is past seven reward steps; 2-2 shows 0 Hype. Three 3-star champions make Seraphine a Rising Star.
 // Guesses: Alune is the Bias in 4-5 and 5-2, and Zeri holds the Record Contract in 5-1.
-const FOURTH={'2-2':{b:{hypeLevel:1,hype:10}},'4-3':{b:{hypeLevel:7,hype:586,seraphineForm:'Rising Star'}},'4-5':{b:{biases:['Alune']}},'5-2':{b:{biases:['Alune']}},'5-1':{b:{contracts:['Zeri']}}};
+const FOURTH={'4-3':{b:{hypeLevel:7,hype:586,seraphineForm:'Rising Star'}},'4-5':{b:{biases:['Alune']}},'5-2':{b:{biases:['Alune']}},'5-1':{b:{contracts:['Zeri']}}};
 const EXTRA=fourth?FOURTH:third?THIRD:FIRST;
 if(third||fourth){
   const put=(k,n,l)=>{const u=sp[k].units.find(u=>u.champion===n);if(!u)throw new Error(n);return (u[l]??=[])};
