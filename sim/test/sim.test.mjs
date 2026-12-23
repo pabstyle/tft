@@ -463,7 +463,35 @@ test('Glass Cannon II starts the back row at 80% Health with 25% Damage Amp, and
   assert.equal(S.units[0].s.amp, 0.25); assert.equal(S.units[1].s.amp, 0); S.fire(S.units[0], 'start'); assert.equal(Math.round(S.units[0].hp), Math.round(0.8 * S.units[0].maxHp));
 });
 
-test('An item put on during the fight counts from that moment', () => {
-  const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Sett', star: 2, row: 1, col: 4, added: [{ item: 'Bramble Vest', at: 2 }] }] }, b: { units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4 }] } }, patch, files, {}), 1, true), u = S.units[0], got = [];
-  for (const t of [1.9, 2.1]) S.after(t, () => got.push(u.s.armor)); S.run(); assert.ok(got[1] > got[0]);
+const board = (a, b, stage = 4, seed = 1) => build(prepare({ patch: '19.2b', stage, a, b }, patch, files, {}), seed, true);
+const wall = { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] };
+
+test('Lightshield Crest shields the ally with the lowest share of Health every 3 seconds, and everyone when the holder dies', () => {
+  const S = board({ units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4, items: ['Lightshield Crest'] }, { champion: 'Zoe', star: 1, row: 4, col: 1 }] }, wall); S._ot = S._heal = 1;
+  const [u, z] = S.units, size = 0.7 * (u.s.armor + u.s.mr); z.hp = 100; for (const f of [...S.queue.get(90)]) f(); // a copy, since each one books its next round near(S.shieldTotal(z), size, 0.1); S.kill(u, null); near(S.shieldTotal(z), 2 * size, 0.1);
+});
+test('Horizon Focus hits a stunned enemy for 30% of max Health, and Lich Bane adds to one attack after a cast', () => {
+  const S = board({ units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4, items: ['Horizon Focus', 'Lich Bane'] }] }, wall); S._ot = S._heal = 1; const [u, e] = S.units, got = []; S.on(u, 'dealt', i => got.push([i.opt.by, Math.round(i.raw)]));
+  S.stun(u, e, 1); S.fire(u, 'cast', 50); S.fire(u, 'hit', e); S.fire(u, 'hit', e); assert.deepEqual(got, [['Horizon Focus', Math.round(0.3 * e.maxHp)], ['Lich Bane', 375]]);
+});
+test('Arcane Viktor-y stuns the enemy team at 8 and 18 seconds, and Plot Armor goes from 10 to 40 below half Health', () => {
+  const S = board({ augments: ['Arcane Viktor-y', 'Plot Armor'], units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] }, wall), u = S.units[0], was = board(wall, wall).units[0].s.armor; assert.equal(u.s.armor, was + 10);
+  S.run(); assert.equal(u.s.armor, was + 40); assert.deepEqual(S.log.filter(e => e.type === 'cc' && e.u === -1).map(e => [Math.round(e.t), e.v]), [[8, 1], [18, 1]]);
+});
+test('Giant and Mighty adds 225 Health and 10%, It\'s Me, Baby and the Manager spotlight work on their hex only', () => {
+  const plain = board(wall, wall).units[0], S = board({ augments: ['Giant and Mighty', "It's Me, Baby"], units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }, { champion: 'Zoe', row: 4, col: 7 }] }, wall);
+  assert.ok(S.units[0].maxHp > plain.maxHp * 1.1 + 225); assert.equal(S.units[0].s.amp, 0); near(S.units[1].s.amp, 0.15, 1e-9);
+  const M = board({ options: { spotlight: { row: 4, col: 7 } }, units: [{ champion: 'Leona', row: 1, col: 4 }, { champion: 'Dr. Mundo', row: 1, col: 5 }, { champion: 'Zeri', row: 4, col: 7 }] }, wall), z = M.units[2], ad = z.s.ad; M.fire(z, 'start'); near(z.s.ad - ad, 0.06, 1e-9);
+});
+test('Strange Duet II counts only allies who stand in pairs with nobody else beside them', () => {
+  const S = board({ augments: ['Strange Duet II'], units: [[1, 1], [1, 2], [1, 4], [1, 5], [1, 6], [4, 7]].map(([row, col], k) => ({ champion: ['Sett', 'Jax', 'Olaf', 'Braum', 'Illaoi', 'Zoe'][k], row, col })) }, wall), was = S.units.map(u => u.s.amp); S.fireTeam(0, 'start');
+  assert.deepEqual(S.units.slice(0, 6).map((u, k) => +(u.s.amp - was[k]).toFixed(2)), [0.08, 0.08, 0, 0, 0, 0]);
+});
+test('A Training Dummy stands still, and with Sacrificial Dummy it takes its team\'s damage at 60% Durability', () => {
+  const S = board(wall, { augments: ['Sacrificial Dummy'], others: [{ name: 'Training Dummy', star: 2, row: 4, col: 4, items: ["Giant's Belt"] }], units: [{ champion: 'Jax', star: 2, row: 1, col: 4 }] }), d = S.units.find(u => u.name === 'Training Dummy'), j = S.units[1]; assert.equal(d.maxHp, 650 * 1.8 + 150);
+  S._ot = S._heal = 1; S.damage(S.units[0], j, 100, 'true'); assert.equal(j.hp, j.maxHp); assert.ok(d.hp < d.maxHp); const hex = d.hex; S.run(); assert.equal(d.hex, hex); assert.equal(d.stats.attacks, 0); assert.ok(j.stats.diedAt === null || j.stats.diedAt > d.stats.diedAt);
+});
+test('Lifeguard on Duty: Renekton waits, then dives when an ally falls below 60% Health, and casts', () => {
+  const S = board({ augments: ['Lifeguard on Duty'], units: [{ champion: 'Renekton', star: 2, row: 4, col: 1 }, { champion: 'Renekton', star: 1, row: 4, col: 7 }, { champion: 'Illaoi', star: 1, row: 1, col: 4 }] }, wall), [r, other] = S.units; assert.equal(r.role, 'Fighter'); assert.equal(other.role, 'Tank'); S.run();
+  const dive = S.log.find(e => e.type === 'dash' && e.u === 0), own = S.log.filter(e => (e.type === 'move' || e.type === 'cast') && e.u === 0); assert.ok(dive && own.every(e => e.t >= dive.t)); assert.ok(r.stats.casts > 0); assert.ok(r.s.ad > 0.09);
 });

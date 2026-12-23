@@ -14,3 +14,17 @@ How abilities behave only. Nothing here says who won, when anyone died or how mu
 - **Heartsteel's extra 2 Mana a second doesn't show.** Eight ticks of 30 fill her bar exactly, with no rise between ticks in any fight. With 2 a second she would have cast by 18.3. Archangel's in 6-5 didn't speed her up either.
 - Guinsoo's stacks on her at 7 a second (21, 28, 42 and so on), as it does on Zeri, though she never attacks.
 - She never moved.
+
+## Others that still had a guessed cast length
+
+Times are from the moment the Mana bar empties.
+
+| Champion | Mana comes back | What was seen | How sure |
+|---|---|---|---|
+| Bard | 0.87 to 1.17, seven casts (5-6, 6-2, 6-3) | Horn on the bench, so no extra Mana cost. The meeps appear at about 0.27 and reach the first enemies between about 0.5 and 0.8, by distance | good |
+| Dr. Mundo | 5.4 and 5.5 (6-1) | No Mana at all during the 5 seconds of healing, though he is being hit. Whether he pauses his attacks isn't read | good for the Mana, two casts |
+| Kobuko | 8.4 (5-6), none for at least 7 (4-3) | No Mana while Amped Up, so he can't cast again during it. A cast time wasn't visible | good for the Mana, one full case |
+| Zac | about 3.0 (4-6) | The landing splash is at 2.45: the 2 second charge plus about 0.45 for the leap | one cast |
+| Zeri | 2.9 (6-1) | She winds up on the spot for about 0.75, then dashes off, and is back near her hex by about 1.4. When each laser lands isn't read | one cast |
+
+Not readable, because the bars overlap or the unit is knocked about: Taliyah, Nidalee, Lee Sin and Rakan. Nothing here should be used for them.

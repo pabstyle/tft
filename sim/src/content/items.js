@@ -44,6 +44,8 @@ export const ITEMS = {
     const go = () => { const h = S.frac(u) > at; if (h === high) return; const k = h ? 1 : -1; high = h; S.mod(u, 'ad', k * ad); S.mod(u, 'ap', k * ap); S.mod(u, 'omnivamp', -k * o); };
     S.on(u, 'start', () => S.every(u, 0.1, go));
   },
+  // Every stun and knock-up the holder lands sets it off (whether knock-ups count is a guess).
+  DA_Artifact_HorizonFocus(S, u, v) { const p = v('HealthPercentDamage'); S.on(u, 'stunned', e => S.damage(u, e, p * e.maxHp, 'magic', 'item', { by: 'Horizon Focus' })); },
   DA_HextechGunblade(S, u, v) { const r = v('DamageToHealRatio'); S.on(u, 'dealt', i => { if (!direct(i)) return; const a = S.allies(u).sort((x, y) => S.frac(x) - S.frac(y))[0]; if (a) S.heal(u, a, r * i.lost); }); },
   DA_InfinityEdge(S, u) { S.mod(u, 'precision', 1); },
   DA_IonicSpark(S, u, v) {
@@ -53,6 +55,12 @@ export const ITEMS = {
   DA_JeweledGauntlet(S, u) { S.mod(u, 'precision', 1); },
   DA_KrakensFury(S, u, v) { const a = pct(v('ADCounter')), max = v('MaxStacks'), as = v('Bonus_AS'); let n = 0; S.on(u, 'attack', () => { if (n >= max) return; S.mod(u, 'ad', a); if (++n === max) S.mod(u, 'as', as); }); },
   DA_LastWhisper(S, u, v) { const p = pct(v('SunderPercent')), d = v('SunderDuration'); S.on(u, 'dealt', i => { if (direct(i)) S.applyDebuff(u, i.tgt, 'sunder', p, d); }); },
+  DA_Artifact_LichBane(S, u, v) { const d = v.stage('ProcDamage', S.stage); let on = false; S.on(u, 'cast', () => { on = true; }); S.on(u, 'hit', e => { if (on) { on = false; S.damage(u, e, d, 'magic', 'item', { by: 'Lich Bane' }); } }); },
+  DA_Artifact_LightshieldCrest(S, u, v) {
+    const p = v('PercentHealthShield'), d = v('AllyShieldDuration'), size = () => p * (u.s.armor + u.s.mr);
+    S.every(u, v('ShieldFrequency'), () => { const a = S.allies(u).sort((x, y) => S.frac(x) - S.frac(y))[0]; if (a) S.shield(u, a, size(), d); });
+    S.on(u, 'death', () => { for (const a of S.allies(u)) S.shield(u, a, size(), d); });
+  },
   DA_Morellonomicon(S, u, v) { burnOnHit(S, u, pct2(v('BurnPercent')), pct(v('WoundPercent')), v('BurnAndWoundDuration')); },
   DA_NashorsTooth(S, u, v) { const m = v('ManaPerAttack'), c = v('ManaPerAttack_BonusOnCrit', 'ManaPerAttack_BonusCritical'); S.on(u, 'dealt', i => { if (i.kind === 'attack') S.gainMana(u, m + (i.crit ? c : 0)); }); },
   DA_ProtectorsVow(S, u, v) {

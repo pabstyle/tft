@@ -5,7 +5,8 @@ import { CHAMPIONS } from './content/champions.js';
 import { standinCast } from './content/standin.js';
 import { ITEMS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
 import { TRAITS, TRAIT_NOTES, TRAIT_STEPS } from './content/traits.js';
-import { AUGMENTS } from './content/augments.js';
+import { AUGMENTS, DUMMY } from './content/augments.js';
+import { HEROES, strongest } from './content/heroes.js';
 import { atStar, atTier, forPatch } from './content/util.js';
 
 /** Join a rules file with whatever it extends, then apply overrides such as { cast_time: 0.4 }. */
@@ -16,6 +17,7 @@ export function resolveRules(files, id, overrides = {}) {
   return { id, detail, values: Object.fromEntries(Object.entries(detail).map(([k, r]) => [k, r.value])) };
 }
 
+export const HERO_NAMES = { DA_Renekton19_HeroAugment: 'Lifeguard on Duty' };
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 function finder(list, what) {
   const by = new Map(); for (const x of list) { by.set(norm(x.id), x); if (!by.has(norm(x.name))) by.set(norm(x.name), x); }
@@ -53,12 +55,15 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
   const notes = { standin: new Map(), partial: new Map(), items: new Set(), traits: new Map(), augments: [] };
   const teams = ['a', 'b'].map((side, team) => {
     const T = spec[side]; if (!T?.units?.length) throw new Error(`Team ${side} has no units`);
+    const heroOf = new Map(); // hero augments change one unit
+    for (const n of T.augments ?? []) { const a = Object.keys(HEROES).find(id => HERO_NAMES[id] === n), h = a && HEROES[a]; if (!h) continue;
+      const s = strongest(T.units.map(o => ({ o, id: champ(o.champion).id, star: o.star ?? 1, items: o.items?.length ?? 0 })), h.champion); if (s) heroOf.set(s.o, h); }
     const units = T.units.map(o => {
-      const c = champ(o.champion), star = o.star ?? 1; if (![1, 2, 3].includes(star)) throw new Error(`${c.name}: star must be 1, 2 or 3`);
+      const hero = heroOf.get(o), base = champ(o.champion), c = hero ? { ...base, role: hero.role, stats: hero.stats, values: hero.values, ability: hero.ability } : base, star = o.star ?? 1; if (![1, 2, 3].includes(star)) throw new Error(`${c.name}: star must be 1, 2 or 3`);
       const items = (o.items ?? []).map(item); if (items.length > 3) throw new Error(`${c.name} has more than 3 items`);
       const traits = unitTraits(c, items, patch), band = c.name === 'Sona' && T.options?.sonaBand; // Producer: she gains the trait of the band she features
       if (band) { const t = patch.traits.find(k => k.type === 'band' && norm(k.name) === norm(band)); if (!t) throw new Error(`No band called "${band}"`); if (!traits.includes(t.name)) traits.push(t.name); }
-      const own = forPatch(CHAMPIONS[c.id], patch.patch); let ability = null;
+      const own = hero ?? forPatch(CHAMPIONS[c.id], patch.patch); let ability = null;
       if (own) { if (own.cast) ability = { name: c.ability.name, ...own.cast }; if (own.status === 'partial') notes.partial.set(c.name, own.notes); }
       else {
         const s = standinCast(c.ability.text, c.id); if (s && c.stats.max_mana > 0) ability = { name: c.ability.name, ...s };
@@ -76,8 +81,8 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
         if (id !== it.id) { try { dryRun(f, iv); } catch { notes.items.add(it.name); return { line }; } }
         return { line, f, iv };
       };
-      const effects = items.map(effectOf), added = (o.added ?? []).map(k => ({ at: k.at, item: item(k.item) })).map(k => ({ ...k, e: effectOf(k.item) })); // added: items put on during the fight
-      return { c, star, traits, effects, added, items, own, v, ability: run, hex: fromSeat(team, o.row, o.col) };
+      const effects = items.map(effectOf);
+      return { c, star, traits, effects, items, own, v, ability: run, hex: fromSeat(team, o.row, o.col) };
     });
     const active = [];
     for (const { t, steps, tier, count } of teamTraits(units.map(u => ({ name: u.c.name, star: u.star, traits: u.traits })), patch)) {
@@ -89,10 +94,11 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
     }
     const taken = new Set(); // an instrument fills its hex before the fight, then it is gone before anyone moves (agrim)
     for (const i of T.options?.instruments ?? []) { const h = fromSeat(team, i.row, i.col), on = units.find(u => u.hex === h); if (on || taken.has(h)) throw new Error(`An instrument and ${on ? on.c.name : 'another instrument'} are on the same hex`); taken.add(h); }
-    const augments = []; for (const n of T.augments ?? []) { const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f }); else notes.augments.push(n); }
+    const augments = []; for (const n of T.augments ?? []) { const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f }); else if (!Object.values(HERO_NAMES).includes(n)) notes.augments.push(n); }
     const idol = T.options?.idol, idolHex = idol && fromSeat(team, idol.row, idol.col);
     if (idol && units.some(u => u.hex === idolHex)) throw new Error('The Infernal Idol is on the same hex as a champion');
-    return { units, active, augments, opt: { level: T.level ?? T.units.length, ...(T.options ?? {}), idolHex } };
+    const others = (T.others ?? []).map(o => { if (o.name !== DUMMY.name) throw new Error(`Unknown unit "${o.name}"`); return { star: o.star ?? 1, hex: fromSeat(team, o.row, o.col), items: (o.items ?? []).map(item) }; });
+    return { units, others, active, augments, opt: { level: T.level ?? T.units.length, ...(T.options ?? {}), idolHex } };
   });
   return { spec, patch, rules, teams, notes, stage: spec.stage ?? 4 };
 }
@@ -118,6 +124,10 @@ export function build(P, seed = 1, record = false, luck = null) {
   });
   // Copies of a champion join once everyone is on the board. They hold his items, but don't count for traits.
   const copies = P.teams.map(T => T.units.flatMap(p => (p.own?.copies ? p.own.copies(S, p.u, p.v, T.opt, T.team) : []).map(u => ({ ...p, u, effects: p.effects.filter((_, i) => p.items[i].group) }))));
+  P.teams.forEach((T, team) => { for (const o of T.others) { // Training Dummies: hit like anyone else, but they aren't champions
+    const k = 1.8 ** (o.star - 1), u = S.addUnit({ ...DUMMY, team, star: o.star, hex: o.hex, hp: DUMMY.hp * k, ad: DUMMY.ad * 1.5 ** (o.star - 1), items: o.items.map(i => i.name) });
+    copies[team].push({ u, effects: o.items.map(i => ({ line: statLine(i.stats) })) });
+  } });
   // Items first, then traits, since some traits look at items or at the whole team.
   for (const [k, T] of P.teams.entries()) for (const p of [...T.units, ...copies[k]]) { const before = p.u.mana; for (const e of p.effects) {
     for (const [k, x] of e.line) { if (k === 'dura') S.durability(p.u, x); else if (k === 'mana') { if (p.u.usesMana) p.u.mana += x; } else S.mod(p.u, k, x); }
@@ -125,13 +135,10 @@ export function build(P, seed = 1, record = false, luck = null) {
   }
   // Adaptive Helm raises Mana from every source, starting Mana from items too: Renekton's bar opens at 83, not 80 (2-5 and 3-1).
   p.u.mana = before + (p.u.mana - before) * (1 + p.u.s.manaMult); }
-  for (const T of P.teams) for (const p of T.units) for (const { at, e } of p.added) S.after(at, () => {
-    if (S.over || p.u.dead) return; for (const [k, x] of e.line) { if (k === 'dura') S.durability(p.u, x); else if (k !== 'mana') S.mod(p.u, k, x); } // starting Mana does nothing now
-    const start = p.u.hooks.start; p.u.hooks.start = []; e.f?.(S, p.u, e.iv); const mine = p.u.hooks.start; p.u.hooks.start = [...(start ?? []), ...mine]; for (const fn of mine) fn();
-  });
   P.teams.forEach((T, team) => {
     const units = [...T.units, ...copies[team]].map(p => p.u);
     for (const { a, f } of T.augments) f(S, { units, opt: T.opt, v: n => atStar(a.values[n], 1) });
+    for (const u of units) if ((T.opt.contracts ?? []).includes(u.name)) S.mod(u, 'amp', 0.05); // Dr. Mundo's Record Contracts
     for (const a of T.active) a.f?.(S, { team, units, members: units.filter(u => u.traits.has(a.t.name)), tier: a.tier, count: a.count, opt: T.opt, activeTraits: T.active.length,
       v: k => { const p = a.t.values[k]; if (!p) throw new Error(`${a.t.name} has no value "${k}"`); return atTier(p, a.tier); } });
   });

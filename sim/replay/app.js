@@ -19,11 +19,11 @@ function stamp(kind, x, px, py, size) { const s = ICONS[kind], i = s.at.get(x.id
 // board = { name, stage, a: { level, options }, b: { ... }, units: [{ champion, star, items, hex }] }
 const seat = h => { const t = h < N / 2 ? 0 : 1, k = t ? N - 1 - h : h; return { t, row: 4 - Math.floor(k / 7), col: k % 7 + 1 }; };
 const BANDS = patch.traits.filter(t => t.type === 'band').map(t => t.name).sort();
-const AUGS = (patch.augments ?? []).map(a => a.name); // the augments the sim knows
+const AUGS = [...(patch.augments ?? []).map(a => a.name), ...Object.values(m_setup.HERO_NAMES)].sort(); // the augments the sim knows
 const teamOf = u => (u.hex < N / 2 ? 0 : 1);
 function toSpec(b = board) {
   const o = { ...(b.name ? { name: b.name } : {}), patch: patch.patch, stage: b.stage };
-  for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, row: s.row, col: s.col, items: u.items, ...(u.added?.length ? { added: u.added } : {}) }; }) };
+  for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), ...(b[k].others?.length ? { others: b[k].others } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, row: s.row, col: s.col, items: u.items }; }) };
   return o;
 }
 function fromSpec(s) {
@@ -32,13 +32,17 @@ function fromSpec(s) {
   for (const [i, k] of ['a', 'b'].entries()) {
     const T = s[k] ?? {}, op = T.options ?? {}; b[k] = { level: Math.min(11, Math.max(0, Math.round(+T.level) || 0)), options: {} }; const aug = Array.isArray(T.augments) ? [...new Set(T.augments)].filter(n => AUGS.includes(n)).slice(0, 3) : []; if (aug.length) b[k].augments = aug; if (['Rising Star', 'Superstar'].includes(op.seraphineForm)) b[k].options.seraphineForm = op.seraphineForm; if (+op.bling > 0) b[k].options.bling = Math.min(9999, Math.round(+op.bling));
     if (Array.isArray(op.biases)) b[k].options.biases = op.biases.filter(n => champs.has(n)); if (+op.hypeLevel > 0) b[k].options.hypeLevel = Math.min(50, +op.hypeLevel); if (op.trueDamageSide === 'B') b[k].options.trueDamageSide = 'B';
+    const spot = x => x?.row >= 1 && x.row <= 4 && x.col >= 1 && x.col <= 7 ? { row: Math.round(x.row), col: Math.round(x.col) } : null; // things only a pasted board can bring
+    for (const q of ['idol', 'spotlight']) if (spot(op[q])) b[k].options[q] = spot(op[q]); if (Array.isArray(op.clones)) { const l = op.clones.map(spot).filter(Boolean).slice(0, 2); if (l.length) b[k].options.clones = l; }
+    if (Array.isArray(op.contracts)) b[k].options.contracts = op.contracts.filter(n => champs.has(n)); if (op.bardHorn === false) b[k].options.bardHorn = false; if (+op.hype > 0) b[k].options.hype = Math.min(9999, +op.hype);
+    if (Array.isArray(T.others)) { const l = T.others.filter(x => x?.name === 'Training Dummy' && spot(x)).slice(0, 4).map(x => ({ name: x.name, star: [1, 2, 3].includes(+x.star) ? +x.star : 1, ...spot(x), items: (Array.isArray(x.items) ? x.items : []).slice(0, 3).filter(n => itemOf(n)) })); if (l.length) b[k].others = l; }
     const ten = x => Math.min(10, Math.max(0, Math.round(+x) || 0));
     if (BANDS.includes(op.sonaBand)) b[k].options.sonaBand = op.sonaBand; if (op.mixer && typeof op.mixer === 'object') b[k].options.mixer = { health: ten(op.mixer.health), ad: ten(op.mixer.ad), ap: ten(op.mixer.ap) };
     if (Array.isArray(op.instruments)) { const l = op.instruments.filter(x => x?.row >= 1 && x.row <= 4 && x.col >= 1 && x.col <= 7).slice(0, 2).map(x => ({ row: Math.round(x.row), col: Math.round(x.col) })); if (l.length) b[k].options.instruments = l; }
     for (const u of T.units ?? []) {
       const c = champOf(u.champion); if (!c) throw new Error(`No champion called "${u.champion}" in patch ${patch.patch}`);
       const hex = m_hex.fromSeat(i, +u.row, +u.col); if (used.has(hex)) throw new Error(`Two units share a hex on team ${k.toUpperCase()}`); used.add(hex);
-      b.units.push({ champion: c.name, star: [1, 2, 3].includes(+u.star) ? +u.star : 1, hex, ...(Array.isArray(u.added) ? { added: u.added.filter(x => itemOf(x?.item) && +x.at >= 0).slice(0, 3).map(x => ({ item: itemOf(x.item).name, at: +x.at })) } : {}), items: (u.items ?? []).slice(0, 3).map(n => { const x = itemOf(n); if (!x) throw new Error(`No item called "${n}" in patch ${patch.patch}`); return x.name; }) });
+      b.units.push({ champion: c.name, star: [1, 2, 3].includes(+u.star) ? +u.star : 1, hex, items: (u.items ?? []).slice(0, 3).map(n => { const x = itemOf(n); if (!x) throw new Error(`No item called "${n}" in patch ${patch.patch}`); return x.name; }) });
     }
   }
   for (const [t, k] of ['a', 'b'].entries()) for (const i of b[k].options.instruments ?? []) { const h = m_hex.fromSeat(t, i.row, i.col); if (used.has(h)) throw new Error('Something shares a hex with an instrument'); used.add(h); }
@@ -56,7 +60,9 @@ const travel = (from, to) => { if (!from.length || mode !== 'edit') return; to.p
 const unitAt = h => board.units.findIndex(u => u.hex === h);
 /** The instrument on a hex, as { t: team, j: slot }. */
 const drumAt = h => { for (const t of [0, 1]) { const j = (board['ab'[t]].options.instruments ?? []).findIndex(i => m_hex.fromSeat(t, i.row, i.col) === h); if (j >= 0) return { t, j }; } return null; }, FULL = 'An instrument is on that hex. Pick another one.';
-function place(name, hex) { if (drumAt(hex)) return say(FULL); const i = unitAt(hex); change(b => { const u = { champion: name, star: 2, items: [], hex }; if (i >= 0) b.units[i] = u; else b.units.push(u); }); sel = unitAt(hex); say(`${name} placed on team ${'AB'[teamOf(board.units[sel])]}.`); refresh(); }
+/** Things a pasted board brought along that aren't champions: [hex, letter, name]. */
+const fixtures = () => [0, 1].flatMap(t => { const T = board['ab'[t]], at = p => m_hex.fromSeat(t, p.row, p.col); return [...(T.others ?? []).map(o => [at(o), 'D', 'Training Dummy']), ...(T.options.idol ? [[at(T.options.idol), 'I', 'Infernal Idol']] : [])]; });
+function place(name, hex) { if (drumAt(hex)) return say(FULL); const fx = fixtures().find(f => f[0] === hex); if (fx) return say(`The ${fx[2]} is on that hex. Pick another one.`); const i = unitAt(hex); change(b => { const u = { champion: name, star: 2, items: [], hex }; if (i >= 0) b.units[i] = u; else b.units.push(u); }); sel = unitAt(hex); say(`${name} placed on team ${'AB'[teamOf(board.units[sel])]}.`); refresh(); }
 /** Clicked in the list: goes on the side being filled, front row first for melee and back row first for ranged, from the middle out. */
 function add(name) {
   const rows = champOf(name).stats.range > 2 ? [4, 3, 2, 1] : [1, 2, 3, 4];
@@ -130,6 +136,8 @@ function drawEdit() {
   for (const t of [0, 1]) for (const i of board['ab'[t]].options.instruments ?? []) {
     const h = m_hex.fromSeat(t, i.row, i.col), x = sx(X[h]), y = sy(Y[h]); hexPath(x, y, k * .4); g.fillStyle = '#c98a2b'; g.fill(); g.fillStyle = '#10272b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${Math.max(16, k * .4)}px sans-serif`; g.fillText('♪', x, y);
   }
+  for (const [h, letter] of fixtures()) { const x = sx(X[h]), y = sy(Y[h]); hexPath(x, y, k * .4); g.fillStyle = '#8a7f9c'; g.fill(); g.fillStyle = '#10272b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${Math.max(16, k * .4)}px sans-serif`; g.fillText(letter, x, y); }
+  for (const t of [0, 1]) { const p = board['ab'[t]].options.spotlight; if (p) ring(m_hex.fromSeat(t, p.row, p.col), '#fff3b0', 3); }
   board.units.forEach((u, i) => {
     const x = sx(X[u.hex]), y = sy(Y[u.hex]), r = k * .36; g.globalAlpha = drag?.on && drag.unit === i && drag.kind === 'champions' ? .35 : 1;
     if (i === sel) ring(u.hex, '#ffd76a', 4);
@@ -295,7 +303,7 @@ function teams() {
 }
 [0, 1].forEach(i => { $('to' + 'AB'[i]).onclick = () => { side = i; sel = -1; refresh(); }; });
 $('uRemove').onclick = () => remove(sel); $('undo').onclick = () => travel(past, future); $('redo').onclick = () => travel(future, past);
-$('clear').onclick = () => { change(b => { b.units = []; b.a.options = {}; b.b.options = {}; delete b.a.augments; delete b.b.augments; }); say('Board cleared. Undo brings it back.'); };
+$('clear').onclick = () => { change(b => { b.units = []; b.a.options = {}; b.b.options = {}; delete b.a.augments; delete b.b.augments; delete b.a.others; delete b.b.others; }); say('Board cleared. Undo brings it back.'); };
 $('swap').onclick = () => change(b => { for (const u of b.units) u.hex = N - 1 - u.hex; [b.a, b.b] = [b.b, b.a]; });
 $('mirror').onclick = () => { change(b => { const a = b.units.filter(u => teamOf(u) === 0); b.units = [...a, ...a.map(u => ({ ...u, items: [...u.items], hex: N - 1 - u.hex }))]; b.b = JSON.parse(JSON.stringify(b.a)); }); say('Team B is now a copy of team A.'); };
 function loadBoard(spec, note) { try { const b = fromSpec(spec); if (mode !== 'edit') show('edit'); change(d => { for (const q of Object.keys(d)) delete d[q]; Object.assign(d, b); }); sel = -1; refresh(); say(note); return true; } catch (e) { say(e.message); return false; } }

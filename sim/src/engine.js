@@ -167,6 +167,7 @@ export class Fight {
   /** kind: attack | ability | item | trait | burn. Only attacks and abilities use amp and crits. */
   damage(src, tgt, amount, type = 'physical', kind = 'ability', opt = {}) {
     if (this.over || tgt.dead || !(amount > 0)) return 0;
+    if (tgt.redirect && !tgt.redirect.dead) tgt = tgt.redirect; // Sacrificial Dummy
     if (src) amount *= src.dmgMult;
     if (!this.targetable(tgt) && (this.R.untargetable_blocks_damage || (kind === 'attack' && !this.R.attacks_in_flight_hit_untargetable))) return 0;
     const R = this.R, hit = kind === 'attack' || kind === 'ability';
@@ -284,6 +285,7 @@ export class Fight {
     tgt.attack = null; tgt.wasStunned = true;
     if (tgt.cast && this.R.stun_interrupts_cast && !tgt.cast.done) { tgt.mana = tgt.cast.manaBefore; tgt.manaLockUntil = -1; tgt.stats.casts--; tgt.cast = null; }
     this.ev('cc', { u: src ? src.i : -1, v: tgt.i, kind: label, dur: +dur.toFixed(2) });
+    if (src) this.fire(src, 'stunned', tgt);
     return true;
   }
   unstoppable(u, dur) { u.unstoppableUntil = Math.max(u.unstoppableUntil, this.time + dur); }

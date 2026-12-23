@@ -43,7 +43,7 @@ export const TRAITS = {
       const m = members.includes(u) ? more : 1;
       if (has('Kayn')) S.mod(u, 'ad', m * v('KaynAD')); if (has('Alune')) S.mod(u, 'ap', m * v('AluneAP')); if (has('Sett')) S.mod(u, 'flatHp', m * v('SettHealth'));
       if (has("K'Sante")) { S.mod(u, 'armor', m * v('KSanteArmorMR')); S.mod(u, 'mr', m * v('KSanteArmorMR')); }
-      if (has('Yone')) S.mod(u, 'omnivamp', m * v('YoneOmnivamp')); if (has('Aphelios')) S.mod(u, 'as', m * v('ApheliosAS')); if (has('Ezreal')) S.mod(u, 'crit', m * v('EzrealCritChance'));
+      if (has('Yone')) S.mod(u, 'omnivamp', m * v('YoneOmnivamp')); if (has('Aphelios')) S.mod(u, 'as', m * v('ApheliosAS')); if (has('Ezreal')) S.mod(u, 'crit', m * v('EzrealCritChance')); if (has('Sona')) S.mod(u, 'healMult', m * v('SonaHealShieldPower'));
     });
   },
   DA_Hitmaker19: (S, { members, v }) => {
@@ -116,6 +116,11 @@ export const TRAITS = {
     let left = v('Remix'); const fill = {}; for (const k of ['health', 'ad', 'ap']) { fill[k] = opt.mixer ? opt.mixer[k] ?? 0 : Math.min(left, v('MaxRemixPerChannel')); left -= fill[k]; }
     each(units, u => { for (const [k, stat] of [['health', 'pctHp'], ['ad', 'ad'], ['ap', 'ap']]) S.mod(u, stat, MIXER[k][fill[k]] / 100 * v('StatMult') * (members.includes(u) ? 1 : v('SelflessStatMult'))); });
   },
+  // options.spotlight: the hex the player put the spotlight on.
+  DA_Manager19: (S, { team, units, v, opt }) => {
+    if (!opt.spotlight) return; const h = fromSeat(team, opt.spotlight.row, opt.spotlight.col), u = units.find(k => k.startHex === h); if (!u) return;
+    const go = () => { both(S, u, v('ADAP')); S.gainMana(u, v('Mana')); }; S.on(u, 'start', () => { go(); S.every(u, v('Interval'), go); });
+  },
   DA_TrueDamage19: (S, { members, v, opt }) => { if ((opt.trueDamageSide ?? 'A') === 'A') each(members, u => S.on(u, 'dealt', i => { if ((i.kind === 'attack' || i.kind === 'ability') && i.type !== 'true') S.damage(u, i.tgt, i.dealt * v('SideB_BonusTDPercent') / S.otGrowth, 'true', 'trait', { by: 'True Damage' }); })); },
 };
 /** The Infernal Idol. Source: game-data/data/other_units.json. */
@@ -133,6 +138,7 @@ export const TRAIT_NOTES = {
   DA_IonicSpark19: 'Tier 5 and up gifts are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
   DA_GlitterBomb19: 'Hype level is 0 unless the fight says otherwise', DA_Virtuosos19: 'Bench rewards are ignored',
   DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His Health is a guess, and his blast at Rock (5) and bolts at Rock (7) are not included',
+  DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
   DA_Illbeats19: 'Decibels go to Health first unless the fight gives a mix (options.mixer)',
   DA_TrueDamage19: 'A-Side is assumed unless the fight says otherwise. Bonus is based on damage after defences (guess)', DA_Heartsteel19: 'A Bias upgrade only works if the fight names the Bias',
   DA_Prodigy19: 'The tier 5 heal is not included', DA_Heavenscale19: 'Scrolls are not included',

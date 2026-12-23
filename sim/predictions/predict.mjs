@@ -1,12 +1,21 @@
 import{readFileSync}from'fs';import{loadPatch,loadRules}from'../src/load.js';import{build,prepare}from'../src/setup.js';
-const [,,r,side]=process.argv,sp=JSON.parse(readFileSync(new URL(`../../vod-fights/blind_2026-12-23/${r}.json`, import.meta.url)));
-if(side)sp.b.options={...(sp.b.options??{}),trueDamageSide:side};
+// node predictions/predict.mjs <round> [A|B] [folder in vod-fights, default blind_2026-12-23]
+const [,,r,side,dir='blind_2026-12-23']=process.argv,third=dir.endsWith('b'),sp=JSON.parse(readFileSync(new URL(`../../vod-fights/${dir}/${r}.json`, import.meta.url)));
+if(side==='A'||side==='B')sp.b.options={...(sp.b.options??{}),trueDamageSide:side};
 // What the board files say in words: agrim's Illbeats mix, and where the Infernal Idol stands.
-const EXTRA={'3-2':{b:{idol:{row:1,col:5}}},'3-5':{a:{mixer:{health:5,ad:5}}},'4-2':{b:{idol:{row:2,col:5}}},'4-1':{b:{bling:408}},'4-5':{b:{bling:560}},'5-2':{b:{bling:560}},'5-1':{b:{seraphineForm:'Superstar'}}}; // Bling read off the record player; hidden in 5-2, so 4-5's number
-for(const x of ['3-6','4-1','4-2','4-3','4-5','4-6','5-1','5-2'])(EXTRA[x]??={}).a={mixer:{health:10,ad:6}};
-if(r==='5-1')sp.b.units.find(u=>u.champion==="K'Sante").added=[{item:'Bramble Vest',at:5.4}]; // put on during the fight
+const FIRST={'3-2':{b:{idol:{row:1,col:5}}},'3-5':{a:{mixer:{health:5,ad:5}}},'4-2':{b:{idol:{row:2,col:5}}},'4-1':{b:{bling:408}},'4-5':{b:{bling:560}},'5-2':{b:{bling:560}},'5-1':{b:{seraphineForm:'Superstar'}}}; // Bling read off the record player; hidden in 5-2, so 4-5's number
+for(const x of ['3-6','4-1','4-2','4-3','4-5','4-6','5-1','5-2'])(FIRST[x]??={}).a={mixer:{health:10,ad:6}};
+// The third recording. Hype levels are the reward steps already passed. Seraphine: Superstar with four 3-star champions on the board, first form with none.
+const THIRD={'3-1':{b:{hypeLevel:2,hype:31}},'4-3':{b:{hypeLevel:4,hype:174}},'5-6':{b:{hypeLevel:5,hype:327,seraphineForm:'Superstar'}},'4-5':{b:{seraphineForm:'Superstar'}},'4-2':{b:{bling:45}}};
+for(const x of ['5-5','5-6','6-1','6-2','6-5'])(THIRD[x]??={}).a={spotlight:{row:4,col:7},bardHorn:false};
+for(const x of ['5-5','5-6','6-1','6-2','6-5'])((THIRD[x]??={}).a??={}).contracts=['Zeri']; // who holds the contract isn't read: Zeri is a guess
+const EXTRA=third?THIRD:FIRST;
+if(third){
+  const put=(k,n,l)=>{const u=sp[k].units.find(u=>u.champion===n);if(!u)throw new Error(n);return (u[l]??=[])};
+  for(const [x,k,n,items] of [['4-5','b',"K'Sante",['Last Whisper','Void Staff']],['5-5','b','Syndra',['Spirit Visage',"Titan's Resolve"]]])if(r===x)put(k,n,'items').push(...items); // what Thief's Gloves held
+}
 for(const k in EXTRA[r]??{})sp[k].options={...(sp[k].options??{}),...EXTRA[r][k]};
-const P=prepare(sp,loadPatch('19.2b'),loadRules(),{}),N=2000,W=[0,0,0],L=[],U=[],surv={};
+const P=prepare(sp,loadPatch('19.2b'),loadRules(),{}),N=+(process.env.RUNS??2000),W=[0,0,0],L=[],U=[],surv={};
 for(let s=1;s<=N;s++){const S=build(P,s,true);S.run();const w=S.over.winner;W[w===0?0:w===1?1:2]++;L.push(S.over.time);S.units.forEach((u,i)=>{const x=U[i]??={n:'ab'[u.team]+':'+u.name,d:[],c:[],dm:[]};x.d.push(u.stats.diedAt??1e9);x.c.push(S.log.filter(e=>e.type==='cast'&&e.u===i).map(e=>e.t));x.dm.push(u.stats.damage+(u.stats.overkill??0))});
 const k=(w===0||w===1?'ab'[w]:'draw')+' '+(S.units.filter(u=>!u.dead&&u.team===w).map(u=>u.name).join('+')||'-');surv[k]=(surv[k]??0)+1}
 const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)],f=x=>x>=1e9?'lives':x.toFixed(1),t3=a=>`${f(q(a,.5))} (${f(q(a,.05))} to ${f(q(a,.95))})`,pc=x=>(100*x/N).toFixed(1)+'%';

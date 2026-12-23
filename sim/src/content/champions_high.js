@@ -273,9 +273,9 @@ export const HIGH = {
   },
   DA_Zac19: {
     status: 'built', notes: ['He leaps to a free hex beside his target'],
-    cast: { noTarget: true, time: 2.4, at: 0, run(S, u, _t, v) {
+    cast: { noTarget: true, time: 3, at: 0, run(S, u, _t, v) { // third recording: the landing hits at 2.45, Mana is back at 3.0
       const d = v('ChargeDuration'); S.durability(u, v('Durability'), d); healOver(S, u, S.ap(u, v('HealAP')) + v('HealHPPercent') * u.maxHp, v('HealPercentInitial'), d, v('HealTickRate'));
-      later(S, u, d, () => { const e = live(S, u, u.target ?? u); if (!e || u.stunUntil > S.time) return; jumpTo(S, u, e, 0.3); later(S, u, 0.3, () => { for (const k of adjacent(S, u, v('HexRangeAOE'))) { knock(S, u, k, v('KnockupDuration')); S.damage(u, k, S.ap(u, v('DamageAP')), 'magic'); } }); });
+      later(S, u, d, () => { const e = live(S, u, u.target ?? u); if (!e || u.stunUntil > S.time) return; jumpTo(S, u, e, 0.45); later(S, u, 0.45, () => { for (const k of adjacent(S, u, v('HexRangeAOE'))) { knock(S, u, k, v('KnockupDuration')); S.damage(u, k, S.ap(u, v('DamageAP')), 'magic'); } }); });
     } },
   },
 
@@ -287,7 +287,7 @@ export const HIGH = {
       S.on(u, 'start', check); S.every(u, 0.5, check);
       S.on(u, 'hit', e => { if (u.pumped) S.damage(u, e, v('PumpedUp_DamagePercentHealth') * u.maxHp + v('PumpedUp_FlatDamage'), 'magic', 'ability', { by: 'Pumped Up' }); });
     },
-    cast: { noTarget: true, time: 0.5, run(S, u, _t, v) {
+    cast: { noTarget: true, time: 0.5, lock: 5.45, run(S, u, _t, v) { // no Mana while he heals (two casts, third recording)
       const d = v('Duration'), gap = v('TickRate'); healOver(S, u, v('PercentHealthHeal') * u.maxHp + S.ap(u, v('FlatHealing')), v('ActiveHealInitialPercent'), d);
       S.every(u, gap, () => { for (const e of S.enemiesNear(u, v('AOEHexRadius'))) S.damage(u, e, (v('AOEDamageHealth') * u.maxHp + S.ap(u, v('AOEDamageAP'))) * gap, 'magic'); }, Math.floor(d / gap));
     } },
@@ -473,7 +473,7 @@ export const HIGH = {
   DA_Zeri19: {
     status: 'built', notes: ['She fires from where she stands. Her dashes around the arena would change who the lasers pass through', 'The 6 lasers take 1.5s (guess)'], ownTrait: true,
     init(S, u, v) { S.on(u, 'dealt', i => { if (!u.bitten) u.bitten = new Set(); if (i.kind !== 'attack' && i.kind !== 'ability' || u.bitten.has(i.tgt)) return; u.bitten.add(i.tgt); const k = v('UniqueTraitADSteal'); S.mod(i.tgt, 'ad', -k); S.mod(u, 'ad', k); }); },
-    cast: { time: 1.7, at: 0.05, run(S, u, t, v) { repeat(S, u, v('NumLasers'), 0.25, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const l = S.onLine(u, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); }); } },
+    cast: { time: 2.9, at: 0.75 / 2.9, run(S, u, t, v) { repeat(S, u, v('NumLasers'), 0.25, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const l = S.onLine(u, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); }); } },
   },
 
   // ---- 7-costs -------------------------------------------------------------------------------
@@ -516,13 +516,19 @@ export const HIGH = {
     ownTrait: true, status: 'partial', notes: ['She gains the trait of the band she features if the fight names one (options.sonaBand). Extra effects a band may give her are not included', 'The allies she shields are the ones with the lowest share of Health (guess)'],
     init(S, u, v) {
       u.usesMana = true; u.canMove = false; u.castAnywhere = true; u.toAp = true; S.on(u, 'start', () => S.unstoppable(u, 999));
-      S.every(u, v('PassiveCadence'), () => {
-        S.gainMana(u, v('ManaPerPassiveTick') + u.s.manaPerAttack); for (const e of S.nearest(u, open(S, u), v('PassiveNumEnemies'))) S.damage(u, e, S.ap(u, v('PassiveDamage')), 'magic');
-        for (const a of S.allies(u).sort((p, q) => S.frac(p) - S.frac(q)).slice(0, v('PassiveNumAllies'))) S.shield(u, a, S.ap(u, v('PassiveShield')), v('PassiveDuration'));
-      });
+      // Read from 6-2, 6-3 and 6-5 of the third recording: ticks at 0.3 and every 3s, the notes land 0.45 to 0.8s later.
+      const fly = (to, fn) => later(S, u, 0.35 + 0.06 * S.dist(u, to), () => { if (!to.dead) fn(); });
+      const tick = () => {
+        if (u.dead || S.over) return; S.after(v('PassiveCadence'), tick);
+        S.gainMana(u, v('ManaPerPassiveTick') + u.s.manaPerAttack); for (const e of S.nearest(u, open(S, u), v('PassiveNumEnemies'))) fly(e, () => S.damage(u, e, S.ap(u, v('PassiveDamage')), 'magic'));
+        for (const a of S.allies(u).sort((p, q) => S.frac(p) - S.frac(q)).slice(0, v('PassiveNumAllies'))) fly(a, () => S.shield(u, a, S.ap(u, v('PassiveShield')), v('PassiveDuration')));
+      };
+      S.after(0.3, tick);
     },
-    cast: { noTarget: true, run(S, u, _t, v) {
-      const l = S.enemies(u), a = S.allies(u); for (const e of l) S.stun(u, e, v('ActiveStunDuration')); if (l.length) split(S, u, l, S.ap(u, v('ActiveDamage')), 'magic'); for (const k of a) S.shield(u, k, S.ap(u, v('ActiveShield')) / a.length, v('ActiveShieldDuration'));
+    // The wave leaves 1.05s after her Mana empties and hits 1.2 to 1.5s after it, by distance.
+    cast: { noTarget: true, wait: 0.23, time: 1.1, at: 1.05 / 1.1, run(S, u, _t, v) {
+      const l = S.enemies(u), a = S.allies(u), wave = (k, fn) => later(S, u, 0.08 + 0.045 * S.dist(u, k), () => { if (!k.dead) fn(); });
+      for (const e of l) wave(e, () => { S.stun(u, e, v('ActiveStunDuration')); S.damage(u, e, S.ap(u, v('ActiveDamage')) / l.length, 'magic'); }); for (const k of a) wave(k, () => S.shield(u, k, S.ap(u, v('ActiveShield')) / a.length, v('ActiveShieldDuration')));
     } },
   },
 };

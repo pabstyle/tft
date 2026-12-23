@@ -157,8 +157,9 @@ export const CHAMPIONS = {
     },
   },
   DA_Kobuko19: {
-    status: 'partial', notes: ['Hyperpop Hype adds Health only if the fight gives a Hype number', 'His 1.1s cast is a guess; he may have no cast time', 'Assumed not to cast again while Amped Up'],
-    cast: { noTarget: true, busy: 8, lock: 8, run(S, u, _t, v) { S.every(u, 1, () => S.heal(u, u, S.ap(u, v('APHeal')) + v('MaxHealthHeal') * u.maxHp), v('Duration')); } },
+    status: 'partial', notes: ['Hyperpop Hype adds Health only if the fight gives a Hype number (options.hype)', 'His 1.1s cast is a guess; he may have no cast time'],
+    init(S, u, v) { S.onTeam(u.team, 'start', () => { const k = S.units.filter(x => x.team === u.team && x.name === u.name).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0]; if (k === u) S.mod(u, 'flatHp', v('HealthPerHype') * (S.teamOpt?.[u.team]?.hype ?? 0)); }); },
+    cast: { noTarget: true, busy: 8, lock: 8.4, run(S, u, _t, v) { S.every(u, 1, () => S.heal(u, u, S.ap(u, v('APHeal')) + v('MaxHealthHeal') * u.maxHp), v('Duration')); } },
   },
   DA_Lillia19: {
     // Her first hit comes 0.85 to 0.87s in when she walks up (2-5, 3-1) and 0.45s in when she stands still (2-6).

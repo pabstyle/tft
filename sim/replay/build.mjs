@@ -3,7 +3,7 @@
 // sim.mjs --replay uses replayPage() to make a page that opens on a finished fight instead.
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; import { ROOT, loadPatch, loadRules } from '../src/load.js';
 
-const ORDER = ['src/hex.js', 'src/rng.js', 'src/targeting.js', 'src/engine.js', 'src/content/util.js', 'src/content/kit.js', 'src/content/champions_mid.js', 'src/content/champions_high.js', 'src/content/champions.js', 'src/content/standin.js', 'src/content/items.js', 'src/content/traits.js', 'src/content/augments.js', 'src/setup.js', 'src/batch.js'];
+const ORDER = ['src/hex.js', 'src/rng.js', 'src/targeting.js', 'src/engine.js', 'src/content/util.js', 'src/content/kit.js', 'src/content/champions_mid.js', 'src/content/champions_high.js', 'src/content/champions.js', 'src/content/standin.js', 'src/content/items.js', 'src/content/traits.js', 'src/content/augments.js', 'src/content/heroes.js', 'src/setup.js', 'src/batch.js'];
 /** Put the engine's modules in one script, each in its own scope. */
 export function bundle() {
   const key = f => 'm_' + path.basename(f, '.js');

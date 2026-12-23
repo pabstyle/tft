@@ -1,6 +1,6 @@
 // Augments that change a fight, by id. Each one is called once per team before the fight starts.
 // Only the ones listed here do anything. A fight's other augments are reported as ignored.
-import { N, row } from '../hex.js';
+import { N, row, DIST, fromSeat } from '../hex.js';
 const rowOf = u => 4 - row(u.team ? N - 1 - u.hex : u.hex); // 1 is the front
 const omnivampShield = (omnivamp, cap) => (S, { units, v }) => {
   for (const u of units) {
@@ -18,7 +18,17 @@ const drop = (S, { units, v }) => S.after(v('Delay'), () => {
   if (S.over || !units.length) return; for (const u of units) if (!u.dead) S.heal(null, u, v('HealPercent') * u.maxHp);
   for (const e of S.units.filter(k => k.team !== units[0].team)) if (!e.dead) S.damage(null, e, v('DamagePercent') * e.maxHp, 'true', 'augment', { by: 'The Drop' });
 });
+/** Training Dummies. Source: game-data/data/other_units.json. They can't move or attack, and their team hasn't lost while one stands (guess). */
+export const DUMMY = { name: 'Training Dummy', role: 'Summon', hp: 650, ad: 50, attackSpeed: 0.4, armor: 30, mr: 30, range: 1, canAttack: false, summoned: true };
 export const AUGMENTS = {
+  DA_ArcaneViktory(S, { units, v }) { const team = units[0].team, go = () => { if (!S.over) for (const e of S.units) if (e.team !== team && !e.dead) S.stun(null, e, v('StunDuration')); }; S.after(v('InitialStunDelayInSeconds'), go); S.after(v('RepeatStunDelayInSeconds'), go); },
+  DA_PlotArmor(S, { units, v }) { for (const u of units) { const a = v('ArmorInstant'), b = v('ThresholdArmorBoostCombined'); let low = false; for (const k of ['armor', 'mr']) S.mod(u, k, a); S.on(u, 'taken', () => { if (low || u.hp <= 0 || S.frac(u) >= v('HealthDropThreshold')) return; low = true; for (const k of ['armor', 'mr']) S.mod(u, k, b - a); }); } },
+  DA_GiantAndMighty(S, { units, v }) { for (const u of units) { S.mod(u, 'flatHp', v('FlatHealth')); S.mod(u, 'pctHp', v('HealthMultiplier') - 1); } }, // their bigger size is left out
+  DA_ItsMeBaby(S, { units, v }) { const u = units.find(k => k.startHex === fromSeat(k.team, 4, 7)); if (u) { S.mod(u, 'amp', v('DamageAmpPercent')); S.mod(u, 'as', v('AttackSpeed') - 1); } },
+  // The data lists other numbers for this one, so these two are from its text. Summons count as allies (guess).
+  DA_DangerousDuetII(S, { units }) { S.onTeam(units[0].team, 'start', () => { const l = S.units.filter(u => u.team === units[0].team), near = u => l.filter(k => k !== u && DIST[k.startHex][u.startHex] === 1); for (const u of l) { const n = near(u); if (n.length === 1 && near(n[0]).length === 1) { S.durability(u, 0.05); S.mod(u, 'amp', 0.08); } } }); },
+  // Damage is sent over before resistances, so the dummy's own count (guess).
+  DA_Omelas(S, { units, v }) { const d = units.find(u => u.name === 'Training Dummy'); if (!d) return; S.durability(d, 1 - v('IncomingDamageMultiplier')); for (const u of units) if (u !== d) u.redirect = d; },
   DA_GlassCannon_Silver: glassCannon('DamageAmp', 'StartingHP'),
   DA_GlassCannon_Gold: glassCannon('DamageAmp_Gold', 'StartingHP_Gold'),
   DA_TheDrop: drop,
