@@ -281,7 +281,7 @@ export const HIGH = {
 
   // ---- 5-costs -------------------------------------------------------------------------------
   DA_DrMundo19: {
-    status: 'partial', notes: ['His 0.5s cast is a guess; he may have no cast time', 'Record Mogul (his contracts) is not included', 'He stays Pumped Up once he gets there'],
+    status: 'partial', notes: ['His 0.5s cast is a guess; he may have no cast time', 'The permanent Health from his contracts only counts if the fight gives the number of kills (options.contractKills)', 'He stays Pumped Up once he gets there'],
     init(S, u, v) {
       const check = () => { if (!u.pumped && u.maxHp >= v('PumpedUp_MaxHealthReq')) { u.pumped = true; S.mod(u, 'flatHp', (v('PumpedUp_PercentHealthGain') - 1) * u.maxHp); S.ev('form', { v: u.i, name: 'Pumped Up' }); } };
       S.on(u, 'start', check); S.every(u, 0.5, check);
@@ -505,9 +505,11 @@ export const HIGH = {
     status: 'built', notes: ['A cast uses up his Beats', 'His 4 strikes come 0.2s apart (guess)'],
     init(S, u, v) {
       u.beats = 0; const lo = v('BeatGainMin'), hi = v('BeatGainMax'); S.on(u, 'attack', () => { u.beats += lo + ((S.rand() * (hi - lo + 1)) | 0); });
-      S.every(u, v('PassiveDuration'), () => {
-        if (u.stunUntil > S.time) return; const t = u.target && S.targetable(u.target) ? u.target : S.nearest(u, open(S, u))[0]; if (!t) return; u.stats.casts++; S.ev('cast', { u: u.i, v: t.i, name: 'Upswing' });
-        const b = u.beats; u.beats = 0; S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); for (const e of S.enemiesNear(u, 2)) S.damage(u, e, S.ad(u, v('AoEDamageAD')), 'physical'); S.keepCasting(u, 1);
+      // The 4 seconds don't count down while the shield from his own cast is up (rule shield_blocks_mana): third recording, 6-2, casts at 4.1 and 11.2.
+      let ready = 0, own = null; S.every(u, 0.1, () => {
+        if (!(S.R.shield_blocks_mana && u.shields.includes(own))) ready += 0.1;
+        if (ready < v('PassiveDuration') - 1e-6 || u.stunUntil > S.time) return; const t = u.target && S.targetable(u.target) ? u.target : S.nearest(u, open(S, u))[0]; if (!t) return; ready = 0; u.stats.casts++; S.ev('cast', { u: u.i, v: t.i, name: 'Upswing' });
+        const b = u.beats; u.beats = 0; own = S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); for (const e of S.enemiesNear(u, 2)) S.damage(u, e, S.ad(u, v('AoEDamageAD')), 'physical'); S.keepCasting(u, 1);
         repeat(S, u, v('MaxStrikes'), 0.2, () => { const e = live(S, u, t); if (e) S.damage(u, e, S.ad(u, v('BaseDamagePerStrike') + b * v('DamagePerBeat')), 'physical'); });
       });
     },

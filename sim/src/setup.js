@@ -139,6 +139,7 @@ export function build(P, seed = 1, record = false, luck = null) {
     const units = [...T.units, ...copies[team]].map(p => p.u);
     for (const { a, f } of T.augments) f(S, { units, opt: T.opt, v: n => atStar(a.values[n], 1) });
     for (const u of units) if ((T.opt.contracts ?? []).includes(u.name)) S.mod(u, 'amp', 0.05); // Dr. Mundo's Record Contracts
+    for (const u of units) if (u.name === 'Dr. Mundo' && T.opt.contractKills > 0) S.mod(u, 'flatHp', 25 * T.opt.contractKills); // permanent Health from their kills in earlier rounds
     for (const a of T.active) a.f?.(S, { team, units, members: units.filter(u => u.traits.has(a.t.name)), tier: a.tier, count: a.count, opt: T.opt, activeTraits: T.active.length,
       v: k => { const p = a.t.values[k]; if (!p) throw new Error(`${a.t.name} has no value "${k}"`); return atTier(p, a.tier); } });
   });

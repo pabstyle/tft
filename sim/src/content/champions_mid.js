@@ -21,10 +21,10 @@ export const MID = {
     } },
   },
   DA_Bard19: {
-    status: 'built', notes: ['He is assumed to have his Horn unless the fight says it is on the bench (options.bardHorn: false)', 'The meeps fly 1 hex wide, all the way across the board'],
+    status: 'built', notes: ['He is assumed to have his Horn unless the fight says it is on the bench (options.bardHorn: false)', 'The meeps fly 2.5 hexes wide, all the way across the board (read 2.3 to 2.7 in the third recording)'],
     init(S, u, v) { if (S.teamOpt?.[u.team]?.bardHorn !== false) S.mod(u, 'manaPerAttack', v('ManaPerAttack')); },
     cast: { time: 1, at: 0.27, run(S, u, t, v) { // third recording: Mana is back 0.87 to 1.17s after the bar empties, meeps appear at 0.27
-      S.onLine(u, t, 99, 0.6).forEach((e, k) => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('Meeps Damage')) * Math.max(v('MinimumDamagePercent'), 1 - v('FalloffPerUnit') * k), 'magic')));
+      S.onLine(u, t, 99, 1.25).forEach((e, k) => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('Meeps Damage')) * Math.max(v('MinimumDamagePercent'), 1 - v('FalloffPerUnit') * k), 'magic')));
     } },
   },
   DA_Braum19: {

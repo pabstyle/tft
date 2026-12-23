@@ -203,3 +203,15 @@ Changes, all from the nine fights 3-5 to 5-2, so these are no longer blind tests
 Result over the nine fights, before and after: the real winner is the favourite in 6, then 8 (5-2 is still wrong at 43%). Length inside the range 1, then 7. Deaths 43, then 52 of 86. Damage 77, then 88 of 127. Survivors 98, then 108 of 128. The usual damage error 22%, then 17%.
 
 Open: whom Akali turns to when her target dies partway (six slashes 0.27s apart, Swain then Draven in 4-5, not the nearest to Swain); Yorick, Neeko and Ezreal do too little in 3-6; Amumu dies too early and does too little in 4-3; Miss Fortune does too much in 5-2 and 4-5; Ezreal does too much in 4-6.
+
+### What the third recording fixed (December 23, after the 19 blind fights were scored)
+
+From `vod-fights/blind_2026-12-23b/readings_after_scoring.md`, so these fights are no longer blind:
+- Smeech's 4 seconds to the next cast don't count down while the shield from his own cast is up. This is the same rule as other champions' Mana behind their own shield, and it gives 4.1 and 11.1 where the recording shows 4.1 and 11.2.
+- Bard's meeps are 2.5 hexes wide, not about 1.
+- Dr. Mundo was Pumped Up. `contractKills` (a side option) is the number of kills his contracts have made in earlier rounds, 25 Health each. His 404 heal in 5-6 fits 4 of them. The same 4 is used for 6-1, 6-2 and 6-5, where he may have more.
+- Before these: Ashe gets no Mana from her flurries, and Sona's Heartsteel and K/DA effects.
+
+The scores before and after are in `predictions/2026-12-23b_scores.md`.
+
+Open: the Infernal Idol does about 60% of his real damage in 3-1 and 4-2 to 4-6, but the right amount in 3-3. His slam line's length and his Health are guesses. Bard still does a third too little in 6-2 and 6-5, Smeech too much in 6-5, and Dr. Mundo dies too early in 6-1. In 3-2 the Idol loses far more Health than he really does.

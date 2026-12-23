@@ -506,3 +506,11 @@ test('Sona gains 2 Mana Regen only as the Heartsteel Bias with Heartsteel (3), a
 test('Ashe gets no Mana from her flurries (third recording: casts 7s apart in 3-6, 4-6 and 5-5)', () => {
   const S = board({ units: [{ champion: 'Ashe', star: 1, row: 4, col: 4 }] }, wall), a = S.units[0]; for (const u of S.units) u.base.hp = u.hp = u.maxHp = 30000; const casts = []; S.on(a, 'cast', () => casts.push(a.stats.attacks)); S.run(); assert.ok(casts.length >= 2); assert.equal(casts[1] - casts[0], 12);
 });
+test('Smeech: the 4 seconds to his next cast start once his own shield is gone (third recording, 6-2: 4.1 and 11.2)', () => {
+  const S = board({ units: [{ champion: 'Smeech', star: 1, row: 1, col: 4 }] }, wall), u = S.units[0]; for (const k of S.units) { k.base.hp = k.hp = k.maxHp = 90000; if (k !== u) k.stunUntil = 999; } S.run();
+  const t = S.log.filter(e => e.type === 'cast' && e.u === u.i).map(e => e.t); assert.ok(Math.abs(t[0] - 4) < 0.2, `${t}`); assert.ok(t[1] - t[0] > 6.8 && t[1] - t[0] < 7.3, `${t}`);
+});
+test('Dr. Mundo: Health from contract kills can make him Pumped Up', () => {
+  const at = n => { const S = board({ options: { contractKills: n }, units: [{ champion: 'Dr. Mundo', star: 2, row: 1, col: 4, items: ['Lightshield Crest', "Protector's Vow", 'Spirit Visage'] }] }, wall), hp = S.units[0].maxHp; S.run(); return [hp, !!S.units[0].pumped]; };
+  const [a, no] = at(0), [b] = at(4), [, yes] = at(40); assert.equal(Math.round(b - a), 100); assert.equal(no, false); assert.equal(yes, true);
+});
