@@ -1,0 +1,97 @@
+{
+ "name": "agrim's fifth recording, December 23, round 3-1",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. b shows the True Damage counter \"0/30\".",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Woven Magic"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Money Hungry"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Negatron Cloak"
+    ]
+   },
+   {
+    "champion": "Qiyana",
+    "star": 2,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Recurve Bow",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   }
+  ]
+ }
+}

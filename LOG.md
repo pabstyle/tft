@@ -17,6 +17,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Checked against stills who attacks whom in 6-5 of the third recording, for the movement rules. That showed the enemy's Training Dummy had been mistaken for Evelynn, so the five rounds with a dummy were read again and their [results](vod-fights/blind_2026-12-23b/RESULTS.md) and paths corrected. The dummy has to be given to the reader like any other unit.
 - The first 5 seconds of paths now cover all 20 fights of the Ionic Spark game.
 - Read the [real results of the Ionic Spark game](vod-fights/blind_2026-12-23c/RESULTS.md) now that the predictions are saved: agrim won 9 of the 20. At agrim's suggestion the totals for damage blocked and for shields and healing are included wherever those tabs were open.
+- Read the [boards of 20 fights from the fifth recording](vod-fights/blind_2026-12-23d/README.md), agrim's Baron Nashor game, for the next blind test. 4-1, 6-1 and 6-2 are left out because items went on mid-fight, by agrim's rule, so Baron Nashor himself is in one fight, 6-3. Results and paths are held back until the predictions are saved.
 
 ## December 23, 2026
 

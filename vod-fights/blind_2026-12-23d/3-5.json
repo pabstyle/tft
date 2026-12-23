@@ -1,0 +1,113 @@
+{
+ "name": "agrim's fifth recording, December 23, round 3-5",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Negatron Cloak",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "U.R.F",
+   "Pandora's Items III"
+  ],
+  "units": [
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Radiant Spear of Shojin",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Spear of Shojin",
+     "K/DA Emblem"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ }
+}

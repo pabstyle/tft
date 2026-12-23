@@ -1,0 +1,146 @@
+{
+ "name": "agrim's fifth recording, December 23, round 4-6",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. b shows the True Damage counter \"140/150\".",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats",
+   "Big Grab Bag"
+  ],
+  "units": [
+   {
+    "champion": "Amumu",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Spirit Visage",
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Negatron Cloak",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Alune",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Giant Slayer",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Adaptive Helm",
+     "Jeweled Gauntlet",
+     "Rabadon's Deathcap"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Money Hungry",
+   "Wand Overflow",
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Qiyana",
+    "star": 3,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Striker's Flail",
+     "Rabadon's Deathcap",
+     "Rapid Firecannon"
+    ]
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Hand Of Justice",
+     "Rabadon's Deathcap",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Graves",
+    "star": 1,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Red Buff",
+     "Titan's Resolve"
+    ]
+   }
+  ]
+ }
+}

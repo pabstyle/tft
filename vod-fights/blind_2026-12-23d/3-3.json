@@ -1,0 +1,110 @@
+{
+ "name": "agrim's fifth recording, December 23, round 3-3",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Forever Burning Brighter",
+   "Prismatic Destiny"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Aegis of Dawn",
+     "Bramble Vest"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow",
+     "Giant Slayer",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ }
+}

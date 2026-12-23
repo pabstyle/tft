@@ -1,0 +1,95 @@
+{
+ "name": "agrim's fifth recording, December 23, round 2-6",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Woven Magic"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Needlessly Large Rod",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Caretaker's Favor"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Camille",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Viego",
+    "star": 1,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Tear Of The Goddess",
+     "Bloodthirster",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 1,
+    "col": 5
+   }
+  }
+ }
+}

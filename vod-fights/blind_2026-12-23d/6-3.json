@@ -1,0 +1,172 @@
+{
+ "name": "agrim's fifth recording, December 23, round 6-3",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim. Baron Nashor takes two team slots. His hex is read from where his base stands.",
+ "patch": "19.2b",
+ "stage": 6,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats",
+   "Big Grab Bag"
+  ],
+  "units": [
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Horizon Focus",
+     "Spirit Visage",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Baron Nashor",
+    "star": 2,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Blue Buff",
+     "Deathblade",
+     "Deathblade"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Alune",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Giant Slayer",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Adaptive Helm",
+     "Jeweled Gauntlet",
+     "Rabadon's Deathcap"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Forever Burning Brighter",
+   "Prismatic Destiny",
+   "Nesting Anvils",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Aegis of Dawn",
+     "Bramble Vest",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Gwen",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Void Staff",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Last Whisper",
+     "Giant Slayer",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Blue Buff",
+     "Morellonomicon",
+     "Void Staff"
+    ]
+   }
+  ]
+ }
+}

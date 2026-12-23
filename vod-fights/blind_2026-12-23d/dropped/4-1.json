@@ -1,0 +1,135 @@
+{
+ "name": "agrim's fifth recording, December 23, round 4-1",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. Swain's Thief's Gloves show Hextech Gunblade and Bloodthirster.",
+ "late_items": "Malzahar has Adaptive Helm and Jeweled Gauntlet too by about 3s.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats"
+  ],
+  "units": [
+   {
+    "champion": "Amumu",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Alune",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Heart of Steel",
+   "Belt Overflow"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Steadfast Heart"
+    ]
+   },
+   {
+    "champion": "Yuumi",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Sparring Gloves",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 4,
+    "col": 6
+   }
+  }
+ }
+}

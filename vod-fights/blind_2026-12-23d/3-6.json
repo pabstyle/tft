@@ -1,0 +1,120 @@
+{
+ "name": "agrim's fifth recording, December 23, round 3-6",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Negatron Cloak",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Caretaker's Favor",
+   "Nesting Anvils"
+  ],
+  "units": [
+   {
+    "champion": "Amumu",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Camille",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Kayn",
+    "star": 2,
+    "row": 2,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Viego",
+    "star": 1,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Talisman of Ascension",
+     "Bloodthirster",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "name": "agrim's fifth recording, December 23, round 3-2",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. Renekton's Thief's Gloves show Tear of the Goddess and Nashor's Tooth.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Heart of Steel",
+   "Belt Overflow"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Warmog's Armor",
+     "Steadfast Heart"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Zoe",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Recurve Bow"
+    ]
+   }
+  ]
+ }
+}

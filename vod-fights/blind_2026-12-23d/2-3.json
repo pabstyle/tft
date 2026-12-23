@@ -1,0 +1,74 @@
+{
+ "name": "agrim's fifth recording, December 23, round 2-3",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b's Lillia is behind an effect at the start, so 4.3 is the likely hex.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Woven Magic"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Needlessly Large Rod",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Champion Airdrop"
+  ],
+  "units": [
+   {
+    "champion": "Nasus",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ezreal",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ }
+}

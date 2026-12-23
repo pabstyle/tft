@@ -1,0 +1,75 @@
+{
+ "name": "agrim's fifth recording, December 23, round 2-2",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. b's Senna is named from the model alone.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Woven Magic"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Needlessly Large Rod",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ },
+ "b": {
+  "level": 3,
+  "augments": [
+   "Heart of Steel"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Giant's Belt",
+     "Steadfast Heart"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow"
+    ]
+   }
+  ]
+ }
+}

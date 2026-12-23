@@ -1,0 +1,163 @@
+{
+ "name": "agrim's fifth recording, December 23, round 5-5",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b's Aphelios and Yone stand on Heartsteel pads (orange and blue); which Bias each has isn't read.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Woven Magic",
+   "Sweet Treats",
+   "Big Grab Bag"
+  ],
+  "units": [
+   {
+    "champion": "Amumu",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Spirit Visage",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Alune",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Giant Slayer",
+     "Adaptive Helm",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Adaptive Helm",
+     "Jeweled Gauntlet",
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Vladimir",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   }
+  ]
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Champion Airdrop",
+   "Jeweled Lotus II",
+   "Good FOURtune"
+  ],
+  "units": [
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Kayn",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Protector's Vow",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Ezreal",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Alune",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Yone",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Aphelios",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Kraken's Fury",
+     "Guinsoo's Rageblade",
+     "Deathblade"
+    ]
+   }
+  ]
+ }
+}
