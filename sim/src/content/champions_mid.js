@@ -70,9 +70,10 @@ export const MID = {
   },
   DA_Galio19: {
     status: 'built', notes: [],
-    cast: { noTarget: true, at: 0, run(S, u, _t, v) {
+    // Three casts, read December 24: he lets go at 0.8, a far enemy is hit at 1.35 (3.2 hexes away), and his next attack is 1.3s late.
+    cast: { noTarget: true, time: 1.3, at: 0, run(S, u, _t, v) {
       S.shield(u, u, S.ap(u, v('ShieldAP')) + v('ShieldHPPercent') * u.maxHp, v('ShieldDuration'));
-      const e = S.enemies(u).filter(k => S.targetable(k)).sort((a, b) => b.stats.damage - a.stats.damage)[0]; if (e) { S.stun(u, e, v('StunDuration')); S.damage(u, e, S.ap(u, v('Damage')), 'magic'); }
+      later(S, u, 0.8, () => { const e = S.enemies(u).filter(k => S.targetable(k)).sort((a, b) => b.stats.damage - a.stats.damage)[0]; if (e) S.projectile(u, e, k => { S.stun(u, k, v('StunDuration')); S.damage(u, k, S.ap(u, v('Damage')), 'magic'); }, { speed: 6 }); });
     } },
   },
   DA_KSante19: {

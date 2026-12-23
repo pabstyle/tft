@@ -653,3 +653,28 @@ test('What a champion collected in earlier rounds counts if the fight gives it: 
   const swords = n => { const S = go('Viego', n), [u, e] = S.units; e.base.hp = 1e6; S.refreshHp(e); e.s.armor = 0; u.s.crit = 0; S.run(); return S.log.find(x => x.type === 'damage' && x.by === 'swords').amt; };
   near(swords(2) / swords(0), 1.2, 0.01);
 });
+
+// Timings read from the recordings on December 24 (vod-fights/ability_readings_2026-12-24.md).
+const timed = (champion, x = {}, foes = [['Sett', 1, 4]], opt = {}) => {
+  const S = board({ units: [{ champion, star: 1, row: 1, col: 4, ...x }], ...opt }, { units: foes.map(([c, row, col]) => ({ champion: c, star: 1, row, col })) }), u = S.units[0]; u.s.crit = u.s.amp = 0;
+  for (const e of S.units.slice(1)) { e.base.hp = 1e6; S.refreshHp(e); e.canAttack = e.canMove = e.usesMana = false; e.ability = null; e.hooks = {}; e.s.armor = e.s.mr = 0; } u.base.hp = 1e6; S.refreshHp(u);
+  return { S, u, run() { S.run(); const c = S.log.filter(e => e.type === 'cast' && e.u === 0).map(e => e.t); return { c, hits: n => S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.t > c[n] - 0.01 && e.t < (c[n + 1] ?? 99)).map(e => ({ v: e.v, t: e.t - c[n], amt: e.amt })) }; } };
+};
+test('Pyke hits at 0.3s and costs little attack time; an execute is another cast that costs no Mana', () => {
+  const a = timed('Pyke'), r = a.run(); near(r.hits(0)[0].t, 0.3, 0.05);
+  const b = timed('Pyke'); let mana; b.S.after(1, () => { const e = b.S.units[1]; mana = b.u.mana; e.hp = 0.09 * e.maxHp; b.S.damage(b.u, e, 1, 'true', 'item'); b.S.after(0.2, () => { assert.ok(!e.dead); assert.equal(b.u.mana, mana); }); b.S.after(0.45, () => assert.ok(e.dead)); }); b.S.run();
+});
+test("Taliyah's rocks land about 0.4s apart, and her third cast is a wave from behind the enemy's back row", () => {
+  const foes = [['Sett', 1, 4], ['Zoe', 4, 4]], r = timed('Taliyah', { row: 3 }, foes).run(), rocks = r.hits(0).slice(0, 3); near(rocks[1].t - rocks[0].t, 0.415, 0.05);
+  const wave = r.hits(2), front = wave.find(h => h.v === 1), back = wave.find(h => h.v === 2); assert.ok(back.t > 1.9 && back.t < 2.35, `${back.t}`); assert.ok(front.t > 2.3 && front.t < 2.7, `${front.t}`);
+});
+test('Nidalee pounces four times, never twice running on one enemy', () => {
+  const l = timed('Nidalee', { row: 3 }, [['Sett', 1, 4], ['Zoe', 1, 3], ['Neeko', 2, 4]]).run().hits(0).slice(0, 4); assert.equal(l.length, 4);
+  for (let k = 1; k < 4; k++) assert.notEqual(l[k].v, l[k - 1].v); near(l[3].t, 1.75, 0.08);
+});
+test("Rell's speakers blast four times, but only at enemies next to her", () => {
+  const h = timed('Rell', {}, [['Sett', 1, 4], ['Zoe', 3, 4]]).run().hits(0); assert.equal(h.length, 4); assert.ok(h.every(x => x.v === 1)); near(h[0].t, 0.3, 0.05); near(h[3].t, 3.4, 0.08);
+});
+test('Dr. Mundo and Taric have no cast time', () => {
+  for (const c of ['Dr. Mundo', 'Taric']) { const { S, u } = timed(c); let seen = 0; S.on(u, 'cast', () => { seen++; assert.ok(u.cast.end <= S.time + 1e-6); }); S.run(); assert.ok(seen > 0, c); }
+});

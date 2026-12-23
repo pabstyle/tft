@@ -26,10 +26,10 @@ const ORB_DELAY = 0.085, ORB_GAP = 0.017;
 export const CHAMPIONS = {
   ...MID, ...HIGH,
   DA_Annie19: {
-    status: 'built', notes: ['The size of her cone (2 hexes, 45 degrees either side) is a guess'],
+    status: 'built', notes: ['The width of her cone (45 degrees either side) is a guess. It reaches 2 hexes and hits next to her on both sides'],
     cast: { at: 0, run(S, u, t, v) {
       S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration'));
-      later(S, u, 0.25, () => { const at = live(S, u, t); if (!at) return; for (const e of S.cone(u, at, 2, 45)) { S.applyDebuff(u, e, 'burn', v('BurnLevel') / 100, v('BurnDuration')); S.applyDebuff(u, e, 'wound', v('WoundLevel') / 100, v('BurnDuration')); S.damage(u, e, S.ap(u, v('TargetDamageAP')), 'magic'); } }); // 0.15 to 0.35s after her Mana empties (one cast, 2-6)
+      later(S, u, 0.18, () => { const at = live(S, u, t); if (!at) return; for (const e of S.cone(u, at, 2, 45)) { S.applyDebuff(u, e, 'burn', v('BurnLevel') / 100, v('BurnDuration')); S.applyDebuff(u, e, 'wound', v('WoundLevel') / 100, v('BurnDuration')); S.damage(u, e, S.ap(u, v('TargetDamageAP')), 'magic'); } }); // 0.1 to 0.2s after her Mana empties (three casts, read December 24)
     } },
   },
   DA_Briar19: {
@@ -162,9 +162,9 @@ export const CHAMPIONS = {
     },
   },
   DA_Kobuko19: {
-    status: 'partial', notes: ['Hyperpop Hype adds Health only if the fight gives a Hype number (options.hype)', 'He may have no cast time at all'],
+    status: 'partial', notes: ['Hyperpop Hype adds Health only if the fight gives a Hype number (options.hype)', 'How long he pauses his attacks when he casts (0.4s, while he grows) is a guess, not readable'],
     init(S, u, v) { S.onTeam(u.team, 'start', () => { const k = S.units.filter(x => x.team === u.team && x.name === u.name).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0]; if (k === u) S.mod(u, 'flatHp', v('HealthPerHype') * (S.teamOpt?.[u.team]?.hype ?? 0)); }); },
-    cast: { noTarget: true, busy: 8, lock: 8.4, run(S, u, _t, v) { S.every(u, 1, () => S.heal(u, u, S.ap(u, v('APHeal')) + v('MaxHealthHeal') * u.maxHp), v('Duration')); } },
+    cast: { noTarget: true, time: 0.4, at: 0, busy: 8, lock: 8.4, run(S, u, _t, v) { const heal = () => S.heal(u, u, S.ap(u, v('APHeal')) + v('MaxHealthHeal') * u.maxHp); heal(); S.every(u, 1, heal, v('Duration') - 1); } }, // the first heal comes at once, then one a second (three casts, read December 24)
   },
   DA_Lillia19: {
     // Her first hit comes 0.85 to 0.87s in when she walks up (2-5, 3-1) and 0.45s in when she stands still (2-6).
@@ -280,8 +280,8 @@ export const CHAMPIONS = {
     } },
   },
   DA_Taric19: {
-    status: 'built', notes: ['Who he shields is a guess: the damaged ally within 3 hexes with the lowest share of Health left'],
-    cast: { noTarget: true, at: 0.09, run(S, u, _t, v) {
+    status: 'built', notes: ['Who he shields is a guess: the damaged ally within 3 hexes with the lowest share of Health left. In three casts that ally was also the nearest'],
+    cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { // no cast time, and both shields come at once (read December 24)
       const amt = S.ap(u, v('ShieldAmountAP')); S.shield(u, u, amt, v('Duration'));
       const a = S.allies(u).filter(k => k !== u && k.hp < k.maxHp && S.dist(u, k) <= 3).sort((x, y) => S.frac(x) - S.frac(y))[0];
       if (a) S.shield(u, a, amt, v('Duration'));

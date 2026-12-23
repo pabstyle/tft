@@ -8,6 +8,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Checked all 94 champions' ability text against the code and wrote [the list of what isn't complete](sim/ABILITIES.md), with the recorded fights each one is in. It is made from the notes in the code, and a test keeps it up to date. Only Alistar and K/DA Akali are in no recording.
 - Added [a script](sim/tools/score_all.py) that runs every recorded fight and shows how far off each champion is. It found a dozen that miss in the same direction in most fights (Nunu, Rell, K'Sante, Olaf and Qiyana most), so those are read from the recordings first.
 - On-hit effects now work at 45% per arrow for Ashe and 40% per bullet for Graves, as Riot's notes say. Olaf's revive is a heal that Wound cuts, which the damage panels show. Viego's extra swords, Neeko's kills and Illaoi's Platinum count if a fight lists them.
+- First eleven champions rebuilt from [new readings](vod-fights/ability_readings_2026-12-24.md): Pyke, Taliyah, Nidalee, Rell, Teemo, Rakan, Kobuko, Dr. Mundo, Taric, Annie and Galio. The biggest changes: Taliyah's third cast is a wave from behind the enemy's back row, Rell's blasts only reach enemies next to her, and Dr. Mundo and Taric have no cast time. The recorded fights as a whole score the same as before (67 of 76 winners).
 
 **The app**
 - The app now shows its version in the top bar, because agrim was playing an older sim than the one being tested and nobody could tell. The build takes it from git by itself ([how to read it](app/README.md#which-version-is-this)).
