@@ -57,6 +57,16 @@ export const AUGMENTS = {
   DA_SpiritOfRedemption(S, { units, v }) { for (const u of units) if (holds(u, 'Spirit Visage')) S.every(u, v('TimeIntervalSeconds'), () => { for (const a of S.within(u.hex, v('HexRange'), u.team)) S.heal(u, a, v('PercentMissingHealth') * (a.maxHp - a.hp)); }); },
   DA_TwinGuardians(S, { units, v }) { const l = units.filter(u => rowOf(u) === 1); if (l.length === v('NumMultiples')) for (const u of l) { S.mod(u, 'flatHp', v('BonusHealth')); S.mod(u, 'armor', v('ArmorInstant')); S.mod(u, 'mr', v('MagicResistInstant')); } },
   DA_FindYourCenter(S, { units, v }) { const u = units.find(k => k.startHex === fromSeat(k.team, 1, 4)); if (u) { S.mod(u, 'amp', v('DamageAmpPercent')); S.mod(u, 'pctHp', v('MaxHealthMultiplier') - 1); } },
+  // Counts every item on the team, components included.
+  DA_SweetTreats(S, { units, v }) { const n = units.reduce((k, u) => k + u.items.length, 0); for (const u of units) S.mod(u, 'flatHp', v('BonusHealth') * n); },
+  DA_CyberneticImplants_Gold(S, { units, v }) { for (const u of units) if (u.items.length) { S.mod(u, 'flatHp', v('HPfromGold')); S.mod(u, 'ad', v('ADFromGold')); } },
+  // Only belts that aren't built into anything (guess), and the same for Wand Overflow's rods.
+  DA_BeltOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'flatHp', v('BonusHealthPerBelt') * u.items.filter(i => i === "Giant's Belt").length); },
+  DA_WandOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'as', v('AttackSpeedPerRod') * u.items.filter(i => i === 'Needlessly Large Rod').length); },
+  // options.fanGifts: how many gifts the fans have given so far.
+  DA_IonicSpark19_ForeverBurningBrighter(S, { units, v, opt }) { const k = (v('BaseBonusPercent') + v('BonusPercentPerStep') * Math.floor((opt.fanGifts ?? 0) / v('GiftsPerStep'))) / 100; for (const u of units) if (u.traits.has('Ionic Spark')) { S.mod(u, 'ad', k); S.mod(u, 'ap', k); } },
+  // Every emblem is built from a Spatula or a Frying Pan. Tactician's items aren't counted.
+  DA_URF(S, { units, v }) { for (const u of units) { const n = u.items.filter(i => / Emblem$/.test(i)).length; S.mod(u, 'as', n * v('AS')); S.mod(u, 'manaRegen', n * v('ManaRegen')); } },
 };
 /** Augments that only give gold, items, champions or rerolls. What they gave is already on the board. */
-export const NO_FIGHT_EFFECT = new Set(['Booster Pack', 'Fighter Apprentice', 'Tank Apprentice', 'reroll.exe', 'Money Hungry', 'Gold Destiny', 'Late Game Specialist', "Pandora's Items", 'Max Build', 'Augmented Power', 'Exclusive Customization']);
+export const NO_FIGHT_EFFECT = new Set(['Booster Pack', 'Fighter Apprentice', 'Tank Apprentice', 'reroll.exe', 'Money Hungry', 'Gold Destiny', 'Late Game Specialist', "Pandora's Items", 'Max Build', 'Augmented Power', 'Exclusive Customization', "Pandora's Items III", 'Big Grab Bag', "Caretaker's Favor", 'Champion Airdrop', 'Good FOURtune', 'Nesting Anvils', 'Portable Forge', 'Prismatic Destiny', 'Woven Magic']);

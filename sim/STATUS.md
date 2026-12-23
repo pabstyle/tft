@@ -9,7 +9,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 3. **The enemy Taric in 3-6 of the third recording.** He really dies at 13.4 but usually lasts to about 26 in the sim, and agrim's Sett dies around 21.5 instead of 32.5. Lightshield Crest was checked and isn't the cause ([details](README.md)).
 4. **6-5 of the third recording.** The enemy Ekko really goes for agrim's Vi in the first 3 seconds, while the sim sends him at Nunu and then Dr. Mundo, and agrim's side deals far too little (17,700 of 30,300).
 5. The Infernal Idol deals about 60% of his real damage in most rounds. Bard does too little in 6-2 and 6-5, Smeech too much in 6-5, Dr. Mundo dies early in 6-1. In 3-6 the enemy Zoe's second ball reaches Yunara, which it didn't really do.
-6. Cast lengths still guessed: Alistar, Wukong, K/DA Akali, Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Baron Nashor, Rakan, Kobuko. The Baron Nashor game may show some.
+6. Cast lengths still guessed: Alistar, Wukong, K/DA Akali, Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Rakan, Kobuko. Baron Nashor's was read from 6-3 of the fifth recording.
 7. The page agrim uses is older than this code. It lacks the artifacts, augments, cast lengths and movement rules added since the Ionic Spark gifts.
 
 ## Blind tests
@@ -18,7 +18,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 |---|---|
 | Third (Sona game, 19 fights) | Used. Blind result: 15 of 19 winners, 16 with misread stars corrected ([scores](predictions/2026-12-23b_scores.md)). Now a tuning set. |
 | Fourth (Ionic Spark game, 20 fights) | [Predictions](predictions/2026-12-23c_20_fights.md) saved in commit cf20695, before any result, with the code frozen in `predictions/frozen/20_fights_a4c3e7ee.tgz`. Blind result: 17 of 20 winners ([scores](predictions/2026-12-23c_scores.md)). Now a tuning set. |
-| Fifth (Baron Nashor game) | Nothing read yet. Meant as the fair test of the movement rules: read the boards, save where units will walk, and only then read the paths. Compare with commit 125adcf (before any movement change) and 80923e9 (the first movement rules). |
+| Fifth (Baron Nashor game, 20 fights) | [Predictions](predictions/2026-12-23d_20_fights.md) saved, with unit routes, before any result or path. **Results not read yet.** Score with `python3 predictions/score.py --fifth` and `node tools/paths.mjs blind_2026-12-23d`, and compare the routes with commits 125adcf (before any movement change) and 80923e9 (the first movement rules). |
 
 Rounds where an item goes on a champion mid-fight are left out (agrim).
 

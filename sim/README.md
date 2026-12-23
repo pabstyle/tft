@@ -16,7 +16,7 @@ Plays a board against a board, many times, and shows the spread of results. Plai
 
 ## A fight file
 
-See `fights/example.json`. Each side lists `champion`, `star`, `items`, `row` (1 is the front) and `col` (1 is that player's own left). Also `patch`, `stage`, `level`, and `augments` (listed but ignored so far). `options` can hold `hypeLevel`, `biases` (Heartsteel, such as ["Kayn"]) `trueDamageSide` ("A" or "B") and `instruments` for Beach Pop, such as [{"row": 2, "col": 4}].
+See `fights/example.json`. Each side lists `champion`, `star`, `items`, `row` (1 is the front) and `col` (1 is that player's own left). `consumables` lists the stat boosts used on that champion, such as `["Joyous Charm", "Health Booster"]`. Also `patch`, `stage`, `level`, and `augments` (listed but ignored so far). `options` can hold `hypeLevel`, `biases` (Heartsteel, such as ["Kayn"]) `trueDamageSide` ("A" or "B") and `instruments` for Beach Pop, such as [{"row": 2, "col": 4}].
 
 To check a real fight, add what the VOD showed. Any part can be left out:
 
@@ -182,7 +182,7 @@ A champion gets no Mana while the shield from their own cast is up (`shield_bloc
 
 Read by the other thread (`vod-fights/cast_sweep_2026-12-23.md`, one or two casts each, about 0.05s either way): Ahri, Yuumi, Lucian, Garen, Ziggs, Jinx, Mel and Thresh have cast lengths and landing times, Vladimir and Lux too (Vladimir's landing isn't readable). Galio's Mana fits the shield rule, but his cast length is still a guess. Graves gets no Mana from his empowered attacks (inferred: his Mana comes back 1.25 to 1.6s after a cast. If they gave Mana, it would be about 0.6s). Smeech couldn't be read.
 
-Still a guessed cast length, and in none of the four recordings: Alistar, Wukong, Akali (K/DA), Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Baron Nashor, Rakan. Kobuko's is a guess too. Aurora, Lulu, Tristana, Locke, Gwen and Mordekaiser were read from the fourth recording (one to three casts each, about 0.07s either way), before its fights were predicted. Mordekaiser's claw line is at least 5 hexes wide and pulls people about one hex, not all the way to him.
+Still a guessed cast length, and in none of the four recordings: Alistar, Wukong, Akali (K/DA), Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Rakan. Kobuko's is a guess too. Aurora, Lulu, Tristana, Locke, Gwen and Mordekaiser were read from the fourth recording (one to three casts each, about 0.07s either way), before its fights were predicted. Mordekaiser's claw line is at least 5 hexes wide and pulls people about one hex, not all the way to him.
 
 Yunara, Ashe and Kayle have no cast time (agrim, December 23). agrim is unsure about Kobuko and Dr. Mundo, so those stay guesses. Kayle doesn't attack while her swords land (agrim). How long that takes, 0.3s here, is a guess.
 
@@ -239,6 +239,15 @@ Guesses the texts leave open:
 - Mel's 70% goes to Rell before their Armor and Magic Resist.
 
 Read from the recording: Light up the Sky strikes every 3.0s from 3.0s. Manazane fills the bar from the moment the first cast empties it, during casts too. Galio with The Indomitable walks at about a sixth of normal speed and pulled nobody in two rounds, so the pull in its text is left out.
+
+### Added for the fifth recording (December 24, before predicting it)
+
+Built from their texts: Sweet Treats, Cybernetic Implants, Forever Burning Brighter, U.R.F, Belt Overflow, Wand Overflow, Talisman of Ascension, and Malzahar's Composer trait. Two need a number that isn't on the board: `options.mysticalInstruments` (how many the player holds) and `options.fanGifts` (gifts Ionic Spark's fans have given).
+
+Guesses and gaps:
+- Sweet Treats counts components as items.
+- Belt Overflow and Wand Overflow count only components that aren't built into anything.
+- Heart of Steel isn't included, because the Health it has gained by then isn't known.
 
 ### Sett in 3-6 of the third recording, and Lightshield Crest (agrim's question, December 23)
 

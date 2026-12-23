@@ -114,6 +114,8 @@ export const TRAITS = {
       hop(i.tgt, i.raw * p, n, [i.tgt]);
     }));
   },
+  // options.mysticalInstruments: how many Mystical Instruments the player holds.
+  DA_Malzahar19_UniqueTrait: (S, { team, v, opt }) => { const k = v('UniqueTrait_APPerInstrument') * (opt.mysticalInstruments ?? 0); for (const u of S.units) if (u.team === team) S.mod(u, 'ap', k * (u.name === 'Malzahar' ? 1 + v('UniqueTrait_MalzaharBonusAPPercent') : 1)); },
   // The Infernal Idol's star level is the trait's step. His Health grows 35% with each star level among the Rock champions, on top
   // of each other: in 3-6 of the third recording Zoe's 551 takes him from 100% to 52%, which fits 1,163 (4 stars). Enemies pick him
   // like a Tank: with that, everyone's Health in 3-6 follows the recording for its first 20 seconds.
@@ -152,6 +154,7 @@ export const TRAIT_NOTES = {
   DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'Only works if the fight says where the instruments stand.',
   DA_IonicSpark19: 'Personal gifts (5): AP for Magic champions, and the order among members with equally many items, are guesses. The fans at tier 10 are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
   DA_GlitterBomb19: 'Hype level is 0 unless the fight says otherwise', DA_Virtuosos19: 'Bench rewards are ignored',
+  DA_Malzahar19_UniqueTrait: 'Only works if the fight says how many Mystical Instruments the player holds (options.mysticalInstruments)',
   DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',
   DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
   DA_Illbeats19: 'Decibels go to Health first unless the fight gives a mix (options.mixer)',

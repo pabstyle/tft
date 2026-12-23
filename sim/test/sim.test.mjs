@@ -590,3 +590,11 @@ test('walking: the front row takes a contested hex before the row behind it, and
   assert.deepEqual(order, S.R.path_direction_order.filter(d => order.includes(d)));
   assert.equal(S.route(u, []), null);
 });
+
+test('consumables: charms and boosters raise stats without taking an item slot', () => {
+  const make = consumables => build(prepare({ patch: '19.2b', stage: 4, a: { units: [at('Jinx', 4, 1, { items: ['Last Whisper', 'Giant Slayer', "Guinsoo's Rageblade"], consumables })] }, b: { units: [at('Illaoi', 1, 4)] } }, patch, files, {}), 1).units[0];
+  const plain = make([]), u = make(['Joyous Charm', 'Fearless Charm', 'Passion Charm', 'Energetic Charm', 'Lucky Charm', 'Armor and Magic Resist Booster', 'Mana Regen Booster']);
+  near(u.s.ad - plain.s.ad, 0.15); near(u.s.ap - plain.s.ap, 0.15); near(u.s.as - plain.s.as, 0.12); near(u.s.crit - plain.s.crit, 0.1); near(u.s.pctHp - plain.s.pctHp, 0.15);
+  near(u.s.armor - plain.s.armor, 10); near(u.s.manaRegen - plain.s.manaRegen, 1); assert.ok(u.maxHp > plain.maxHp); assert.equal(u.itemCount, plain.itemCount);
+  assert.throws(() => make(['Reforger']), /doesn't raise/);
+});
