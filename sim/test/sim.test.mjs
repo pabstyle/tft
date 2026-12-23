@@ -524,3 +524,8 @@ test('The Infernal Idol: 35% more Health for each Rock star level, and enemies p
   const S = board({ options: { idol: { row: 3, col: 4 } }, units: [{ champion: 'Swain', star: 1, row: 2, col: 7 }, { champion: 'Olaf', star: 2, row: 3, col: 5 }, { champion: 'Camille', star: 1, row: 3, col: 3 }] }, wall);
   const idol = S.units.find(u => u.name === 'Infernal Idol'); assert.equal(Math.round(idol.maxHp), Math.round(350 * 1.35 ** 4)); assert.equal(idol.role, 'Tank');
 });
+test('Ionic Spark (5): every 4s Magic members gain 25% AP and Attack members 25% AD', () => {
+  const S = board({ units: ['Elise', 'Yunara', 'Annie', 'Lux', 'Tibbers'].map((champion, i) => ({ champion, star: 1, row: 4, col: i + 1 })) }, wall), get = n => S.units.find(u => u.name === n), was = ['Yunara', 'Lux'].map(n => [get(n).s.ad, get(n).s.ap]);
+  for (const u of S.units) { u.base.hp = u.hp = u.maxHp = 90000; } let now; S.after(8.1, () => { now = ['Yunara', 'Lux'].map(n => [get(n).s.ad, get(n).s.ap]); S.over = { winner: -1, time: 8.1 }; }); S.run();
+  assert.deepEqual(now.map((x, i) => x.map((y, k) => +(y - was[i][k]).toFixed(3))), [[0.5, 0], [0, 0.5]]);
+});

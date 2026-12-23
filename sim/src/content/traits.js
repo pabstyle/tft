@@ -51,7 +51,14 @@ export const TRAITS = {
     each(members, u => S.mod(u, 'ad', v('BaseAD') + (top.includes(u) || u.items.includes('Hitmaker Emblem') ? v('BonusAD') : 0)));
   },
   DA_GlitterBomb19: (S, { members, v, opt }) => { const L = opt.hypeLevel ?? 0; each(members, u => { S.mod(u, 'flatHp', v('BaseHealth') + L * v('FlatHealthPerHypeLevel')); S.mod(u, 'as', v('BaseAttackSpeed') + L * v('AttackSpeedPerHypeLevel')); }); },
-  DA_IonicSpark19: (S, { members, v }) => each(members, u => { S.mod(u, 'flatHp', v('BonusHealth')); S.every(u, v('LetterFrequency'), () => { S.heal(u, u, v('LetterHealPercent') * u.maxHp); S.mod(u, 'as', v('LetterASGain')); }); }),
+  // Every 4s each member gets a letter, and from tier 5 also a personal gift: AP for Magic champions, AD for the others (guess: the text says "25% AD or 25% AP").
+  DA_IonicSpark19: (S, { members, tier, v }) => each(members, u => {
+    S.mod(u, 'flatHp', v('BonusHealth'));
+    S.every(u, v('LetterFrequency'), () => {
+      S.heal(u, u, v('LetterHealPercent') * u.maxHp); S.mod(u, 'as', v('LetterASGain'));
+      if (tier >= 2) S.mod(u, u.magic ? 'ap' : 'ad', v(u.magic ? 'PersonalGiftAP' : 'PersonalGiftAD'));
+    });
+  }),
   DA_Jazz19: (S, { units, members, v, tier, activeTraits }) => each(units, u => { const m = activeTraits * (tier >= 3 && members.includes(u) ? 1 + v('JazzChampionBonus') : 1); S.mod(u, 'pctHp', m * v('JazzHealthPercent')); S.mod(u, 'amp', m * v('JazzDamageAmp')); }),
   DA_Juggernaut19: (S, { members, v }) => { const lo = v('MinFrontmanDurability'), hi = v('MaxFrontmanDurability'); each(members, u => S.on(u, 'reduce', () => lo + (hi - lo) * (1 - S.frac(u)))); },
   DA_Pentakill19: (S, { team, members, v }) => {
@@ -136,7 +143,7 @@ const MIXER = {
 export const TRAIT_STEPS = { DA_OceanSong19: [3, 5, 7] };
 export const TRAIT_NOTES = {
   DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'Only works if the fight says where the instruments stand.',
-  DA_IonicSpark19: 'Tier 5 and up gifts are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
+  DA_IonicSpark19: 'From tier 5, that the 25% AD or AP comes with every letter and adds up is a guess. The fans at tier 10 are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
   DA_GlitterBomb19: 'Hype level is 0 unless the fight says otherwise', DA_Virtuosos19: 'Bench rewards are ignored',
   DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',
   DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
