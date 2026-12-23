@@ -395,20 +395,23 @@ function show(m) {
 $('edit').onclick = () => { show('edit'); say(''); refresh(); };
 /** The words and numbers that pop up over units. Every hit counts: ones that land together from the same unit on the same target
  *  are added up, with auto attacks kept apart from abilities, items and traits. Each label holds one slot, so none jump around. */
-const LABEL_TIME = .7; let labels = [];
-function makeLabels(log) {
+const LABEL_TIME = .7, SMALL = 60; let labels = [];
+function makeLabels(log, min = 0) {
   const out = [], open = new Map(), busy = {};
   for (const e of log) {
     if (e.type === 'cast') { out.push({ t: e.t, on: e.u, lane: 'cast', name: e.name }); continue; }
     if (e.type !== 'damage' || !(e.amt > 0)) continue;
     const lane = e.kind === 'attack' ? 'attack' : 'ability', key = [e.u, e.v, lane, e.dtype].join(), was = open.get(key);
     if (was && e.t - was.t < .05) { was.amt += e.amt; was.crit ||= !!e.crit; continue; }
-    const slots = busy[e.v + lane] ??= []; let slot = 0; while (slots[slot] > e.t) slot++; slots[slot] = e.t + LABEL_TIME;
-    const l = { t: e.t, on: e.v, lane, dtype: e.dtype, amt: e.amt, crit: !!e.crit, slot }; open.set(key, l); out.push(l);
+    const l = { t: e.t, on: e.v, lane, dtype: e.dtype, amt: e.amt, crit: !!e.crit }; open.set(key, l); out.push(l);
   }
-  return out;
+  const shown = out.filter(l => l.lane === 'cast' || l.amt >= min); // only now are the sums final
+  for (const l of shown) if (l.lane !== 'cast') { const slots = busy[l.on + l.lane] ??= []; let i = 0; while (slots[i] > l.t) i++; slots[i] = l.t + LABEL_TIME; l.slot = i; }
+  return shown;
 }
-function load(seed) { S = m_setup.build(P, seed, true); S.run(); labels = makeLabels(S.log); t = calm ? Math.min(3, S.over.time) : 0; $('seek').max = S.over.time; const w = S.over.winner; $('thisRun').textContent = `This run: ${w < 0 ? 'a draw' : `team ${'AB'[w]} wins`} at ${S.over.time.toFixed(1)}s.`; draw(); }
+const relabel = () => { labels = makeLabels(S.log, $('small').checked ? 0 : SMALL); };
+$('small').checked = store.get('tftsim.small') !== false; $('small').onchange = e => { store.set('tftsim.small', e.target.checked); if (S) { relabel(); draw(); } };
+function load(seed) { S = m_setup.build(P, seed, true); S.run(); relabel(); t = calm ? Math.min(3, S.over.time) : 0; $('seek').max = S.over.time; const w = S.over.winner; $('thisRun').textContent = `This run: ${w < 0 ? 'a draw' : `team ${'AB'[w]} wins`} at ${S.over.time.toFixed(1)}s.`; draw(); }
 const pc = x => (x > .995 && x < 1 ? 'over 99' : x > 0 && x < .005 ? 'under 1' : Math.round(100 * x)) + '%';
 function results() {
   const q = sum, s = q.simplified, L = []; $('title').textContent = P.spec.name || 'Fight result'; $('sub').textContent = `Patch ${q.patch}, stage ${P.stage}. Team A is blue (bottom), team B is orange (top).`;

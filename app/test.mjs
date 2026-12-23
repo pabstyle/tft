@@ -17,9 +17,10 @@ test('the page is complete and its scripts parse', () => {
   assert.ok(oddsData().champions.length > 50);
 });
 test('the replay shows every bit of damage, auto attacks apart from the rest', () => {
-  const src = fs.readFileSync(new URL('./sim.js', import.meta.url), 'utf8'), makeLabels = new Function(src.slice(src.indexOf('const LABEL_TIME'), src.indexOf('function load(seed)')) + 'return makeLabels;')();
+  const src = fs.readFileSync(new URL('./sim.js', import.meta.url), 'utf8'), makeLabels = new Function(src.slice(src.indexOf('const LABEL_TIME'), src.indexOf('const relabel')) + 'return makeLabels;')();
   const S = build(loadFight(fights()[0].fights.find(f => f.round === '3-6').spec), 3, true); S.run();
   const labels = makeLabels(S.log), total = (l, on) => Math.round(l.filter(on).reduce((n, e) => n + e.amt, 0));
   assert.equal(total(labels, l => l.lane === 'attack'), total(S.log, e => e.type === 'damage' && e.kind === 'attack'));
   assert.equal(total(labels, l => l.lane === 'ability'), total(S.log, e => e.type === 'damage' && e.kind !== 'attack'));
+  const big = makeLabels(S.log, 60).filter(l => l.lane !== 'cast'); assert.ok(big.length && big.every(l => l.amt >= 60)); // the small numbers switched off
 });
