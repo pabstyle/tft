@@ -1,6 +1,6 @@
 {
  "name": "agrim's third recording, December 23, round 6-5",
- "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. Sona's hex is 4.5 or possibly 4.4. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7. b's dummy is listed under others, not units.",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. Sona's hex is 4.5 or possibly 4.4. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7. b's dummy is listed under others, not units. Corrected after the predictions were saved: a's Vi is 2 star.",
  "patch": "19.2b",
  "stage": 6,
  "a": {
@@ -64,7 +64,7 @@
    },
    {
     "champion": "Vi",
-    "star": 1,
+    "star": 2,
     "row": 3,
     "col": 7
    },
