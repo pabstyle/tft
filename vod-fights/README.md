@@ -615,6 +615,8 @@ Max 110, 1 px is 1.31 Mana. Between jumps regeneration adds about 1 px every 0.2
 
 ## The reader (`reader/`), December 23
 
+To read a new recording, follow [reader/GUIDE.md](reader/GUIDE.md). This section is about how the reader works and how accurate it is.
+
 One set of scripts that reads a fight from a recording. `scan.py run.json work_folder` follows every Health and Mana bar in every frame, `events.py` turns that into attacks, casts, deaths and Health changes, `popups.py` reads the damage numbers, and `join.py` matches numbers to who was hit. `run_*.json` gives the video, start, end, fight zero and board. About 2 to 3 minutes a fight.
 
 Checked against hand readings:
@@ -638,8 +640,8 @@ The blind test on the new game is in `blind_2026-12-23/`.
 
 The third recording's test is in `blind_2026-12-23b/`. For it, `scan.py` now scales every recording to 2560x1440 at 30 fps (it was 1080p 60 fps) and lets a bar move further in the first second, because units that dashed at the start were lost. A unit is only named when its stars on the board are right, so an unnamed unit usually means a wrong star. Bars are still lost in the crowded late rounds (Evelynn in 6-1, Zac in 5-5, Annie in 6-2).
 
-Give the reader every bar on the board, summons included (the Infernal Idol goes in as a 1-star unit called Idol). Without that, a dead unit's name can move to the summon's bar.
+Give the reader every bar on the board, summons included (the Infernal Idol goes in as a 1-star unit called Idol, a Training Dummy as Dummy). Without that, a dead unit's name can move to the summon's bar.
 
-`paths.py` writes where every unit is each 0.1 s in the first 5 s of a fight, in `paths_first_5s.csv` in `blind_2026-12-23b/` and `blind_2026-12-23c/`. The columns are explained at the top of the script. Weak spots: Gragas (a) in the third recording's 5-5, Rakan (a) in its 6-2 and 6-5, and Locke (b) in the fourth's 4-6 don't start on their hex, so their place is off by a little or belongs to another bar. The dummies aren't followed, and neither is Annie (b) in the third's 6-2.
+`paths.py` writes where every unit is each 0.1 s in the first 5 s of a fight, in `paths_first_5s.csv` in `blind_2026-12-23b/`, `c/` and `d/`. The columns are explained at the top of the script. Weak spots: Gragas (a) in the third recording's 5-5, Rakan (a) in its 6-2 and 6-5, and Locke (b) in the fourth's 4-6 don't start on their hex, so their place is off by a little or belongs to another bar. Annie (b) isn't followed in the third's 6-2.
 
-In most rounds the first frame of `paths_first_5s.csv` is taken 0.05 to 0.15 s after units set off, and the script takes that place as their starting hex. So every place is short along the first step, and units look as if they stop between hexes. They don't. `routes.py` works out how late each round's first frame is, shifts the places, names the hex each unit is on, and writes `routes_first_5s.csv` next to the original. Use that one for where units stand, and skip units whose `fit` is above 0.12: their path doesn't match any hexes (12 of 259 units in the third recording, 13 of 279 in the fourth).
+In the third and fourth recordings the first frame of `paths_first_5s.csv` is often taken 0.05 to 0.15 s after units set off, and the script takes that place as their starting hex. So every place is short along the first step, and units look as if they stop between hexes. They don't. `routes.py` works out how late each round's first frame is, shifts the places, names the hex each unit is on, and writes `routes_first_5s.csv` next to the original. Use that one for where units stand, and skip units whose `fit` is above 0.12: their path doesn't match any hexes (12 of 259 units in the third recording, 13 of 279 in the fourth). The fifth recording has no such error, because `kit/start.py` finds each start in the frames before zero. There a unit at rest is 0.02 hexes from a hex's middle.
