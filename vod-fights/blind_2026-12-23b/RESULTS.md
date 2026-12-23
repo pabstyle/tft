@@ -96,9 +96,9 @@ The dummy wasn't followed.
 | b Ziggs | 18.0 | 5.1, 9.6, 13.4, 16.9 | 4641 |
 | b Seraphine | 18.6 | 7.2, 15.7 | 1062 |
 
-## 3-2, a wins, 18.9 to 19.4s
+## 3-2, a wins, ~19.1s
 
-Ezreal's death wasn't caught; he is gone by 19.4. No damage panel. Shields and Healing: b Lillia 711, Gragas 266 and 247; a Sett 1672, Olaf 235, Idol 168, Kayn 124, Camille 67.
+The end is between 18.9 and 19.4. Ezreal's death wasn't caught; he is gone by 19.4. No damage panel. Shields and Healing: b Lillia 711, Gragas 266 and 247; a Sett 1672, Olaf 235, Idol 168, Kayn 124, Camille 67.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
@@ -266,9 +266,9 @@ Seven enemy bars are on screen at 22.2 but only six units are read as alive, so 
 | b Taliyah | alive | 3.2, 7.9, 10.9, 20.6 | 2267 |
 | b Nidalee | alive | 1.4 | 8034 |
 
-## 5-5, a wins, 28.6 to 29.4s
+## 5-5, a wins, ~29.0s
 
-The last enemy up at 28.6 carries Zac's items, so Zac lasted to the end; the reader lost him at 13.5. agrim's finishing animation is playing by 29.4. Five of a are up at 28.6: Zeri, Bard and three in the pile that the reader can't separate (Nunu, Mundo and one of Vi or Galio fits best). No damage panel.
+The end is between 28.6 and 29.4. The last enemy up at 28.6 carries Zac's items, so Zac lasted to the end; the reader lost him at 13.5. agrim's finishing animation is playing by 29.4. Five of a are up at 28.6: Zeri, Bard and three in the pile that the reader can't separate (Nunu, Mundo and one of Vi or Galio fits best). No damage panel.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
