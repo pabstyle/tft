@@ -9,7 +9,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 3. **The enemy Taric in 3-6 of the third recording.** He really dies at 13.4 but usually lasts to about 26 in the sim, and agrim's Sett dies around 21.5 instead of 32.5. Lightshield Crest was checked and isn't the cause ([details](README.md)).
 4. **6-5 of the third recording.** The enemy Ekko really goes for agrim's Vi in the first 3 seconds, while the sim sends him at Nunu and then Dr. Mundo, and agrim's side deals far too little (17,700 of 30,300).
 5. The Infernal Idol deals about 60% of his real damage in most rounds. Bard does too little in 6-2 and 6-5, Smeech too much in 6-5, Dr. Mundo dies early in 6-1. In 3-6 the enemy Zoe's second ball reaches Yunara, which it didn't really do.
-6. Cast lengths still guessed: Alistar, Wukong, K/DA Akali, Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Baron Nashor, Rakan, Kobuko. The Baron Nashor game may show some.
+6. Cast lengths still guessed: Alistar, Wukong, K/DA Akali, Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Rakan, Kobuko. Baron Nashor's was read from 6-3 of the fifth recording.
 7. The page agrim uses is older than this code. It lacks the artifacts, augments, cast lengths and movement rules added since the Ionic Spark gifts.
 
 ## Blind tests

@@ -479,12 +479,16 @@ export const HIGH = {
 
   // ---- 7-costs -------------------------------------------------------------------------------
   DA_BaronNashor19: {
-    status: 'partial', notes: ['His 9 musicians each attack 4 times, 0.8s apart, at random enemies. They are not on the board, so nobody can hit them'], ownTrait: true,
+    status: 'partial', notes: ['His 9 musicians pick their enemies at random (guess), and a new one when theirs dies (guess). They are not on the board, so nobody can hit them'], ownTrait: true,
     init(S, u) { S.on(u, 'start', () => S.unstoppable(u, 999)); },
-    cast: { time: 1.5, run(S, u, _t, v) {
+    // Read from round 6-3 of the fifth recording: the damage lands 1.2s into a 1.7s cast. Each musician stays on one enemy, and hits at 1.9s or 2.2s and then every 1.25s.
+    cast: { time: 1.7, at: 1.2 / 1.7, run(S, u, _t, v) {
       const l = S.enemies(u); if (!l.length) return; for (const e of l) knock(S, u, e, v('KnockupDuration')); split(S, u, l, S.ad(u, v('ADDamage')), 'physical'); split(S, u, S.enemies(u), S.ap(u, v('APDamage')), 'magic');
       if (!u.sang) { u.sang = true; const k = v('UniqueTrait_StatSteal'); for (const e of S.enemies(u)) for (const s of ['ad', 'ap', 'as', 'crit']) { S.mod(e, s, -k); S.mod(u, s, k); } }
-      repeat(S, u, v('NumAttacksPerSummon'), 0.8, () => { for (let j = 0; j < 9; j++) { const o = S.enemies(u); if (o.length && !S.over) S.damage(u, o[(S.rand() * o.length) | 0], S.ad(u, v('ADDamagePerSummonAttack')), 'physical', 'ability', { by: 'orchestra' }); } });
+      for (let j = 0; j < 9; j++) {
+        let e = null; const pick = () => { const o = S.enemies(u); e = o.length ? o[(S.rand() * o.length) | 0] : null; };
+        for (let n = 0; n < v('NumAttacksPerSummon'); n++) S.after((j % 2 ? 1 : 0.7) + 1.25 * n, () => { if (S.over) return; if (!e || e.dead) pick(); if (e) S.damage(u, e, S.ad(u, v('ADDamagePerSummonAttack')), 'physical', 'ability', { by: 'orchestra' }); });
+      }
     } },
   },
   DA_Rakan19: {
