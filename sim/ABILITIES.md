@@ -4,8 +4,8 @@ Made by `node tools/abilities.mjs` from the notes in the code, so change those a
 
 Every champion's ability runs in the sim with the numbers of the patch. This lists what the ability text and the recordings don't settle yet, or what is left out. "Built" doesn't mean checked against many fights: `tools/score_all.py --champions` shows how far off each one still is.
 
-- **19 of 94 have nothing open.**
-- 60 are built, with at least one guess left.
+- **18 of 94 have nothing open.**
+- 61 are built, with at least one guess left.
 - 13 are partly built.
 - 2 with something open are in no recording.
 
@@ -24,12 +24,12 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Kobuko | 1 | Hyperpop Hype adds Health only if the fight gives a Hype number (options.hype).<br>How long he pauses his attacks when he casts (0.4s, while he grows) is a guess, not readable | Sona: enemy 3-1, 4-3, 5-6<br>Ionic Spark: enemy 2-2, 4-3<br>Gu Feng: enemy 2-5, 3-2, 3-5, 5-2 and 1 more |
 | Olaf | 1 | Taunts when he finishes reviving (agrim), but its reach (2 hexes) and length (1s) are guesses.<br>Assumed unable to die during the revive itself | 2nd: agrim 3-3, 3-5, 3-6, 4-1 and 6 more; enemy 3-2, 4-2<br>Sona: agrim 2-2, 2-3, 2-5, 2-6 and 11 more; enemy 2-3, 2-5<br>Ionic Spark: enemy 2-3, 2-6, 3-5, 3-6 and 5 more<br>Baron Nashor: enemy 2-1, 4-1, 4-5, 5-2<br>Gu Feng: enemy 2-3, 4-3 |
 | Seraphine | 2 | Her form comes from options.seraphineForm (Rising Star or Superstar). Without it she has her first form.<br>The 10 notes, and one high note per enemy per cast, are guesses | 1st: enemy 2-2<br>2nd: enemy 3-3, 5-1<br>Sona: enemy 3-1, 3-5, 4-3, 4-5 and 2 more<br>Ionic Spark: enemy 2-2, 4-3<br>Baron Nashor: enemy 3-5<br>Gu Feng: enemy 2-5, 3-2, 3-5, 5-2 and 1 more |
-| K'Sante | 3 | How long the cast takes hasn't been read (1.1s is assumed).<br>If the hex behind his target is taken, nobody moves (guess).<br>Enemies within 0.9 hexes of his charge line are caught too (guess).<br>His taunt after the charge reaches 2 hexes for 1.5s: both are guesses | 2nd: enemy 2-5, 3-3, 3-5, 4-6 and 1 more<br>Sona: enemy 4-1, 4-3, 4-5, 5-2 and 4 more<br>Ionic Spark: agrim 4-5, 5-2, 5-3, 5-5 and 3 more; enemy 3-3, 4-5, 5-2, 5-6 and 1 more<br>Baron Nashor: enemy 4-2, 4-6, 5-1, 5-5 and 1 more<br>Gu Feng: agrim 3-6, 4-1; enemy 2-6, 3-1, 3-3, 3-6 and 5 more |
+| K'Sante | 3 | How long the cast takes hasn't been read (1.1s is assumed).<br>If the hex behind his target is taken, nobody moves (guess).<br>Enemies within 0.9 hexes of his charge line are Stunned too (guess).<br>His taunt after the charge reaches 2 hexes for 1.5s: both are guesses | 2nd: enemy 2-5, 3-3, 3-5, 4-6 and 1 more<br>Sona: enemy 4-1, 4-3, 4-5, 5-2 and 4 more<br>Ionic Spark: agrim 4-5, 5-2, 5-3, 5-5 and 3 more; enemy 3-3, 4-5, 5-2, 5-6 and 1 more<br>Baron Nashor: enemy 4-2, 4-6, 5-1, 5-5 and 1 more<br>Gu Feng: agrim 3-6, 4-1; enemy 2-6, 3-1, 3-3, 3-6 and 5 more |
 | Kai'Sa | 3 | Which enemies her missiles pick is a guess: half (rounded up) at her target, the rest at others within 2 hexes of it | 2nd: agrim 3-3, 3-5, 3-6, 4-1 and 6 more<br>Sona: enemy 6-5<br>Ionic Spark: enemy 2-6, 3-6<br>Baron Nashor: enemy 3-5<br>Gu Feng: agrim 2-3, 2-5, 2-6, 3-1 and 5 more |
 | Jhin | 4 | One violin joins after each attack, so his attacks hit with 0, 1, 2 and 3 violins.<br>From the 4th sequence, all 3 violins play along | Gu Feng: enemy 5-1, 5-5 |
 | Mel | 4 | 70% of the missiles go to her target and the rest to the other two enemies | Sona: enemy 6-2<br>Ionic Spark: enemy 3-5, 4-6, 5-3, 5-5 and 1 more<br>Gu Feng: enemy 4-5, 5-1, 5-5<br>1st (another player's board) |
 | Dr. Mundo | 5 | The permanent Health from his contracts only counts if the fight gives the number of kills (options.contractKills).<br>He stays Pumped Up once he gets there | Sona: agrim 5-2, 5-3, 5-5, 5-6 and 4 more<br>Ionic Spark: enemy 5-1<br>Baron Nashor: enemy 5-5, 6-1<br>Gu Feng: agrim 5-5, 5-6, 6-1; enemy 4-5 |
-| Nunu & Willump | 5 | He rolls to whichever enemy the ball has gone longest without hitting (guess).<br>The ball reaches 1.1 hexes from him and grows by 30% a cast (the 1.1 is a guess).<br>He goes around units, not through them (guess) | Sona: agrim 5-1, 5-2, 5-3, 5-5 and 5 more<br>Ionic Spark: enemy 5-1<br>Gu Feng: agrim 4-1, 4-3, 4-5 |
+| Nunu & Willump | 5 | He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths).<br>The ball touches an enemy whose middle is within 0.3 hexes of its edge (guess) | Sona: agrim 5-1, 5-2, 5-3, 5-5 and 5 more<br>Ionic Spark: enemy 5-1<br>Gu Feng: agrim 4-1, 4-3, 4-5 |
 | Baron Nashor | 7 | His 9 musicians pick their enemies at random (guess), and a new one when theirs dies (guess). They are not on the board, so nobody can hit them | Baron Nashor: agrim 6-1, 6-3 |
 | Rakan | 7 | His clones stand on the nearest free hexes unless the fight places them (options.clones).<br>A clone hits within 1 hex and knocks nobody up.<br>Clones cast on their own Mana, and the feathers take turns between enemies (guesses, not readable) | Sona: agrim 6-2, 6-3, 6-5 |
 | Sona | 7 | She gains the trait of the band she features if the fight names one (options.sonaBand). Only K/DA and Heartsteel change her own ability.<br>The allies she shields are the ones with the lowest share of Health (guess) | Sona: agrim 6-2, 6-3, 6-5 |
@@ -56,7 +56,7 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Lulu | 2 | Whimsy goes to the ally who has dealt the most damage and Wild Growth to the ally with the lowest share of Health. Both are guesses.<br>Whimsy comes first (guess) | Ionic Spark: enemy 4-3<br>Gu Feng: enemy 2-5, 3-2, 3-5, 5-2 and 1 more |
 | Lux | 2 | The second beam goes to the enemy nearest her target | 2nd: enemy 2-5<br>Ionic Spark: agrim 3-1, 3-2, 3-3, 3-5<br>Baron Nashor: agrim 3-1, 3-2, 3-3, 3-5 and 13 more<br>Gu Feng: enemy 2-1 |
 | Nasus | 2 | The field stays where he cast it. His heals showed 45 in a real fight, not the 50 the data gives | 1st: enemy 2-2<br>2nd: enemy 3-3, 5-1<br>Sona: enemy 3-5, 4-5, 5-3<br>Ionic Spark: enemy 3-1<br>Baron Nashor: enemy 2-3, 4-3<br>Gu Feng: agrim 2-1; enemy 3-6, 5-1, 5-5 |
-| Qiyana | 2 | Her ring color when she casts is random.<br>She ends up where she started. Whether the dash moves her is unknown | 2nd: enemy 2-3, 4-1<br>Sona: agrim 4-6, 5-1; enemy 2-6, 4-1, 5-2, 6-1 and 1 more<br>Baron Nashor: enemy 2-1, 3-1, 4-6<br>Gu Feng: enemy 2-1, 3-3, 5-6, 6-1 |
+| Qiyana | 2 | Her ring color when she casts is random.<br>She ends up where she started. Whether the dash moves her is unknown.<br>The width of her wave, 2 hexes, is by eye | 2nd: enemy 2-3, 4-1<br>Sona: agrim 4-6, 5-1; enemy 2-6, 4-1, 5-2, 6-1 and 1 more<br>Baron Nashor: enemy 2-1, 3-1, 4-6<br>Gu Feng: enemy 2-1, 3-3, 5-6, 6-1 |
 | Renata Glasc | 2 | Each Toxin stack is assumed to run its own 15 seconds | 1st: enemy 2-6, 3-1<br>Ionic Spark: enemy 3-1<br>Gu Feng: enemy 3-1 |
 | Samira | 2 | Her bullets are 0.1s apart (guess) | 2nd: agrim 2-5, 3-1, 3-2<br>Ionic Spark: enemy 3-5<br>Gu Feng: enemy 3-3, 3-6, 5-1, 5-5 |
 | Tristana | 2 | The nearest enemy gets the final blast, together with the second (guess) | Ionic Spark: enemy 4-3<br>Gu Feng: enemy 3-2, 3-5, 5-2, 5-3 |
@@ -69,6 +69,7 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Viego | 3 | His permanent swords only count if the fight gives them (options.stacks: { Viego: 2 }). An enemy's can't be seen | 1st: agrim 2-1, 2-2, 2-3<br>Ionic Spark: agrim 3-5; enemy 2-3, 3-5, 3-6, 4-5 and 1 more<br>Baron Nashor: enemy 2-6, 3-6 |
 | Ahri | 4 | Her flow state starts once she has 14 fox-fires.<br>How much faster she moves in it is not included | Ionic Spark: enemy 4-5, 5-2<br>1st (another player's board) |
 | Aurora | 4 | Her best line is the one that hits the most enemies from any free hex within 4.<br>Enemies still go for the hex she blinks back to | Ionic Spark: agrim 4-2, 4-3, 4-5, 4-6 and 7 more<br>Baron Nashor: enemy 5-3, 5-6, 6-3<br>Gu Feng: enemy 5-6, 6-1 |
+| Garen | 4 | The width of his wave, 2.7 hexes, is by eye | Ionic Spark: enemy 4-3, 4-5, 5-2<br>Gu Feng: enemy 4-5, 5-2, 5-3<br>1st (another player's board) |
 | Graves | 4 | All 5 bullets hit his target when it is alone in the cone. Otherwise 3 hit it and the other 2 hit someone else in the cone (guess).<br>He dashes only if his target is out of range | Sona: enemy 4-1, 5-2, 6-1, 6-5<br>Baron Nashor: enemy 4-6<br>Gu Feng: enemy 5-6, 6-1<br>1st (another player's board) |
 | Kayle | 4 | The swords take 0.3s to land (guess) | Ionic Spark: enemy 4-1, 4-6, 5-3, 5-5 and 1 more<br>Gu Feng: enemy 4-3 |
 | Leona | 4 | The beams take turns between enemies within 2 hexes, or the 3 nearest if nobody is | 2nd: enemy 5-1<br>Sona: agrim 5-3, 5-5, 5-6, 6-1 and 3 more<br>Ionic Spark: enemy 4-5, 5-1, 5-2<br>Baron Nashor: enemy 5-1, 5-3, 5-5, 5-6 and 2 more<br>Gu Feng: agrim 3-1, 3-2, 3-3, 3-5 and 7 more; enemy 4-5 |
@@ -96,9 +97,9 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Teemo | 5 | His mushroom lands where it deals the most in all (guess: it was seen to land between two lines of enemies, not on one).<br>Viral starts afresh when applied again and does not stack.<br>Zombies run 2 hexes a second (guess), and can not be stopped or killed | Gu Feng: enemy 5-2, 5-3 |
 | Vi | 5 | The allies she shields are the 2 nearest | 2nd: enemy 4-5, 5-2<br>Sona: agrim 5-2, 5-3, 5-5, 5-6 and 4 more<br>Ionic Spark: enemy 5-1 |
 | Vladimir | 5 | The chandelier falls on his target.<br>It comes on top of the normal cast | Baron Nashor: agrim 5-3, 5-5, 5-6<br>1st (another player's board) |
-| Zeri | 5 | She fires from where she stands. Her dashes around the arena would change who the lasers pass through.<br>The 6 lasers take 1.5s (guess) | Sona: agrim 5-2, 5-3, 5-5, 5-6 and 4 more<br>Ionic Spark: enemy 4-6, 5-1, 5-5, 6-2<br>Gu Feng: enemy 5-2 |
-| Smeech | 7 | A cast uses up his Beats.<br>His 4 strikes come 0.2s apart (guess) | Sona: agrim 6-3, 6-5; enemy 6-2<br>1st (another player's board) |
+| Zeri | 5 | Each laser comes from a random side of the arena (guess) | Sona: agrim 5-2, 5-3, 5-5, 5-6 and 4 more<br>Ionic Spark: enemy 4-6, 5-1, 5-5, 6-2<br>Gu Feng: enemy 5-2 |
+| Smeech | 7 | A cast uses up his Beats.<br>The area hit comes 0.5s after his Shield, and the strikes from 1.1s on, 0.55s apart: read from one cast, and only the first two strikes were visible | Sona: agrim 6-3, 6-5; enemy 6-2<br>1st (another player's board) |
 
 ## Nothing open
 
-Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Bard, Draven, Galio, Malzahar, Senna, Swain, Alune, Garen, Jinx, Xayah, Twisted Fate.
+Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Bard, Draven, Galio, Malzahar, Senna, Swain, Alune, Jinx, Xayah, Twisted Fate.

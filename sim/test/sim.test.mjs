@@ -419,8 +419,8 @@ test("Rakan's clones have half his Health, deal 30% and copy finished items; Son
 
 test("Nunu keeps rolling and never attacks, and the ball hits each enemy at most once a second (agrim)", () => {
   const S = build(prepare({ patch: '19.2b', stage: 5, a: { units: [{ champion: 'Nunu & Willump', star: 2, row: 1, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 2, row: 1, col: 4 }, { champion: 'Illaoi', star: 2, row: 2, col: 2 }, { champion: 'Zoe', star: 2, row: 4, col: 6 }] } }, patch, files, {}), 2, true); S.run();
-  const hits = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.by === 'disco ball'), moves = S.log.filter(e => e.type === 'move' && e.u === 0);
-  assert.equal(S.units[0].stats.attacks, 0); assert.ok(moves.length >= 5, 'he keeps moving'); assert.ok(new Set(hits.map(e => e.v)).size >= 2, 'he hits more than one enemy');
+  const hits = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.by === 'disco ball'), at = S.frames.map(f => f[1][0]).filter(Boolean);
+  assert.equal(S.units[0].stats.attacks, 0); assert.ok(at.slice(1).filter((p, k) => Math.hypot(p[0] - at[k][0], p[1] - at[k][1]) > 0.05).length > 0.8 * at.length, 'he keeps moving'); assert.ok(!S.grid.includes(0), 'he blocks no hex'); assert.ok(new Set(hits.map(e => e.v)).size >= 2, 'he hits more than one enemy');
   for (const v of [1, 2, 3]) { const l = hits.filter(e => e.v === v).map(e => e.t); for (let k = 1; k < l.length; k++) assert.ok(l[k] - l[k - 1] > 0.98); }
 });
 
@@ -677,4 +677,19 @@ test("Rell's speakers blast four times, but only at enemies next to her", () => 
 });
 test('Dr. Mundo and Taric have no cast time', () => {
   for (const c of ['Dr. Mundo', 'Taric']) { const { S, u } = timed(c); let seen = 0; S.on(u, 'cast', () => { seen++; assert.ok(u.cast.end <= S.time + 1e-6); }); S.run(); assert.ok(seen > 0, c); }
+});
+test("Garen's wave is almost 3 hexes wide and reaches the back row; Qiyana's is 2 wide and only goes past her target", () => {
+  const foes = [['Sett', 1, 4], ['Zoe', 4, 2], ['Ziggs', 4, 3], ['Lux', 4, 4], ['Syndra', 4, 5], ['Ashe', 4, 6]], g = timed('Garen', {}, foes).run().hits(0), front = g.find(e => e.v === 1), back = g.filter(e => e.v > 1);
+  assert.ok(back.length >= 2); assert.ok(back.every(e => e.t > front.t + 0.3)); near(front.t, 1.03, 0.05);
+  const q = timed('Qiyana', {}, [...foes, ['Jax', 2, 3], ['Kayn', 2, 4], ['Vi', 2, 5]]).run().hits(0); near(q[0].t, 0.2, 0.05); assert.ok(q.length >= 2); assert.ok(q.every(e => e.v === 1 || e.v > 6));
+});
+test("Each of Zeri's 6 lasers crosses the whole board through her target, from 2.1s to 2.55s", () => {
+  const l = timed('Zeri', { row: 4 }).run().hits(0); assert.equal(l.length, 6); near(l[0].t, 2.1, 0.06); near(l[5].t, 2.55, 0.08);
+});
+test("K'Sante's slam only hurts his target", () => {
+  const { run } = timed("K'Sante", {}, [['Sett', 1, 4], ['Zoe', 1, 3], ['Neeko', 1, 5]]), r = run(); assert.equal(r.hits(0).length, 1);
+});
+test('Olaf lands his next attack about 1.1s after he is back at full Health', () => {
+  const { S, u } = timed('Olaf'); S.after(3, () => S.damage(S.units[1], u, 1e9, 'true', 'item')); S.run();
+  const at = S.log.find(e => e.type === 'revive').t, hit = S.log.find(e => e.type === 'damage' && e.u === 0 && e.t > at); near(hit.t - at, 1.9, 0.1);
 });

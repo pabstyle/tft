@@ -77,9 +77,10 @@ export const MID = {
     } },
   },
   DA_KSante19: {
-    // Eight casts from December 22 and 23: he reaches his target 0.38s after his Mana empties, slams at 0.75s and gets no Mana while his shield is up. In five of them he
+    // Eight casts from December 22 and 23: he reaches his target 0.38s after his Mana empties, slams between 0.75 and 1.2s and gets no Mana while his shield is up. In five of them he
     // pushed the target one hex straight back and took its hex. In three nobody changed hex, once with the hex behind clearly taken.
-    status: 'partial', notes: ['If the hex behind his target is taken, nobody moves (guess)', 'Enemies within 0.9 hexes of his charge line are caught too (guess)', 'His taunt after the charge reaches 2 hexes for 1.5s: both are guesses'],
+    // The slam only hurts his target: one large number each time (three casts, read December 24).
+    status: 'partial', notes: ['If the hex behind his target is taken, nobody moves (guess)', 'Enemies within 0.9 hexes of his charge line are Stunned too (guess)', 'His taunt after the charge reaches 2 hexes for 1.5s: both are guesses'],
     init(S, u, v) { if (u.bias) { S.mod(u, 'armor', v('HeartsteelStan_ArmorMR')); S.mod(u, 'mr', v('HeartsteelStan_ArmorMR')); S.on(u, 'hit', e => S.damage(u, e, v('HeartsteelStan_ArmorMRPercentDamageOnAttack') * (u.s.armor + u.s.mr), 'physical', 'ability', { by: 'Heartsteel' })); } },
     cast: { at: 0, run(S, u, t, v) {
       S.shield(u, u, S.ap(u, v('APShield')), v('ShieldDuration'));
@@ -88,7 +89,7 @@ export const MID = {
         for (const k of hit) S.stun(u, k, v('StunDuration'));
         const dx = X[e.hex] - X[u.hex], dy = Y[e.hex] - Y[u.hex], back = NEIGHBOURS[e.hex].find(h => Math.hypot(X[h] - X[e.hex] - dx, Y[h] - Y[e.hex] - dy) < 0.1), was = e.hex;
         if (back !== undefined && S.grid[back] === -1 && !S.ccImmune(e) && S.dash(e, back, 0.5)) S.dash(u, was, 0.1);
-        later(S, u, 0.37, () => { for (const k of hit) if (!k.dead) S.damage(u, k, S.ad(u, v('ADDamage')), 'physical'); for (const k of S.enemiesNear(u, 2)) S.taunt(u, k, 1.5); });
+        later(S, u, 0.5, () => { const k = live(S, u, e); if (k) S.damage(u, k, S.ad(u, v('ADDamage')), 'physical'); for (const k of S.enemiesNear(u, 2)) S.taunt(u, k, 1.5); });
       });
     } },
   },
@@ -130,11 +131,13 @@ export const MID = {
     } },
   },
   DA_Qiyana19: {
-    status: 'built', notes: ['Her ring color when she casts is random', 'She ends up where she started. Whether the dash moves her is unknown'],
-    cast: { time: 0.75, run(S, u, t, v) {
+    status: 'built', notes: ['Her ring color when she casts is random', 'She ends up where she started. Whether the dash moves her is unknown', 'The width of her wave, 2 hexes, is by eye'],
+    // The wave starts at her target, is about 2 hexes wide and hits the target at 0.2 and the ones behind up to 0.5 (four casts, read December 24).
+    cast: { time: 0.75, at: 0.27, run(S, u, t, v) {
       const pick = () => ['red', 'green', 'blue'][(S.rand() * 3) | 0], ring = pick(), x = S.ad(u, v('DamageAD')) + S.ap(u, v('DamageAP')), m = ring === 'red' ? 1 + v('RedBonusDamagePercent') : 1;
-      let dealt = S.damage(u, t, x * m, 'physical'); for (const e of S.onLine(u, t, 1 + v('WaveNumHexesBehindTarget'))) if (e !== t) dealt += S.damage(u, e, x * m * v('SecondaryDamagePercent'), 'physical');
-      if (ring === 'green') S.heal(u, u, dealt * v('GreenHealPercent')); if (ring === 'blue') S.gainMana(u, v('BlueManaRefund'), { grant: true });
+      const far = e => Math.hypot(e.x - u.x, e.y - u.y), ahead = e => ((e.x - u.x) * (t.x - u.x) + (e.y - u.y) * (t.y - u.y)) / (far(t) || 1), hit = (e, y) => { if (e.dead) return; const dealt = S.damage(u, e, y, 'physical'); if (ring === 'green') S.heal(u, u, dealt * v('GreenHealPercent')); };
+      const line = S.onLine(u, t, far(t) + v('WaveNumHexesBehindTarget'), 1).filter(e => e !== t && ahead(e) > far(t) - 0.25); hit(t, x * m);
+      for (const e of line) later(S, u, Math.max(0, ahead(e) - far(t)) / 6, () => hit(e, x * m * v('SecondaryDamagePercent'))); if (ring === 'blue') S.gainMana(u, v('BlueManaRefund'), { grant: true });
     } },
   },
   DA_Samira19: {

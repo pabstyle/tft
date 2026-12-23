@@ -157,6 +157,7 @@ export class Fight {
   }
   /** Move a unit straight to a hex (dash or blink). */
   dash(u, hex, dur = 0.2) {
+    if (u.ghost && !u.dead && hex >= 0) { u.hex = hex; u.x = X[hex]; u.y = Y[hex]; return true; } // rolls through others, so it holds no hex (Nunu)
     if (u.dead || hex < 0 || (this.grid[hex] !== -1 && this.grid[hex] !== u.i)) return false;
     this.grid[u.hex] = -1; if (u.move) { if (this.grid[u.move.from] === u.i) this.grid[u.move.from] = -1; u.move = null; }
     this.ev('dash', { u: u.i, from: u.hex, to: hex, dur });
