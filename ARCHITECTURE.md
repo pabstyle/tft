@@ -1,0 +1,89 @@
+# Architecture
+
+How the project fits together. For what was done and when, see [LOG.md](LOG.md). Each folder's README has the details.
+
+## The goal
+
+An AI system with the game understanding of a 1k LP Challenger player: given what that player could see, it makes the decision they would make and explains why. Claude can't be retrained, so the understanding has to come from things put in front of it: exact game data, agrim's playbook, tools that work out numbers, and an exam that shows where it is wrong. The [project plan](https://claude.ai/artifact/8cVs3YuvzTo7WXa3SKjWEa) has the roadmap.
+
+## Built so far
+
+| Part | State |
+|---|---|
+| Game data | Built for patch 19.2b |
+| Roll odds calculator | Built. An economy calculator isn't started. |
+| Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. |
+| Fight reading | Works on agrim's recordings, partly by script and partly by eye |
+| The app | Built: simulator, recorded fights and roll odds |
+| Event logging and tracker, playbook, exam | Not started |
+
+## How the parts connect
+
+```
+MetaTFT's file, Riot's notes, agrim's reference          agrim's recordings
+                     |                                           |
+                     v                                           v
+                 game-data/                                 vod-fights/
+                 |        |                      boards, then real results
+   frozen per    |        |                          |             |
+   patch         v        v                          v             |
+             sim/      calculators/          sim/predictions/ <----+
+               |            |                (saved before results are seen)
+               |            |                          |
+               |            |                          v
+               |            |                 fixes to the sim's rules
+               v            v
+                    app/   <----  also reads vod-fights/
+                     |
+                     v
+          one HTML page, opened by its link
+```
+
+| Folder | Takes in | Gives out | Written in |
+|---|---|---|---|
+| [`game-data/`](game-data/README.md) | MetaTFT's file, corrections from patch notes, agrim's reference | `data/*.json` for the current patch | Python |
+| [`calculators/`](calculators/README.md) | `game-data/data/` | Exact odds, for Claude to call | Python |
+| [`sim/`](sim/README.md) | A frozen patch file made from `game-data`, and a fight file | Win odds, lengths, deaths, damage and casts over many runs | JavaScript (Node) |
+| [`vod-fights/`](vod-fights/README.md) | Recordings on agrim's computer (not in the repo) | Fight files (boards) and `RESULTS.md` (what really happened) | Python |
+| [`app/`](app/README.md) | The sim engine, fight files and game data | `app/tft.html`, one page that runs in the browser with no server | JavaScript |
+
+## Inside the simulator
+
+- **Numbers** (`sim/patches/`) are frozen per patch, so an old recording is always run with its own patch.
+- **Rules** (`sim/rules/`), such as targeting and Mana, are versioned apart from the numbers. Each one is marked with where it came from: Riot, agrim, measured, inferred or guessed.
+- **Engine** (`sim/src/engine.js`, `targeting.js`) runs one fight from a seed. The same seed gives the same fight.
+- **Content** (`sim/src/content/`) has the code for champions, items, traits and augments. A champion without its own code gets a simple stand-in, so a fight always runs.
+- **Batches** (`sim/src/batch.js`) run a fight many times and compare the spread with a real fight.
+- **Matched runs** (`sim/src/lineup.js`) force the luck seen in a recording, then line both fights up event by event.
+
+The app packs this same engine into the page, so the page and the command line follow the same rules.
+
+## How the sim gets checked
+
+1. Boards are read from a recording, on both sides, including augments.
+2. The sim's predictions are saved and committed.
+3. Only then are the results read and scored.
+4. The misses lead to fixes. From then on those fights count as used, and a fair test needs a new recording.
+
+Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
+
+## Where things live
+
+| Thing | Place |
+|---|---|
+| Code, data, fights, predictions | This repo, branch `main` |
+| The app for everyday use | [TFT tools](https://claude.ai/artifact/KL7eWcvx4iP1W7PGs8P8v4), private to agrim. It is updated by hand after a build. |
+| Boards saved in the app | agrim's browser only |
+| Recordings | agrim's computer only |
+| Goals, roadmap, open questions | The [project plan](https://claude.ai/artifact/8cVs3YuvzTo7WXa3SKjWEa) |
+
+## Which file to change
+
+| To change | Go to |
+|---|---|
+| A champion's ability | `sim/src/content/champions.js`, `champions_mid.js` or `champions_high.js` |
+| How all fights work | `sim/rules/set19.json`, and `sim/src/engine.js` if it needs new code |
+| A wrong game number | `game-data/corrections/`, then rebuild and freeze the patch again |
+| Add a recorded fight | `vod-fights/`, plus `RECORDINGS` in `app/build.mjs` for a new recording |
+| A button, tab or layout | `app/` |
+| Move to a new patch | The "each new patch" steps in `game-data/README.md`, then those in `sim/README.md` |

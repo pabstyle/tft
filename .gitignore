@@ -5,6 +5,9 @@ node_modules/
 
 # Pages built from the source here (see README.md)
 app/tft.html
+# Left over in older clones, replaced by the app
+sim/replay/
+calculators/roll_odds/page/
 
 # Recordings and frames cut from them are too big for git
 *.mp4
