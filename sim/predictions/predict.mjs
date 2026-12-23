@@ -24,6 +24,8 @@ if(third||fourth||fifth){
   const put=(k,n,l)=>{const u=sp[k].units.find(u=>u.champion===n);if(!u)throw new Error(n);return (u[l]??=[])};
   for(const [x,k,n,items] of fifth?GLOVES:fourth?[['5-3','b','Locke',['Sunfire Cape','Giant Slayer']],['6-1','a',"K'Sante",["Titan's Resolve",'Edge of Night']],['6-2','a',"K'Sante",['Void Staff',"Nashor's Tooth"]]]:[['4-5','b',"K'Sante",['Last Whisper','Void Staff']],['5-5','b','Syndra',['Spirit Visage',"Titan's Resolve"]]])if(r===x)put(k,n,'items').push(...items); // what Thief's Gloves held
 }
+// Charms agrim used in the fourth recording, and the first round each counts in. Added after the blind predictions; NOCHARMS=1 leaves them out.
+if(fourth&&!process.env.NOCHARMS)for(const [from,n,charm] of [['4-6','Jinx','Fearless Charm'],['5-1','Shyvana','Joyous Charm'],['5-3','Gwen','Passion Charm'],['5-6','Jinx','Energetic Charm'],['6-2','Gwen','Passion Charm']]){const u=r>=from&&sp.a.units.find(u=>u.champion===n);if(u)(u.consumables??=[]).push(charm)}
 for(const k in EXTRA[r]??{})sp[k].options={...(sp[k].options??{}),...EXTRA[r][k]};
 const P=prepare(sp,loadPatch('19.2b'),loadRules(),JSON.parse(process.env.RULES??'{}')),N=+(process.env.RUNS??2000),W=[0,0,0],L=[],U=[],surv={},WHERE=[0.4,1,2.5];
 const near=p=>{let b=0,d=9;for(let h=0;h<56;h++){const k=Math.hypot(X[h]-p[0],Y[h]-p[1]);if(k<d-1e-6){d=k;b=h}}const f=b<28?0:1,q=f?55-b:b;return `${'ab'[f]} r${4-(q/7|0)}c${q%7+1}`};

@@ -13,6 +13,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - The blind predictions had the right winner in 17 of 20 fights. Two of the three misses were near coin flips, and 5-2 was a clear one.
 - agrim asked whether damage, tanked and healed from the recordings are used. Damage already was. Blocked, and shields and healing, are now predicted and scored too. Blocked turned out to mean damage stopped by Armor, Magic Resist and damage reduction. The sim gets it within 9% for a typical unit, and healing within 13%, with some clear errors to fix (Nunu, Galio, Olaf).
 
+**Baron Nashor game**
+- Saved [predictions for 20 fights](sim/predictions/2026-12-23d_20_fights.md) before any result, for the first time with where every unit walks. That makes it the fair test of the movement rules.
+- Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).
+
 **Reading**
 - Checked against stills who attacks whom in 6-5 of the third recording, for the movement rules. That showed the enemy's Training Dummy had been mistaken for Evelynn, so the five rounds with a dummy were read again and their [results](vod-fights/blind_2026-12-23b/RESULTS.md) and paths corrected. The dummy has to be given to the reader like any other unit.
 - The first 5 seconds of paths now cover all 20 fights of the Ionic Spark game.
