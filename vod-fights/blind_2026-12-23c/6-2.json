@@ -1,6 +1,6 @@
 {
  "name": "agrim's fourth recording, December 23, round 6-2",
- "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. K'Sante's Thief's Gloves show Void Staff and Nashor's Tooth. b fields 11 units at level 10. b's Gnar is behind Varus at the start.",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. K'Sante's Thief's Gloves show Void Staff and Nashor's Tooth.",
  "patch": "19.2b",
  "stage": 6,
  "a": {
@@ -122,12 +122,6 @@
     ]
    },
    {
-    "champion": "Varus",
-    "star": 1,
-    "row": 2,
-    "col": 1
-   },
-   {
     "champion": "Locke",
     "star": 2,
     "row": 2,
@@ -194,6 +188,12 @@
      "Guinsoo's Rageblade"
     ]
    }
-  ]
+  ],
+  "options": {
+   "idol": {
+    "row": 2,
+    "col": 1
+   }
+  }
  }
 }

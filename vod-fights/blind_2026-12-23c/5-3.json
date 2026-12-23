@@ -1,6 +1,6 @@
 {
  "name": "agrim's fourth recording, December 23, round 5-3",
- "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. b fields 9 units at level 8, for a reason that isn't read. Locke's Thief's Gloves show Sunfire Cape and Giant Slayer.",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. Locke's Thief's Gloves show Sunfire Cape and Giant Slayer.",
  "patch": "19.2b",
  "stage": 5,
  "a": {
@@ -161,17 +161,17 @@
     "col": 3
    },
    {
-    "champion": "Varus",
-    "star": 1,
-    "row": 4,
-    "col": 5
-   },
-   {
     "champion": "Bard",
     "star": 2,
     "row": 4,
     "col": 7
    }
-  ]
+  ],
+  "options": {
+   "idol": {
+    "row": 4,
+    "col": 5
+   }
+  }
  }
 }

@@ -1,6 +1,6 @@
 {
  "name": "agrim's fourth recording, December 23, round 5-5",
- "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b fields 10 units at level 9. b's Varus is mostly covered at the start.",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim.",
  "patch": "19.2b",
  "stage": 5,
  "a": {
@@ -121,12 +121,6 @@
     "col": 6
    },
    {
-    "champion": "Varus",
-    "star": 1,
-    "row": 3,
-    "col": 5
-   },
-   {
     "champion": "Swain",
     "star": 1,
     "row": 3,
@@ -181,6 +175,12 @@
      "Guinsoo's Rageblade"
     ]
    }
-  ]
+  ],
+  "options": {
+   "idol": {
+    "row": 3,
+    "col": 5
+   }
+  }
  }
 }
