@@ -5,7 +5,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 ## December 24, 2026
 
 **Abilities read from the recordings**
-- Went through five recordings for how about 35 champions' abilities really work, because agrim wants every ability close to complete in the sim. Among the findings: Garen's wave reaches the back row, Gwen's snip covers about three rows, Graves gets no Mana from his empowered attacks, and Taliyah's surf starts behind the enemy ([all readings](vod-fights/ability_readings_2026-12-24.md)). What couldn't be read is listed there too.
+- Went through four recordings for how about 35 champions' abilities really work, because agrim wants every ability close to complete in the sim. Among the findings: Garen's wave reaches the back row, Gwen's snip covers about three rows, Graves gets no Mana from his empowered attacks, and Taliyah's surf starts behind the enemy ([all readings](vod-fights/ability_readings_2026-12-24.md)). What couldn't be read is listed there too.
 
 **The app**
 - The app now shows its version in the top bar, because agrim was playing an older sim than the one being tested and nobody could tell. The build takes it from git by itself ([how to read it](app/README.md#which-version-is-this)).

@@ -1,4 +1,4 @@
-# Ability readings from five recordings, December 24
+# Ability readings from four recordings, December 24
 
 Asked for by the sim work on unfinished champion abilities. R3 is the Sona game, R4 Ionic Spark, R5 Baron Nashor, R6 Gu Feng. `a` is agrim's side, `b` the enemy.
 
