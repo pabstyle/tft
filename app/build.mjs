@@ -1,7 +1,7 @@
 // Builds the app: the simulator, the recorded fights and the roll odds, all in one file.
 //   node app/build.mjs [out.html] [--patch 19.2b] [--fight sim/fights/example.json]   writes app/tft.html unless told otherwise
 // sim.mjs --replay uses replayPage() to make the same page, opened on a finished fight.
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { ROOT as SIM, loadPatch, loadRules } from '../sim/src/load.js';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { ROOT as SIM, loadPatch, loadRules } from '../sim/src/load.js'; import { version } from './version.mjs';
 
 const APP = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(APP, '..');
 const ORDER = ['src/hex.js', 'src/rng.js', 'src/targeting.js', 'src/engine.js', 'src/content/util.js', 'src/content/kit.js', 'src/content/champions_mid.js', 'src/content/champions_high.js', 'src/content/champions.js', 'src/content/standin.js', 'src/content/items.js', 'src/content/traits.js', 'src/content/augments.js', 'src/content/heroes.js', 'src/setup.js', 'src/batch.js'];
@@ -10,7 +10,7 @@ export function bundle() {
   const key = f => 'm_' + path.basename(f, '.js');
   return ORDER.map(f => {
     const names = [], src = fs.readFileSync(path.join(SIM, f), 'utf8').split('\n').map(l => {
-      const im = /^import \{([^}]+)\} from '([^']+)';$/.exec(l); if (im) return `const {${im[1]}} = ${key(im[2])};`;
+      const im = /^import \{([^}]+)\} from '([^']+)';$/.exec(l); if (im) return `const {${im[1].replace(/ as /g, ': ')}} = ${key(im[2])};`;
       const ex = /^export (const|function|class) (\w+)/.exec(l); if (!ex) return l;
       names.push(ex[2]);
       // "export const A = 1, B = 2" on one line
@@ -25,8 +25,8 @@ const json = (...p) => JSON.parse(fs.readFileSync(path.join(REPO, ...p), 'utf8')
 
 // ---- recorded fights -----------------------------------------------------------------------------
 const RECORDINGS = [ // newest first. A new recording is one more line here.
-  { title: 'December 23, fourth recording', dir: 'vod-fights/blind_2026-12-23c' },
   { title: 'December 23, fifth recording', dir: 'vod-fights/blind_2026-12-23d' },
+  { title: 'December 23, fourth recording', dir: 'vod-fights/blind_2026-12-23c' },
   { title: 'December 23, third recording', dir: 'vod-fights/blind_2026-12-23b' },
   { title: 'December 23, second recording', dir: 'vod-fights/blind_2026-12-23' },
   { title: 'December 22, first recording', dir: 'vod-fights', only: /^2026-12-22_/ },
@@ -53,14 +53,14 @@ export function oddsData() {
 }
 
 // ---- the page ------------------------------------------------------------------------------------
-function page(data) {
+function page(data, v = version()) {
   const read = f => fs.readFileSync(path.join(APP, f), 'utf8'), icons = json('sim/assets/icons.json');
   for (const k of ['champions', 'items']) icons[k].src = 'data:image/webp;base64,' + fs.readFileSync(path.join(SIM, 'assets', k + '.webp')).toString('base64');
   const js = s => s.replace(/<\/script/g, '<\\/script'), put = o => JSON.stringify(o).replace(/</g, '\\u003c');
-  const parts = { ENGINE: js(bundle()), DATA: put(data), ICONS: put(icons), SIM: js(read('sim.js')), FIGHTS: put(fights()), FIGHTSTAB: js(read('fights.js')), ODDSDATA: put(oddsData()), ODDSMATH: js(read('odds-math.js').split('if (typeof module')[0]), ODDSTAB: js(read('odds.js')), SHELL: js(read('shell.js')) };
+  const parts = { ENGINE: js(bundle()), DATA: put(data), ICONS: put(icons), SIM: js(read('sim.js')), FIGHTS: put(fights()), FIGHTSTAB: js(read('fights.js')), ODDSDATA: put(oddsData()), ODDSMATH: js(read('odds-math.js').split('if (typeof module')[0]), ODDSTAB: js(read('odds.js')), VERSION: put(v), ABOUT: js(read('about.js')), SHELL: js(read('shell.js')) };
   return read('template.html').replace(/\/\*([A-Z]+)\*\//g, (_, k) => parts[k]);
 }
-export const editorPage = (patch, rules, spec) => page({ patch, rules, spec });
+export const editorPage = (patch, rules, spec, v) => page({ patch, rules, spec }, v);
 export function replayPage(P, sum) {
   const { rules: _r, rule_overrides: _o, ...spec } = P.spec;
   return page({ patch: { ...P.patch, rules: 'fight' }, rules: { fight: { id: 'fight', rules: P.rules.detail } }, spec, sum });
@@ -68,6 +68,6 @@ export function replayPage(P, sum) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf(k); return i < 0 ? d : a[i + 1]; };
   const out = a[0] && !a[0].startsWith('--') ? a[0] : path.join(APP, 'tft.html');
-  fs.writeFileSync(out, editorPage(loadPatch(opt('--patch', '19.2b')), loadRules(), JSON.parse(fs.readFileSync(opt('--fight', path.join(SIM, 'fights/example.json')), 'utf8'))));
-  console.log(`Saved ${path.resolve(out)}. Open it in a browser.`);
+  const v = version(); fs.writeFileSync(out, editorPage(loadPatch(opt('--patch', '19.2b')), loadRules(), JSON.parse(fs.readFileSync(opt('--fight', path.join(SIM, 'fights/example.json')), 'utf8')), v));
+  console.log(`Saved ${v.name} to ${path.resolve(out)}. Open it in a browser.`);
 }

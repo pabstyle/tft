@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**The app**
+- The app now shows its version in the top bar, because agrim was playing an older sim than the one being tested and nobody could tell. The build takes it from git by itself ([how to read it](app/README.md#which-version-is-this)).
+- The live app moved to the current sim, with the second movement pass and the charms. Before this it ran the code from commit bb61f83, on the evening of December 23.
+- Pages built after the second movement pass opened broken, because the build couldn't pack a new kind of import in the engine. Fixed, and a test now plays every recorded fight with the packed engine.
+
 **Movement, second pass** ([evidence, and what's left](sim/STATUS.md#how-units-move))
 - Found that units don't stop between hexes, as this log said yesterday. The first frame in most rounds was read 0.05 to 0.15s after units set off, which made every place a little short. Added [a script](vod-fights/reader/routes.py) that corrects it.
 - Worked out who acts first: the rows nearest the middle, both teams alike (37 of 38 cases in 39 fights). Two fights from December 22 contradict it. Which of two equally short ways a unit takes is still only partly explained, so the sim picks at random some of the time.
@@ -24,6 +29,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).
 
 **Reading**
+- Read the [real results of the Baron Nashor game](vod-fights/blind_2026-12-23d/RESULTS.md) after its predictions were saved: agrim won 14 of the 20. Its paths take each unit's start from before the fight begins, so they need no correcting, and they agree that units stop on hexes.
+- agrim asked whether the Ionic Spark fights count consumables. They didn't: agrim used [five charms](vod-fights/blind_2026-12-23c/README.md) from 4-6 on. The Baron Nashor game had none. Its Mystical Instruments and how [Baron Nashor's cast](vod-fights/blind_2026-12-23d/README.md) works were read too.
 - Checked against stills who attacks whom in 6-5 of the third recording, for the movement rules. That showed the enemy's Training Dummy had been mistaken for Evelynn, so the five rounds with a dummy were read again and their [results](vod-fights/blind_2026-12-23b/RESULTS.md) and paths corrected. The dummy has to be given to the reader like any other unit.
 - The first 5 seconds of paths now cover all 20 fights of the Ionic Spark game.
 - Read the [real results of the Ionic Spark game](vod-fights/blind_2026-12-23c/RESULTS.md) now that the predictions are saved: agrim won 9 of the 20. At agrim's suggestion the totals for damage blocked and for shields and healing are included wherever those tabs were open.

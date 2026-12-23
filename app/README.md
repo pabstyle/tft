@@ -11,6 +11,7 @@ It needs Node 20 or later to build. The built page needs only a browser: no serv
 |---|---|
 | `build.mjs` | Packs everything below, the engine and the data into one file. Its `RECORDINGS` list names the folders of recorded fights, and `ORDER` lists the engine's files. |
 | `template.html` | Layout and styles of all three tabs |
+| `version.mjs`, `about.js` | The version in the top bar, and the panel it opens |
 | `shell.js` | Switches tabs and restores the page after a reload |
 | `sim.js` | Simulator tab: board editor and replay |
 | `fights.js` | Recorded fights tab. Picking a fight opens it in the simulator. |
@@ -21,6 +22,14 @@ The engine, the fights and the game data stay in `sim/`, `vod-fights/` and `game
 - **A new engine file** in `sim/src/` goes in `ORDER`, after the files it imports.
 - **A new recording** is one more line in `RECORDINGS`. Real results come from `vod` in the fight file, or from headings like `## 3-6, a wins, ~17.5s` in the folder's `RESULTS.md`. Without either, the app says "No result yet".
 - **A new tab** is a link and a `<main>` in `template.html`, a script, and a line in `shell.js`. Ids are shared by the whole page, so the test fails if two match.
+
+## Which version is this?
+
+The top bar shows a version such as `v62`. Press it for the build time, the commit and the latest changes to the sim. The build reads all of it from git, so there is nothing to update by hand:
+
+- The number is how many commits the code has, so on `main` a higher number is always newer. Two branches can share a number, so go by the commit when it matters.
+- A `+` after the number means it was built with changes that weren't committed. Commit first, then build, before updating the live app.
+- `node app/version.mjs` prints the version of the code you have. `git checkout <commit>` goes back to the code behind any page.
 
 ## Simulator controls
 
