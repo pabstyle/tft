@@ -4,6 +4,13 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Augments** (agrim: "get as many combat augments functional as possible")
+- Built 75 more augments and six hero augments (Olaf, Elise, Lillia, Kennen, Sett and Annie). With the 34 from before, 115 of the game's 373 augments now work in fights. The other 258 only give gold, XP, champions or items, and a test checks that none is forgotten ([the list, with every guess](sim/AUGMENTS.md)).
+- Almost all augments in agrim's recorded games were built already. Of the new ones only Heart of Steel and Deadlier Blades are in them, so the rest are checked against their texts, not against real fights.
+- Heart of Steel makes the enemy Illaoi in the Baron Nashor game live longer, as really happened, but not long enough: in 5-2 it dies at 11.4s without stored Health and 12.8s with a guessed 450, and really at 17.4s. The guess is not in the fight files. The scores of the recorded fights are otherwise unchanged.
+- The app has all of them in its augment lists, and asks for a number where an augment grows from round to round.
+- Also in: Chalice of Power, Zeke's Herald and Randuin's Omen.
+
 **Champion abilities** (agrim: "try to get champion abilities near completion")
 - Checked all 94 champions' ability text against the code and wrote [the list of what isn't complete](sim/ABILITIES.md), with the recorded fights each one is in. It is made from the notes in the code, and a test keeps it up to date. Only Alistar and K/DA Akali are in no recording.
 - Added [a script](sim/tools/score_all.py) that runs every recorded fight and shows how far off each champion is. It found a dozen that miss in the same direction in most fights (Nunu, Rell, K'Sante, Olaf and Qiyana most), so those are read from the recordings first.

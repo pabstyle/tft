@@ -11,12 +11,12 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node sim.mjs fights/example.json --rule cast_time=0.4  # try a different rule
     node sim.mjs fights/example.json --json                # for other code to read
     node ../app/build.mjs                                  # the app, with the board editor (--patch, --fight)
-    npm test                                               # 40 tests
+    npm test                                               # all tests, about 20 seconds
     node tools/sensitivity.mjs                             # which guessed rules matter most
 
 ## A fight file
 
-See `fights/example.json`. Each side lists `champion`, `star`, `items`, `row` (1 is the front) and `col` (1 is that player's own left). `consumables` lists the stat boosts used on that champion, such as `["Joyous Charm", "Health Booster"]`. Also `patch`, `stage`, `level`, and `augments` (listed but ignored so far). `options` can hold `hype` (Hyperpop's stored Hype, which raises Kobuko's Health; Hype levels do nothing in a fight), `gold` (the bank at the start, for Gambler's Blade), `biases` (Heartsteel, such as ["Kayn"]) `trueDamageSide` ("A" or "B") and `instruments` for Beach Pop, such as [{"row": 2, "col": 4}].
+See `fights/example.json`. Each side lists `champion`, `star`, `items`, `row` (1 is the front) and `col` (1 is that player's own left). `consumables` lists the stat boosts used on that champion, such as `["Joyous Charm", "Health Booster"]`. Also `patch`, `stage`, `level`, and `augments` by name (what each does in a fight: [AUGMENTS.md](AUGMENTS.md)). `options.stored` holds how far an augment that grows between rounds has got, such as `{ "Heart of Steel": 6 }`, and `others` holds Training Dummies and The Tower. `options` can hold `hype` (Hyperpop's stored Hype, which raises Kobuko's Health; Hype levels do nothing in a fight), `gold` (the bank at the start, for Gambler's Blade), `biases` (Heartsteel, such as ["Kayn"]) `trueDamageSide` ("A" or "B") and `instruments` for Beach Pop, such as [{"row": 2, "col": 4}].
 
 To check a real fight, add what the VOD showed. Any part can be left out:
 

@@ -563,7 +563,7 @@ test('augments: Light up the Sky, Twin Guardians, Solo Plate, Jeweled Lotus, Fin
   assert.equal(b.units[0].s.armor, a.units[0].s.armor + 35); assert.ok(b.units[1].maxHp > a.units[1].maxHp * 1.25); assert.equal(b.units[0].s.precision, 1);
   const alone = [two[0]]; assert.ok(team(['Solo Plate'], alone).units[0].maxHp > team([], alone).units[0].maxHp * 1.15); assert.equal(team(['Solo Plate'], two).units[0].maxHp, a.units[0].maxHp);
   const S = team(['Light up the Sky'], [at('Elise', 4, 1)]); S.record = true; S.run(); const hit = S.log.filter(e => e.by === 'Light up the Sky'); assert.equal(hit[0].t, 3);
-  const P = prepare({ patch: '19.2b', stage: 4, a: { augments: ['Booster Pack', 'Cheat Code II'], units: alone }, b: { units: alone } }, patch, files, {}); assert.deepEqual(P.notes.augments, ['Cheat Code II']);
+  const P = prepare({ patch: '19.2b', stage: 4, a: { augments: ['Booster Pack', 'Not An Augment'], units: alone }, b: { units: alone } }, patch, files, {}); assert.deepEqual(P.notes.augments, ['Not An Augment']);
 });
 
 test('walking: a unit stops on the middle of a hex', () => {

@@ -13,7 +13,8 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 6. **6-5 of the third recording.** Better since the Record Contracts were read (Zeri, Vi and Sona, 23 kills): agrim gets 35%, against 22% without them. The enemy Ekko really goes for agrim's Vi in the first 3 seconds, while the sim sends him at Nunu and then Dr. Mundo, and agrim's side deals far too little (17,700 of 30,300).
 7. The Infernal Idol deals about 60% of his real damage in most rounds. Bard does too little in 6-2 and 6-5, Smeech too much in 6-5, Dr. Mundo dies early in 6-1. In 3-6 the enemy Zoe's second ball reaches Yunara, which it didn't really do.
 8. Abilities: what is still guessed about each is in [ABILITIES.md](ABILITIES.md). Only Alistar and K/DA Akali are in no recording. Clearly too strong in the recorded fights: Nunu, Smeech, Vladimir and Graves. Too weak: Shyvana and Garen. `tools/score_all.py OUT --champions` lists them all.
-9. What the board files don't hold (Record Contracts, spotlights, Mystical Instruments, Thief's Gloves items, Hype) is added in `predictions/predict.mjs`, so the app's recorded fights run without it and can give other odds. Moving it into the fight files would fix that.
+9. Augments: 75 more and six hero augments were built on December 24 from their texts alone ([AUGMENTS.md](AUGMENTS.md)). Heart of Steel is the only one of them with real fights to check against. It moves the enemy Illaoi the right way in the Baron Nashor game, but explains only part of why the sim kills it early.
+10. What the board files don't hold (Record Contracts, spotlights, Mystical Instruments, Thief's Gloves items, Hype) is added in `predictions/predict.mjs`, so the app's recorded fights run without it and can give other odds. Moving it into the fight files would fix that.
 
 ## Blind tests
 

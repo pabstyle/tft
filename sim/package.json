@@ -1,1 +1,1 @@
-{ "name": "tft-sim", "private": true, "type": "module", "scripts": { "test": "node --test test/sim.test.mjs" } }
+{ "name": "tft-sim", "private": true, "type": "module", "scripts": { "test": "node --test test/sim.test.mjs test/augments.test.mjs" } }

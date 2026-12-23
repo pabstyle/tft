@@ -40,7 +40,7 @@ export const TRAITS = {
   DA_Heartsteel19: (S, { units, members, v, count }) => {
     const more = 1 + (count >= 7 ? v('StanPercentIncrease') : 0), has = n => members.some(u => u.name === n);
     each(units, u => {
-      const m = members.includes(u) ? more : 1;
+      const m = (members.includes(u) ? more : 1) * (1 + (u.heartsteelMore ?? 0));
       if (has('Kayn')) S.mod(u, 'ad', m * v('KaynAD')); if (has('Alune')) S.mod(u, 'ap', m * v('AluneAP')); if (has('Sett')) S.mod(u, 'flatHp', m * v('SettHealth'));
       if (has("K'Sante")) { S.mod(u, 'armor', m * v('KSanteArmorMR')); S.mod(u, 'mr', m * v('KSanteArmorMR')); }
       if (has('Yone')) S.mod(u, 'omnivamp', m * v('YoneOmnivamp')); if (has('Aphelios')) S.mod(u, 'as', m * v('ApheliosAS')); if (has('Ezreal')) S.mod(u, 'crit', m * v('EzrealCritChance')); if (has('Sona')) S.mod(u, 'healMult', m * v('SonaHealShieldPower'));
@@ -63,7 +63,7 @@ export const TRAITS = {
     const waiting = members.map(u => ({ u, rank: 10 * u.itemCount + (u.role === 'Tank' ? 0 : 1) + S.rand() / 2 })).sort((a, b) => b.rank - a.rank).map(x => x.u);
     repeat(2.8, () => { const k = waiting.findIndex(u => !u.dead); if (k < 0) return; const [u] = waiting.splice(k, 1); S.mod(u, u.magic ? 'ap' : 'ad', v(u.magic ? 'PersonalGiftAP' : 'PersonalGiftAD')); });
   },
-  DA_Jazz19: (S, { units, members, v, tier, activeTraits }) => each(units, u => { const m = activeTraits * (tier >= 3 && members.includes(u) ? 1 + v('JazzChampionBonus') : 1); S.mod(u, 'pctHp', m * v('JazzHealthPercent')); S.mod(u, 'amp', m * v('JazzDamageAmp')); }),
+  DA_Jazz19: (S, { units, members, v, tier, activeTraits }) => each(units, u => { const m = activeTraits * (tier >= 3 && members.includes(u) ? 1 + v('JazzChampionBonus') : 1) * (1 + (u.jazzMore ?? 0)); S.mod(u, 'pctHp', m * v('JazzHealthPercent')); S.mod(u, 'amp', m * v('JazzDamageAmp')); }),
   DA_Juggernaut19: (S, { members, v }) => { const lo = v('MinFrontmanDurability'), hi = v('MaxFrontmanDurability'); each(members, u => S.on(u, 'reduce', () => lo + (hi - lo) * (1 - S.frac(u)))); },
   DA_RnB19: (S, { units, members, tier, v }) => {
     const p = v('AbilityDamageBlocked'); each(units, u => S.on(u, 'reduce', (src, kind) => kind === 'ability' ? p : 0)); if (tier < 2) return;
@@ -72,7 +72,7 @@ export const TRAITS = {
   },
   DA_Pentakill19: (S, { team, members, v }) => {
     each(members, u => both(S, u, v('ADAP'))); let left = Math.round(v('NumGhouls')); const at = v('ExecuteThreshold');
-    S.onTeam(1 - team, 'taken', i => { if (left > 0 && !i.tgt.dead && i.tgt.hp > 0 && S.frac(i.tgt) < at) { left--; S.execute(members.find(m => !m.dead) ?? null, i.tgt); } });
+    S.onTeam(1 - team, 'taken', i => { if (left > 0 && !i.tgt.dead && i.tgt.hp > 0 && S.frac(i.tgt) < at) { left--; S.execute(members.find(m => !m.dead) ?? null, i.tgt); S.fireTeam(team, 'pentakillExecute'); } });
   },
   // The game files also list an effect for each instrument (Bongos, Rainstick and so on). agrim has
   // never seen them in game, so only the trait text counts.
@@ -139,10 +139,9 @@ export const TRAITS = {
     let left = v('Remix'); const fill = {}; for (const k of ['health', 'ad', 'ap']) { fill[k] = opt.mixer ? opt.mixer[k] ?? 0 : Math.min(left, v('MaxRemixPerChannel')); left -= fill[k]; }
     each(units, u => { for (const [k, stat] of [['health', 'pctHp'], ['ad', 'ad'], ['ap', 'ap']]) S.mod(u, stat, MIXER[k][fill[k]] / 100 * v('StatMult') * (members.includes(u) ? 1 : v('SelflessStatMult'))); });
   },
-  // options.spotlight: the hex the player put the spotlight on.
-  DA_Manager19: (S, { team, units, v, opt }) => {
-    if (!opt.spotlight) return; const h = fromSeat(team, opt.spotlight.row, opt.spotlight.col), u = units.find(k => k.startHex === h); if (!u) return;
-    const go = () => { both(S, u, v('ADAP')); S.gainMana(u, v('Mana')); }; S.on(u, 'start', () => { go(); S.every(u, v('Interval'), go); });
+  // options.spotlight: the hex the player put the spotlight on. options.moreSpotlights: the two that Stakeholder Management adds.
+  DA_Manager19: (S, { units, v, spotlit }) => {
+    for (const u of units) if (spotlit.includes(u.startHex)) { const m = 1 + (u.managerMore ?? 0), go = () => { both(S, u, m * v('ADAP')); S.gainMana(u, m * v('Mana')); }; S.on(u, 'start', () => { go(); S.every(u, v('Interval'), go); }); }
   },
   DA_TrueDamage19: (S, { members, v, opt }) => { if ((opt.trueDamageSide ?? 'A') === 'A') each(members, u => S.on(u, 'dealt', i => { if ((i.kind === 'attack' || i.kind === 'ability') && i.type !== 'true') S.damage(u, i.tgt, i.dealt * v('SideB_BonusTDPercent') / S.otGrowth, 'true', 'trait', { by: 'True Damage' }); })); },
 };

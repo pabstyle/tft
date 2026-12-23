@@ -358,6 +358,8 @@ export class Fight {
     while (a < b) { const h = q[a++]; for (const n of NEIGHBOURS[h]) if (D[n] === -1 && (ignoreUnits || this.grid[n] === -1)) { D[n] = D[h] + 1; q[b++] = n; } }
     return D;
   }
+  /** Hexes a unit could hit `e` from. */
+  hexesInReach(u, e) { return inReach(e.hex, this.reach(u)); }
   stepsTo(D, e, r) { let best = Infinity; for (const h of inReach(e.hex, r)) if (D[h] >= 0 && D[h] < best) best = D[h]; return best; }
   chooseTarget(u) {
     if (u.taunt) { if (u.taunt.until > this.time && this.targetable(u.taunt.by)) { u.target = u.taunt.by; return this.inRange(u, u.target) ? 0 : 1; } u.taunt = null; }

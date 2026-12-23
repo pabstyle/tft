@@ -52,7 +52,7 @@ MetaTFT's file, Riot's notes, agrim's reference          agrim's recordings
 - **Numbers** (`sim/patches/`) are frozen per patch, so an old recording is always run with its own patch.
 - **Rules** (`sim/rules/`), such as targeting and Mana, are versioned apart from the numbers. Each one is marked with where it came from: Riot, agrim, measured, inferred or guessed.
 - **Engine** (`sim/src/engine.js`, `targeting.js`) runs one fight from a seed. The same seed gives the same fight.
-- **Content** (`sim/src/content/`) has the code for champions, items, traits and augments. A champion without its own code gets a simple stand-in, so a fight always runs.
+- **Content** (`sim/src/content/`) has the code for champions, items, traits and augments. Every augment in the game data is either built or listed as having no effect in a fight ([sim/AUGMENTS.md](sim/AUGMENTS.md)). A champion without its own code gets a simple stand-in, so a fight always runs.
 - **Batches** (`sim/src/batch.js`) run a fight many times and compare the spread with a real fight.
 - **Matched runs** (`sim/src/lineup.js`) force the luck seen in a recording, then line both fights up event by event.
 
@@ -82,6 +82,7 @@ Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 | To change | Go to |
 |---|---|
 | A champion's ability | `sim/src/content/champions.js`, `champions_mid.js` or `champions_high.js`, then `node sim/tools/abilities.mjs` to remake the list of gaps and `sim/tools/score_all.py` to check every recorded fight |
+| An augment | `sim/src/content/augments.js` (seen in recordings), `augments_more.js` (from the text only) or `heroes.js` (hero augments), then freeze the patch again |
 | How all fights work | `sim/rules/set19.json`, and `sim/src/engine.js` if it needs new code |
 | A wrong game number | `game-data/corrections/`, then rebuild and freeze the patch again |
 | Add a recorded fight | `vod-fights/`, plus `RECORDINGS` in `app/build.mjs` for a new recording |

@@ -1,9 +1,12 @@
+import { DIST, row } from '../hex.js';
 // Item effects, by the plain item's id. The radiant version runs the same code with its own numbers.
 // Flat stats (Health, AD and so on) come from the item's stat line and need nothing here.
 // f(S, u, v): v('Key') reads the patch file, and v('A', 'B') takes whichever name exists.
 // Some values are stored as 30 and some as 0.3, so pct() accepts both.
 const pct = x => (x > 1 ? x / 100 : x), over1 = x => x - 1;
 const below = (S, u, at, fn) => { let done = false; S.on(u, 'taken', () => { if (!done && !u.dead && u.hp > 0 && S.frac(u) <= at) { done = true; fn(); } }); };
+/** The unit and its allies who start within `r` hexes, in the same row only if `line`. */
+const beside = (S, u, r, line) => S.units.filter(a => a.team === u.team && DIST[a.startHex][u.startHex] <= r && (!line || row(a.startHex) === row(u.startHex)));
 const direct = i => i.kind === 'attack' || i.kind === 'ability';
 
 // Wit's End's damage at stages 1 to 6, from its text (the patch file only lists the first).
@@ -49,7 +52,7 @@ export const ITEMS = {
   },
   // Every stun and knock-up the holder lands sets it off (whether knock-ups count is a guess).
   DA_Artifact_HorizonFocus(S, u, v) { const p = v('HealthPercentDamage'); S.on(u, 'stunned', e => S.damage(u, e, p * e.maxHp, 'magic', 'item', { by: 'Horizon Focus' })); },
-  DA_HextechGunblade(S, u, v) { const r = v('DamageToHealRatio'); S.on(u, 'dealt', i => { if (!direct(i)) return; const a = S.allies(u).sort((x, y) => S.frac(x) - S.frac(y))[0]; if (a) S.heal(u, a, r * i.lost); }); },
+  DA_HextechGunblade(S, u, v) { const r = v('DamageToHealRatio'); S.on(u, 'dealt', i => { if (!direct(i)) return; S.allies(u).sort((x, y) => S.frac(x) - S.frac(y)).slice(0, u.gunbladeSecond ? 2 : 1).forEach((a, k) => S.heal(u, a, r * (k ? u.gunbladeSecond : 1) * i.lost)); }); }, // gunbladeSecond: Armed and Generous
   DA_InfinityEdge(S, u) { S.mod(u, 'precision', 1); },
   DA_IonicSpark(S, u, v) {
     const k = v('EnemyCastManaAsDamagePercent'), r = v('HexRange'); aura(S, u, r, 'shred', pct(v('ShredPercent')));
@@ -97,6 +100,11 @@ export const ITEMS = {
   DA_WarmogsArmor(S, u, v) { S.mod(u, 'pctHp', over1(v('HealthMaxMultiplier'))); },
 
   DA_Bard19_UniqueItem(S, u, v) { if (u.name !== 'Bard') return; u.base.maxMana += v('BonusMaxManaWhileEquiiped'); S.mod(u, 'manaPerAttack', u.make.v('ManaPerAttack')); }, // Bard's Horn. The XP it earns isn't part of a fight
+
+  // ---- Support items ----
+  DA_ChaliceOfPower(S, u, v) { for (const a of beside(S, u, v('AllyHexes'), true)) { S.mod(a, 'ap', v('AllyAP')); S.mod(a, 'manaRegen', v('AllyMana')); } },
+  DA_RanduinsOmen(S, u, v) { for (const a of beside(S, u, v('AllyHexes'))) { S.mod(a, 'armor', v('AllyResists')); S.mod(a, 'mr', v('AllyResists')); } },
+  DA_ZekesHerald(S, u, v) { for (const a of beside(S, u, v('AllyHexes'), true)) S.mod(a, 'as', over1(v('AllyAS'))); },
 
   // ---- Artifacts ----
   // Reads StageScalingMultiplier as the share of Armor healed per stage (guess).

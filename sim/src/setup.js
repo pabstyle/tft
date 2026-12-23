@@ -5,7 +5,9 @@ import { CHAMPIONS } from './content/champions.js';
 import { standinCast } from './content/standin.js';
 import { ITEMS, BOOSTS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
 import { TRAITS, TRAIT_NOTES, TRAIT_STEPS } from './content/traits.js';
-import { AUGMENTS, DUMMY, NO_FIGHT_EFFECT } from './content/augments.js';
+import { AUGMENTS, DUMMY, TOWER } from './content/augments.js';
+import { AUGMENT_NEEDS, AUGMENT_NOTES, STORED } from './content/augments_more.js';
+import { GIFT_NOTES, NO_FIGHT_EFFECT } from './content/augments_none.js';
 import { HEROES, strongest } from './content/heroes.js';
 import { atStar, atTier, forPatch } from './content/util.js';
 
@@ -17,7 +19,7 @@ export function resolveRules(files, id, overrides = {}) {
   return { id, detail, values: Object.fromEntries(Object.entries(detail).map(([k, r]) => [k, r.value])) };
 }
 
-export const HERO_NAMES = { DA_Renekton19_HeroAugment: 'Lifeguard on Duty' };
+export const HERO_NAMES = { DA_Renekton19_HeroAugment: 'Lifeguard on Duty', DA_Olaf19_HeroAugment: 'Axe Crescendo', DA_Elise19_HeroAugment: 'Bite Marks', DA_Lillia19_HeroAugment: "Dancin' n' Prancin'", DA_Kennen19_HeroAugment: "He's Electric", DA_Sett19_HeroAugment: 'Punch Line', DA_Annie19_HeroAugment: "Tibbers! I Can't See the Stage" };
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 function finder(list, what) {
   const by = new Map(); for (const x of list) { by.set(norm(x.id), x); if (!by.has(norm(x.name))) by.set(norm(x.name), x); }
@@ -48,11 +50,17 @@ export function buildStatus(c, patch) {
   return standinCast(c.ability.text, c.id) && c.stats.max_mana > 0 && !c.role.endsWith('Specialist') ? 'simple' : 'attacks';
 }
 
+/** What a team's fight leaves out about one of its augments, or what it would need to say. */
+function augmentNote(name, a, T) {
+  if (GIFT_NOTES[name]) return T.others?.length && / Dummy /.test(GIFT_NOTES[name]) ? '' : GIFT_NOTES[name];
+  const need = AUGMENT_NEEDS[a?.id]?.(T), counts = STORED[a?.id];
+  return [AUGMENT_NOTES[a?.id], need === true ? '' : need, counts && T.options?.stored?.[name] === undefined ? `Counts as 0 ${counts}, since the fight gives no number (options.stored)` : ''].filter(Boolean).join('. ');
+}
 /** Everything about a fight that doesn't change between runs. */
 export function prepare(spec, patch, ruleFiles, overrides = {}) {
   const rules = resolveRules(ruleFiles, spec.rules ?? patch.rules, { ...(spec.rule_overrides ?? {}), ...overrides });
   const champ = finder(patch.champions, 'champion'), item = finder(patch.items, 'item');
-  const notes = { standin: new Map(), partial: new Map(), items: new Set(), traits: new Map(), augments: [] };
+  const notes = { standin: new Map(), partial: new Map(), items: new Set(), traits: new Map(), augments: [], augmentNotes: new Map() };
   const teams = ['a', 'b'].map((side, team) => {
     const T = spec[side]; if (!T?.units?.length) throw new Error(`Team ${side} has no units`);
     const heroOf = new Map(); // hero augments change one unit
@@ -98,11 +106,21 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
     }
     const taken = new Set(); // an instrument fills its hex before the fight, then it is gone before anyone moves (agrim)
     for (const i of T.options?.instruments ?? []) { const h = fromSeat(team, i.row, i.col), on = units.find(u => u.hex === h); if (on || taken.has(h)) throw new Error(`An instrument and ${on ? on.c.name : 'another instrument'} are on the same hex`); taken.add(h); }
-    const augments = []; for (const n of T.augments ?? []) { const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f }); else if (!NO_FIGHT_EFFECT.has(n) && !Object.values(HERO_NAMES).includes(n)) notes.augments.push(n); }
+    const augments = [];
+    for (const n of T.augments ?? []) {
+      const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f });
+      else if (!NO_FIGHT_EFFECT.has(n) && !Object.values(HERO_NAMES).includes(n)) notes.augments.push(n);
+      const why = augmentNote(n, a, T); if (why) notes.augmentNotes.set(n, why);
+    }
     const idol = T.options?.idol, idolHex = idol && fromSeat(team, idol.row, idol.col);
     if (idol && units.some(u => u.hex === idolHex)) throw new Error('The Infernal Idol is on the same hex as a champion');
-    const others = (T.others ?? []).map(o => { if (o.name !== DUMMY.name) throw new Error(`Unknown unit "${o.name}"`); return { star: o.star ?? 1, hex: fromSeat(team, o.row, o.col), items: (o.items ?? []).map(item) }; });
-    return { units, others, active, augments, opt: { level: T.level ?? T.units.length, ...(T.options ?? {}), idolHex } };
+    const spotlit = [T.options?.spotlight, ...(T.options?.moreSpotlights ?? [])].filter(Boolean).map(p => fromSeat(team, p.row, p.col));
+    const others = (T.others ?? []).map(o => { const base = [DUMMY, TOWER].find(k => k.name === o.name); if (!base) throw new Error(`Unknown unit "${o.name}"`); return { base, health: o.health, star: o.star ?? 1, hex: fromSeat(team, o.row, o.col), items: (o.items ?? []).map(item) }; });
+    if (augments.some(x => x.a.id === 'DA_TheTower') && !others.some(o => o.base === TOWER)) { // the back row, as near its middle as there is room
+      const col = [4, 3, 5, 2, 6, 1, 7].find(c => { const h = fromSeat(team, 4, c); return h !== idolHex && !taken.has(h) && !units.some(u => u.hex === h) && !others.some(o => o.hex === h); });
+      if (col) others.push({ base: TOWER, star: 1, hex: fromSeat(team, 4, col), items: [] });
+    }
+    return { units, others, active, augments, spotlit, opt: { level: T.level ?? T.units.length, ...(T.options ?? {}), idolHex } };
   });
   return { spec, patch, rules, teams, notes, stage: spec.stage ?? 4 };
 }
@@ -128,8 +146,8 @@ export function build(P, seed = 1, record = false, luck = null) {
   });
   // Copies of a champion join once everyone is on the board. They hold his items, but don't count for traits.
   const copies = P.teams.map(T => T.units.flatMap(p => (p.own?.copies ? p.own.copies(S, p.u, p.v, T.opt, T.team) : []).map(u => ({ ...p, u, effects: p.effects.filter((_, i) => p.items[i]?.group) }))));
-  P.teams.forEach((T, team) => { for (const o of T.others) { // Training Dummies: hit like anyone else, but they aren't champions
-    const k = 1.8 ** (o.star - 1), u = S.addUnit({ ...DUMMY, team, star: o.star, hex: o.hex, hp: DUMMY.hp * k, ad: DUMMY.ad * 1.5 ** (o.star - 1), items: o.items.map(i => i.name) });
+  P.teams.forEach((T, team) => { for (const o of T.others) { // Training Dummies: hit like anyone else, but they aren't champions. `health`: the size of a Dummify dummy
+    const k = 1.8 ** (o.star - 1), u = S.addUnit({ ...o.base, team, star: o.star, hex: o.hex, hp: o.health ?? o.base.hp * k, ad: o.base.ad * 1.5 ** (o.star - 1), items: o.items.map(i => i.name) });
     copies[team].push({ u, effects: o.items.map(i => ({ line: statLine(i.stats) })) });
   } });
   // Items first, then traits, since some traits look at items or at the whole team.
@@ -138,13 +156,13 @@ export function build(P, seed = 1, record = false, luck = null) {
     e.f?.(S, p.u, e.iv);
   }
   // Adaptive Helm raises Mana from every source, starting Mana from items too: Renekton's bar opens at 83, not 80 (2-5 and 3-1).
-  p.u.mana = before + (p.u.mana - before) * (1 + p.u.s.manaMult); }
+  p.u.itemMana = p.u.mana - before; p.u.mana = before + p.u.itemMana * (1 + p.u.s.manaMult); }
   P.teams.forEach((T, team) => {
     const units = [...T.units, ...copies[team]].map(p => p.u);
-    for (const { a, f } of T.augments) f(S, { units, opt: T.opt, v: n => atStar(a.values[n], 1) });
+    for (const { a, f } of T.augments) f(S, { units, a, opt: T.opt, stored: T.opt.stored?.[a.name] ?? 0, active: T.active, foes: P.teams[1 - team].active, spotlit: T.spotlit, v: n => { if (!a.values[n]) throw new Error(`${a.name} has no value "${n}"`); return atStar(a.values[n], 1); } });
     for (const u of units) if ((T.opt.contracts ?? []).includes(u.name)) S.mod(u, 'amp', 0.05); // Dr. Mundo's Record Contracts
     for (const u of units) if (u.name === 'Dr. Mundo' && T.opt.contractKills > 0) S.mod(u, 'flatHp', 25 * T.opt.contractKills); // permanent Health from their kills in earlier rounds
-    for (const a of T.active) a.f?.(S, { team, units, members: units.filter(u => u.traits.has(a.t.name)), tier: a.tier, count: a.count, opt: T.opt, activeTraits: T.active.length,
+    for (const a of T.active) a.f?.(S, { team, units, members: units.filter(u => u.traits.has(a.t.name)), tier: a.tier, count: a.count, opt: T.opt, spotlit: T.spotlit, activeTraits: T.active.length,
       v: k => { const p = a.t.values[k]; if (!p) throw new Error(`${a.t.name} has no value "${k}"`); return atTier(p, a.tier); } });
   });
   return S;
@@ -155,7 +173,7 @@ export function simplified(P) {
   const n = P.notes;
   return {
     standin_champions: Object.fromEntries(n.standin), partly_built_champions: Object.fromEntries(n.partial),
-    items_with_stats_only: [...n.items], traits: Object.fromEntries(n.traits), augments_ignored: n.augments,
+    items_with_stats_only: [...n.items], traits: Object.fromEntries(n.traits), augments_ignored: n.augments, augments_partial: Object.fromEntries(n.augmentNotes),
     guessed_rules: Object.entries(P.rules.detail).filter(([, r]) => r.status === 'guess').map(([k]) => k),
   };
 }
