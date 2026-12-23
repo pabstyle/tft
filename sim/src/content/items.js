@@ -122,10 +122,10 @@ export const ITEMS = {
     S.on(u, 'attack', () => { S.mod(u, 'as', as); if (++n % each === 0) { S.mod(u, 'ad', ad); S.mod(u, 'ap', ap); } });
   },
   DA_Artifact_ForbiddenIdol(S, u, v) { u.shieldToHealth = v('ShieldConversionPercent'); },
-  // Counts as Mana regeneration, so what arrives during a cast is lost (guess).
+  // Fills from the frame the first cast empties the bar, during casts too (Yunara, fourth recording).
   DA_Artifact_Manazane(S, u, v) {
     const gap = v('ManaGainPeriod'), n = Math.round(v('CastManaGainDuration') / gap), m = v('CastManaGain') / n; let done = false;
-    S.on(u, 'cast', () => { if (!done) { done = true; S.every(u, gap, () => S.gainMana(u, m), n); } });
+    S.on(u, 'castStart', () => { if (!done) { done = true; S.every(u, gap, () => S.gainMana(u, m, { always: true }), n); } });
   },
   DA_Artifact_RapidFireCannon(S, u, v) { const k = v('RangeIncreaseOnKill'); S.mod(u, 'range', v('BaseRangeIncrease')); S.on(u, 'kill', () => S.mod(u, 'range', k)); },
   // A takedown is the death of any enemy the holder has damaged.
@@ -133,14 +133,8 @@ export const ITEMS = {
     const a = v('TakedownArmor'), m = v('TakedownMagicResist'), p = v('TakedownAbilityPower'), hurt = new Set(); S.on(u, 'dealt', i => hurt.add(i.tgt));
     S.onTeam(u.team, 'enemyDeath', e => { if (!u.dead && hurt.has(e)) { S.mod(u, 'armor', a); S.mod(u, 'mr', m); S.mod(u, 'ap', p); } });
   },
-  // Pulls each new target that is out of melee range (guess: the text doesn't say when, or how often).
-  DA_Artifact_TheIndomitable(S, u, v) {
-    S.mod(u, 'pctHp', over1(v('HealthMaxPercent'))); S.unstoppable(u, 999); S.mod(u, 'moveSpeed', (v('MovementSlow') - 1) * S.R.move_speed); let last = null;
-    S.on(u, 'start', () => S.every(u, 0.1, () => {
-      const e = u.target; if (!e || e.dead || e === last || !S.targetable(e)) return; last = e;
-      if (S.dist(u, e) > 1 && !S.ccImmune(e)) S.dash(e, S.freeHexBeside(e, u));
-    }));
-  },
+  // The text also says it pulls the current target into melee range. No pull was seen in two rounds of the fourth recording, so it is left out.
+  DA_Artifact_TheIndomitable(S, u, v) { S.mod(u, 'pctHp', over1(v('HealthMaxPercent'))); S.unstoppable(u, 999); S.mod(u, 'moveSpeed', (v('MovementSlow') - 1) * S.R.move_speed); },
   // The stored Health grows to 90% of max Health at 24 seconds.
   DA_Artifact_VoidGauntlet(S, u, v) {
     const a = v('HealthStoreInitial'), k = v('HealthStoreTickAmount'), max = v('MaxTime');

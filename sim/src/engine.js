@@ -306,10 +306,10 @@ export class Fight {
   // ---- mana ----------------------------------------------------------------------------------
   /** The two parts of a Tank's Mana from a hit are each rounded to a whole number, exact halves down (rule tank_mana_rounded). */
   manaPart(x) { return this.R.tank_mana_rounded ? Math.round(x - 1e-6) : x; }
-  /** grant: Mana handed out by a trait, which arrives even during a cast (rule mana_grants_ignore_lock). */
-  gainMana(u, amount, { grant } = {}) {
+  /** grant: Mana handed out by a trait, which arrives even during a cast (rule mana_grants_ignore_lock). always: Manazane, which fills the bar during a cast. */
+  gainMana(u, amount, { grant, always } = {}) {
     if (!u.usesMana || u.dead || amount <= 0) return;
-    if (this.time < u.manaLockUntil - EPS) { // a grant waits for the lock to end, anything else is lost
+    if (!always && this.time < u.manaLockUntil - EPS) { // a grant waits for the lock to end, anything else is lost
       if (grant && this.R.mana_grants_ignore_lock) this.after(u.manaLockUntil - this.time, () => this.gainMana(u, amount, { grant }));
       return;
     }

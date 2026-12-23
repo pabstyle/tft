@@ -233,9 +233,9 @@ Built from the item and augment texts: Aegis of Dawn, Dawncore, Eternal Pact, Fl
 Bard's Horn is now an item. Holding it costs him 130 more Mana, which the sim had left out, and gives him his extra Mana per attack. `options.bardHorn` is gone: list the Horn in his items or leave it out.
 
 Guesses the texts leave open:
-- The Indomitable pulls every new target that is out of melee range.
 - Aegis of Dawn heals 20% of Armor for each stage.
-- Manazane's Mana doesn't arrive during a cast.
 - The holder of Zhonya's Paradox keeps fighting while it is active.
 - A healing orb goes to the nearest ally who is missing Health.
 - Mel's 70% goes to Rell before their Armor and Magic Resist.
+
+Read from the recording: Light up the Sky strikes every 3.0s from 3.0s. Manazane fills the bar from the moment the first cast empties it, during casts too. Galio with The Indomitable walks at about a sixth of normal speed and pulled nobody in two rounds, so the pull in its text is left out.
