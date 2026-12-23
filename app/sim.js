@@ -291,7 +291,7 @@ function teams() {
     const row = el('div', 'row'), names = tr.filter(x => x.tier).map(x => x.t.name), o = board[T].options;
     if (i === 0) row.append(num('Stage', 'stageNo', board.stage, 1, 7, v => change(b => { b.stage = v || 4; })));
     row.append(num('Player level', 'level' + T, board[T].level, 1, 11, v => change(b => { b[T].level = v; }), String(us.length || 1)));
-    if (names.includes('Hyperpop')) row.append(num('Hype level', 'hype' + T, o.hypeLevel, 0, 50, v => change(b => { if (v) b[T].options.hypeLevel = v; else delete b[T].options.hypeLevel; }), '0'));
+    if (names.includes('Hyperpop')) row.append(num('Hype', 'hype' + T, o.hype, 0, 9999, v => change(b => { if (v) b[T].options.hype = v; else delete b[T].options.hype; }), '0')); // only Kobuko uses it
     const mine = board[T].augments ?? [];
     for (let j = 0; j < Math.min(3, mine.length + 1) && AUGS.length; j++) { // one more box appears once the last one is filled
       const l = el('label', '', j ? `Augment ${j + 1}` : 'Augment'), q = el('select'); q.id = 'aug' + T + j; for (const n of ['', ...AUGS.filter(n => n === mine[j] || !mine.includes(n))]) { const x = el('option', '', n || 'None'); x.value = n; q.append(x); }

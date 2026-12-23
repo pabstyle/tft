@@ -35,6 +35,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **Gu Feng game**
 - agrim asked to do this game next. Saved [predictions for 17 fights](sim/predictions/2026-12-24_17_fights.md) before any result, unit routes included. This is the first fair test of when units drop their first target.
+- [Scored them](sim/predictions/2026-12-24_scores.md): the right winner in 11 of 17, the lowest of the last four games.
+- Three of the six misses had one cause. The sim gave Hyperpop champions Attack Speed and Health for every Hype level, which the fights show they don't get. Without that it gets 14 of 17, and the other recordings' winners don't change.
+- The movement rules hold on these unseen fights: 82% of units are in the right place after 1s, against 72% with a random turn order.
+- Lee Sin's, Janna's and Wukong's casts now follow timings read from this game.
 - Added what its boards need: Gambler's Blade, Mogul's Mail, Verticality III and Sword Overflow. Only the strongest Janna sends the tornado now.
 
 **Reading**

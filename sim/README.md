@@ -16,7 +16,7 @@ Plays a board against a board, many times, and shows the spread of results. Plai
 
 ## A fight file
 
-See `fights/example.json`. Each side lists `champion`, `star`, `items`, `row` (1 is the front) and `col` (1 is that player's own left). `consumables` lists the stat boosts used on that champion, such as `["Joyous Charm", "Health Booster"]`. Also `patch`, `stage`, `level`, and `augments` (listed but ignored so far). `options` can hold `hypeLevel`, `biases` (Heartsteel, such as ["Kayn"]) `trueDamageSide` ("A" or "B") and `instruments` for Beach Pop, such as [{"row": 2, "col": 4}].
+See `fights/example.json`. Each side lists `champion`, `star`, `items`, `row` (1 is the front) and `col` (1 is that player's own left). `consumables` lists the stat boosts used on that champion, such as `["Joyous Charm", "Health Booster"]`. Also `patch`, `stage`, `level`, and `augments` (listed but ignored so far). `options` can hold `hype` (Hyperpop's stored Hype, which raises Kobuko's Health; Hype levels do nothing in a fight), `gold` (the bank at the start, for Gambler's Blade), `biases` (Heartsteel, such as ["Kayn"]) `trueDamageSide` ("A" or "B") and `instruments` for Beach Pop, such as [{"row": 2, "col": 4}].
 
 To check a real fight, add what the VOD showed. Any part can be left out:
 
@@ -182,7 +182,7 @@ A champion gets no Mana while the shield from their own cast is up (`shield_bloc
 
 Read by the other thread (`vod-fights/cast_sweep_2026-12-23.md`, one or two casts each, about 0.05s either way): Ahri, Yuumi, Lucian, Garen, Ziggs, Jinx, Mel and Thresh have cast lengths and landing times, Vladimir and Lux too (Vladimir's landing isn't readable). Galio's Mana fits the shield rule, but his cast length is still a guess. Graves gets no Mana from his empowered attacks (inferred: his Mana comes back 1.25 to 1.6s after a cast. If they gave Mana, it would be about 0.6s). Smeech couldn't be read.
 
-Still a guessed cast length, and in none of the four recordings: Alistar, Wukong, Akali (K/DA), Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Rakan. Kobuko's is a guess too. Aurora, Lulu, Tristana, Locke, Gwen and Mordekaiser were read from the fourth recording (one to three casts each, about 0.07s either way), before its fights were predicted. Mordekaiser's claw line is at least 5 hexes wide and pulls people about one hex, not all the way to him.
+Still a guessed cast length, and in none of the recordings: Alistar, Akali (K/DA), Nidalee, Pyke, Taliyah, Teemo, Rakan. Kobuko's is a guess too. Aurora, Lulu, Tristana, Locke, Gwen and Mordekaiser were read from the fourth recording (one to three casts each, about 0.07s either way), before its fights were predicted. Mordekaiser's claw line is at least 5 hexes wide and pulls people about one hex, not all the way to him.
 
 Yunara, Ashe and Kayle have no cast time (agrim, December 23). agrim is unsure about Kobuko and Dr. Mundo, so those stay guesses. Kayle doesn't attack while her swords land (agrim). How long that takes, 0.3s here, is a guess.
 

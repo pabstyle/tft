@@ -50,7 +50,9 @@ export const TRAITS = {
     const top = members.slice().sort((a, b) => b.itemCount - a.itemCount || b.star - a.star).slice(0, Math.round(v('NumHitmakers')) || 1);
     each(members, u => S.mod(u, 'ad', v('BaseAD') + (top.includes(u) || u.items.includes('Hitmaker Emblem') ? v('BonusAD') : 0)));
   },
-  DA_GlitterBomb19: (S, { members, v, opt }) => { const L = opt.hypeLevel ?? 0; each(members, u => { S.mod(u, 'flatHp', v('BaseHealth') + L * v('FlatHealthPerHypeLevel')); S.mod(u, 'as', v('BaseAttackSpeed') + L * v('AttackSpeedPerHypeLevel')); }); },
+  // The data also has Attack Speed and Health per Hype level, but the text doesn't mention them and nine recorded fights rule them out: without them
+  // the casts of Ziggs, Lulu and Tristana land within 0.1s or so, and the damage that beat a Hyperpop team is too little to get through the extra Health.
+  DA_GlitterBomb19: (S, { members, v }) => each(members, u => { S.mod(u, 'flatHp', v('BaseHealth')); S.mod(u, 'as', v('BaseAttackSpeed')); }),
   // Read from agrim's Ionic Spark game (14 fights). Letters go to every member at 5.8s and then every 4s. From tier 5 the fans also send one
   // personal gift every 4s from 2.8s, each time to a member who hasn't had one: most items first, and AD for Attack champions.
   DA_IonicSpark19: (S, { members, tier, v }) => {
@@ -157,7 +159,7 @@ export const TRAIT_STEPS = { DA_OceanSong19: [3, 5, 7] };
 export const TRAIT_NOTES = {
   DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'Only works if the fight says where the instruments stand.',
   DA_IonicSpark19: 'Personal gifts (5): AP for Magic champions, and the order among members with equally many items, are guesses. The fans at tier 10 are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
-  DA_GlitterBomb19: 'Hype level is 0 unless the fight says otherwise', DA_Virtuosos19: 'Bench rewards are ignored',
+  DA_Virtuosos19: 'Bench rewards are ignored',
   DA_Malzahar19_UniqueTrait: 'Only works if the fight says how many Mystical Instruments the player holds (options.mysticalInstruments)',
   DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',
   DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
