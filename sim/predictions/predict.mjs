@@ -8,8 +8,9 @@ for(const x of ['3-6','4-1','4-2','4-3','4-5','4-6','5-1','5-2'])(FIRST[x]??={})
 // The third recording. Hype levels are the reward steps already passed. Seraphine: Superstar with four 3-star champions on the board, first form with none.
 const THIRD={'3-1':{b:{hypeLevel:2,hype:31}},'4-3':{b:{hypeLevel:4,hype:174}},'5-6':{b:{hypeLevel:5,hype:327,seraphineForm:'Rising Star'}},'4-5':{b:{seraphineForm:'Superstar'}},'4-2':{b:{bling:45}}};
 for(const x of ['5-5','5-6','6-1','6-2','6-5'])(THIRD[x]??={}).a={spotlight:{row:4,col:7}};
-for(const x of ['5-5','5-6','6-1','6-2','6-5'])((THIRD[x]??={}).a??={}).contracts=['Zeri']; // who holds the contract isn't read: Zeri is a guess
-for(const x of ['5-6','6-1','6-2','6-5'])THIRD[x].a.contractKills=4; // added after scoring: his 404 heal in 5-6 fits 3,060 Health before Pumped Up, 100 more than the board gives. Later rounds may have more
+for(const x of ['5-5','5-6','6-1','6-2','6-5'])((THIRD[x]??={}).a??={}).contracts=['Zeri',...(x>'6'?['Vi']:[]),...(x==='6-5'?['Sona']:[])]; // read from the contract tooltips on December 24. Vi in 6-5 only if agrim didn't bench them after 6-2
+for(const x of ['5-6','6-1','6-2','6-5'])THIRD[x].a.contractKills=4; // added after scoring: his 404 heal in 5-6 fits 3,060 Health before Pumped Up, 100 more than the board gives. Later rounds have more: his trait tooltip shows 575 Health just before 6-5
+THIRD['6-5'].a.contractKills=23;
 // The fourth recording. 586 Hype is past seven reward steps; 2-2 shows 0 Hype. Three 3-star champions make Seraphine a Rising Star.
 // Guesses: Alune is the Bias in 4-5 and 5-2, and Zeri holds the Record Contract in 5-1 (likely: papers lie at her feet).
 const FOURTH={'4-3':{b:{hypeLevel:7,hype:586,seraphineForm:'Rising Star'}},'4-5':{b:{biases:['Alune']}},'5-2':{b:{biases:['Alune']}},'5-1':{b:{contracts:['Zeri']}}};
