@@ -1,0 +1,27 @@
+# The app
+
+One web page with everything agrim uses by hand, on three tabs: Simulator, Recorded fights and Roll odds.
+
+    node app/build.mjs          # writes app/tft.html, then open that file in a browser
+    node --test app/test.mjs    # checks the page builds and every recorded fight loads
+
+It needs Node 20 or later to build. The built page needs only a browser: no server and nothing to install.
+
+| File | What it is |
+|---|---|
+| `build.mjs` | Packs everything below, the engine and the data into one file. Its `RECORDINGS` list names the folders of recorded fights, and `ORDER` lists the engine's files. |
+| `template.html` | Layout and styles of all three tabs |
+| `shell.js` | Switches tabs and restores the page after a reload |
+| `sim.js` | Simulator tab: board editor and replay |
+| `fights.js` | Recorded fights tab. Picking a fight opens it in the simulator. |
+| `odds.js`, `odds-math.js` | Roll odds tab, and its maths. `calculators/roll_odds/test_page_math.py` checks the maths against the Python calculator. |
+
+The engine, the fights and the game data stay in `sim/`, `vod-fights/` and `game-data/`. The app only reads them, so rebuild it after any of them changes.
+
+- **A new engine file** in `sim/src/` goes in `ORDER`, after the files it imports.
+- **A new recording** is one more line in `RECORDINGS`. Real results come from `vod` in the fight file, or from headings like `## 3-6, a wins, ~17.5s` in the folder's `RESULTS.md`. Without either, the app says "No result yet".
+- **A new tab** is a link and a `<main>` in `template.html`, a script, and a line in `shell.js`. Ids are shared by the whole page, so the test fails if two match.
+
+## Simulator controls
+
+"Watch one fight" plays a single random fight at once, and "Run odds" does the many runs. "Copy this board" gives a fight file. Drag to place, move, swap or hand over items, click a champion in the list to add it to the side shown by "Add to" (front rows for melee, back rows for ranged), click one on the board to step its stars, right click to remove. A drag never counts as a click. Copy and Paste next to Blue (team A) and Red (team B) move one team, mirrored, with its items, instruments and level.

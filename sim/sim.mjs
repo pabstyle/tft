@@ -30,5 +30,5 @@ try {
     show('Stand-in abilities', s.standin_champions); show('Partly built', s.partly_built_champions); show('Items with stats only', s.items_with_stats_only); show('Traits missing or simplified', s.traits); show('Augments ignored', s.augments_ignored); show('Guessed rules', [s.guessed_rules.join(', ')]);
     if (cmp) { console.log('\nAgainst the VOD'); for (const c of cmp) console.log(`  ${c.what}: ${c.vod}${c.typical != null ? ` (sim usually ${(+c.typical).toFixed(1)})` : ''}, ${p(c.share_of_runs)} of runs, ${c.verdict}`); }
   }
-  const out = opt('--replay'); if (out) { const { replayPage } = await import('./replay/build.mjs'); fs.writeFileSync(out, replayPage(P, sum)); console.log(`\nReplay saved to ${out}`); }
+  const out = opt('--replay'); if (out) { const { replayPage } = await import('../app/build.mjs'); fs.writeFileSync(out, replayPage(P, sum)); console.log(`\nReplay saved to ${out}`); }
 } catch (e) { console.error(process.env.DEBUG ? e : e.message); process.exit(1); }

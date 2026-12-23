@@ -1,85 +1,4 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>TFT roll odds</title>
-<meta name="claude:search" content="Teamfight Tactics roll odds calculator for Set 19. Pick a champion, level, gold and copies already taken to see the exact chance of hitting it, how much gold it needs, and how other levels compare. A yellow panel holds the big percentage beside the controls. Also known as a rolldown or reroll calculator.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1530);--ink:light-dark(#1d1530,#f6f2ff);--soft:light-dark(#625b75,#b9b0d0);--line:light-dark(#d9d5e3,#443a60);--fill:light-dark(#f3f1f8,#2a2042);--hot:light-dark(#d01c60,#ff7aa8);--gold:#ffd23f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pad{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
-.result{background:var(--gold);color:#1d1530;display:flex;flex-direction:column}
-h1{font-size:22px;font-weight:600;margin:0 0 18px}h2{font-size:22px;font-weight:600;margin:0 0 4px;line-height:1.2}
-#goal{font-size:20px;font-weight:500;line-height:1.3;margin:0}
-#big{font-size:clamp(76px,13vw,168px);font-weight:700;line-height:1;letter-spacing:-.04em;margin:.08em 0;font-variant-numeric:tabular-nums}
-#most{font-weight:600;min-height:1.5em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:auto 0 0;padding-top:20px}
-.facts dt{font-size:14px;line-height:1.3}.facts dd{margin:0;font-size:26px;font-weight:600}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
-.wide{grid-column:1/-1}
-label,.lab{display:block;font-size:15px;font-weight:500;margin-bottom:4px}
-input[type=number],select{width:100%;height:44px;padding:0 12px;font:inherit;color:inherit;background:var(--fill);border:1px solid var(--line);border-radius:8px}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
-.goldrow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--fill);border-radius:8px;cursor:pointer;padding:4px 12px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-.check{display:flex;gap:10px;align-items:center;min-height:44px;margin:0}.check input{width:20px;height:20px;accent-color:var(--hot);flex:none}
-.hint{font-size:14px;color:var(--soft);margin:4px 0 0}
-[hidden]{display:none!important}
-#error{color:var(--hot);font-weight:600;margin:0}
-.lower{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px clamp(28px,5vw,72px);border-top:1px solid var(--line)}
-svg{display:block;width:100%;height:280px;margin-top:12px}svg text{font:14px Outfit,system-ui,sans-serif;fill:var(--soft)}svg .now{fill:var(--ink);font-weight:600}
-.bars{margin-top:14px;display:grid;gap:8px}.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 58px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
-.bar i{display:block;height:20px;background:var(--line);border-radius:3px;min-width:2px}.bar.on{font-weight:600}.bar.on i{background:var(--hot)}.bar span:last-child{text-align:right}
-#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#chips button[data-s=open]{background:var(--ink);color:var(--bg)}#chips button[data-s=faded]{border:2px dashed var(--hot)}
-#notes{margin:0;padding-left:20px;display:grid;gap:8px;max-width:75ch}
-.foot{border-top:1px solid var(--line)}
-@media(max-width:640px){.top,.lower{grid-template-columns:minmax(0,1fr)}.facts dd{font-size:22px}}
-</style></head><body>
-<main>
-<div class="top">
- <section class="result pad" aria-live="polite">
-  <p id="goal"></p><div id="big">–</div><div id="most"></div>
-  <dl class="facts"><div><dt>See one per shop</dt><dd id="pershop"></dd></div><div><dt>Gold for 50%</dt><dd id="g50"></dd></div><div><dt>Gold for 90%</dt><dd id="g90"></dd></div></dl>
- </section>
- <section class="pad">
-  <h1>TFT roll odds</h1>
-  <div class="form">
-   <div class="wide"><label for="champ">Champion</label><select id="champ"></select></div>
-   <div class="wide"><span class="lab" id="starlab">Going for</span><div class="seg" id="stars" role="group" aria-labelledby="starlab"><button data-w="1">1 star</button><button data-w="3">2 star</button><button data-w="9">3 star</button></div></div>
-   <div class="wide"><label for="gold">Gold you have</label><div class="goldrow"><input type="range" id="goldr" min="0" max="150" aria-label="Gold slider"><input type="number" id="gold" min="0" max="300" inputmode="numeric"></div></div>
-   <div><label for="level">Level</label><select id="level"></select></div>
-   <div><label for="owned">Copies you have</label><input type="number" id="owned" min="0" inputmode="numeric"></div>
-   <div><label for="taken">Copies others have</label><input type="number" id="taken" min="0" inputmode="numeric"></div>
-   <div><label for="tier" id="tierlab"></label><input type="number" id="tier" min="0" inputmode="numeric"></div>
-   <div><label for="keep">Gold to keep</label><input type="number" id="keep" min="0" max="300" inputmode="numeric"></div>
-   <div><label for="free">Free rerolls</label><input type="number" id="free" min="0" max="60" inputmode="numeric"></div>
-   <div class="wide" id="lockopts">
-    <label class="check"><input type="checkbox" id="just"> Just unlocked, so the next shop has one</label>
-    <label class="check"><input type="checkbox" id="faded"> Unlocked a while ago and never bought</label>
-    <label class="check"><input type="checkbox" id="four"> 4 or more players have it unlocked</label>
-   </div>
-   <p id="error" class="wide" role="alert" hidden></p>
-  </div>
- </section>
-</div>
-<div class="lower pad">
- <section><h2>Chance by gold</h2><p class="hint">Gold you're willing to spend, after what you keep.</p><svg id="curve" role="img" aria-label="Chance of hitting by gold spent"></svg></section>
- <section><h2>Same gold at other levels</h2><p class="hint">Doesn't include the cost of levelling.</p><div class="bars" id="levels"></div></section>
- <section id="poolsec"><h2 id="poolhead"></h2><p class="hint">They add to the pool you're rolling through. Tap once for unlocked, twice for unlocked but never bought (shows up at 20% of its normal rate).</p><div id="chips"></div></section>
- <section><h2>Copies you end on</h2><div class="bars" id="final"></div></section>
-</div>
-<section class="pad foot"><h2>What this assumes</h2><ul id="notes"></ul></section>
-</main>
-<script>
-{
-const DATA = /*DATA*/null;
-/*CORE*/
+// The Roll odds tab. The maths is in odds-math.js; build.mjs puts DATA and rollOdds in front of this.
 const $ = i => document.getElementById(i), pct = x => x > 0 && x < .001 ? '<0.1%' : x < 1 && x > .999 ? '>99.9%' : (x * 100).toFixed(x > .9995 ? 0 : 1) + '%';
 const nums = {gold: 'gold', owned: 'owned', taken: 'taken', tier: 'tierTaken', keep: 'keepGold', free: 'freeRolls'};
 const checks = {just: 'justUnlocked', faded: 'faded', four: 'four'};
@@ -106,7 +25,7 @@ function problem(u) {
   const n = DATA.champions.filter(c => c !== u && same(c.cost, u.cost) && (!c.unlockable || s.unlocks[c.id])).reduce((a, c) => a + c.pool, 0);
   if (s.tierTaken > n) return `Only ${n} other copies of that cost are in your pool.`;
 }
-const bars = (el, rows) => { $(el).innerHTML = rows.map(r => `<div class="bar${r.on ? ' on' : ''}"><span>${r.name}</span><i style="width:${r.v * 100}%"></i><span>${pct(r.v)}</span></div>`).join(''); };
+const bars = (el, rows) => { $(el).innerHTML = rows.map(r => `<div class="lvl${r.on ? ' on' : ''}"><span>${r.name}</span><i style="width:${r.v * 100}%"></i><span>${pct(r.v)}</span></div>`).join(''); };
 let last;
 function draw() {
   const u = byId[s.id], bad = problem(u), cost = Math.min(u.cost, 5) + '-cost';
@@ -138,7 +57,7 @@ function draw() {
   if (u.unlock) notes.unshift(`${u.name} has to be unlocked: ${u.unlock}`);
   if (ceiling) notes.unshift('Once you hold 3 copies, Riot cuts the odds of an unlockable 4- or 5-cost until 4 players have it unlocked. Riot hasn\'t said by how much, so this number is a ceiling.');
   if (u.cost === 7) notes.unshift('7-costs are assumed to share the 5-cost odds. Riot only says they count as Legendary, so treat this as an estimate.');
-  $('notes').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+  $('oddsNotes').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
   chart();
 }
 function chart() {
@@ -168,7 +87,4 @@ function start(d) {
   if (ok(saved)) s = {...s, ...saved};
   fill(); draw(); chartSize.observe($('curve'));
 }
-const hot = window.claude?.hot; hot?.snapshot(() => ({s}));
-hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
-}
-</script></body></html>
+app.odds = { start, keep: () => ({ s }) };

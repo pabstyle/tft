@@ -8,7 +8,7 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node sim.mjs fights/example.json --replay out.html     # also save a page that plays the fight
     node sim.mjs fights/example.json --rule cast_time=0.4  # try a different rule
     node sim.mjs fights/example.json --json                # for other code to read
-    node replay/build.mjs out.html                         # the board editor page (--patch, --fight)
+    node ../app/build.mjs                                  # the app, with the board editor (--patch, --fight)
     npm test                                               # 40 tests
     node tools/sensitivity.mjs                             # which guessed rules matter most
 
@@ -40,7 +40,7 @@ The run then says how much of the simulated spread looks like the VOD. Under 5% 
 | Items, traits | `src/content/` | All completed items and most traits. Artifacts give only their stats. |
 | Engine | `src/engine.js` | Movement, targeting, attacks, mana, damage, status effects. Logs every event with its time. |
 | Batch and compare | `src/batch.js` | The spread of results, and where a VOD sits in it |
-| Editor and replay | `replay/` | One page: build two boards, run them, watch a fight. `app.js` is the page's code, `template.html` its layout, and `build.mjs` packs them with the engine, one patch and the icons. "Watch one fight" plays a single random fight at once, and "Run odds" does the many runs. "Copy this board" gives a fight file. Drag to place, move, swap or hand over items, click a champion in the list to add it to the side shown by "Add to" (front rows for melee, back rows for ranged), click one on the board to step its stars, right click to remove. A drag never counts as a click. Copy and Paste next to Blue (team A) and Red (team B) move one team, mirrored, with its items, instruments and level. |
+| Editor and replay | `../app/` | The Simulator tab of the app. See its README. |
 | Icons | `assets/` | Made by `tools/make_icons.py` from Riot's Data Dragon. Three items without an icon show letters. |
 
 Every run lists what was simplified. `champion_facts.md` holds what agrim has said about particular champions.
@@ -50,7 +50,7 @@ Every run lists what was simplified. `champion_facts.md` holds what agrim has sa
 1. Rebuild `../game-data`, then `node tools/freeze_patch.mjs 19.3`.
 2. If the notes change how fights work, add a rules file that `extends` the last one and pass `--rules <id>` when freezing.
 3. If an ability works differently, turn its entry into a list of `{ since: '19.3', ... }`.
-4. Remake the icons with `python3 tools/make_icons.py 19.3 <Data Dragon version>` (needs Pillow), then `node replay/build.mjs replay/editor.html --patch 19.3` and update the page.
+4. Remake the icons with `python3 tools/make_icons.py 19.3 <Data Dragon version>` (needs Pillow), then `node ../app/build.mjs --patch 19.3` and update the page.
 5. Run the tests. They load every champion, item and trait, so a renamed number shows up.
 
 Only 19.2b is saved so far. An earlier patch needs its own frozen file before its VODs can be used.

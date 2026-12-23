@@ -4,8 +4,7 @@ __pycache__/
 node_modules/
 
 # Pages built from the source here (see README.md)
-sim/replay/editor.html
-calculators/roll_odds/page/roll_odds.html
+app/tft.html
 
 # Recordings and frames cut from them are too big for git
 *.mp4
