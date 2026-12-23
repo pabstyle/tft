@@ -1,6 +1,6 @@
 // The 2- and 3-costs that aren't in champions.js, with the same layout. Built from the ability text and data on December 23.
 // No `time` on a cast means its length hasn't been read from a recording, so the usual 1.1s applies.
-import { NEIGHBOURS, X, Y } from '../hex.js';
+import { DIST, N, NEIGHBOURS, X, Y } from '../hex.js';
 import { adjacent, live, volley, repeat, later, split, sidestep, empower, freshAttackSpeed } from './kit.js';
 
 export const MID = {
@@ -94,9 +94,12 @@ export const MID = {
     } },
   },
   DA_Lucian19: {
-    status: 'built', notes: ['He dashes to the free hex next to him that is farthest from enemies and still in range'],
+    status: 'built', notes: ['Which way he dashes along his row, and how far (2 to 4 hexes), is random (guess)', 'He goes forward 2 hexes when no enemy is within 3 and no ally is in front of him (guess: seen only late, with his front line gone or enemies far off)'],
     cast: { time: 1.15, at: 0, run(S, u, t, v) {
-      const h = sidestep(S, u, t); if (h >= 0) S.dash(u, h, 0.07); // dash over by 0.07s, shots at 0.20 and 0.33s (December 22)
+      // About 18 casts, read December 24: sideways along his own row, 2 to 4 hexes, or 1.7 to 1.8 forward. The dash is over by 0.07s, shots at 0.20 and 0.33s (December 22).
+      const far = (h, e) => Math.hypot(X[h] - X[e.hex], Y[h] - Y[e.hex]), ok = h => S.grid[h] === -1 && far(h, t) <= S.reach(u), side = [], front = [];
+      for (let h = 0; h < N; h++) { if (!ok(h)) continue; const d = DIST[u.hex][h]; if (Y[h] === Y[u.hex] && d >= 2 && d <= 4) side.push(h); if (d === 2 && far(h, t) < far(u.hex, t) - 1.4) front.push(h); }
+      const way = front.length && S.enemies(u).every(e => S.dist(u, e) > 3) && !S.allies(u).some(k => k !== u && S.dist(k, t) < S.dist(u, t)) ? front : side, h = way.length ? way[(S.rand() * way.length) | 0] : sidestep(S, u, t); if (h >= 0) S.dash(u, h, 0.07);
       later(S, u, 0.2, () => volley(S, u, 2, 0.13, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => S.damage(u, k, m * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical')); }));
     } },
   },
@@ -131,7 +134,7 @@ export const MID = {
     } },
   },
   DA_Qiyana19: {
-    status: 'built', notes: ['Her ring color when she casts is random', 'She ends up where she started. Whether the dash moves her is unknown', 'The width of her wave, 2 hexes, is by eye'],
+    status: 'built', notes: ['Her ring color when she casts is random', 'The width of her wave, 2 hexes, is by eye'],
     // The wave starts at her target, is about 2 hexes wide and hits the target at 0.2 and the ones behind up to 0.5 (four casts, read December 24).
     cast: { time: 0.75, at: 0.27, run(S, u, t, v) {
       const pick = () => ['red', 'green', 'blue'][(S.rand() * 3) | 0], ring = pick(), x = S.ad(u, v('DamageAD')) + S.ap(u, v('DamageAP')), m = ring === 'red' ? 1 + v('RedBonusDamagePercent') : 1;

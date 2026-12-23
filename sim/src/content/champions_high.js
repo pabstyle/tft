@@ -80,7 +80,7 @@ export const HIGH = {
     } },
   },
   DA_Aphelios19: {
-    status: 'built', notes: ['Each split sends one bolt through every other enemy'],
+    status: 'built', notes: ['A split bolt hits enemies up to 0.3 hexes from its path, and only one bolt of a split hits the same enemy (guesses)'],
     init(S, u, v) {
       const full = v('HeartsteelStan_MaxChakrams'); u.chakrams = u.bias ? v('HeartsteelStan_CombatStartChakrams') : 0;
       S.on(u, 'attack', a => {
@@ -91,7 +91,11 @@ export const HIGH = {
     // December 23: his bolts land 1.10, 1.17 and 1.30s after his Mana empties.
     cast: { time: 1.3, at: 0, run(S, u, _t, v) {
       const x = S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'));
-      S.nearest(u, open(S, u), v('NumEnemies')).forEach((k, j) => later(S, u, 1.1 + 0.1 * j, () => { S.damage(u, k, x, 'physical'); for (const o of S.enemies(u)) if (o !== k) S.damage(u, o, x * v('PercentSecondaryDamage'), 'physical'); }));
+      S.nearest(u, open(S, u), v('NumEnemies')).forEach((k, j) => later(S, u, 1.1 + 0.1 * j, () => { S.damage(u, k, x, 'physical'); 
+        // The bolts leave as an even ring, so a distant enemy can stand in a gap (read December 24).
+        const n = v('NumBoltsToSplitTo'), turn = S.rand() * 2 * Math.PI, { x: kx, y: ky } = k;
+        later(S, u, 0.2, () => { for (const o of S.enemies(u)) { if (o === k) continue; const d = Math.hypot(o.x - kx, o.y - ky), a = (Math.atan2(o.y - ky, o.x - kx) - turn) * n / (2 * Math.PI), off = Math.abs(a - Math.round(a)) * 2 * Math.PI / n; if (d * Math.sin(off) <= 0.3) S.damage(u, o, x * v('PercentSecondaryDamage'), 'physical'); } });
+      }));
       S.mod(u, 'as', v('PostCaseAS'), v('PostCaseASDuration'));
     } },
   },
@@ -115,7 +119,7 @@ export const HIGH = {
     } },
   },
   DA_Graves19: {
-    status: 'built', notes: ['All 5 bullets hit his target when it is alone in the cone. Otherwise 3 hit it and the other 2 hit someone else in the cone (guess)', 'He dashes only if his target is out of range'],
+    status: 'built', notes: ['All 5 bullets hit his target when it is alone in the cone. Otherwise 3 hit it and the other 2 hit someone else in the cone (guess)'],
     // His cycle, read December 24 from seven casts: no Mana for 0.9s while he fires both, then normal attacks at 1.05 and 2.1 after his Mana empties, and the next cast at 3.0.
     cast: { noTarget: true, time: 0.1, at: 0, lock: 0.9, run(S, u, _t, v) {
       const fire = t => {
@@ -128,11 +132,11 @@ export const HIGH = {
     } },
   },
   DA_Jhin19: {
-    status: 'partial', notes: ['One violin joins after each attack, so his attacks hit with 0, 1, 2 and 3 violins', 'From the 4th sequence, all 3 violins play along'],
+    status: 'built', notes: ['From the 4th sequence, all 4 violins play along (not seen yet)'], // his first four attacks come with 1, 2, 3 and 4 violins, which fire with him, then it starts again from 1 (read December 24)
     init(S, u, v) {
       u.asToAd = v('ASToADRatio'); let shot = 0, ends = 0;
       S.on(u, 'attack', a => {
-        const free = ends >= v('Num4thShotsToAscend'), fourth = shot === 3, violins = free ? 3 : shot; if (fourth) { a.amount = S.ad(u, v('4thShotDamageAD')) + S.ap(u, v('4thShotDamageAP')); a.kind = 'ability'; }
+        const free = ends >= v('Num4thShotsToAscend'), fourth = shot === 3, violins = free ? 4 : shot + 1; if (fourth) { a.amount = S.ad(u, v('4thShotDamageAD')) + S.ap(u, v('4thShotDamageAP')); a.kind = 'ability'; }
         for (let k = 0; k < violins; k++) S.projectile(u, a.tgt, e => { S.captivate(u, e, v('CaptivateDuration')); S.damage(u, e, S.ad(u, v('ViolinDamageAD')), 'physical', 'ability', { by: 'violin' }); }, { look: 'small' });
         if (free) { const amount = a.amount, kind = a.kind; a.hits = t => { const l = S.onLine(u, t, 99); if (!l.includes(t)) l.unshift(t); l.forEach((e, k) => S.damage(u, e, amount * (1 - v('DamageReductionPerHit')) ** k, 'physical', kind)); if (!u.dead) S.fire(u, 'hit', t, a); }; }
         shot = fourth ? 0 : shot + 1; if (fourth && ++ends === v('Num4thShotsToAscend')) S.mod(u, 'range', 99);
@@ -150,12 +154,12 @@ export const HIGH = {
     } },
   },
   DA_Kayle19: {
-    status: 'built', notes: ['The swords take 0.3s to land (guess)'],
+    status: 'built', notes: [],
     init(S, u, v) { S.on(u, 'attack', () => { if (u.swords !== undefined) u.swords++; }); S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('APDamage')), 'magic', 'ability', { by: 'passive' })); },
-    cast: { noTarget: true, time: 0, at: 0, lock: 4.9, run(S, u, _t, v) {
+    cast: { noTarget: true, time: 0, at: 0, lock: 5.3, run(S, u, _t, v) { // the swords hit 0.5s after her 4.5s, and she attacks again from 5.5s on (two casts, read December 24)
       const d = v('Duration'); u.swords = 0; S.mod(u, 'as', v('BonusAttackSpeed'), d); S.mod(u, 'range', 99, d);
-      later(S, u, d, () => { if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.3); }); // she doesn't attack while the swords land (agrim)
-      later(S, u, d + 0.3, () => { const e = live(S, u, u.target ?? u), n = u.swords; u.swords = undefined; if (!e) return; const at = e.hex; S.damage(u, e, n * S.ap(u, v('SwordAPDamage')), 'magic'); for (const k of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+      later(S, u, d, () => { if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.75); }); // she doesn't attack while the swords land (agrim)
+      later(S, u, d + 0.5, () => { const e = live(S, u, u.target ?? u), n = u.swords; u.swords = undefined; if (!e) return; const at = e.hex; S.damage(u, e, n * S.ap(u, v('SwordAPDamage')), 'magic'); for (const k of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
     } },
   },
   DA_Leona19: {
@@ -297,16 +301,16 @@ export const HIGH = {
     } },
   },
   DA_Gwen19: {
-    status: 'built', notes: ['Her cone is 60 degrees either side', 'Allies count as inside the Mist while they stand next to her'], ownTrait: true,
+    status: 'built', notes: ['The 3 rows her snip covers are by eye', 'Her cone is 60 degrees either side', 'Allies count as inside the Mist while they stand next to her'], ownTrait: true,
     init(S, u, v) {
       S.on(u, 'start', () => S.untargetable(u, v('UniqueTraitSeconds')));
       S.on(u, 'hit', t => { S.damage(u, t, S.ap(u, v('BonusAutoDamageAP')), 'magic', 'ability', { by: 'passive' }); for (const e of S.cone(u, t, S.range(u), 60)) if (e !== t) S.damage(u, e, S.ap(u, v('BonusConeDamageAP')), 'magic', 'ability', { by: 'passive' }); });
       S.on(u, 'start', () => { for (const a of S.allies(u)) if (a !== u) S.on(a, 'reduce', () => (!u.dead && S.time < v('UniqueTraitSeconds') && S.dist(a, u) <= v('UniqueTraitHexRange') ? v('UniqueTraitDR') : 0)); });
       S.onTeam(u.team, 'enemyDeath', e => { if (u.target === e) later(S, u, 0.1, () => { const n = S.nearest(u, open(S, u))[0]; if (n && S.dist(u, n) > S.range(u)) jumpTo(S, u, n); }); });
     },
-    cast: { time: 2.07, at: 1.1 / 2.07, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, Mana is back at 2.07
+    cast: { time: 2.07, at: 1.1 / 2.07, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, over the whole width of the board and 3 rows (four casts, read December 24), Mana is back at 2.07
       later(S, u, 0.2, () => {
-        const e = live(S, u, t); if (!e) return; const row = (e.hex / 7) | 0, l = S.enemies(u).filter(k => ((k.hex / 7) | 0) === row), few = l.length <= v('RefundManaNumEnemies');
+        const e = live(S, u, t); if (!e) return; const row = (e.hex / 7) | 0, l = S.enemies(u).filter(k => Math.abs(((k.hex / 7) | 0) - row) <= 1), few = l.length <= v('RefundManaNumEnemies');
         for (const k of l) S.damage(u, k, S.ap(u, v('RowDamageAP')) + S.ap(u, v('SplitDamageAP')) / l.length, 'magic'); if (few) S.gainMana(u, v('RefundManaAmount'), { grant: true });
       });
     } },

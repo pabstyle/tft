@@ -693,3 +693,14 @@ test('Olaf lands his next attack about 1.1s after he is back at full Health', ()
   const { S, u } = timed('Olaf'); S.after(3, () => S.damage(S.units[1], u, 1e9, 'true', 'item')); S.run();
   const at = S.log.find(e => e.type === 'revive').t, hit = S.log.find(e => e.type === 'damage' && e.u === 0 && e.t > at); near(hit.t - at, 1.9, 0.1);
 });
+test('Kayn lands on the far side of his target; Lucian dashes 2 to 4 hexes along his row', () => {
+  const dashes = (c, x, foes) => { const { S, run } = timed(c, x, foes); run(); return S.log.filter(e => e.type === 'dash' && e.u === 0); };
+  const k = dashes('Kayn')[0]; near(Math.hypot(X[k.to] - X[k.from], Y[k.to] - Y[k.from]), 2, 0.01);
+  for (const d of dashes('Lucian', { row: 2 }).slice(0, 1)) { const n = Math.abs(d.to - d.from); assert.equal((d.to / 7) | 0, (d.from / 7) | 0); assert.ok(n >= 2 && n <= 4, `${n}`); }
+});
+test("Gwen's snip covers three rows; Kayle's swords hit 0.5s after her 4.5s; Jhin starts with one violin", () => {
+  const g = timed('Gwen', {}, [['Sett', 1, 4], ['Zoe', 2, 1], ['Lux', 4, 7]]), h = g.run().hits(0).filter(e => Math.abs(e.t - 1.3) < 0.06); assert.deepEqual([...new Set(h.map(e => e.v))].sort(), [1, 2]);
+  assert.ok(timed('Kayle', { row: 3 }).run().hits(0).some(e => Math.abs(e.t - 5) < 0.06));
+  const j = timed('Jhin', { row: 4 }); j.S.run(); const shots = j.S.log.filter(e => e.type === 'damage' && e.u === 0), n = []; for (const e of shots) if (e.by === 'violin') n[Math.round(e.t * 10)] = (n[Math.round(e.t * 10)] ?? 0) + 1;
+  assert.deepEqual(n.filter(Boolean).slice(0, 5), [1, 2, 3, 4, 1]);
+});

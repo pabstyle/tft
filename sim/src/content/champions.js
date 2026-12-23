@@ -50,7 +50,7 @@ export const CHAMPIONS = {
   DA_Camille19: {
     status: 'built', notes: ['Her cone reaches 1 hex, 60 degrees either side. That is worked out from who it hit in a real fight', 'Her hookshot lands on the nearest enemy'],
     init(S, u, v) {
-      S.onTeam(u.team, 'enemyDeath', e => { if (u.dead || S.over || u.target !== e) return; S.after(0.2, () => {
+      S.onTeam(u.team, 'enemyDeath', e => { if (u.dead || S.over || u.target !== e) return; S.after(0.4, () => { // she lands 0.5 to 0.9s after the death (three jumps, read December 24)
         if (u.dead || S.over) return; const n = S.nearest(u, S.enemies(u).filter(k => S.targetable(k)))[0]; if (!n) return;
         if (S.dist(u, n) > 1) { const h = S.freeHexBeside(u, n); if (h >= 0) S.dash(u, h, 0.3); } if (S.dist(u, n) <= 1) u.target = n; S.damage(u, n, S.ad(u, v('PassiveDamage')), 'physical'); }); });
     },
@@ -140,17 +140,17 @@ export const CHAMPIONS = {
     cast: { time: 1.05, at: 0, run(S, u, t, v) { S.heal(u, u, S.ap(u, v('APHeal'))); S.after(0.65, () => { const e = live(S, u, t); if (e && !u.dead) this.slam(S, u, e, v); }); }, slam(S, u, t, v) { const line = S.onLine(u, t, 2); if (!line.includes(t)) line.push(t); for (const e of line) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); } },
   },
   DA_Kayn19: {
-    status: 'partial', notes: ['Where he lands after the dash is a guess', 'He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
+    status: 'built', notes: ['He stays where he is if the hex on the far side of his target is taken (guess: he stayed in 5 of 11 casts)', 'He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
     init(S, u, v) {
       if (!u.bias) return; const m = v('HeartsteelStan_MagicDamagePostTransform'); let on = false;
       S.on(u, 'taken', () => { if (!on && !u.dead && u.hp > 0 && S.frac(u) <= v('HeartsteelStan_PercentHealthTrigger')) { on = true; S.ev('form', { v: u.i, name: 'Shadow Assassin' }); S.untargetable(u, 0.5); } });
       S.on(u, 'dealt', i => { if (on && (i.kind === 'attack' || i.kind === 'ability') && i.raw > 0) S.damage(u, i.tgt, i.raw * m, 'magic', 'trait', { by: 'Shadow Assassin' }); });
     },
-    cast: { time: 0.65, run(S, u, t, v) {
+    cast: { time: 0.65, at: 0.15, run(S, u, t, v) { // he is past his target by 0.1s (11 casts, read December 24)
       const line = S.onLine(u, t, v('SpellHexLength'), v('SpellWidth') / 2 / S.R.hex_size + 0.25);
       if (!line.includes(t)) line.push(t);
       for (const e of line) S.damage(u, e, S.ad(u, v('SpellPhysicalDamage')) + S.ap(u, v('SpellMagicDamage')), 'physical');
-      if (!u.dead) { const h = S.freeHexNear(t.hex, 1); if (h >= 0) S.dash(u, h); }
+      if (!u.dead) { const L = Math.hypot(t.x - u.x, t.y - u.y) || 1, x = u.x + 2 * (t.x - u.x) / L, y = u.y + 2 * (t.y - u.y) / L, h = X.findIndex((_, k) => Math.hypot(X[k] - x, Y[k] - y) < 0.55); if (h >= 0 && S.grid[h] === -1) S.dash(u, h, 0.1); }
     } },
   },
   DA_Kennen19: {

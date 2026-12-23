@@ -65,3 +65,33 @@ Rell's row is in batch 1: only enemies next to her, all the way around.
 | 4.5 | 5.1, -1.0 | | 10.0 | 3.2, -0.1 |
 
 He casts at 0.7, 3.9 and 9.4. He covers about 1.3 hexes a second at first, 1.5 after the second cast and 1.8 by 8. He turns in wide curves instead of stopping. In 6-2 he goes 5.0, 0.9 to 3.3, -0.4 (2.0), 2.8, 0.9 (3.0), 3.8, 0.6 (4.0) and 5.4, -1.2 (5.5).
+
+## Batch 2: who gets hit and where they go
+
+Places are (column, height) as in Nunu's table.
+
+| Champion | What was seen | Casts | How sure |
+|---|---|---|---|
+| Lucian | The dash is over by 0.2. With enemies in range he goes **sideways along his own row, 2 to 4 hexes, often back and forth** between the same two hexes: 2.5 to 4.5, then to 0.5, 4.5, 0.5, 4.5 (all at height 3.5, R6 4-5). It isn't always away from enemies: some dashes end nearer to one, some farther. Late in a fight, with his front line gone or enemies far off, he goes forward 1.7 to 1.8 hexes (3.0, 2.6 to 1.5, 1.7 in 5-2, and 4.6, 1.7 to 6.1, 0.8 in 5-3) | about 18 | good for where, the rule isn't known |
+| Kayn | He passes the target and lands on its far side, about 2 hexes on, by 0.1. (3.5, 0) to (3.5, 1.8) past Amumu at (4.0, 0.9), then straight back 3 seconds later (R5 5-5). (3.1, 0.7) to (2.1, -1.1) past Renekton (R6 2-6). In five of eleven casts he stayed or moved under a hex, probably because the far hex was taken | 11 | good, the reason for staying is a guess |
+| Qiyana | She stayed on her hex in most casts. In four she moved about 1 hex, still next to the enemy, by 0.1 to 0.3 | 12 | good |
+| Graves | He stays put when an enemy is within about 2 hexes. In R6 5-6, with the nearest at 2.4, he dashed 1.7 hexes to stand 1.3 away. One exception: R3 6-1 at 5.4 he dashed 1.7 with enemies already in range. How his bullets split wasn't readable | 9 | good |
+| Camille | Her hookshot follows the target's death by about 0.5 to 0.9, and took her 1.4 to 1.8 hexes, to an enemy next to where she lands. She never left her hex on a normal cast | 3 jumps, R6 3-6 | fair, whether it is always the nearest isn't settled |
+| Kayle | The swords hit at about 5.1 after the first cast and 4.95 after the second, so about 0.5 after her 4.5 seconds end. Next attacks from 5.77 and 5.47. No Mana before that | 2 | good |
+| Gwen | The scissors hang over the target from about 0.5 and snip at 1.3, the same in all four casts looked at. The marked strip is **the full width of the board and about 3 rows tall**, not one row. Everyone hit takes it at once | 4 | good, height by eye |
+| Aphelios | Bolts fly to the first targets from 0.4 to 0.7. At about 1.3 to 1.45 the 16 split bolts leave as an even ring in every direction, and by 1.6 they are 3 or more hexes out with wide gaps between them. So distant enemies can be missed. Whether anyone was hit wasn't readable. No Mana until about 5.9 (two casts) | 1 by eye | good for the ring |
+| Jhin | His first four attacks come with 1, 2, 3 and 4 violins (0.55, 1.75, 2.95, 4.15), so 1.2 apart with his items. The violins fire in the same instant as he does. They break about 0.6 after the 4th shot and he starts again from 1 (5.35). The third round also starts from 1 (10.2), which fits the text's "4th sequence". He died before that | 1 fight | good |
+| Leona | Beams fall one at a time, about 0.5 apart, over most of the 4 seconds. With three enemies next to her they went to different ones in turn. Order not clear | 1 | weak |
+| Yorick | Mana back 2.5 to 2.63 | 3 | good. Whether he attacks during the solo isn't read |
+| Tristana | A bomb sits on an enemy from about 0.7 to 1.5, then goes off. Which one is the big one wasn't readable | 2 | weak |
+| Kai'Sa | On her third attack three missiles leave together and land about 0.4 later. In R6 2-3 and 3-6 they flew to more than one enemy | 2 | weak |
+
+Zeri's lasers, Nunu's path, Smeech and Vladimir's main cast are in batch 1b.
+
+**Not readable from what I looked at:** which effect Lulu casts first and on whom, Seraphine's note times, and Vladimir's chandelier (he never reached a fifth cast in the fights tracked: four at most, R5 5-5).
+
+**Illaoi** looks the same in every fight of R6 from 3-1 to 6-1 (nine compared), so there's no sign she went Platinum. No one opened her tooltip, so this is by look only.
+
+**Olaf's taunt after his revive** (R3 2-5 and 3-6): nobody 2.3 or more hexes away moved toward him in the next 3 seconds. Only the enemy Olaf moved (2-5), and he was next to him before and after. Whom the enemies attack couldn't be seen, so ranged enemies may have switched without moving. The same goes for K'Sante's taunt after his charge.
+
+**Not looked at:** Thresh, who is only in a round left out of the tests and not tracked.
