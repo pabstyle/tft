@@ -22,8 +22,8 @@ Set up a working folder with a `game.json` (its format is at the top of `kit/cli
 | 4 | Drop rounds where an item goes on a champion mid-fight, on either side (agrim's rule) | `kit/board.py` lists items at 3 and 7 s |
 | 5 | Read what isn't on the board (next section) | `kit/bench.py`, `kit/tooltips.py`, `kit/shop.py` |
 | 6 | Write one board file per fight in a new `vod-fights/blind_<date>/`, copying the form of `blind_2026-12-23d/`. Doubts go in `about`. Push, then tell the sim's thread. **Stop here until its predictions are pushed** | Check every name against `game-data/data/` |
-| 7 | Follow every bar through each fight | `kit/read_all.sh`, one fight a call, then `kit/start.py` |
-| 8 | Read the final totals from the panel's three tabs | `kit/panels.py`, with `lengths` in `game.json` |
+| 7 | Follow every bar through each fight | `kit/read_all.sh`, one fight a call (copy `game-data/data/champions.json` into the reader folder first), then `kit/start.py` |
+| 8 | Read the final totals from the panel's three tabs | `kit/panels.py`. It misses a tab that was open for under 2 s, so look at the panel every half second after the end too |
 | 9 | Settle winner and length from stills around the end | `kit/clip.py`'s `sheet` |
 | 10 | Write `totals.json` and `RESULTS.md` | `kit/summary.py`, `kit/results.py` |
 | 11 | Write the paths | `paths.py`, then `routes.py`. The median `late` should be about 0 |
@@ -55,6 +55,7 @@ These changed fights and were found late, so look for each one in every game.
 - **After a loss agrim's units come back at full Health** about 10 s later, so the reader says they lived. `summary.py` handles it. Units on the winning side "die" when the board is cleared.
 - **Names jump** when units dash through each other, or when a unit dies next to another (Amumu to Neeko in the fifth recording's 5-2). Signs: a dead unit comes back, or casts after its death. Units with items can be told apart by them.
 - **A cast on the losing side after everyone seems dead** means someone is still standing under another bar. Look at the stills (Ekko in the fifth recording's 5-6).
+- **A bar can leave the top of the picture** `scan.py` cuts out, or sit behind a name tag, and the unit is then called dead (Nunu in 4-1 and Lee Sin in 5-2 of the sixth recording). For every death with more than about 15% Health left, look at a still just after it.
 - **The panel re-sorts** when agrim changes tab. Trust it only when the numbers go down the list. Rows without a unit are effects: a white spark is Ionic Spark's trait damage, a skull is Pentakill's ghoul, and a blue flame isn't known yet.
 - "Blocked" is damage stopped by Armor, Magic Resist and damage reduction.
 - Only agrim's own damage numbers pop up on the board. Enemy damage has to come from Health bars or the panel.
@@ -74,7 +75,7 @@ Make sheets of a small crop at 10 to 30 frames a second around one cast, and cou
 | 3 | `A:` "2026-12-23 19-06-14.mp4", Sona | Done, [blind_2026-12-23b](../blind_2026-12-23b/) |
 | 4 | `A:` "2026-12-23 21-57-06.mp4", Ionic Spark | Done, [blind_2026-12-23c](../blind_2026-12-23c/). The charms aren't in its boards |
 | 5 | `A:` "2026-12-23 23-05-50.mp4", Baron Nashor | Done, [blind_2026-12-23d](../blind_2026-12-23d/). Its zeros are below |
-| 6 | `A:` "2026-12-24 00-30-00.mp4", Gu Feng, no level 11 | Boards done, [blind_2026-12-24](../blind_2026-12-24/). Results wait for the sim's predictions |
+| 6 | `A:` "2026-12-24 00-30-00.mp4", Gu Feng, no level 11 | Done, [blind_2026-12-24](../blind_2026-12-24/). Its zeros are below |
 
 Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
 
