@@ -214,4 +214,6 @@ From `vod-fights/blind_2026-12-23b/readings_after_scoring.md`, so these fights a
 
 The scores before and after are in `predictions/2026-12-23b_scores.md`.
 
+`tools/openings.mjs` and `tools/openings.py` compare where units stand 2.5s into these fights with the sim. The ones that never match are the leads for wrong movement or teleport rules.
+
 Open: the Infernal Idol does about 60% of his real damage in 3-1 and 4-2 to 4-6, but the right amount in 3-3. His slam line's length and his Health are guesses. Bard still does a third too little in 6-2 and 6-5, Smeech too much in 6-5, and Dr. Mundo dies too early in 6-1. In 3-2 the Idol loses far more Health than he really does.
