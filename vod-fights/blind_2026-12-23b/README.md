@@ -1,6 +1,6 @@
 # Third recording, December 23: blind test boards
 
-19 of agrim's own fights (2-1 to 6-5, no spectated ones), normal game, patch 19.2b. Boards only. Results are held back until the simulator's predictions are saved.
+19 of agrim's own fights (2-1 to 6-5, no spectated ones), normal game, patch 19.2b. Boards only. The simulator's predictions were saved first; the real results are now in RESULTS.md.
 
 - 4-1, 5-1, 5-2, 5-3 and 6-3 are in `dropped/`: items went on champions during those fights, and agrim said to abandon such rounds (December 23). Doubts are in each file's `about`.
 - `others` holds Training Dummies, which stand on the board but aren't champions. They matter most with Sacrificial Dummy (Skadoosh's boards, 3-3 and 6-2).

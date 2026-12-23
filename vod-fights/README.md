@@ -635,3 +635,5 @@ Checked against hand readings:
 - When two units stand close, the reader can jump from one bar to the other (Vayne to Varus in 4-2). Check a unit whose bar moves in one frame.
 
 The blind test on the new game is in `blind_2026-12-23/`.
+
+The third recording's test is in `blind_2026-12-23b/`. For it, `scan.py` now scales every recording to 2560x1440 at 30 fps (it was 1080p 60 fps) and lets a bar move further in the first second, because units that dashed at the start were lost. A unit is only named when its stars on the board are right, so an unnamed unit usually means a wrong star. Bars are still lost in the crowded late rounds (Evelynn in 6-1, Zac in 5-5, Annie in 6-2).

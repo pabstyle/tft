@@ -70,7 +70,7 @@ def main(cfg, work):
     if len(os.listdir(work + '/f')) < n:
         x, y, w, h = CROP
         subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(c['start']), '-i', os.path.expanduser(c['video']), '-frames:v', str(n),
-                        '-vf', f'crop={w}:{h}:{x}:{y}', '-q:v', '2', '-start_number', '0', f'{work}/f/%05d.jpg'], check=True)
+                        '-vf', f'fps=30,scale=2560:1440:flags=lanczos,crop={w}:{h}:{x}:{y}', '-q:v', '2', '-start_number', '0', f'{work}/f/%05d.jpg'], check=True)
     N = len(os.listdir(work + '/f'))
     with Pool() as p:
         ks = sorted(set(range(0, N, STEP)) | {N - 1})
@@ -131,7 +131,7 @@ def main(cfg, work):
                 if d[2] != q['star'] or r['col'] not in (q['col'], '?'):
                     continue
                 dist = float(np.hypot(d[0] - q['xy'][0], d[1] - q['xy'][1]))
-                if dist <= 14 + 9 * min(gap, 6):
+                if dist <= 14 + (20 if i < i0 + 30 else 9) * min(gap, 8 if i < i0 + 30 else 6):
                     P.append((dist, nm, j))
         used, done = set(), set()
         for dist, nm, j in sorted(P):
