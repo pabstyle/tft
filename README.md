@@ -4,6 +4,8 @@ Tools for understanding Teamfight Tactics at a very high level. The first pieces
 
 **To use it, build and open the app:** `node app/build.mjs`, then open `app/tft.html` in a browser.
 
+[ARCHITECTURE.md](ARCHITECTURE.md) shows how the parts fit together, and [LOG.md](LOG.md) is a diary of the work.
+
 | Folder | What it is |
 |---|---|
 | [`app/`](app/README.md) | The web page: simulator, recorded fights and roll odds on three tabs |
@@ -34,4 +36,5 @@ The scripts in `vod-fights/` also need NumPy, OpenCV and Pillow. The recordings 
 
 - Commit each finished change with its tests passing. Pull before you start, so that parallel work doesn't collide.
 - Commit a blind prediction before the real result is known. The history then shows that it came first.
+- Add finished work to `LOG.md`, and update `ARCHITECTURE.md` when the structure changes.
 - Keep a rule change and the scores it produces in separate commits.

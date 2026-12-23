@@ -1,0 +1,45 @@
+# Log
+
+What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## December 23, 2026
+
+**The app and the repo**
+- Started this log and `ARCHITECTURE.md`, at agrim's request. Entries before this one were put together afterwards from the project's notes and commits.
+- Put the simulator, recorded fights and roll odds in one web app (`app/`), because agrim wanted one simple place to open. It took over the old simulator link, so saved boards carry on. The separate simulator and roll odds pages were removed from the code.
+- Moved the project into this private GitHub repo.
+
+**Third recording: 19 blind fights** ([scores](sim/predictions/2026-12-23b_scores.md))
+- The sim picked the right winner in 15 of 19 with the boards as first read, and 16 after misread star levels were corrected. All the misses were fights agrim won. Inside the sim's 90% range: length in 13 of 19, deaths 103 of 159, damage 130 of 201.
+- Four boards had wrong stars, so stars are now to be checked against the damage panel before predicting.
+- Fixed from it: Ashe gets no Mana from her flurries, and Sona's Heartsteel and K/DA effects.
+- Still open: agrim's front line dies too early in several fights, the Infernal Idol, Bard and Dr. Mundo do too little damage, and Smeech does too much.
+- agrim decided to drop rounds where items go on champions mid-fight. Five of the 24 fights were left out.
+
+**Second recording: 15 fights in two blind sets**
+- First six ([predictions](sim/predictions/2026-12-23_six_fights.md)): right winner in five. The miss had left out agrim's Illbeats bonus.
+- agrim then asked for real champion abilities before more testing, so all 94 champions got their own code, 79 full and 15 partial.
+- Next nine ([scores](sim/predictions/2026-12-23_nine_fights_scores.md)): right winner in six, both with the old simple abilities and with the new ones. All three misses were against the same True Damage player.
+- The cause was an augment the boards had left out, Celestial Blessing III. Augments on both sides are now always read, and the ones that change fights are being added to the sim. With that and other fixes the sim favours the real winner in eight of the nine, but this is no longer a blind result.
+- Wrote a script that reads fights from recordings (`vod-fights/reader/`), and searched both recordings for every champion's cast length.
+
+**Rules worked out from recordings** ([details](sim/README.md))
+- Mana that Tanks get from being hit is rounded in two parts.
+- A champion gets no Mana while the shield from their own ability is up. agrim confirmed it.
+- Tried and dropped: cast times from older game files, which don't match the recordings.
+
+## December 22, 2026
+
+- **Game data** built for patch 19.2b from MetaTFT's file, Riot's patch notes and agrim's reference. This replaced the first plan, CommunityDragon, which had no Set 19 data. Four errors in MetaTFT's file were corrected, and agrim confirmed the open values in game.
+- **Roll odds calculator** built, exact rather than simulated.
+- **Combat simulator** started on agrim's go-ahead. agrim set the approach: patches and rules are versioned, champions are added one at a time, and a real fight is compared with many runs, not one.
+- **Board editor and replay page** built, with agrim's controls: drag and drop, click to change stars, right click to remove, and Copy and Paste for each team.
+- **First recording**: five of agrim's fights and one they watched were read and used to correct the sim. The sim has the right winner in all five, but agrim won them all easily and the sim was tuned on them, so that proves little.
+- **First blind test**, on the fight agrim watched (2-6): right winner and survivors, and four of five death times in range. Evelynn landed on the wrong hex, which is fixed.
+- agrim's idea of matched runs added: force the luck seen in the recording, then look for the first event that differs.
+
+## December 20, 2026
+
+- agrim set the goal: the game understanding of a 1k LP Challenger player. Not beating pros, and not a post-game coach, which they see as slop. They want the full system, not a small slice.
+- Wrote the [project plan](https://claude.ai/artifact/8cVs3YuvzTo7WXa3SKjWEa): game data, VOD logging, tracker, playbook, calculators and sim, and an exam.
+- Compared the [sources of game data](https://claude.ai/artifact/YFE4frThvAq7bRtTHg3pnc).
