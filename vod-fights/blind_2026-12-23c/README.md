@@ -1,6 +1,6 @@
 # Fourth recording, December 23: blind test boards
 
-20 of agrim's own fights (2-2 to 6-2, no spectated ones) from the Ionic Spark game, normal game, patch 19.2b. Boards only: the real results are held back until the simulator's predictions are saved.
+20 of agrim's own fights (2-2 to 6-2, no spectated ones) from the Ionic Spark game, normal game, patch 19.2b. The predictions were saved first, and the real results are in [RESULTS.md](RESULTS.md).
 
 - 2-1 and 4-1 are in `dropped/`: items went on champions during those fights, and agrim's rule is to leave such rounds out.
 - Champions and stars were checked against the damage panel's portraits in every round except 2-2 and 6-2, where the panel didn't show. Those two rest on the models and the badge colours. Items and augments were matched to the game's icons.
