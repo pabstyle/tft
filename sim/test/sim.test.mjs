@@ -495,3 +495,6 @@ test('Lifeguard on Duty: Renekton waits, then dives when an ally falls below 60%
   const S = board({ augments: ['Lifeguard on Duty'], units: [{ champion: 'Renekton', star: 2, row: 4, col: 1 }, { champion: 'Renekton', star: 1, row: 4, col: 7 }, { champion: 'Illaoi', star: 1, row: 1, col: 4 }] }, wall), [r, other] = S.units; assert.equal(r.role, 'Fighter'); assert.equal(other.role, 'Tank'); S.run();
   const dive = S.log.find(e => e.type === 'dash' && e.u === 0), own = S.log.filter(e => (e.type === 'move' || e.type === 'cast') && e.u === 0); assert.ok(dive && own.every(e => e.t >= dive.t)); assert.ok(r.stats.casts > 0); assert.ok(r.s.ad > 0.09);
 });
+test('Sona featuring Heartsteel gives the team 5% healing and shielding and no Mana Regen (agrim; bar read in 6-2, 6-3 and 6-5)', () => {
+  const S = board({ options: { sonaBand: 'Heartsteel' }, units: [{ champion: 'Sona', row: 4, col: 4 }, { champion: 'Jax', row: 1, col: 4 }] }, wall), [sona, jax] = S.units; assert.equal(sona.s.manaRegen, 0); assert.equal(sona.s.healMult, 0.05); assert.equal(jax.s.healMult, 0.05);
+});

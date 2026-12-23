@@ -35,5 +35,13 @@
   ],
   "date": "2026-12-22",
   "result": "Base Health is 1000 at 1 star. Confirmed by agrim."
+ },
+ {
+  "kind": "champions",
+  "names": [
+   "Sona"
+  ],
+  "date": "2026-12-23",
+  "result": "Featuring Heartsteel gives the team 5% more healing and shielding (agrim). The 2/2/30 Mana Regen is her Heartsteel Upgrade, from her in-game text: it needs Heartsteel (3) and Sona as the Bias. With only 1 Heartsteel, three recorded fights show no extra Mana (eight ticks of 30 fill her 240 bar exactly). The upgrade itself hasn't been seen in a fight yet."
  }
 ]

@@ -15228,7 +15228,7 @@
    "text": "Passive: Cannot attack, instead every 3 seconds, gain (30/30/100 + 1 Mana per attack) Mana, deal 120/180/1000 (AP) magic damage to the 3/3/10 nearest enemies, and 2/2/5 allies gain 40/65/9999 (AP) Shield for 3/3/10 seconds. Sona is Unstoppable.\nActive: Unleash a sonic wave across the battlefield, dealing 1750/2750/9999999 (AP) magic damage split between all enemies and Stunning them for 2/2/30 seconds. Allies gain 300/650/99999 (AP) Shield split amongst allies for 5/5/10 seconds.",
    "notes": [
     "Featuring K/DA: the passive gives 22/22/92 Mana instead.",
-    "Featuring Heartsteel: she gains 2/2/30 Mana Regen."
+    "Heartsteel Upgrade (featuring Heartsteel, with Heartsteel (3) active and Sona picked as the Bias): she gains 2/2/30 Mana Regen."
    ]
   },
   "values": {
@@ -15581,7 +15581,8 @@
    ]
   },
   "confirmed_in_game": [
-   "2026-12-22: Base Health is 1000 at 1 star. Confirmed by agrim."
+   "2026-12-22: Base Health is 1000 at 1 star. Confirmed by agrim.",
+   "2026-12-23: Featuring Heartsteel gives the team 5% more healing and shielding (agrim). The 2/2/30 Mana Regen is her Heartsteel Upgrade, from her in-game text: it needs Heartsteel (3) and Sona as the Bias. With only 1 Heartsteel, three recorded fights show no extra Mana (eight ticks of 30 fill her 240 bar exactly). The upgrade itself hasn't been seen in a fight yet."
   ]
  }
 ]
