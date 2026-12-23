@@ -14,6 +14,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim asked whether damage, tanked and healed from the recordings are used. Damage already was. Blocked, and shields and healing, are now predicted and scored too. Blocked turned out to mean damage stopped by Armor, Magic Resist and damage reduction. The sim gets it within 9% for a typical unit, and healing within 13%, with some clear errors to fix (Nunu, Galio, Olaf).
 - agrim asked whether the Ionic Spark charms were counted. They weren't, so fight files can now list the charms and stat boosters used on a champion. With agrim's five charms the odds in 5-2 went from 2 to 21% and in 5-3 from 19 to 36%, which explains only part of why the sim rates agrim's side too low. The blind score stays as it was.
 
+**3-6 of the third recording**
+- Found why the enemy Taric lives too long and Sett dies early, which agrim asked about: the sim sends units to the wrong places at the start. Put where they really stood, Taric, Renekton and the Idol die within 2 seconds of their real times ([details](sim/STATUS.md)).
+- agrim found wins easily in the app. The app's older code gives 11% and the newest gives 1%, because the new turn order makes most runs open the same wrong way. The rule stays until it is tested on the Baron Nashor paths.
+
 **Baron Nashor game**
 - Built Baron Nashor's cast from the recording, after saving the predictions.
 - Saved [predictions for 20 fights](sim/predictions/2026-12-23d_20_fights.md) before any result, for the first time with where every unit walks. That makes it the fair test of the movement rules.
