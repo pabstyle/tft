@@ -639,3 +639,5 @@ The blind test on the new game is in `blind_2026-12-23/`.
 The third recording's test is in `blind_2026-12-23b/`. For it, `scan.py` now scales every recording to 2560x1440 at 30 fps (it was 1080p 60 fps) and lets a bar move further in the first second, because units that dashed at the start were lost. A unit is only named when its stars on the board are right, so an unnamed unit usually means a wrong star. Bars are still lost in the crowded late rounds (Evelynn in 6-1, Zac in 5-5, Annie in 6-2).
 
 Give the reader every bar on the board, summons included (the Infernal Idol goes in as a 1-star unit called Idol). Without that, a dead unit's name can move to the summon's bar.
+
+`paths.py` writes where every unit is each 0.1 s in the first 5 s of a fight, in `paths_first_5s.csv` in `blind_2026-12-23b/` and `blind_2026-12-23c/`. The columns are explained at the top of the script. Weak spots: Gragas (a) in the third recording's 5-5, Rakan (a) in its 6-2 and 6-5, and Locke (b) in the fourth's 4-6 don't start on their hex, so their place is off by a little or belongs to another bar. The dummies aren't followed, and neither is Annie (b) in the third's 6-2.

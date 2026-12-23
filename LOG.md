@@ -16,6 +16,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Put the simulator, recorded fights and roll odds in one web app (`app/`), because agrim wanted one simple place to open. It took over the old simulator link, so saved boards carry on. The separate simulator and roll odds pages were removed from the code.
 - Moved the project into this private GitHub repo.
 
+**Movement paths**
+- agrim ran many seeds and found none that placed units like the recording, and asked for movement to be fixed first. Saved every unit's path for the first 5 seconds of fights from the third and fourth recordings ([columns and weak spots](vod-fights/README.md)). Units stop between hexes, as soon as they are in range, and not on a hex's middle.
+
 **Third recording: 19 blind fights** ([scores](sim/predictions/2026-12-23b_scores.md))
 - The sim picked the right winner in 15 of 19 with the boards as first read, and 16 after misread star levels were corrected. All the misses were fights agrim won. Inside the sim's 90% range: length in 13 of 19, deaths 103 of 159, damage 130 of 201.
 - Four boards had wrong stars, so stars are now to be checked against the damage panel before predicting.
