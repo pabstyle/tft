@@ -37,3 +37,18 @@ The wave is a round crowd about 2.3 to 2.7 hexes wide that moves in a line and g
 - The enemy Taric dies at 13.3 to 13.5, not 6.0. His bar sat behind the Idol's and the reader lost it. He is stunned by Braum's slam at 5.03, has full Mana by 5.9, and casts once, between 6.2 and 6.4, shielding himself and the enemy Swain. The shields are gone by 11.0. His Mana is about two thirds full when he dies.
 - The enemy Renekton's Mana is full from 4.0 and empties at 4.2 (4.17 still full). His spin and Braum's slam land in the same frame, 5.03 (nothing at 5.00): Swain drops from 91% to about 70% and Braum's shield loses more than half. That is 0.83 to 0.87s after the bar empties and about 1.0s after it fills.
 - Renekton is then stunned, stars over his head until about 6.0. His Mana isn't given back: it is near empty at 6.1, 21% at 6.5 and 35% at 7.7, and his next cast is at 12.9. This doesn't show what happens when a stun comes before the spin lands.
+
+## Yunara's extra orbs (3-6 and 2-5, six orbs after her sixth cast)
+
+The game merges orb hits into one growing number, so the count comes from dividing it by one orb's damage. Numbers change every 1/30s at most.
+
+| Attack lands | Orbs landed so far |
+|---|---|
+| 3-6, 31.900 (92) | 32.000: 1 (35), 32.033: 3 (107), 32.067: 6 (214, kills Syndra) |
+| 3-6, 32.700 (104) | 32.800: 1 (36), then the fight ends |
+| 2-5, 31.400 (83) | 31.467: 1 (28), the rest not read |
+| 2-5, before 30.467 | 30.467: 1 (24), 30.500: 3 (76), 30.533: 5 (128), 30.567: 6th (26, a new number) |
+| 3-6, enemy Zoe dies at 30.83 | 31.067: 1 on Syndra (29), 31.100: 3 (94), 31.133: 5 (159), 31.167: 6th (32, a new number) |
+
+- First orb 0.07 to 0.10s after the attack lands, then about 0.017s between orbs (0.016 to 0.020 fits).
+- If the target dies, orbs in the air turn to the next target, as agrim said. After Syndra dies at 32.067, a whole volley already in the air turns to Ashe and lands closer together: 1 at 32.467, all 6 by 32.500. The attack arrow of that volley shows no damage number.

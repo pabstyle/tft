@@ -18,7 +18,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Also fixed: Smeech's cast timer waits for his own shield to end, Bard's meeps are wider, and Dr. Mundo gets the Health his contracts earned, which makes him Pumped Up. The sim now favours the real winner in 17 of 19, but this is no longer a blind result ([what's still off](sim/README.md)).
 - Still open: the Infernal Idol does too little damage.
 - agrim decided to drop rounds where items go on champions mid-fight. Five of the 24 fights were left out.
-- Read the Infernal Idol, Bard, Dr. Mundo and Smeech more closely for those fixes ([readings](vod-fights/blind_2026-12-23b/readings_after_scoring.md)), and saved every unit's Health and Mana each half second. In 3-6 the enemy Taric lives to 13.4, not 6.0, and Renekton's spin lands in the same instant as Braum's stun, so it isn't cancelled.
+- Read the Infernal Idol, Bard, Dr. Mundo and Smeech more closely for those fixes ([readings](vod-fights/blind_2026-12-23b/readings_after_scoring.md)), and saved every unit's Health and Mana each half second. In 3-6 the enemy Taric lives to 13.4, not 6.0, and Renekton's spin lands in the same instant as Braum's stun, so it isn't cancelled. Yunara's extra orbs land about 0.017 seconds apart, and turn to her next target if the first dies (agrim's rule, seen on screen).
 
 **Second recording: 15 fights in two blind sets**
 - First six ([predictions](sim/predictions/2026-12-23_six_fights.md)): right winner in five. The miss had left out agrim's Illbeats bonus.
