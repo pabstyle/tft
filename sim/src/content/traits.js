@@ -51,14 +51,16 @@ export const TRAITS = {
     each(members, u => S.mod(u, 'ad', v('BaseAD') + (top.includes(u) || u.items.includes('Hitmaker Emblem') ? v('BonusAD') : 0)));
   },
   DA_GlitterBomb19: (S, { members, v, opt }) => { const L = opt.hypeLevel ?? 0; each(members, u => { S.mod(u, 'flatHp', v('BaseHealth') + L * v('FlatHealthPerHypeLevel')); S.mod(u, 'as', v('BaseAttackSpeed') + L * v('AttackSpeedPerHypeLevel')); }); },
-  // Every 4s each member gets a letter, and from tier 5 also a personal gift: AP for Magic champions, AD for the others (guess: the text says "25% AD or 25% AP").
-  DA_IonicSpark19: (S, { members, tier, v }) => each(members, u => {
-    S.mod(u, 'flatHp', v('BonusHealth'));
-    S.every(u, v('LetterFrequency'), () => {
-      S.heal(u, u, v('LetterHealPercent') * u.maxHp); S.mod(u, 'as', v('LetterASGain'));
-      if (tier >= 2) S.mod(u, u.magic ? 'ap' : 'ad', v(u.magic ? 'PersonalGiftAP' : 'PersonalGiftAD'));
-    });
-  }),
+  // Read from agrim's Ionic Spark game (14 fights). Letters go to every member at 5.8s and then every 4s. From tier 5 the fans also send one
+  // personal gift every 4s from 2.8s, each time to a member who hasn't had one: most items first, and AD for Attack champions.
+  DA_IonicSpark19: (S, { members, tier, v }) => {
+    const gap = v('LetterFrequency'), repeat = (at, f) => S.after(at, () => { f(); repeat(gap, f); });
+    each(members, u => S.mod(u, 'flatHp', v('BonusHealth')));
+    repeat(5.8, () => each(members, u => { if (!u.dead) { S.heal(u, u, v('LetterHealPercent') * u.maxHp); S.mod(u, 'as', v('LetterASGain')); } }));
+    if (tier < 2) return;
+    const waiting = members.map(u => ({ u, rank: 10 * u.itemCount + (u.role === 'Tank' ? 0 : 1) + S.rand() / 2 })).sort((a, b) => b.rank - a.rank).map(x => x.u);
+    repeat(2.8, () => { const k = waiting.findIndex(u => !u.dead); if (k < 0) return; const [u] = waiting.splice(k, 1); S.mod(u, u.magic ? 'ap' : 'ad', v(u.magic ? 'PersonalGiftAP' : 'PersonalGiftAD')); });
+  },
   DA_Jazz19: (S, { units, members, v, tier, activeTraits }) => each(units, u => { const m = activeTraits * (tier >= 3 && members.includes(u) ? 1 + v('JazzChampionBonus') : 1); S.mod(u, 'pctHp', m * v('JazzHealthPercent')); S.mod(u, 'amp', m * v('JazzDamageAmp')); }),
   DA_Juggernaut19: (S, { members, v }) => { const lo = v('MinFrontmanDurability'), hi = v('MaxFrontmanDurability'); each(members, u => S.on(u, 'reduce', () => lo + (hi - lo) * (1 - S.frac(u)))); },
   DA_Pentakill19: (S, { team, members, v }) => {
@@ -143,7 +145,7 @@ const MIXER = {
 export const TRAIT_STEPS = { DA_OceanSong19: [3, 5, 7] };
 export const TRAIT_NOTES = {
   DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'Only works if the fight says where the instruments stand.',
-  DA_IonicSpark19: 'From tier 5, that the 25% AD or AP comes with every letter and adds up is a guess. The fans at tier 10 are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
+  DA_IonicSpark19: 'Personal gifts (5): AP for Magic champions, and the order among members with equally many items, are guesses. The fans at tier 10 are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
   DA_GlitterBomb19: 'Hype level is 0 unless the fight says otherwise', DA_Virtuosos19: 'Bench rewards are ignored',
   DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',
   DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',

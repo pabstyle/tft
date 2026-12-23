@@ -524,8 +524,12 @@ test('The Infernal Idol: 35% more Health for each Rock star level, and enemies p
   const S = board({ options: { idol: { row: 3, col: 4 } }, units: [{ champion: 'Swain', star: 1, row: 2, col: 7 }, { champion: 'Olaf', star: 2, row: 3, col: 5 }, { champion: 'Camille', star: 1, row: 3, col: 3 }] }, wall);
   const idol = S.units.find(u => u.name === 'Infernal Idol'); assert.equal(Math.round(idol.maxHp), Math.round(350 * 1.35 ** 4)); assert.equal(idol.role, 'Tank');
 });
-test('Ionic Spark (5): every 4s Magic members gain 25% AP and Attack members 25% AD', () => {
-  const S = board({ units: ['Elise', 'Yunara', 'Annie', 'Lux', 'Tibbers'].map((champion, i) => ({ champion, star: 1, row: 4, col: i + 1 })) }, wall), get = n => S.units.find(u => u.name === n), was = ['Yunara', 'Lux'].map(n => [get(n).s.ad, get(n).s.ap]);
-  for (const u of S.units) { u.base.hp = u.hp = u.maxHp = 90000; } let now; S.after(8.1, () => { now = ['Yunara', 'Lux'].map(n => [get(n).s.ad, get(n).s.ap]); S.over = { winner: -1, time: 8.1 }; }); S.run();
-  assert.deepEqual(now.map((x, i) => x.map((y, k) => +(y - was[i][k]).toFixed(3))), [[0.5, 0], [0, 0.5]]);
+test('Ionic Spark (5): one gift every 4s, most items first and never twice, and letters for everyone from 5.8s (read from a recording)', () => {
+  const units = ['Elise', 'Yunara', 'Annie', 'Lux', 'Tibbers'].map((champion, i) => ({ champion, star: 1, row: 4, col: i + 1, items: champion === 'Lux' ? ['Infinity Edge', 'Deathblade'] : champion === 'Yunara' ? ['Infinity Edge'] : [] }));
+  const S = board({ units }, wall), team = S.units.filter(u => u.team === 0), sum = u => u.s.ad + u.s.ap, was = team.map(sum), as = team.map(u => u.s.as), seen = {};
+  for (const u of S.units) { u.base.hp = u.hp = u.maxHp = 90000; u.stunUntil = 999; }
+  for (const t of [2.7, 2.9, 5.7, 5.9, 6.9, 30]) S.after(t, () => { seen[t] = team.map((u, i) => [Math.round(100 * (sum(u) - was[i])), Math.round(100 * (u.s.as - as[i]))]); if (t === 30) S.over = { winner: -1, time: t }; }); S.run();
+  const gifts = t => Object.fromEntries(team.map((u, i) => [u.name, seen[t][i][0]]).filter(x => x[1])), letters = t => seen[t].map(x => x[1]);
+  assert.deepEqual(gifts(2.7), {}); assert.deepEqual(gifts(2.9), { Lux: 25 }); assert.deepEqual(gifts(6.9), { Yunara: 25, Lux: 25 }); assert.deepEqual(Object.values(gifts(30)), [25, 25, 25, 25, 25]);
+  assert.deepEqual(letters(5.7), [0, 0, 0, 0, 0]); assert.deepEqual(letters(5.9), [7, 7, 7, 7, 7]);
 });
