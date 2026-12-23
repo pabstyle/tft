@@ -36,7 +36,7 @@ export class Fight {
       stunUntil: -1, untargetableUntil: -1, unstoppableUntil: -1, taunt: null, captivatedUntil: -1,
       target: null, move: null, attack: null, cast: null, ready: 1, abilityBusyUntil: -1, castFrom: -1,
       dead: false, canAttack: o.canAttack ?? true, summoned: !!o.summoned, ability: o.ability ?? null, hooks: {},
-      stats: { damage: 0, overkill: 0, physical: 0, magic: 0, true: 0, taken: 0, healed: 0, shielded: 0, casts: 0, attacks: 0, kills: 0, diedAt: null },
+      stats: { damage: 0, overkill: 0, physical: 0, magic: 0, true: 0, taken: 0, blocked: 0, healed: 0, shielded: 0, casts: 0, attacks: 0, kills: 0, diedAt: null },
     };
     u.s.armor = o.armor ?? 0; u.s.mr = o.mr ?? 0; u.s.crit = o.crit ?? 0.25; u.s.critDmg = o.critDmg ?? 1.4;
     u.s.flatHp = o.flatHp ?? 0;
@@ -206,7 +206,8 @@ export class Fight {
       tgt.shields = tgt.shields.filter(s => s.value > EPS);
     }
     const lost = Math.min(tgt.hp, left), over = left - lost;
-    tgt.hp -= lost; tgt.stats.taken += amt - over;
+    tgt.hp -= lost; tgt.stats.taken += amt - over; tgt.stats.blocked += Math.max(0, pre - amt); // the panel's Blocked: what resistances and damage reduction stopped, without shields
+   
     if (src) { src.stats.overkill += over; src.stats.damage += amt - over; src.stats[type] += amt - over; }
     this.ev('damage', { u: src ? src.i : -1, v: tgt.i, amt: +(amt - over).toFixed(1), dtype: type, kind, crit: crit || undefined, by: opt.by });
 

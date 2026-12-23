@@ -5,7 +5,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 ## Next, in order
 
 1. **Openings are still wrong for about a fifth of units** (below). agrim put this ahead of single champions, because it affects every fight. No seed reproduces a whole recorded opening in most of the bigger fights.
-2. **Score the Ionic Spark game** when its results are read (below).
+2. **Healing, and why agrim's side is rated too low.** Every fight with the wrong winner in the last two recordings is one agrim won. The new healing and Blocked totals show clear errors, such as Nunu, Galio and Olaf ([list](predictions/2026-12-23c_scores.md)).
 3. **The enemy Taric in 3-6 of the third recording.** He really dies at 13.4 but usually lasts to about 26 in the sim, and agrim's Sett dies around 21.5 instead of 32.5. Lightshield Crest was checked and isn't the cause ([details](README.md)).
 4. **6-5 of the third recording.** The enemy Ekko really goes for agrim's Vi in the first 3 seconds, while the sim sends him at Nunu and then Dr. Mundo, and agrim's side deals far too little (17,700 of 30,300).
 5. The Infernal Idol deals about 60% of his real damage in most rounds. Bard does too little in 6-2 and 6-5, Smeech too much in 6-5, Dr. Mundo dies early in 6-1. In 3-6 the enemy Zoe's second ball reaches Yunara, which it didn't really do.
@@ -17,7 +17,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 | Recording | State |
 |---|---|
 | Third (Sona game, 19 fights) | Used. Blind result: 15 of 19 winners, 16 with misread stars corrected ([scores](predictions/2026-12-23b_scores.md)). Now a tuning set. |
-| Fourth (Ionic Spark game, 20 fights) | [Predictions](predictions/2026-12-23c_20_fights.md) saved in commit cf20695, before any result, with the code frozen in `predictions/frozen/20_fights_a4c3e7ee.tgz`. **Results not read yet.** Score those saved predictions, not a new run. `score_third.py` needs a new results path, unsure list and side table. 11 of its paths (4-2 to 6-2) were used for the movement rules, so its openings are no longer blind; the nine early rounds' paths haven't been seen. |
+| Fourth (Ionic Spark game, 20 fights) | [Predictions](predictions/2026-12-23c_20_fights.md) saved in commit cf20695, before any result, with the code frozen in `predictions/frozen/20_fights_a4c3e7ee.tgz`. Blind result: 17 of 20 winners ([scores](predictions/2026-12-23c_scores.md)). Now a tuning set. |
 | Fifth (Baron Nashor game) | Nothing read yet. Meant as the fair test of the movement rules: read the boards, save where units will walk, and only then read the paths. Compare with commit 125adcf (before any movement change) and 80923e9 (the first movement rules). |
 
 Rounds where an item goes on a champion mid-fight are left out (agrim).
@@ -47,7 +47,7 @@ Both rows use the corrected places, 30 runs a fight. So the gain is on the third
 | Teammates don't avoid each other's end spot (`reserve_end_hex` off) | Slightly more units right without it | Weak |
 | "Closest" is measured between the hexes units hold (`targeting.js`) | Karthus's full tie in 2-5, and Zeri staying on Ekko in 6-5 | Fair |
 
-**The fights as a whole**, on the third recording, rules before and now (100 runs each, not blind): right winner 16, now 17 of 19; length in range 14, now 13; survivors 204, now 202 of 231; deaths in range 105, now 103 of 159; damage in range 128, now 113 of 201; usual damage error 16%, now 18%; usual death time off by 1.5s, now 1.6s. agrim's odds in 5-6, which they won, went from 35% to 92%. 3-6 (2%) and 6-5 (14%) still lean the wrong way. So right openings alone don't make the fights right.
+**The fights as a whole**, on the third recording, rules before and now (100 runs each, not blind): right winner 16, now 17 of 19; length in range 14, now 13; survivors 204, now 202 of 231; deaths in range 105, now 103 of 159; damage in range 128, now 113 of 201; usual damage error 16%, now 18%; usual death time off by 1.5s, now 1.6s. agrim's odds in 5-6, which they won, went from 35% to 92%. 3-6 (2%) and 6-5 (14%) still lean the wrong way. So right openings alone don't make the fights right. On the fourth recording, whose results weren't seen while the rules were chosen, the winners stay at 17 of 20 and agrim's odds in the three missed fights drop.
 
 **Tried and dropped**
 - Order of moving by role, Health, star, cost, items, distance to the closest enemy or to the target, column first, or board list. Teams taking turns, or one team first. Each team's own front row first (the rule before).

@@ -9,6 +9,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Worked out who acts first: the rows nearest the middle, both teams alike (37 of 38 cases in 39 fights). Two fights from December 22 contradict it. Which of two equally short ways a unit takes is still only partly explained, so the sim picks at random some of the time.
 - With both in the sim, units within half a hex of their real place after 1s went from 75.9 to 80.2% in the third recording, but stayed at about 77% in the fourth. The sim favours the real winner in 17 of the third recording's 19 fights (16 before), and 5-6 now leans agrim's way. Damage and death times got slightly worse.
 
+**Ionic Spark game scored** ([scores](sim/predictions/2026-12-23c_scores.md))
+- The blind predictions had the right winner in 17 of 20 fights. Two of the three misses were near coin flips, and 5-2 was a clear one.
+- agrim asked whether damage, tanked and healed from the recordings are used. Damage already was. Blocked, and shields and healing, are now predicted and scored too. Blocked turned out to mean damage stopped by Armor, Magic Resist and damage reduction. The sim gets it within 9% for a typical unit, and healing within 13%, with some clear errors to fix (Nunu, Galio, Olaf).
+
 **Reading**
 - Checked against stills who attacks whom in 6-5 of the third recording, for the movement rules. That showed the enemy's Training Dummy had been mistaken for Evelynn, so the five rounds with a dummy were read again and their [results](vod-fights/blind_2026-12-23b/RESULTS.md) and paths corrected. The dummy has to be given to the reader like any other unit.
 - The first 5 seconds of paths now cover all 20 fights of the Ionic Spark game.
