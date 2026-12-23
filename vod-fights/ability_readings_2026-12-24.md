@@ -23,6 +23,7 @@ Times are seconds after the Mana bar empties, from stills 0.07 to 0.1 apart, so 
 | Dr. Mundo | First big heal at 0.1, small ones at 1.1, 2.1 and 3.1. His swings go on through the cast (one lands at about 0.85), so there is no cast time to see. Mana back 5.43 in five of nine casts, never earlier | 3 by eye | good |
 | Taric | Both shields are up at 0.05 to 0.1. Attacks land at -0.4 and about 0.95, against 1.55 between his others, so no cast time | 1 for the gap | fairly good |
 | Annie | The cone hits at 0.1 to 0.2. No attack could be told apart until her Mana returns. Mana back about 4.0 (1.93 when her shield broke early in R5) | 3 | good for the hit |
+| Braum | He jumps at -0.1 and slams at 0.4. Both enemies next to him take the slam at once (130 and 124). So the slam comes at the start, not after the 4 seconds of Shield, whatever the text's "then" suggests. Attacks land at -0.67, 1.2 and 4.5. Mana back 4.03, as the Shield ends (3.0 in R3 4-5) | 1 by eye, 2 for the Mana | good for the slam |
 | Galio | Shield at 0.0, he charges until about 0.75 and lets go at 0.8. The far enemy loses Health at about 1.35 (3.2 to 3.3 hexes away, two casts). Next attack about 2.5 to 2.65, last one about -0.3 to -0.45, so about 1.3 longer than his usual gap. Mana back 2.3 to 2.5 | 3 | fairly good |
 | Rell, unmounted | Blasts at 0.30, 1.33, 2.35 and 3.40, four in all. Each hits only enemies standing next to her (up to about 1.2 hexes). Yorick was missed at 1.9 hexes and hit once he stood at 0.8. Mana back 4.3 to 4.9 | 2 | good |
 | Rell, mounted | The slam lands at 0.75 to 0.8. Six to eight enemies are hit at once, up to about 2 hexes from the middle. Mana back 1.23 | 1 | good |
@@ -32,3 +33,35 @@ Times are seconds after the Mana bar empties, from stills 0.07 to 0.1 apart, so 
 **Annie's cone.** R4 4-3: Garen and Kobuko, both 1.1 to 1.2 hexes away and on both sides of straight ahead, were hit. R5 6-3: Ekko at 1.0 and Rell at 2.0 straight behind him were hit. Braum at 2.9 in the same line lost very little, so he may have been missed. Nobody stood off to the side at 2 hexes.
 
 **Not readable:** whether Rakan's clones cast on their own Mana, how his feathers split, Kobuko's attack gap (no Mana to mark his attacks and too many units on him), Teemo's zombies, whether Tibbers drops aggro when enraged, his attack gap, and how long Rell takes to mount.
+
+## Batch 1b: abilities whose damage was off in most fights
+
+| Champion | What was seen | Casts | How sure |
+|---|---|---|---|
+| Garen | The wave is a crescent about 2.5 to 3 hexes wide. It leaves him at about 0.85 to 0.9 and **runs to the edge of the board**. In R6 5-3 it hits four front units at 0.95 to 1.1 and goes on to hit two back row units at about 1.4 to 1.6, six in all. In R4 5-2 it hits at least five between 0.9 and 1.1 | 2 | good, width by eye |
+| Qiyana | Her wave starts at the target and is about 2 hexes wide, not 1. It hits the target at about 0.2 and later enemies up to about 0.5. R3 6-1: Jax (the target), Vi, Rell and probably Nunu. R3 6-5: Smeech, Nunu, Vi, Dr. Mundo, on both sides of straight ahead. The second cast there: Dr. Mundo and Rakan. R3 4-6: Taric at 0.3 and Taliyah, about 1.7 hexes behind him, at 0.5 | 4 | good for "wider and 2 to 4 hit", exact width by eye |
+| Olaf, before | He attacks every 1.67 (R3 2-5), which is his plain 0.6 Attack Speed. Each attack shows as a small heal | 9 attacks | good |
+| Olaf, revive | His Health climbs from nothing to full over 0.75 to 0.8 rather than at once (21.28 to 22.0 in 2-5, 18.6 to 19.4 in 3-6). His next attack lands about 1.1 after he is full, so about 1.85 after he died. After that his attacks are about 0.65 to 0.8 apart. The drain starts when he is full. He was last seen alive 3.7 later at 21% (2-5) and 2.7 later at 33% (3-6) | 2 | times good, attack gap fair |
+| K'Sante | Charge from about 0.3 to 0.5, about 1 hex. The slam lands between 0.8 and 1.2, with one large number each time (155, 131, 129), so only his target takes it | 3 | fairly good |
+| Nunu | The ball rolls about half a hex to a hex in front of him and is about 1.2 hexes across. It damages only what it touches. Nunu passes through units and off the board: see the path below. Between 5 and 7.5 in R3 6-1 he was turning out past the last column and touched almost nobody | 1 path | good |
+| Smeech | His Shield shows at about 4.3, the area hit lands about 0.5 later on two or three enemies (134, 113, 98), and the strikes begin about 0.6 after that (two seen, 137 at about 0.55 apart). The later strikes weren't readable | 1 | weak |
+| Vladimir | Three enemies are hit once each at 0.2 to 0.3, for 105 to 112 each. Nothing suggests more than three | 2 | good |
+| Graves | **The two empowered attacks give no Mana.** After a cast his Mana stays at 0 for 0.85 to 0.95 while he fires them, then trickles. The next two normal attacks, at about 1.05 and 2.1, give about 11.7 to 12.5 of his 30 each, and the trickle fills the rest (about 3.6 a second). The bar is full at 2.45 and empties at 3.0. In R6 6-1 he casts after 2.2 and 2.9 | 7 | good |
+| Zeri | She leaves at about 0.8 and is back on her hex by 1.35. The lasers come from points around the edge of the arena, not from her hex. The first fires at 2.1 and the last at about 2.55, about 0.1 apart. **Each one crosses the whole board through her target.** Six different enemies were hit in both casts. Last attack 0.84 before the cast, next one 2.76 after | 2 | good |
+| Shyvana | In R4 6-1 her attacks are about 0.8 apart at the start (100 to 94% Health) and 0.55 apart as a dragon (seven in a row, 17.3 to 20.6). In that stretch she hit an enemy 0.9 hexes away. Nothing showed a longer range | 1 fight | fair, range not proven |
+
+Rell's row is in batch 1: only enemies next to her, all the way around.
+
+**Nunu's path, R3 6-1** (column from 1 to 7, then height with agrim's front row at 0.87 and the enemy's front at 0, each row 0.87 apart):
+
+| Time | Place | | Time | Place |
+|---|---|---|---|---|
+| 0.0 | 5.1, 0.8 | | 5.0 | 5.8, -0.8 |
+| 1.0 | 4.1, 0.0 | | 6.0 | 7.2, -0.4 |
+| 2.0 | 2.8, -0.4 | | 6.5 | 7.9, -0.4 |
+| 2.5 | 2.4, -0.9 | | 7.0 | 7.7, -1.1 |
+| 3.0 | 3.0, -1.3 | | 8.0 | 5.9, -1.4 |
+| 4.0 | 4.4, -1.2 | | 9.0 | 4.1, -1.6 |
+| 4.5 | 5.1, -1.0 | | 10.0 | 3.2, -0.1 |
+
+He casts at 0.7, 3.9 and 9.4. He covers about 1.3 hexes a second at first, 1.5 after the second cast and 1.8 by 8. He turns in wide curves instead of stopping. In 6-2 he goes 5.0, 0.9 to 3.3, -0.4 (2.0), 2.8, 0.9 (3.0), 3.8, 0.6 (4.0) and 5.4, -1.2 (5.5).
