@@ -42,7 +42,7 @@ Evidence: positions every 0.1s in the first 5 seconds of 30 fights, 19 from the 
 | Teammates leave each other's end spot alone (`reserve_end_hex`) | Fewer wrong first steps (71 to 66), but slightly fewer units in the right place | Weak |
 | "Closest" is measured between hexes, not where units stand (`targeting.js`) | Karthus's full tie in 2-5. In 6-5 it moves agrim's odds from about 92% to 10%, and agrim won. The fight-reading thread was asked whom Zeri and Ekko go for at 2 to 3 seconds there, which should settle it | Weak |
 
-The fights as a whole did not get better from this. On the third recording, before and now: right winner 18, now 16 of 19; length 15, now 14; deaths in range 118, now 101 of 159; damage 126, now 121 of 201; typical death time off by 1.5s and damage by 15 to 16% both times. Openings vary less now, so the predicted ranges are narrower and catch fewer real values, while the usual errors are about the same. Rounds 3-6 (about 1 to 19%) and 6-5 (67 to 10%) moved most.
+The fights as a whole did not get better from this. On the third recording, before and now: right winner 18, now 16 of 19; length 15, now 14; deaths in range 118, now 101 of 159; damage 126, now 121 of 201; typical death time off by 1.5s and damage by 15 to 16% both times. Openings vary less now, so the predicted ranges are narrower and catch fewer real values, while the usual errors are about the same. agrim's odds moved most in 3-6 (9 to 19%), 5-6 (67 to 47%) and 6-5 (67 to 10%), all rounds agrim won.
 
 **Tried and dropped**
 - Order of moving by role, Health, star, cost, items, distance to the closest enemy or to the target, column, or board list. All worse than rows. Teams taking turns, or one team first, too.
