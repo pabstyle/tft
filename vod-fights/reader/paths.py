@@ -7,11 +7,14 @@ board from board_fit.pos (1 = one hex apart, hy grows by 0.866 a row, agrim's fr
 hex is the nearest row.col on that shared grid and off is the distance to its middle. how is "guess" when the bar
 was hidden and its place was carried over.
 
-Bars float at a height that depends on the champion and their items, so each unit's height is taken from its first
-frame, where it still stands on the hex its board file gives.
+Bars float at a height that depends on the champion and their items, so each unit's height is taken from where its bar
+is while it still stands on the hex its board file gives. kit/start.py finds that in the frames before zero and saves
+it as start.json next to bars.json. Without that file the first frame is used, which is often 0.05 to 0.15s after the
+unit set off, and routes.py has to correct the result.
 """
 import csv
 import json
+import os
 import sys
 
 import numpy as np
@@ -31,7 +34,7 @@ def starts(board, units):
     for team in 'ab':
         for u in board[team]['units']:
             h = bf.side(team, u['row'], u['col'])
-            names = [n for n in units if n not in out and n.startswith(u['champion'] + ' (') and n.endswith(f'({team})')]
+            names = [n for n in units if n not in out and n.startswith(u['champion'] + ' (') and n.rstrip("'").endswith(f'({team})')]
             if names:
                 out[min(names, key=lambda n: np.hypot(*(at(units[n]['rows'][0]) - bf.bar_at(*h))))] = h
             else:
@@ -42,12 +45,15 @@ def starts(board, units):
 def paths(key, bars, board, end=5.0):
     units = json.load(open(bars))['units']
     home = starts(json.load(open(board)), units)
+    early = os.path.join(os.path.dirname(bars), 'start.json')
+    early = json.load(open(early)) if os.path.exists(early) else {}
     for name, d in units.items():
         rows = [r for r in d['rows'] if r[0] <= end + .05]
         if not rows:
             continue
-        shift = at(rows[0]) - bf.bar_at(*home[name]) if name in home else USUAL
-        if not (-90 < shift[0] < 15 and -140 < shift[1] < 45):
+        stood = at([0, *early[name]]) if name in early else at(rows[0])
+        shift = stood - bf.bar_at(*home[name]) if name in home else USUAL
+        if not (-90 < shift[0] < 15 and (-300 if name in early else -140) < shift[1] < 45):   # Baron Nashor's bar is that high
             print(key, name, 'does not start on its hex, usual height used')
             shift = USUAL
         times = np.array([r[0] for r in rows])

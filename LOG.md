@@ -25,6 +25,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).
 
 **Reading**
+- Read the [real results of the Baron Nashor game](vod-fights/blind_2026-12-23d/RESULTS.md) after its predictions were saved: agrim won 14 of the 20. Its paths take each unit's start from before the fight begins, so they need no correcting, and they agree that units stop on hexes.
+- agrim asked whether the Ionic Spark fights count consumables. They didn't: agrim used [five charms](vod-fights/blind_2026-12-23c/README.md) from 4-6 on. The Baron Nashor game had none. Its Mystical Instruments and how [Baron Nashor's cast](vod-fights/blind_2026-12-23d/README.md) works were read too.
 - Checked against stills who attacks whom in 6-5 of the third recording, for the movement rules. That showed the enemy's Training Dummy had been mistaken for Evelynn, so the five rounds with a dummy were read again and their [results](vod-fights/blind_2026-12-23b/RESULTS.md) and paths corrected. The dummy has to be given to the reader like any other unit.
 - The first 5 seconds of paths now cover all 20 fights of the Ionic Spark game.
 - Read the [real results of the Ionic Spark game](vod-fights/blind_2026-12-23c/RESULTS.md) now that the predictions are saved: agrim won 9 of the 20. At agrim's suggestion the totals for damage blocked and for shields and healing are included wherever those tabs were open.

@@ -1,0 +1,694 @@
+{
+ "about": "# Results of the fifth recording's blind test (agrim's Baron Nashor game, December 23)\n\nWritten after the predictions were saved in sim/predictions/2026-12-23d_20_fights.md. a is agrim. a won {won} of {of} ({rounds}); b won {lost}.\n\nWinners and lengths come from stills around each fight's end, with the panel's tick or cross and both players' health. Damage, Blocked, and Shields and Healing are the final totals from the in-game panels, where agrim opened them. A blank means that tab wasn't open. ≤ means the row was below the visible list, ≥ that the panel was read before the end.\n\nDeaths and casts come from the reader, which follows each Health and Mana bar. A death is the last moment a bar was seen. ? after a death means the bar was covered by others then, so the unit may have lived a little longer. Seconds from fight zero.\n\n\"Ionic Spark (trait)\" is the damage of player 4's Ionic Spark effect, not a unit. The numbers are also in totals.json, for scripts.",
+ "rounds": {
+  "2-1": {
+   "winner": "a",
+   "seconds": 28.7
+  },
+  "2-2": {
+   "winner": "a",
+   "seconds": 27.4,
+   "note": "Only agrim's damage was open.",
+   "a": {
+    "dealt": {
+     "Karthus": 2478,
+     "Ziggs": 1052,
+     "Elise": 536,
+     "Illaoi": 513
+    }
+   }
+  },
+  "2-3": {
+   "winner": "a",
+   "seconds": 21.9
+  },
+  "2-5": {
+   "winner": "a",
+   "seconds": 30.7,
+   "note": "Malzahar 2 is the one without the items that show in the board file's first Malzahar. In Blocked one Malzahar has 50 and the other 0, not told apart.",
+   "a": {
+    "dealt": {
+     "Malzahar": 3414,
+     "Malzahar 2": 1763,
+     "Illaoi": 1241,
+     "Elise": 736
+    },
+    "blocked": {
+     "Illaoi": 1296,
+     "Elise": 385
+    },
+    "healing": {
+     "Illaoi": 700,
+     "Elise": 0,
+     "Malzahar": 0,
+     "Malzahar 2": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Yunara": 1844,
+     "Annie": 916,
+     "Elise": 878,
+     "Sett": 440
+    },
+    "blocked": {
+     "Elise": 750,
+     "Sett": 688,
+     "Annie": 496,
+     "Yunara": 159
+    },
+    "healing": {
+     "Annie": 417,
+     "Sett": 193,
+     "Elise": 110,
+     "Yunara": 10
+    }
+   }
+  },
+  "2-6": {
+   "winner": "b",
+   "seconds": 26.0,
+   "note": "Camille and Varus are left. In Blocked the two Malzahars have 467 and 370, not told apart.",
+   "dies": {
+    "a Malzahar": "~26.0"
+   },
+   "a": {
+    "dealt": {
+     "Malzahar": 2981,
+     "Malzahar 2": 998,
+     "Illaoi": 508,
+     "Elise": 372
+    },
+    "blocked": {
+     "Illaoi": 1268,
+     "Elise": 543
+    },
+    "healing": {
+     "Illaoi": 350,
+     "Elise": 0,
+     "Malzahar": 0,
+     "Malzahar 2": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Viego": 1978,
+     "Camille": 1886,
+     "Varus": 1240,
+     "Swain": 761,
+     "Katarina": 465,
+     "Idol": 152
+    },
+    "blocked": {
+     "Viego": 687,
+     "Swain": 477,
+     "Idol": 354,
+     "Camille": 203,
+     "Katarina": 171,
+     "Varus": 0
+    },
+    "healing": {
+     "Viego": 545,
+     "Camille": 118,
+     "Idol": 26,
+     "Katarina": 15,
+     "Swain": 0,
+     "Varus": 0
+    }
+   }
+  },
+  "3-1": {
+   "winner": "a",
+   "seconds": 21.2
+  },
+  "3-2": {
+   "winner": "b",
+   "seconds": 28.8,
+   "note": "Zoe and Syndra are left. The damage was read at 24s, 5s before the end, so Malzahar, Zoe, Syndra and Renekton did more than this.",
+   "a": {
+    "dealt": {
+     "Malzahar": "≥4568",
+     "Lux": 1993,
+     "Neeko": 1078,
+     "Elise": 759,
+     "Illaoi": 417
+    }
+   },
+   "b": {
+    "dealt": {
+     "Zoe": "≥2310",
+     "Syndra": "≥1770",
+     "Renekton": "≥1594",
+     "Illaoi": 590,
+     "Taric": 412
+    }
+   }
+  },
+  "3-3": {
+   "winner": "b",
+   "seconds": 19.1,
+   "a": {
+    "dealt": {
+     "Malzahar": 3602,
+     "Lux": 1069,
+     "Neeko": 750,
+     "Elise": 518,
+     "Illaoi": 222
+    }
+   },
+   "b": {
+    "dealt": {
+     "Yunara": 3567,
+     "Elise": 974,
+     "Ziggs": 925,
+     "Annie": 904,
+     "Taric": 628,
+     "Galio": 439
+    }
+   }
+  },
+  "3-5": {
+   "winner": "a",
+   "seconds": 21.6,
+   "a": {
+    "dealt": {
+     "Malzahar": 3363,
+     "Lux": 1622,
+     "Neeko": 1032,
+     "Elise": 547,
+     "Illaoi": 536,
+     "Braum": 345
+    }
+   },
+   "b": {
+    "dealt": {
+     "Neeko": 3565,
+     "Seraphine": 1911,
+     "Kai'Sa": 1909,
+     "Gragas": 817,
+     "Lillia": 497
+    }
+   }
+  },
+  "3-6": {
+   "winner": "a",
+   "seconds": 21.7,
+   "note": "Varus was among the last alive with Viego, so his time is less sure than the others.",
+   "a": {
+    "blocked": {
+     "Illaoi": 1974,
+     "Elise": 945,
+     "Braum": 941,
+     "Neeko": 20,
+     "Malzahar": 0,
+     "Lux": 0
+    },
+    "healing": {
+     "Illaoi": 1349,
+     "Braum": 456,
+     "Elise": 247,
+     "Malzahar": 0,
+     "Neeko": 0,
+     "Lux": 0
+    }
+   },
+   "b": {
+    "blocked": {
+     "Amumu": 1514,
+     "Viego": 1330,
+     "Kayn": 367,
+     "Camille": 304,
+     "Katarina": 184,
+     "Varus": 131
+    },
+    "healing": {
+     "Viego": 1011,
+     "Amumu": 450,
+     "Kayn": 206,
+     "Katarina": 52,
+     "Camille": 48,
+     "Varus": 0
+    }
+   }
+  },
+  "4-2": {
+   "winner": "a",
+   "seconds": 19.8,
+   "a": {
+    "blocked": {
+     "Amumu": 4423,
+     "Ekko": 1193,
+     "Braum": 1155,
+     "Alune": 519,
+     "Lux": 221,
+     "Neeko": 187,
+     "Malzahar": 106
+    }
+   },
+   "b": {
+    "blocked": {
+     "Tibbers": 4287,
+     "Annie": 2247,
+     "Taric": 1368,
+     "Briar": 1267,
+     "K'Sante": 1044,
+     "Elise": 1008,
+     "Jinx": 422,
+     "Lucian": 365,
+     "Ionic Spark (trait)": 0
+    }
+   }
+  },
+  "4-3": {
+   "winner": "a",
+   "seconds": 11.8,
+   "note": "All seven of agrim's units live.",
+   "a": {
+    "dealt": {
+     "Malzahar": 3594,
+     "Amumu": 3134,
+     "Alune": 2543,
+     "Neeko": 835,
+     "Lux": 750,
+     "Ekko": 535,
+     "Braum": 347
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aphelios": 4555,
+     "Yone": 1496,
+     "Ezreal": 828,
+     "Alune": 425,
+     "Kayn": 308,
+     "Nasus": 139,
+     "Lillia": 104,
+     "Sett": 70
+    }
+   }
+  },
+  "4-5": {
+   "winner": "a",
+   "seconds": 21.1,
+   "note": "All seven of agrim's units live.",
+   "a": {
+    "dealt": {
+     "Amumu": 6748,
+     "Malzahar": 5760,
+     "Alune": 5727,
+     "Lux": 1700,
+     "Neeko": 1175,
+     "Ekko": 1120,
+     "Braum": 541
+    }
+   },
+   "b": {
+    "dealt": {
+     "Yuumi": 5159,
+     "Varus": 1910,
+     "Swain": 1335,
+     "Braum": 351,
+     "Illaoi": 307,
+     "Idol": 182,
+     "Olaf": 165
+    }
+   }
+  },
+  "4-6": {
+   "winner": "a",
+   "seconds": 18.7,
+   "a": {
+    "dealt": {
+     "Malzahar": 5330,
+     "Alune": 4418,
+     "Amumu": 2851,
+     "Neeko": 996,
+     "Ekko": 823,
+     "Lux": 732,
+     "Braum": 497
+    }
+   },
+   "b": {
+    "dealt": {
+     "Qiyana": 6351,
+     "Evelynn": 3213,
+     "Graves": 1805,
+     "Gragas": 632,
+     "K'Sante": 368,
+     "Kennen": 358,
+     "Ekko": 288
+    }
+   }
+  },
+  "5-1": {
+   "winner": "a",
+   "seconds": 19.0,
+   "a": {
+    "dealt": {
+     "Malzahar": 4911,
+     "Alune": 4574,
+     "Amumu": 3259,
+     "Lux": 1353,
+     "Ekko": 1064,
+     "Neeko": 1051,
+     "Braum": 427
+    },
+    "blocked": {
+     "Amumu": 9657,
+     "Ekko": 6194,
+     "Braum": 2128,
+     "Alune": 181,
+     "Lux": 48,
+     "Neeko": 42,
+     "Malzahar": 0
+    },
+    "healing": {
+     "Ekko": 3196,
+     "Amumu": 1482,
+     "Braum": 592,
+     "Malzahar": 470,
+     "Alune": 312,
+     "Lux": 121,
+     "Neeko": 86
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aphelios": 8835,
+     "Yone": 3157,
+     "Ezreal": 1145,
+     "Alune": 817,
+     "Kayn": 424,
+     "Leona": 336,
+     "Sett": 161,
+     "K'Sante": 75,
+     "Lillia": 69
+    },
+    "blocked": {
+     "Leona": 4290,
+     "Yone": 1950,
+     "K'Sante": 1145,
+     "Alune": 988,
+     "Aphelios": 931,
+     "Sett": 847,
+     "Kayn": 766,
+     "Ezreal": 554,
+     "Lillia": 553
+    },
+    "healing": {
+     "Leona": 1204,
+     "Yone": 320,
+     "Aphelios": 163,
+     "Ezreal": 56,
+     "Kayn": 38,
+     "Alune": 12,
+     "Sett": 7,
+     "K'Sante": 3,
+     "Lillia": 1
+    }
+   }
+  },
+  "5-2": {
+   "winner": "a",
+   "seconds": 29.5,
+   "note": "Neeko, Lux and Malzahar are left. Vayne dies last. The reader gave Neeko's bar to Amumu from 26.0s, so Neeko's cast at 28.7 is missing here.",
+   "dies": {
+    "a Amumu": "13.2",
+    "a Neeko": "alive",
+    "b Vayne": "~29.5"
+   },
+   "a": {
+    "dealt": {
+     "Alune": 7821,
+     "Malzahar": 7676,
+     "Amumu": 6250,
+     "Lux": 3105,
+     "Pyke": 2779,
+     "Neeko": 1779,
+     "Ekko": 1150,
+     "Braum": 535
+    },
+    "healing": {
+     "Ekko": 1948,
+     "Amumu": 1125,
+     "Braum": 592,
+     "Malzahar": 495,
+     "Alune": 297,
+     "Lux": 196,
+     "Neeko": 101,
+     "Pyke": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Yuumi": 7234,
+     "Varus": 3683,
+     "Vayne": 1858,
+     "Draven": 1096,
+     "Illaoi": 893,
+     "Swain": 751,
+     "Idol": 729,
+     "Braum": 646,
+     "Olaf": 471
+    },
+    "healing": {
+     "Illaoi": 1470,
+     "Olaf": 1179,
+     "Braum": 891,
+     "Idol": 249,
+     "Varus": 181,
+     "Swain": 138,
+     "Vayne": 77,
+     "Draven": 0,
+     "Yuumi": 0
+    }
+   }
+  },
+  "5-3": {
+   "winner": "b",
+   "seconds": 18.5,
+   "note": "Shyvana, Elise, Gwen, Jinx and Aurora are left.",
+   "a": {
+    "dealt": {
+     "Malzahar": 6313,
+     "Alune": 5386,
+     "Amumu": 4855,
+     "Lux": 2058,
+     "Neeko": 1039,
+     "Ekko": 859,
+     "Braum": 597,
+     "Vladimir": 578
+    },
+    "blocked": {
+     "Amumu": 7470,
+     "Ekko": 5487,
+     "Braum": 2167,
+     "Malzahar": 1061,
+     "Alune": 779,
+     "Vladimir": 754,
+     "Lux": 361,
+     "Neeko": 273
+    },
+    "healing": {
+     "Ekko": 2182,
+     "Amumu": 1070,
+     "Braum": 592,
+     "Malzahar": 428,
+     "Alune": 209,
+     "Lux": 125,
+     "Neeko": 68,
+     "Vladimir": 60
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aurora": 7711,
+     "Jinx": 4774,
+     "Ionic Spark (trait)": 1799,
+     "Shyvana": 1392,
+     "Gwen": 1330,
+     "Tibbers": 1014,
+     "Annie": 691,
+     "Elise": 573,
+     "Leona": 420
+    },
+    "blocked": {
+     "Shyvana": 7642,
+     "Tibbers": 2733,
+     "Leona": 2155,
+     "Annie": 1433,
+     "Elise": 1005,
+     "Gwen": 779,
+     "Ionic Spark (trait)": 0,
+     "Aurora": 0,
+     "Jinx": 0
+    },
+    "healing": {
+     "Shyvana": 2601,
+     "Tibbers": 1592,
+     "Leona": 775,
+     "Annie": 477,
+     "Elise": 125,
+     "Gwen": 91,
+     "Aurora": 0,
+     "Jinx": 0,
+     "Ionic Spark (trait)": 0
+    }
+   }
+  },
+  "5-5": {
+   "winner": "b",
+   "seconds": 18.1,
+   "note": "Ezreal, Alune and Aphelios are left.",
+   "a": {
+    "dealt": {
+     "Malzahar": 4690,
+     "Alune": 4241,
+     "Amumu": 3731,
+     "Lux": 1323,
+     "Neeko": 1084,
+     "Vladimir": 837,
+     "Ekko": 679,
+     "Braum": 395
+    },
+    "blocked": {
+     "Amumu": 10980,
+     "Ekko": 4098,
+     "Braum": 2169,
+     "Vladimir": 965,
+     "Malzahar": 652,
+     "Alune": 645,
+     "Lux": 293,
+     "Neeko": 230
+    },
+    "healing": {
+     "Amumu": 1569,
+     "Ekko": 1299,
+     "Braum": 602,
+     "Malzahar": 446,
+     "Alune": 310,
+     "Vladimir": 159,
+     "Lux": 120,
+     "Neeko": 87
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aphelios": 11520,
+     "Yone": 3741,
+     "Alune": 1807,
+     "Ezreal": 1303,
+     "Leona": 1010,
+     "Kayn": 388,
+     "Dr. Mundo": 123,
+     "K'Sante": 85,
+     "Sett": 55
+    },
+    "blocked": {
+     "Leona": 7587,
+     "Yone": 2230,
+     "Dr. Mundo": 1509,
+     "K'Sante": 1116,
+     "Sett": 824,
+     "Kayn": 767,
+     "Ezreal": 465,
+     "Alune": 117,
+     "Aphelios": 0
+    },
+    "healing": {
+     "Leona": 2464,
+     "Yone": 630,
+     "Ezreal": 84,
+     "Alune": 75,
+     "Kayn": 31,
+     "K'Sante": 9,
+     "Sett": 4,
+     "Dr. Mundo": 3,
+     "Aphelios": 0
+    }
+   }
+  },
+  "5-6": {
+   "winner": "b",
+   "seconds": 18.4,
+   "note": "Jinx and Aurora are left.",
+   "a": {
+    "dealt": {
+     "Malzahar": 6117,
+     "Alune": 5752,
+     "Amumu": 4730,
+     "Lux": 1557,
+     "Ekko": 1177,
+     "Neeko": 1100,
+     "Braum": 689,
+     "Vladimir": 595
+    },
+    "healing": {
+     "Ekko": 2680,
+     "Amumu": 1103,
+     "Braum": 612,
+     "Malzahar": 409,
+     "Alune": 228,
+     "Lux": 97,
+     "Neeko": 63,
+     "Vladimir": 62
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aurora": 6979,
+     "Jinx": 5853,
+     "Gwen": 2370,
+     "Ionic Spark (trait)": 1929,
+     "Shyvana": 835,
+     "Tibbers": 788,
+     "Annie": 462,
+     "Elise": 457,
+     "Leona": 445
+    },
+    "healing": {
+     "Shyvana": 1238,
+     "Tibbers": 833,
+     "Leona": 775,
+     "Annie": 480,
+     "Elise": 89,
+     "Gwen": 68,
+     "Jinx": 40,
+     "Aurora": 29,
+     "Ionic Spark (trait)": 0
+    }
+   }
+  },
+  "6-3": {
+   "winner": "a",
+   "seconds": 17.2,
+   "note": "The fight with Baron Nashor. Lux and Malzahar are left. The screen goes white as the last enemy dies.",
+   "a": {
+    "dealt": {
+     "Baron Nashor": 12943,
+     "Malzahar": 6241,
+     "Alune": 5478,
+     "Lux": 1572,
+     "Neeko": 1207,
+     "Rell": 1107,
+     "Braum": 713,
+     "Ekko": 613
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aurora": 6832,
+     "Jinx": 6173,
+     "Gwen": 3885,
+     "Ionic Spark (trait)": 1805,
+     "Shyvana": 1478,
+     "Miss Fortune": 723,
+     "Leona": 561,
+     "Annie": 494,
+     "Tibbers": 479,
+     "Elise": "≤479"
+    }
+   }
+  }
+ }
+}
