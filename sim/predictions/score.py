@@ -1,10 +1,11 @@
-"""Compares saved predictions for the third recording with its real results.
-   python3 score_third.py [predictions.md ...]   later files replace the rounds they hold. Add -v for every miss."""
+"""Compares saved predictions for the third or fourth recording with its real results.
+   python3 score.py [--fourth] [predictions.md ...]   later files replace the rounds they hold. Add -v for every miss."""
 import pathlib, re, sys
 HERE = pathlib.Path(__file__).parent
-RESULTS = (HERE / '../../vod-fights/blind_2026-12-23b/RESULTS.md').read_text()
+FOURTH = '--fourth' in sys.argv
+RESULTS = (HERE / f"../../vod-fights/blind_2026-12-23{'c' if FOURTH else 'b'}/RESULTS.md").read_text()
 SIDE = {'4-2': 'A', '6-1': 'B', '6-5': 'B'}  # inferred from the opponent's Bling counter
-UNSURE = {('5-5', 'b Zac'), ('6-1', 'b Evelynn'), ('6-2', 'b Annie'), ('4-6', 'b Taric'), ('4-6', 'b Renekton')}  # deaths the reader isn't sure of
+UNSURE = set() if FOURTH else {('5-5', 'b Zac'), ('6-1', 'b Evelynn'), ('6-2', 'b Annie'), ('4-6', 'b Taric'), ('4-6', 'b Renekton')}  # deaths the reader isn't sure of
 ZERO = 0.1  # the recording's clock starts this much before the sim's
 
 def sections(text):
@@ -25,20 +26,28 @@ def rows(part):
             out.setdefault(re.sub(r' \(.*', '', c[0].replace(':', ' ')).replace('Infernal Idol', 'Idol'), []).append(c)
     return out
 
+def panel(part):
+    """Blocked, and Shields and Healing, by unit: from the table, or from the sentence that lists them."""
+    out = {u: dict(zip(('blocked', 'shields and healing'), c[0][4:6])) for u, c in rows(part).items() if len(c) == 1}
+    for kind, text in re.findall(r'(Blocked|Shields and Healing): (.*)', part):
+        for side, units in re.findall(r'\b([ab]) ([A-Z][^;]*)', text):
+            for name, value in re.findall(r"([A-Z][^,\d]*?) (\d+)(?=[,.;]|$)", units): out.setdefault(f'{side} {name}', {})[kind.lower()] = value
+    return out
+
 def main(files, verbose):
     pred = {}
     for f in files:
         for title, part in sections(pathlib.Path(f).read_text()).items():
             r, side = title[:3], re.search(r'\((?:True Damage )?([AB])-Side', title)
             if not side or side[1] == SIDE[r]: pred[r] = part
-    total, errors, off, team = {}, [], {'death': [], 'cast': []}, {}
+    total, errors, off, team = {}, {'damage': [], 'blocked': [], 'shields and healing': []}, {'death': [], 'cast': []}, {}
     for title, part in sections(RESULTS).items():
         m = re.match(r'(\d-\d), ([ab]) wins, (~?)([\d.]+)s', title)
         if not m: continue
         r, winner, loose, length = m[1], m[2], bool(m[3]), float(m[4]) + ZERO
         odds = dict(re.findall(r'([ab]) ([\d.]+)%', re.search(r'Win odds: (.*?)\. L', pred[r])[1])); g = spread(re.search(r'Length (.*?\))', pred[r])[1])
         checks = [('winner', winner, odds, '', float(odds[winner]) > 50), ('length', '', length, g, g[1] - (.6 if loose else .1) <= length <= g[2] + (.6 if loose else .1))]
-        real, sim = rows(part), rows(pred[r])
+        real, sim, totals = rows(part), rows(pred[r]), panel(part)
         for u, rc in real.items():
             if len(rc) > 1 or u not in sim or len(sim[u]) > 1: continue  # two of the same champion can't be told apart
             (_, dies, casts, dealt), s = rc[0][:4], sim[u][0]; share = float(s[1][:-1])
@@ -47,7 +56,12 @@ def main(files, verbose):
                 if re.match(r'~?[\d.]+$', dies):
                     x = float(dies.strip('~')) + ZERO; q = spread(s[2]) if s[2] else None; off['death'] += [abs(q[0] - x)] if q else []; checks.append(('death', u, round(x, 1), s[2], bool(q and share >= 5 and q[1] - .1 <= x <= q[2] + .1)))
             if re.match(r'\d+$', dealt):
-                x, q = float(dealt), spread(s[3]); checks.append(('damage', u, x, s[3], q[1] <= x <= q[2])); errors.append(abs(q[0] - x) / max(x, 1)); t = team.setdefault((r, u[0]), [0, 0]); t[0] += x; t[1] += q[0]
+                x, q = float(dealt), spread(s[3]); checks.append(('damage', u, x, s[3], q[1] <= x <= q[2])); errors['damage'].append(abs(q[0] - x) / max(x, 1)); t = team.setdefault((r, u[0]), [0, 0]); t[0] += x; t[1] += q[0]
+            for col, kind in ((5, 'blocked'), (6, 'shields and healing')):  # predictions saved before December 24 don't have these
+                x = totals.get(u, {}).get(kind, '')
+                if len(s) > col and x.isdigit():
+                    x, q = float(x), spread(s[col]); checks.append((kind, u, x, s[col], q[1] <= x <= q[2]))
+                    if x >= 150: errors[kind].append(abs(q[0] - x) / x)  # small totals would swamp it
             if '?' not in casts:
                 for k, (x, q) in enumerate(zip(re.findall(r'\d+\.\d', casts), [q for q in map(spread, s[4].split(';')) if q])):
                     x = float(x) + ZERO; off['cast'].append(abs(q[0] - x)); checks.append(('cast', f'{u} #{k + 1}', round(x, 1), q, q[1] - .15 <= x <= q[2] + .15))
@@ -58,7 +72,7 @@ def main(files, verbose):
         if verbose:
             for k, u, x, q, ok in checks:
                 if not ok: print('    ', k, u, x, 'sim', q)
-    errors.sort(); print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in total.items()), f'median damage error {100 * errors[len(errors) // 2]:.0f}%,', ', '.join(f'median {k} time off by {sorted(v)[len(v) // 2]:.2f}s' for k, v in off.items()))
+    print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in total.items()), *(f'median {k} error {100 * sorted(v)[len(v) // 2]:.0f}%,' for k, v in errors.items() if v), ', '.join(f'median {k} time off by {sorted(v)[len(v) // 2]:.2f}s' for k, v in off.items()))
 
-args = [a for a in sys.argv[1:] if a != '-v']
-main(args or [HERE / '2026-12-23b_19_fights.md', HERE / '2026-12-23b_corrected_stars.md'], '-v' in sys.argv)
+args = [a for a in sys.argv[1:] if a not in ('-v', '--fourth')]
+main(args or [HERE / '2026-12-23c_20_fights.md'] if FOURTH else args or [HERE / '2026-12-23b_19_fights.md', HERE / '2026-12-23b_corrected_stars.md'], '-v' in sys.argv)

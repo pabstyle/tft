@@ -20,10 +20,10 @@ if(third||fourth){
 }
 for(const k in EXTRA[r]??{})sp[k].options={...(sp[k].options??{}),...EXTRA[r][k]};
 const P=prepare(sp,loadPatch('19.2b'),loadRules(),JSON.parse(process.env.RULES??'{}')),N=+(process.env.RUNS??2000),W=[0,0,0],L=[],U=[],surv={};
-for(let s=1;s<=N;s++){const S=build(P,s,true);S.run();const w=S.over.winner;W[w===0?0:w===1?1:2]++;L.push(S.over.time);S.units.forEach((u,i)=>{const x=U[i]??={n:'ab'[u.team]+':'+u.name,d:[],c:[],dm:[]};x.d.push(u.stats.diedAt??1e9);x.c.push(S.log.filter(e=>e.type==='cast'&&e.u===i).map(e=>e.t));x.dm.push(u.stats.damage+(u.stats.overkill??0))});
+for(let s=1;s<=N;s++){const S=build(P,s,true);S.run();const w=S.over.winner;W[w===0?0:w===1?1:2]++;L.push(S.over.time);S.units.forEach((u,i)=>{const x=U[i]??={n:'ab'[u.team]+':'+u.name,d:[],c:[],dm:[],bl:[],hs:[]};x.d.push(u.stats.diedAt??1e9);x.bl.push(u.stats.blocked);x.hs.push(u.stats.healed+u.stats.shielded);x.c.push(S.log.filter(e=>e.type==='cast'&&e.u===i).map(e=>e.t));x.dm.push(u.stats.damage+(u.stats.overkill??0))});
 const k=(w===0||w===1?'ab'[w]:'draw')+' '+(S.units.filter(u=>!u.dead&&u.team===w).map(u=>u.name).join('+')||'-');surv[k]=(surv[k]??0)+1}
-const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)],f=x=>x>=1e9?'lives':x.toFixed(1),t3=a=>`${f(q(a,.5))} (${f(q(a,.05))} to ${f(q(a,.95))})`,pc=x=>(100*x/N).toFixed(1)+'%';
+const q=(a,p)=>a.slice().sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)],f=x=>x>=1e9?'lives':x.toFixed(1),t3=a=>`${f(q(a,.5))} (${f(q(a,.05))} to ${f(q(a,.95))})`,t0=a=>`${q(a,.5).toFixed(0)} (${q(a,.05).toFixed(0)} to ${q(a,.95).toFixed(0)})`,pc=x=>(100*x/N).toFixed(1)+'%';
 console.log(`Win odds: a ${pc(W[0])}, b ${pc(W[1])}, draw ${pc(W[2])}. Length ${t3(L)}s.\n\nSurvivors: ${Object.entries(surv).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>`${k} ${pc(n)}`).join('; ')}\n`);
-console.log('| Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) |\n|---|---|---|---|---|');
+console.log('| Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |\n|---|---|---|---|---|---|---|');
 for(const u of U){const d=u.d.filter(x=>x<1e9),mx=Math.max(...u.c.map(c=>c.length));const cs=[];for(let i=0;i<Math.min(mx,7);i++){const v=u.c.map(c=>c[i]).filter(x=>x!=null);if(v.length>N*.2)cs.push(`${t3(v)} ${(100*v.length/N).toFixed(0)}%`)}
-console.log(`| ${u.n} | ${pc(d.length)} | ${d.length?t3(d):''} | ${q(u.dm,.5).toFixed(0)} (${q(u.dm,.05).toFixed(0)} to ${q(u.dm,.95).toFixed(0)}) | ${cs.join('; ')} |`)}
+console.log(`| ${u.n} | ${pc(d.length)} | ${d.length?t3(d):''} | ${t0(u.dm)} | ${cs.join('; ')} | ${t0(u.bl)} | ${t0(u.hs)} |`)}

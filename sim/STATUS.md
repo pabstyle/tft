@@ -1,13 +1,13 @@
-# Where the simulator stands (December 23, 2026)
+# Where the simulator stands (December 24, 2026)
 
 For whoever picks this up next. [README.md](README.md) explains the parts and the fixes behind each champion. Every rule is in [rules/set19.json](rules/set19.json) with its value, how sure it is (`status`) and its evidence (`source`), so that file is the full list of current rules. This page is updated when the order of work changes.
 
 ## Next, in order
 
-1. **Openings are still wrong for about a quarter of units** (below). agrim put this ahead of single champions, because it affects every fight. No seed reproduces a whole recorded opening in most of the bigger fights.
-2. **Score the Ionic Spark game** when its results are read (below).
+1. **Openings are still wrong for about a fifth of units** (below). agrim put this ahead of single champions, because it affects every fight. No seed reproduces a whole recorded opening in most of the bigger fights.
+2. **Healing, and why agrim's side is rated too low.** Every fight with the wrong winner in the last two recordings is one agrim won. The new healing and Blocked totals show clear errors, such as Nunu, Galio and Olaf ([list](predictions/2026-12-23c_scores.md)).
 3. **The enemy Taric in 3-6 of the third recording.** He really dies at 13.4 but usually lasts to about 26 in the sim, and agrim's Sett dies around 21.5 instead of 32.5. Lightshield Crest was checked and isn't the cause ([details](README.md)).
-4. **6-5 and 6-1 of the third recording.** In 6-5 the enemy Ekko really goes for agrim's Vi in the first 3 seconds, while the sim sends him at Nunu and then Dr. Mundo. His and Evelynn's paths, casts and death times there are misread and are being read again, so wait for that before fitting anything to them.
+4. **6-5 of the third recording.** The enemy Ekko really goes for agrim's Vi in the first 3 seconds, while the sim sends him at Nunu and then Dr. Mundo, and agrim's side deals far too little (17,700 of 30,300).
 5. The Infernal Idol deals about 60% of his real damage in most rounds. Bard does too little in 6-2 and 6-5, Smeech too much in 6-5, Dr. Mundo dies early in 6-1. In 3-6 the enemy Zoe's second ball reaches Yunara, which it didn't really do.
 6. Cast lengths still guessed: Alistar, Wukong, K/DA Akali, Janna, Lee Sin, Nidalee, Pyke, Taliyah, Teemo, Baron Nashor, Rakan, Kobuko. The Baron Nashor game may show some.
 7. The page agrim uses is older than this code. It lacks the artifacts, augments, cast lengths and movement rules added since the Ionic Spark gifts.
@@ -17,41 +17,47 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 | Recording | State |
 |---|---|
 | Third (Sona game, 19 fights) | Used. Blind result: 15 of 19 winners, 16 with misread stars corrected ([scores](predictions/2026-12-23b_scores.md)). Now a tuning set. |
-| Fourth (Ionic Spark game, 20 fights) | [Predictions](predictions/2026-12-23c_20_fights.md) saved in commit cf20695, before any result, with the code frozen in `predictions/frozen/20_fights_a4c3e7ee.tgz`. **Results not read yet.** Score those saved predictions, not a new run. `score_third.py` needs a new results path, unsure list and side table. 11 of its paths (4-2 to 6-2) were used for the movement rules, so its openings are no longer blind; the nine early rounds' paths haven't been seen. |
-| Fifth (Baron Nashor game) | Nothing read yet. Meant as the fair test of the movement rules: read the boards, save where units will walk, and only then read the paths. Compare with commit 125adcf, the code before the movement change. |
+| Fourth (Ionic Spark game, 20 fights) | [Predictions](predictions/2026-12-23c_20_fights.md) saved in commit cf20695, before any result, with the code frozen in `predictions/frozen/20_fights_a4c3e7ee.tgz`. Blind result: 17 of 20 winners ([scores](predictions/2026-12-23c_scores.md)). Now a tuning set. |
+| Fifth (Baron Nashor game) | Nothing read yet. Meant as the fair test of the movement rules: read the boards, save where units will walk, and only then read the paths. Compare with commit 125adcf (before any movement change) and 80923e9 (the first movement rules). |
 
 Rounds where an item goes on a champion mid-fight are left out (agrim).
 
 ## How units move
 
-Evidence: positions every 0.1s in the first 5 seconds of 30 fights, 19 from the third recording and 11 from the fourth (`vod-fights/*/paths_first_5s.csv`). `node tools/paths.mjs -v` gives the numbers and lists the units that go wrong.
+Evidence: positions every 0.1s in the first 5 seconds of 39 fights, 19 from the third recording and 20 from the fourth. `vod-fights/reader/routes.py` turns the reader's `paths_first_5s.csv` into `routes_first_5s.csv`, which corrects for the first frame (below) and marks units that don't fit any hex. `node tools/paths.mjs -v` compares the sim with those and lists the units that go wrong.
 
-| Units within half a hex of their real place | Third, 1.0s | Third, 2.5s | Fourth, 1.0s | Fourth, 2.5s |
-|---|---|---|---|---|
-| Before | 72.3% | 71.2% | 73.0% | 73.3% |
-| Now | 73.9% | 72.2% | 78.2% | 77.7% |
+**The reading error.** In most rounds the first frame is taken 0.05 to 0.15s after units set off, so every place in `paths_first_5s.csv` is short along the first step. That is why units seemed to stop between hexes. Corrected, they stop about 0.025 hexes from a hex's middle. The rounds whose first frame was on time (4-2, 4-3, 5-5, 5-6, 6-1 and 6-5 of the third) show that without any correction. The first recording said the same: 23 of 23 stops on a hex.
 
-"Wrong first steps" below come from a quick scratch model of the first tick, not kept, that tried thousands of rule sets on the same paths. Ekko and Evelynn in 6-5 are left out, because the reader mixed them up with each other and the Training Dummy. Many units never move, so these start high, and the gain is real but small. None of it is blind: both recordings were used.
+| Units within half a hex of their real place | 0.4s | 1.0s | 2.5s |
+|---|---|---|---|
+| Third, rules before | 78.6% | 75.9% | 74.9% |
+| Third, now | 82.9% | 80.2% | 81.3% |
+| Fourth, rules before | 79.5% | 77.1% | 76.9% |
+| Fourth, now | 78.5% | 76.8% | 75.7% |
+
+Both rows use the corrected places, 30 runs a fight. So the gain is on the third recording only. The fourth is flat, and so are its nine early rounds, which weren't seen while the rules were chosen (about 72% at 1.0s both times). Many units never move, so all of these start high.
 
 | Rule | Evidence | How sure |
 |---|---|---|
-| Reach is 1.18 times the range (`range_multiplier`) | 1 range stops at up to 1.2 hexes, 2 range always walks at 2.65, 4 range stops at up to 4.75. Measured to the hex the target holds or is walking to | Good |
-| A walking unit looks every 0.22s or so whether its target is in range and stops there, also between hexes (`walk_range_check`) | 87 of 149 first stops were between hexes. The first recording disagrees: 23 of 23 stops were on a hex. Not explained | Fair. The timing is a fit |
-| Each team's front-most row moves first, random within a row (`move_order`) | Average wrong first steps out of 384: 85 random, 70 with this. Counting rows from the middle of the board gives 66, but can't happen in 2-5 and 3-1 of December 22 | Fair |
-| Equally short paths are tried in the order DR, DL, R, UL, L, UR on agrim's screen (`path_direction_order`) | Chosen on either recording, orders like it do well on the other: 30 to 31 wrong, 39 to 46 with random picks | Fair for the first two. The rest is loose |
-| Teammates leave each other's end spot alone (`reserve_end_hex`) | Fewer wrong first steps (71 to 66), but slightly fewer units in the right place | Weak |
-| "Closest" is measured between hexes, not where units stand (`targeting.js`) | Karthus's full tie in 2-5. In 6-5 it moves agrim's odds from about 92% to 10%, and agrim won. But in 6-5 Zeri really stays on Ekko at 0.7, 2.2 and 3.0s, as in every run measured between hexes; measured from where units stand she turns to Qiyana by 3.1s in 74% of runs | Fair |
+| Units stop only on the middle of a hex | Above | Good |
+| Reach is 1.18 times the range (`range_multiplier`) | 1 range stops next to its target, 2 range stops at 2.0 and walks at 2.65, 4 range stops at 4.58 and walks at 5.29 | Good |
+| Rows nearest the middle act first, both teams alike, then right to left on agrim's screen (`move_order`) | 37 of 38 pairs where one unit must have acted before the other (it left the hex the other took, or was already there). The exception is Annie before Elise in the fourth's 4-3. But 2-5 and 3-1 of December 22 contradict it: Illaoi and Swain, in agrim's second row, beat Annie and Katarina in the enemy front row to a hex. The sim now never opens 3-1 as it really went, so its test forces that | Good for rows, weak within a row (5 pairs) |
+| Units head for the target by the shortest way, trying hexes nearer to it first. Equal ways go DR, DL, L, UL, R, UR on agrim's screen (`path_direction_order`) | Best of all 720 orders: 58 wrong first steps of 494, 83 on average. Chosen on the third alone it gets 34 of 261 wrong on the fourth, against 40 on average | Weak |
+| 4 times in 10 a unit settles equal ways at random instead (`path_random_order`) | 109 of 489 first steps had equal ways and the order gets 31 of them wrong. Using the order always puts more units right on the third (82.9% at 1.0s) but makes predicted ranges too narrow: 76 of 159 deaths in range instead of 103 | A guess that covers what isn't known |
+| Teammates don't avoid each other's end spot (`reserve_end_hex` off) | Slightly more units right without it | Weak |
+| "Closest" is measured between the hexes units hold (`targeting.js`) | Karthus's full tie in 2-5, and Zeri staying on Ekko in 6-5 | Fair |
 
-The fights as a whole did not get better from this. On the third recording, before and now: right winner 18, now 16 of 19; length 15, now 14; deaths in range 118, now 101 of 159; damage 126, now 121 of 201; typical death time off by 1.5s and damage by 15 to 16% both times. Openings vary less now, so the predicted ranges are narrower and catch fewer real values, while the usual errors are about the same. agrim's odds moved most in 3-6 (9 to 19%), 5-6 (67 to 47%) and 6-5 (67 to 10%), all rounds agrim won.
+**The fights as a whole**, on the third recording, rules before and now (100 runs each, not blind): right winner 16, now 17 of 19; length in range 14, now 13; survivors 204, now 202 of 231; deaths in range 105, now 103 of 159; damage in range 128, now 113 of 201; usual damage error 16%, now 18%; usual death time off by 1.5s, now 1.6s. agrim's odds in 5-6, which they won, went from 35% to 92%. 3-6 (2%) and 6-5 (14%) still lean the wrong way. So right openings alone don't make the fights right. On the fourth recording, whose results weren't seen while the rules were chosen, the winners stay at 17 of 20 and agrim's odds in the three missed fights drop.
 
 **Tried and dropped**
-- Order of moving by role, Health, star, cost, items, distance to the closest enemy or to the target, column, or board list. All worse than rows. Teams taking turns, or one team first, too.
-- Paths that hug the straight line to the target (the old rule), A*, greedy walking, and searching from the target backwards: all worse than or equal to a plain search outward with a fixed direction order.
-- Direction order seen from each player's own side, or turned around per fight (agrim playing away). A meaningless rotation fits as well, so there is no sign of it.
-- All units planning at once, with left hexes still blocked. It makes the row rule matter less, but isn't better together with it.
-- Letting go of the first target after the first step (`keep_opening_target` off) puts about 1 point more units right, but Swain in 3-1 of December 22 really did keep his.
+- Order of moving by role, Health, star, cost, items, distance to the closest enemy or to the target, column first, or board list. Teams taking turns, or one team first. Each team's own front row first (the rule before).
+- Other ways to choose a path: a plain search outward, straight-line distance, greedy walking, searching from the target backwards.
+- Direction order or turn order seen from each player's own side, or turned around per fight. Free choice of it in all 30 fights only takes 44 wrong first steps to 38, so there is no sign of it.
+- All units planning at once on the starting board, and picking targets on it.
+- Letting go of the first target after the first step (`keep_opening_target` off): one winner fewer, and Swain in 3-1 of December 22 really did keep his.
 
 **Leads not followed yet**
-- Units that take a longer way than they need to: Swain 3-2, the Infernal Idol 4-2, 4-3 and 4-5, Shyvana 4-3 and Mordekaiser 4-6 and 5-5 of the fourth. Either their target isn't the one the sim picks, or something blocks them that isn't seen.
-- Camille in 3-3 and 3-5 starts towards one hex and turns to another after 0.25s, next to the Infernal Idol both times. Plans can change mid-step.
-- Units with no free spot next to a crowded target (Shyvana in the fourth recording) often still walk forward.
+- Units set off in two groups. Those entering a hex a teammate has just left, or whose hex was taken first, start 0.07 to 0.1s after the rest. So units may plan on the starting board and try again at the next decision if the hex is full. Two such models were no better on places (64 to 70 wrong of 489, against 58), so the sim doesn't do it. It could explain Katarina and Annie losing their hex on December 22.
+- Of the 58 wrong first steps, 27 aren't about equal ways at all: a different target, or a longer way than needed. Examples in the fourth: the Infernal Idol 4-2, 4-3 and 4-5, Shyvana 4-3, Mordekaiser 4-6 and 5-5.
+- Camille in 3-3 and 3-5 of the third starts towards one hex and turns to another after 0.25s, next to the Infernal Idol both times.
+- Units with no free spot next to a crowded target (Shyvana in the fourth) often still walk forward.
