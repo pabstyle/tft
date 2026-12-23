@@ -18,8 +18,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **Movement paths**
 - agrim ran many seeds and found none that placed units like the recording, and asked for movement to be fixed first. Saved every unit's path for the first 5 seconds of fights from the third and fourth recordings ([columns and weak spots](vod-fights/README.md)). Units stop between hexes, as soon as they are in range, and not on a hex's middle.
-- Changed how units move, using 30 of those fights: each team's front row moves first, equally short paths follow a fixed direction order, reach is 1.18 times the range, and units can stop between hexes. More units stand where they really stood after 1s (71.7 to 73.3% in the third recording, 73.0 to 78.2% in the fourth), so it helps but isn't solved. About ten other ideas were tried and dropped ([evidence and what's left](sim/STATUS.md)).
+- Changed how units move, using 30 of those fights: each team's front row moves first, equally short paths follow a fixed direction order, reach is 1.18 times the range, and units can stop between hexes. More units stand where they really stood after 1s (72.3 to 73.9% in the third recording, 73.0 to 78.2% in the fourth), so it helps but isn't solved. About ten other ideas were tried and dropped ([evidence and what's left](sim/STATUS.md)).
 - With it the sim favours the real winner in 16 of the third recording's 19 fights, down from 18: rounds 5-6 and 6-5 now lean the wrong way. The rules were kept because they follow the recorded paths, not because the scores improved.
+- Read from 6-5 whom Zeri attacks: Ekko, not Qiyana. That supports measuring "closest" between hexes, even though it leaves the sim's odds for that round wrong. The enemy Ekko and Evelynn there turned out to be misread.
 - Added [sim/STATUS.md](sim/STATUS.md) so a fresh thread can take over: the open problems in order, the evidence for the movement rules, and the state of the blind tests.
 
 **Third recording: 19 blind fights** ([scores](sim/predictions/2026-12-23b_scores.md))

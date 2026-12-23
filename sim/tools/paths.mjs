@@ -21,6 +21,8 @@ function readPaths(folder) {
   return rounds;
 }
 
+// Misread: the reader took the Training Dummy for Evelynn, and Evelynn for Ekko. Remove once the round has been read again.
+const SKIP = new Set(['blind_2026-12-23b 6-5 Ekko (b)', 'blind_2026-12-23b 6-5 Evelynn (b)']);
 const misses = [];
 for (const folder of folders) {
   const total = {};
@@ -32,7 +34,7 @@ for (const folder of folders) {
         const frame = S.frames.find(f => f[0] >= at + ZERO - 0.001); if (!frame) continue;
         S.units.forEach((u, i) => {
           const name = label(u), here = real[name]?.find(p => Math.abs(p[0] - at) < 0.051);
-          if (!here || !frame[1][i] || S.units.filter(x => label(x) === name).length > 1) return; // two of the same champion can't be told apart
+          if (SKIP.has(`${folder} ${round} ${name}`) || !here || !frame[1][i] || S.units.filter(x => label(x) === name).length > 1) return; // two of the same champion can't be told apart
           const off = Math.hypot(frame[1][i][0] - here[1], frame[1][i][1] - here[2]), t = total[at] ??= [0, 0, 0];
           t[0]++; t[1] += off < 0.5; t[2] += off;
           if (at === 1 && off >= 0.5) wrong[name] = (wrong[name] ?? 0) + 1 / RUNS;
