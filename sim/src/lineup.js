@@ -21,9 +21,9 @@ export function readLuck(P, luck = {}) {
 /** How often the sim has this luck by itself. Something it almost never does still counts against it. */
 export function luckOdds(P, luck = {}) {
   const all = roster(P), out = [], L = readLuck(P, luck);
-  if (L.first.length) { // chance that a random order has every pair the right way round
-    const S = build(P, 1); let ok = 0; const n = 20000, o = all.map(() => 0);
-    for (let k = 0; k < n; k++) { for (let i = 0; i < o.length; i++) o[i] = S.rand(); if (L.first.every(([a, b]) => o[a] < o[b])) ok++; }
+  if (L.first.length) { // chance that the sim's own turn order has every pair the right way round
+    const S = build(P, 1); let ok = 0; const n = 20000, o = [];
+    for (let k = 0; k < n; k++) { S.turnOrder().forEach((u, i) => { o[u.i] = i; }); if (L.first.every(([a, b]) => o[a] < o[b])) ok++; }
     out.push({ what: 'contested hexes going this way', share: ok / n });
   }
   for (const [i, h] of Object.entries(L.teleports)) {

@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Movement, second pass** ([evidence, and what's left](sim/STATUS.md#how-units-move))
+- Found that units don't stop between hexes, as this log said yesterday. The first frame in most rounds was read 0.05 to 0.15s after units set off, which made every place a little short. Added [a script](vod-fights/reader/routes.py) that corrects it.
+- Worked out who acts first: the rows nearest the middle, both teams alike (37 of 38 cases in 39 fights). Two fights from December 22 contradict it. Which of two equally short ways a unit takes is still only partly explained, so the sim picks at random some of the time.
+- With both in the sim, units within half a hex of their real place after 1s went from 75.9 to 80.2% in the third recording, but stayed at about 77% in the fourth. The sim favours the real winner in 17 of the third recording's 19 fights (16 before), and 5-6 now leans agrim's way. Damage and death times got slightly worse.
+
+**Reading**
 - Checked against stills who attacks whom in 6-5 of the third recording, for the movement rules. That showed the enemy's Training Dummy had been mistaken for Evelynn, so the five rounds with a dummy were read again and their [results](vod-fights/blind_2026-12-23b/RESULTS.md) and paths corrected. The dummy has to be given to the reader like any other unit.
 - The first 5 seconds of paths now cover all 20 fights of the Ionic Spark game.
 

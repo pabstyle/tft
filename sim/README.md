@@ -130,7 +130,7 @@ Sim damage counts overkill (`panel_counts_overkill`), as the in-game panel does:
 
 **Shots that can be blocked.** Zoe's ball and Elise's web fly across the board (`S.ball`) and hit the first enemy they touch at that moment, so someone can walk into the path or out of it. Zoe's is set from four casts in agrim's game: thrown away from her aim at once, back over her after 1.15s, then about 11.5 hexes a second. It hit Jax 0.55 hexes off its line and passed Evelynn 0.71 off it, so it touches anyone within 0.6. In 2-5 it hits Evelynn for 196 (really 195) and then Neeko for 470 (really 470). How far back it goes (3.5 hexes) is an estimate, and where it goes after a kill is a guess. Elise's web uses guessed numbers.
 
-**How far units reach, how they walk, and who gets a contested hex.** Rewritten from every unit's path in the first 5 seconds of 30 fights. The rules, the evidence for each and what didn't work are in [STATUS.md](STATUS.md#how-units-move). `tools/paths.mjs` compares any version with the recorded paths.
+**How far units reach, how they walk, and who gets a contested hex.** Rewritten from every unit's path in the first 5 seconds of 39 fights. The rules, the evidence for each and what didn't work are in [STATUS.md](STATUS.md#how-units-move). `tools/paths.mjs` compares any version with the recorded paths.
 
 ## What's known and what isn't
 

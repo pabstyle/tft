@@ -294,9 +294,10 @@ test('bad input says what is wrong', () => {
 });
 
 test("round 3-1: Swain sets out for Katarina and stays on her with Lillia beside him, as in agrim's fight", () => {
-  const P = loadFight('fights/real/2026-12-22_3-1.json'); let seen = 0;
+  // Who gets the contested hexes is forced to match: by itself the sim lets Katarina act before Swain, which this fight contradicts.
+  const P = loadFight('fights/real/2026-12-22_3-1.json'), luck = readLuck(P, { first_to_hex: P.spec.vod.luck.first_to_hex }); let seen = 0;
   for (let s = 1; s <= 60; s++) {
-    const S = build(P, s, true), U = S.units, at = (n, t) => U.find(u => u.team === t && u.name === n); S.run();
+    const S = build(P, s, true, luck), U = S.units, at = (n, t) => U.find(u => u.team === t && u.name === n); S.run();
     const moved = u => S.log.some(e => e.type === 'move' && e.u === u.i && e.t < 1);
     if (!moved(at('Lillia', 1)) || moved(at('Katarina', 1)) || !moved(at('Swain', 0)) || moved(at('Renekton', 0))) continue;
     seen++; assert.equal(at('Swain', 0).stats.first, 'Katarina');
@@ -312,7 +313,7 @@ test('matched runs: forced luck is obeyed, the rest stays random, and 3-1 lines 
     assert.equal(swain, '00000010'.slice(0, swain.length)); assert.ok(!S.log.some(e => e.type === 'move' && e.u === 0 && e.t < 1), 'Renekton lost his hex');
   }
   const m = lineUp(P, P.spec.vod, { runs: 60 }), at = (who, kind, n = 1) => m.rows.find(r => r.who === who && r.kind === kind && r.n === n);
-  assert.ok(m.odds[0].share > 0.2 && m.odds[0].share < 0.3);
+  assert.equal(m.odds[0].share, 0); // the sim's turn order never opens this way, so this fight counts against that rule
   for (const who of ['b:Katarina', 'b:Lillia', 'b:Jax']) assert.ok(Math.abs(at(who, 'death').simT - at(who, 'death').t) < 0.4, who);
   for (const n of [1, 2, 3, 4]) assert.ok(Math.abs(at('a:Syndra', 'cast', n).simT - at('a:Syndra', 'cast', n).t) < 0.4, `Syndra cast ${n}`);
   assert.throws(() => readLuck(P, { first_to_hex: [['a:Annie', 'b:Jax']] }), /not in this fight/);
@@ -565,20 +566,27 @@ test('augments: Light up the Sky, Twin Guardians, Solo Plate, Jeweled Lotus, Fin
   const P = prepare({ patch: '19.2b', stage: 4, a: { augments: ['Booster Pack', 'Cheat Code II'], units: alone }, b: { units: alone } }, patch, files, {}); assert.deepEqual(P.notes.augments, ['Cheat Code II']);
 });
 
-test('walking: a unit stops once its target is in range, sometimes between two hexes, and never while it is further away', () => {
-  let between = 0, middle = 0;
-  for (let seed = 1; seed <= 40; seed++) {
+test('walking: a unit stops on the middle of a hex', () => {
+  for (let seed = 1; seed <= 10; seed++) {
     const S = build(prepare(spec([one('Leona', { row: 1, col: 4 })], [one('Sett', { row: 3, col: 4 })]), patch, files), seed, true); S.run();
-    for (const e of S.log.filter(e => e.type === 'stop')) { between++; const u = S.units[e.u], hit = S.units.find(x => x !== u); assert.ok(Math.min(...Array.from({ length: N }, (_, h) => Math.hypot(X[h] - e.x, Y[h] - e.y))) > 0.001); assert.ok(hit); }
-    if (!S.log.some(e => e.type === 'stop')) middle++;
+    for (const u of S.units) if (!u.move) assert.ok(Math.hypot(u.x - X[u.hex], u.y - Y[u.hex]) < 1e-9);
   }
-  assert.ok(between > 0 && middle > 0, `${between} between, ${middle} in the middle`);
+});
+
+test('walking: rows nearest the middle go first, both teams alike, and right to left within a row', () => {
+  // Braum and Sett stand side by side and both want Zac: the one further right on agrim's screen picks first.
+  const P = prepare(spec([one('Braum', { row: 1, col: 4 }), one('Sett', { row: 1, col: 5 })], [one('Zac', { row: 2, col: 3 }), one('Nidalee', { row: 2, col: 1 })]), patch, files);
+  for (let seed = 1; seed <= 10; seed++) {
+    const S = build(P, seed, true); S.run(); const moves = S.log.filter(e => e.type === 'move' && e.t < 0.05).map(e => S.units[e.u]), place = u => [u.team ? Math.floor(u.startHex / 7) : 7 - Math.floor(u.startHex / 7), -(u.startHex % 7)];
+    assert.ok(moves.length >= 2);
+    for (let k = 1; k < moves.length; k++) { const [r1, c1] = place(moves[k - 1]), [r2, c2] = place(moves[k]); assert.ok(r1 < r2 || (r1 === r2 && c1 <= c2), moves.map(u => u.name).join()); }
+  }
 });
 
 test('walking: the front row takes a contested hex before the row behind it, and equal paths follow the set order', () => {
   const P = prepare(spec([one('Leona', { row: 1, col: 3 }), one('Sett', { row: 2, col: 3 })], [one('Yunara', { row: 4, col: 4 })]), patch, files);
   for (let seed = 1; seed <= 20; seed++) { const S = build(P, seed, true); S.run(); const first = S.log.filter(e => e.type === 'move' && e.t < 0.1).map(e => S.units[e.u].name); assert.ok(first.indexOf('Leona') < first.indexOf('Sett') || !first.includes('Sett'), first.join()); }
-  const S = build(P, 1), u = S.units[0], from = u.hex, order = S.neighbours(from).map(n => direction(from, n));
+  const S = build(P, 1), u = S.units[0], from = u.hex, order = S.hexesNextTo()[from].map(n => direction(from, n));
   assert.deepEqual(order, S.R.path_direction_order.filter(d => order.includes(d)));
   assert.equal(S.route(u, []), null);
 });

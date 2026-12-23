@@ -4,8 +4,8 @@ import { DIST, X, Y } from './hex.js';
 
 const PRIORITY = { Tank: 0, Assassin: 2 };
 const keep = (list, f, tol = 0) => { if (list.length < 2) return list; let m = Infinity; for (const c of list) { const v = f(c); if (v < m) m = v; } return list.filter(c => f(c) <= m + tol + 1e-9); };
-// Between the hexes the two units hold, not where they stand: units can stop between two hexes, and Karthus in 2-5 still
-// saw Lillia and Gragas as equally far.
+// Between the hexes the two units hold, not where they stand: a walking unit already holds the hex it is going to, and
+// Karthus in 2-5 saw Lillia and Gragas as equally far.
 const between = (u, e) => Math.hypot(X[u.hex] - X[e.hex], Y[u.hex] - Y[e.hex]);
 const role = c => PRIORITY[c.e.role] ?? 1;
 const pickAny = (S, l) => l[l.length === 1 ? 0 : (S.rand() * l.length) | 0];
