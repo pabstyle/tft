@@ -17,7 +17,7 @@ export const MID = {
   DA_Ashe19: {
     status: 'built', notes: ['Items that work on hit trigger once per flurry at full strength, not three times at 45%'],
     cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { // no cast time (agrim)
-      empower(S, u, v('NumFlurryAttacks'), v('SpellASBase') + S.ap(u, v('SpellASAP')), e => { for (let k = 0; k < v('ArrowsPerFlurry'); k++) S.damage(u, e, S.ad(u, v('ArrowDamageAD')), 'physical'); });
+      empower(S, u, v('NumFlurryAttacks'), v('SpellASBase') + S.ap(u, v('SpellASAP')), e => { for (let k = 0; k < v('ArrowsPerFlurry'); k++) S.damage(u, e, S.ad(u, v('ArrowDamageAD')), 'physical'); }, { noMana: true }); // her casts come 7s apart in 3-6, 4-6 and 5-5 of the third recording, which only fits no Mana from flurries
     } },
   },
   DA_Bard19: {

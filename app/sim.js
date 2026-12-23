@@ -270,7 +270,7 @@ function refresh() {
     const c = champOf(u.champion); $('uIcon').replaceChildren(icon('champions', c)); $('uName').textContent = c.name; $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. ${STATUS[m_setup.buildStatus(c, patch)]}`;
     $('uStars').replaceChildren(...[1, 2, 3].map(n => { const b = el('button', '', n + '★'); b.setAttribute('aria-pressed', n === u.star); b.setAttribute('aria-label', n + ' star'); b.onclick = () => setStar(n); return b; }));
     $('held').replaceChildren(...u.items.map((n, j) => { const b = el('button'); b.title = `Remove ${n}`; b.setAttribute('aria-label', b.title); b.append(icon('items', itemOf(n))); b.onclick = () => takeItem(sel, j); b.oncontextmenu = e => { e.preventDefault(); if (lastPointer !== 'touch') takeItem(sel, j); }; return b; }), ...(u.items.length ? [] : [el('span', 'soft', 'No items yet')]));
-    const T = 'ab'[teamOf(u)], can = ['Kayn', 'Sett', 'Ezreal', "K'Sante", 'Alune', 'Yone', 'Aphelios'].includes(c.name); $('biasBox').hidden = !can; $('bias').checked = (board[T].options.biases ?? []).includes(c.name);
+    const T = 'ab'[teamOf(u)], can = ['Kayn', 'Sett', 'Ezreal', "K'Sante", 'Alune', 'Yone', 'Aphelios'].includes(c.name) || (c.name === 'Sona' && board[T].options.sonaBand === 'Heartsteel'); $('biasBox').hidden = !can; $('bias').checked = (board[T].options.biases ?? []).includes(c.name);
     $('bias').onchange = e => change(d => { const o = d[T].options, l = (o.biases ?? []).filter(n => n !== c.name); if (e.target.checked) l.push(c.name); if (l.length) o.biases = l; else delete o.biases; });
   }
   $('bandBox').hidden = u?.champion !== 'Sona';

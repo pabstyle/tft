@@ -513,14 +513,17 @@ export const HIGH = {
     },
   },
   DA_Sona19: {
-    ownTrait: true, status: 'partial', notes: ['She gains the trait of the band she features if the fight names one (options.sonaBand). Extra effects a band may give her are not included', 'The allies she shields are the ones with the lowest share of Health (guess)'],
+    ownTrait: true, status: 'partial', notes: ['She gains the trait of the band she features if the fight names one (options.sonaBand). Only K/DA and Heartsteel change her own ability', 'The allies she shields are the ones with the lowest share of Health (guess)'],
     init(S, u, v) {
       u.usesMana = true; u.canMove = false; u.castAnywhere = true; u.toAp = true; S.on(u, 'start', () => S.unstoppable(u, 999));
+      const tickMana = v('ManaPerPassiveTick') - (u.traits.has('K/DA') ? v('KDA_ManaPerPassiveTickReduction') : 0);
+      // Heartsteel Upgrade: only with Heartsteel (3) and her as the Bias (her in-game text).
+      S.on(u, 'start', () => { if (u.bias && u.traits.has('Heartsteel') && new Set(S.units.filter(k => k.team === u.team && k.traits.has('Heartsteel')).map(k => k.name)).size >= 3) S.mod(u, 'manaRegen', v('HeartsteelManaRegen')); });
       // Read from 6-2, 6-3 and 6-5 of the third recording: ticks at 0.3 and every 3s, the notes land 0.45 to 0.8s later.
       const fly = (to, fn) => later(S, u, 0.35 + 0.06 * S.dist(u, to), () => { if (!to.dead) fn(); });
       const tick = () => {
         if (u.dead || S.over) return; S.after(v('PassiveCadence'), tick);
-        S.gainMana(u, v('ManaPerPassiveTick') + u.s.manaPerAttack); for (const e of S.nearest(u, open(S, u), v('PassiveNumEnemies'))) fly(e, () => S.damage(u, e, S.ap(u, v('PassiveDamage')), 'magic'));
+        S.gainMana(u, tickMana + u.s.manaPerAttack); for (const e of S.nearest(u, open(S, u), v('PassiveNumEnemies'))) fly(e, () => S.damage(u, e, S.ap(u, v('PassiveDamage')), 'magic'));
         for (const a of S.allies(u).sort((p, q) => S.frac(p) - S.frac(q)).slice(0, v('PassiveNumAllies'))) fly(a, () => S.shield(u, a, S.ap(u, v('PassiveShield')), v('PassiveDuration')));
       };
       S.after(0.3, tick);

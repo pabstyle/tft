@@ -498,3 +498,11 @@ test('Lifeguard on Duty: Renekton waits, then dives when an ally falls below 60%
 test('Sona featuring Heartsteel gives the team 5% healing and shielding and no Mana Regen (agrim; bar read in 6-2, 6-3 and 6-5)', () => {
   const S = board({ options: { sonaBand: 'Heartsteel' }, units: [{ champion: 'Sona', row: 4, col: 4 }, { champion: 'Jax', row: 1, col: 4 }] }, wall), [sona, jax] = S.units; assert.equal(sona.s.manaRegen, 0); assert.equal(sona.s.healMult, 0.05); assert.equal(jax.s.healMult, 0.05);
 });
+test('Sona gains 2 Mana Regen only as the Heartsteel Bias with Heartsteel (3), and featuring K/DA makes her ticks give 22 Mana', () => {
+  const regen = (biases, names) => { const S = board({ options: { sonaBand: 'Heartsteel', biases }, units: [{ champion: 'Sona', row: 4, col: 4 }, ...names.map((champion, k) => ({ champion, row: 1, col: k + 1 }))] }, wall); S.fire(S.units[0], 'start'); return S.units[0].s.manaRegen; };
+  assert.equal(regen(['Sona'], ['Sett', 'Kayn']), 2); assert.equal(regen([], ['Sett', 'Kayn']), 0); assert.equal(regen(['Sona'], ['Sett']), 0);
+  const S = board({ options: { sonaBand: 'K/DA' }, units: [{ champion: 'Sona', row: 4, col: 4 }] }, wall), got = []; S.gainMana = (u, x) => { if (u.name === 'Sona') got.push(x); }; S.run(); assert.ok(got.length && got.every(x => x === 22));
+});
+test('Ashe gets no Mana from her flurries (third recording: casts 7s apart in 3-6, 4-6 and 5-5)', () => {
+  const S = board({ units: [{ champion: 'Ashe', star: 1, row: 4, col: 4 }] }, wall), a = S.units[0]; for (const u of S.units) u.base.hp = u.hp = u.maxHp = 30000; const casts = []; S.on(a, 'cast', () => casts.push(a.stats.attacks)); S.run(); assert.ok(casts.length >= 2); assert.equal(casts[1] - casts[0], 12);
+});
