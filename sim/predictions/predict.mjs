@@ -13,9 +13,11 @@ for(const x of ['5-6','6-1','6-2','6-5'])THIRD[x].a.contractKills=4; // added af
 // The fourth recording. 586 Hype is past seven reward steps; 2-2 shows 0 Hype. Three 3-star champions make Seraphine a Rising Star.
 // Guesses: Alune is the Bias in 4-5 and 5-2, and Zeri holds the Record Contract in 5-1 (likely: papers lie at her feet).
 const FOURTH={'4-3':{b:{hypeLevel:7,hype:586,seraphineForm:'Rising Star'}},'4-5':{b:{biases:['Alune']}},'5-2':{b:{biases:['Alune']}},'5-1':{b:{contracts:['Zeri']}}};
-// The fifth recording. Ionic Spark's gift count isn't on the boards. INSTRUMENTS: Mystical Instruments agrim holds.
-const FIFTH={},INSTRUMENTS={};
-for(const x in INSTRUMENTS)FIFTH[x]={a:{mysticalInstruments:INSTRUMENTS[x]}};
+// The fifth recording. INSTRUMENTS: Mystical Instruments agrim holds, read from the shop and the Composer tooltip (0 before 4-2).
+// GIFTS: how many gifts player 4's Ionic Spark fans have given isn't readable, so these are guesses. They add 1 to 6% AD and AP.
+const FIFTH={},INSTRUMENTS={'4-2':3,'4-3':3,'4-5':3,'4-6':3,'5-1':3,'5-2':3,'5-3':3,'5-5':4,'5-6':5,'6-3':5},GIFTS={'3-3':50,'4-2':100,'5-3':200,'5-6':250,'6-3':300};
+for(const x in INSTRUMENTS)(FIFTH[x]??={}).a={mysticalInstruments:INSTRUMENTS[x]};
+for(const x in GIFTS)(FIFTH[x]??={}).b={fanGifts:GIFTS[x]};
 const GLOVES=[['3-2','b','Renekton',['Tear Of The Goddess',"Nashor's Tooth"]],['4-5','b','Swain',["Striker's Flail","Protector's Vow"]],['5-2','b','Swain',['Hand Of Justice',"Nashor's Tooth"]]];
 const EXTRA=fifth?FIFTH:fourth?FOURTH:third?THIRD:FIRST;
 if(third||fourth||fifth){
