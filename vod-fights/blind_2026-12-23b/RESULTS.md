@@ -10,6 +10,8 @@ Corrected later on December 23: rounds 3-1 to 4-6 were read again with the Infer
 
 Health, Mana and shield of every unit each half second: tracks_half_second.csv (shield_px is the width of the white part of the bar; how = held means the bar wasn't visible).
 
+Corrected on December 24: rounds 2-6, 3-3, 6-1, 6-2 and 6-5 were read again with the enemy's Training Dummy included, because the dummy's bar had been given to Evelynn, Gragas or Lucian. Winners and lengths didn't change.
+
 The guessed inputs:
 - True Damage side, inferred from the Bling counter and not read from a tooltip. 4-2's opponent has a pink turntable that gained when they won (about 59 to 76), which fits A-Side. The 6-1 and 6-5 opponent has a blue one that went from 26 to 56 around a loss in 6-1, which fits B-Side.
 - Who holds agrim's Record Contract from 5-5 on: not found.
@@ -72,7 +74,7 @@ Syndra is still up at 31.8 and down by 32.4. The panel was read right at the end
 
 ## 2-6, a wins, 19.6s
 
-The dummy wasn't followed.
+The Training Dummy falls at 5.8.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
@@ -80,7 +82,7 @@ The dummy wasn't followed.
 | a Swain | alive | 10.2 | 598 |
 | a Sett | alive | 12.3 | 1188 |
 | a Yunara | alive | 2.7, 9.6, 15.5 | 2776 |
-| b Gragas | 5.8 | - | 290 |
+| b Gragas | 11.2 | 8.5 | 290 |
 | b Lillia | 16.9 | 12.2 | 454 |
 | b Evelynn | 18.0 | 4.8, 9.4 | 1632 |
 | b Qiyana | 19.6 | 4.4, 7.9, 12.2, 16.1 | 3111 |
@@ -122,7 +124,7 @@ The end is between 18.9 and 19.4. Ezreal's death wasn't caught; he is gone by 19
 
 ## 3-3, a wins, 26.5s
 
-All of a survive.
+All of a survive. The Training Dummy falls at 18.3.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
@@ -138,7 +140,7 @@ All of a survive.
 | b Annie | 20.1 | 16.1 | 724 |
 | b Braum | 21.3 | 12.3 | 501 |
 | b Zoe | 24.3 | 4.9, 12.9, 20.9 | 2739 |
-| b Lucian | 26.5 | 3.1, 12.1, 15.9, 18.5, 21.1, 24.9 | 1295 |
+| b Lucian | 26.5 | 3.1, 5.8, 12.1, 15.9, 18.5, 21.1, 24.9 | 1295 |
 
 ## 3-5, a wins, 26.8s
 
@@ -320,7 +322,7 @@ Stars corrected (Bard 2, enemy Jax 2).
 
 ## 6-1, a wins, 24.9s
 
-Star corrected (Bard 2). Evelynn was read again from where she lands. Other enemies' casts can still be mixed with hers from about 8 seconds.
+Star corrected (Bard 2). The Training Dummy falls at about 5.4. The last enemies fall together at the end.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
@@ -337,10 +339,10 @@ Star corrected (Bard 2). Evelynn was read again from where she lands. Other enem
 | b Graves | 11.8 | 2.4, 5.4, 8.6, 11.6 | 4000 |
 | b Kennen | 14.3 | - | 549 |
 | b K'Sante | 14.4 | 11.8 | 456 |
-| b Gragas | 24.8 | 2.7, 5.3, 9.1, 14.6, 19.4 | 1570 |
-| b Ekko | 24.9 | 7.9, 14.6 | 3045 |
-| b Qiyana | 24.9 | 4.0, 10.3, 13.7, 17.8, 22.3 | 9340 |
-| b Evelynn | ~24.9 | 2.7, 5.3, 8.0?, 10.3?, 14.6, 19.4 | 13145 |
+| b Gragas | 24.9 | 7.9, 14.6 | 1570 |
+| b Ekko | 24.8 | 10.4, 14.6, 19.4 | 3045 |
+| b Qiyana | 24.9 | 4.0, 9.1, 13.7, 17.8, 22.3 | 9340 |
+| b Evelynn | 24.9 | 2.7, 5.3, 8.0, 10.7, 12.3, 14.9, 16.6, 19.2, 22.0, 24.8 | 13145 |
 
 ## 6-2, a wins, 21.6s
 
@@ -370,7 +372,7 @@ The enemy Annie's bar couldn't be followed. Seven or so of a are up at 21.3.
 
 ## 6-5, a wins, 25.9s
 
-Star corrected (Vi 2). Evelynn and Gragas are the last two and fall together to agrim's finishing beams.
+Star corrected (Vi 2). The Training Dummy falls at 7.8. Evelynn and Gragas are the last two and fall together to agrim's finishing beams.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
@@ -387,8 +389,8 @@ Star corrected (Vi 2). Evelynn and Gragas are the last two and fall together to 
 | b Graves | 14.4 | 2.4, 5.7, 8.8, 13.2 | 4967 |
 | b Kennen | 16.0 | - | 772 |
 | b K'Sante | 17.9 | 10.7 | 533 |
-| b Ekko | 19.0 | ? | 3638 |
+| b Ekko | 19.0 | 5.0, 11.3 | 3638 |
 | b Kai'Sa | 21.1 | 2.6, 5.6, 8.4, 10.7, 12.8, 15.0, 17.0, 20.0 | 982 |
-| b Qiyana | 22.9 | 3.7, 8.1, 11.7, 18.1 | 9741 |
+| b Qiyana | 22.9 | 3.7, 8.1, 14.0, 18.1 | 9741 |
 | b Gragas | 25.9 | 5.9, 16.0, 24.9 | 1235 |
 | b Evelynn | 25.9 | 2.0, 4.2, 6.6, 8.4, 11.6, 14.1 to 14.6, 15.8, 18.8, 21.2, 23.3, 25.3 | 12964 |

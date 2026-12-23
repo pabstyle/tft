@@ -2,6 +2,11 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 24, 2026
+
+- Checked against stills who attacks whom in 6-5 of the third recording, for the movement rules. That showed the enemy's Training Dummy had been mistaken for Evelynn, so the five rounds with a dummy were read again and their [results](vod-fights/blind_2026-12-23b/RESULTS.md) and paths corrected. The dummy has to be given to the reader like any other unit.
+- The first 5 seconds of paths now cover all 20 fights of the Ionic Spark game.
+
 ## December 23, 2026
 
 **Fourth recording: agrim's Ionic Spark game** ([boards](vod-fights/blind_2026-12-23c/README.md))
