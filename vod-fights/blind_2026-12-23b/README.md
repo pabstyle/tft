@@ -12,4 +12,4 @@
 
 ## Read later (not in the boards)
 
-agrim used no stat boosters or charms: agrim says so for the rounds up to 3-6, and the item bench shows none after that. Dr. Mundo's Record Contracts, 5% Damage Amp each, went to Zeri (5-5 on), Vi (6-1 on, not checked again before 6-5) and Sona (6-5). By 6-5 their kills had given Dr. Mundo 575 permanent Health.
+agrim used no stat boosters or charms: agrim says so for the rounds up to 3-6, and the item bench shows none after that. Dr. Mundo's Record Contracts, 5% Damage Amp each, went to Zeri (5-5 on), Vi (6-1 on) and Sona (6-5). By 6-5 their kills had given Dr. Mundo 575 permanent Health.

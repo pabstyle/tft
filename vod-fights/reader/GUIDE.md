@@ -36,6 +36,7 @@ These changed fights and were found late, so look for each one in every game.
 - **Consumables.** Stat boosters and Ionic Spark's charms sit on the item bench for a few seconds and leave no mark on the champion. `bench.py` shows everything that passes through. The tooltip names both the item and the champion it is held over. An enemy's can't be seen: say so.
 - **Contracts.** Dr. Mundo's Record Contract (a dark brown sleeve on the bench) gives its holder 5% Damage Amp. Benching the holder returns it.
 - **Mystical Instruments** never stand on the board. Count them from the shop and from Malzahar's trait tooltip.
+- **Beach Pop's instruments** (3 or more Beach Pop champions on either side). Look about 0.3 s before zero: the empty brown hex holds the instrument, and the hexes around it glow. Give it in `options.instruments`. It was left out once, in the fifth recording's 3-2.
 - **Augments**, on both sides. Tiers I and II of some share an icon and differ in colour.
 - **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it), Heartsteel Biases, Sona's band.
 - **Things with a bar that aren't champions**: the Infernal Idol and the Training Dummy. Give them to the reader as units "Idol" and "Dummy". Left out, a dead unit's name moves to their bar and its death and path are wrong. This has happened twice.

@@ -25,6 +25,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).
 
 **Reading**
+- Added player 2's Beach Pop instrument to 3-2 of the Baron Nashor game. It had been left off the board, and that was the one fight there the sim got completely wrong. The saved predictions were made without it.
 - Wrote down [how to read a recording from start to finish](vod-fights/reader/GUIDE.md), with cleaned-up scripts, so a fresh thread can take over. The scripts were tried on the fifth recording: the fight starts and boards they gave matched the ones already read.
 - The third recording had no consumables either. The same check showed who held Dr. Mundo's contracts, which had been marked as not read: Zeri, then Vi and Sona.
 - Read the [real results of the Baron Nashor game](vod-fights/blind_2026-12-23d/RESULTS.md) after its predictions were saved: agrim won 14 of the 20. Its paths take each unit's start from before the fight begins, so they need no correcting, and they agree that units stop on hexes.

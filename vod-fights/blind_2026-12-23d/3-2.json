@@ -1,6 +1,6 @@
 {
  "name": "agrim's fifth recording, December 23, round 3-2",
- "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. Renekton's Thief's Gloves show Tear of the Goddess and Nashor's Tooth.",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. Renekton's Thief's Gloves show Tear of the Goddess and Nashor's Tooth. b's instrument was added after the blind test, when the sim's thread noticed it was missing.",
  "patch": "19.2b",
  "stage": 3,
  "a": {
@@ -106,6 +106,14 @@
      "Recurve Bow"
     ]
    }
-  ]
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 3,
+     "col": 2
+    }
+   ]
+  }
  }
 }
