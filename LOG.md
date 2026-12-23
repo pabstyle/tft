@@ -13,7 +13,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - A last round from the readings: Lucian, Kayn, Gwen, Kayle, Jhin, Aphelios, Camille and Graves. Lucian dashes along his own row, Kayn lands behind his target, Gwen's snip covers three rows and Jhin starts with one violin instead of none. After all of it the sim favours the real winner in 69 of the 76 recorded fights (66 before), with 447 of 795 damage totals close (426 before) and 337 of 594 death times (324 before). How units walk is unchanged (82.7% in the right place after 1s).
 
 **Abilities read from the recordings**
-- Went through five recordings for how about 35 champions' abilities really work, because agrim wants every ability close to complete in the sim. Among the findings: Garen's wave reaches the back row, Gwen's snip covers about three rows, Graves gets no Mana from his empowered attacks, and Taliyah's surf starts behind the enemy ([all readings](vod-fights/ability_readings_2026-12-24.md)). What couldn't be read is listed there too.
+- Went through four recordings for how about 35 champions' abilities really work, because agrim wants every ability close to complete in the sim. Among the findings: Garen's wave reaches the back row, Gwen's snip covers about three rows, Graves gets no Mana from his empowered attacks, and Taliyah's surf starts behind the enemy ([all readings](vod-fights/ability_readings_2026-12-24.md)). What couldn't be read is listed there too.
 
 **The app**
 - The app now shows its version in the top bar, because agrim was playing an older sim than the one being tested and nobody could tell. The build takes it from git by itself ([how to read it](app/README.md#which-version-is-this)).
