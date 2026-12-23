@@ -1,0 +1,178 @@
+{
+ "name": "agrim's fourth recording, December 23, round 6-1",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. K'Sante's Thief's Gloves show Titan's Resolve and Edge of Night.",
+ "patch": "19.2b",
+ "stage": 6,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Gwen",
+    "star": 2,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Hextech Gunblade",
+     "Crownguard",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Arcanist Emblem"
+    ]
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Striker's Flail",
+     "Infinity Edge",
+     "Manazane"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Lifeguard on Duty",
+   "Healing Orbs",
+   "The Drop II"
+  ],
+  "units": [
+   {
+    "champion": "K'Sante",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Steadfast Heart",
+     "Aegis of Dawn",
+     "Forbidden Idol"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 3,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Bloodthirster",
+     "Warmog's Armor",
+     "Bramble Vest"
+    ]
+   },
+   {
+    "champion": "Zac",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Renekton",
+    "star": 3,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Deathblade",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Ashe",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 3,
+     "col": 2
+    }
+   ]
+  }
+ }
+}

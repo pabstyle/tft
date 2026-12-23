@@ -1,0 +1,141 @@
+{
+ "name": "agrim's fourth recording, December 23, round 4-3",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. b shows a Hype counter \"586/600\".",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Chain Vest"
+    ]
+   },
+   {
+    "champion": "Aurora",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Manazane",
+     "Deathblade"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "reroll.exe",
+   "Tank Apprentice",
+   "Healing Orbs II"
+  ],
+  "units": [
+   {
+    "champion": "Kobuko",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Void Gauntlet",
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Lulu",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Tristana",
+    "star": 3,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Striker's Flail",
+     "Jeweled Gauntlet",
+     "Wit's End"
+    ]
+   }
+  ]
+ }
+}

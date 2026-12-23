@@ -1,0 +1,121 @@
+{
+ "name": "agrim's fourth recording, December 23, round 3-6",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. b's Sett is partly behind Olaf at the start.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Solo Plate",
+   "Pandora's Items"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Chain Vest",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 2,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Edge of Night",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ]
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "name": "agrim's fourth recording, December 23, round 5-1",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. b's contract (Record Mogul) isn't read.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Gwen",
+    "star": 1,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Hextech Gunblade",
+     "Crownguard",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Aurora",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Striker's Flail",
+     "Infinity Edge",
+     "Manazane"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Gold Destiny",
+   "Cheat Code II",
+   "Late Game Specialist",
+   "Max Build"
+  ],
+  "units": [
+   {
+    "champion": "Dr. Mundo",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Jax",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Aegis of Dawn",
+     "The Indomitable",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 2,
+    "col": 7,
+    "items": [
+     "Morellonomicon",
+     "Titan's Resolve",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Bard's Horn of the Traveler"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Zeri",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     "Spear of Shojin"
+    ]
+   }
+  ]
+ }
+}

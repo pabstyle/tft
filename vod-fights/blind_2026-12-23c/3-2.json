@@ -1,0 +1,114 @@
+{
+ "name": "agrim's fourth recording, December 23, round 3-2",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Infinity Edge",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Gold Destiny",
+   "Cheat Code II",
+   "Late Game Specialist"
+  ],
+  "units": [
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ }
+}

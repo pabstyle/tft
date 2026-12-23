@@ -1,0 +1,125 @@
+{
+ "name": "agrim's fourth recording, December 23, round 4-1",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim.",
+ "late_items": "Jinx has Infinity Edge and Yunara Deathblade by about 3s. By about 7s Yunara's shows Manazane, and Rell's Giant's Belt has become Warmog's Armor.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Spirit Of Redemption",
+   "Find Your Center"
+  ],
+  "units": [
+   {
+    "champion": "Amumu",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Ashe",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Kayle",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ }
+}

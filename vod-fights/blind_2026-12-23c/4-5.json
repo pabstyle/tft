@@ -1,0 +1,149 @@
+{
+ "name": "agrim's fourth recording, December 23, round 4-5",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Gwen",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Chain Vest"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Aurora",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Money Hungry",
+   "Augmented Power",
+   "Jeweled Lotus II"
+  ],
+  "units": [
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Viego",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Yone",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Ahri",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Alune",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Eternal Pact",
+     "Seeker's Armguard"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Archangel's Staff",
+     "Rabadon's Deathcap",
+     "Spear of Shojin"
+    ]
+   }
+  ]
+ }
+}

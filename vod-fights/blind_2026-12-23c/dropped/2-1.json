@@ -1,0 +1,65 @@
+{
+ "name": "agrim's fourth recording, December 23, round 2-1",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim.",
+ "late_items": "Annie has Giant's Belt by about 3s. b's Renekton has Last Whisper and Needlessly Large Rod by about 3s.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 3,
+  "augments": [
+   "Booster Pack"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 3,
+  "augments": [
+   "Lifeguard on Duty"
+  ],
+  "units": [
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Recurve Bow"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   }
+  ]
+ }
+}

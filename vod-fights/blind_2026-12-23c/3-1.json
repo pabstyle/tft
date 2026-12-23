@@ -1,0 +1,98 @@
+{
+ "name": "agrim's fourth recording, December 23, round 3-1",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Booster Pack"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Spirit Of Redemption"
+  ],
+  "units": [
+   {
+    "champion": "Nasus",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Zoe",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Renata Glasc",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ }
+}

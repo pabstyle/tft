@@ -1,0 +1,177 @@
+{
+ "name": "agrim's fourth recording, December 23, round 5-3",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. b fields 9 units at level 8, for a reason that isn't read. Locke's Thief's Gloves show Sunfire Cape and Giant Slayer.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Gwen",
+    "star": 1,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Hextech Gunblade",
+     "Crownguard",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Striker's Flail",
+     "Infinity Edge",
+     "Manazane"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Spirit Of Redemption",
+   "Find Your Center",
+   "Exclusive Customization"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Morellonomicon",
+     "Dragon's Claw",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 1,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Red Buff",
+     "Flickerblades",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Hextech Gunblade",
+     "Dawncore",
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ]
+ }
+}

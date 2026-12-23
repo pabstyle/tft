@@ -1,0 +1,70 @@
+{
+ "name": "agrim's fourth recording, December 23, round 2-2",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 3,
+  "augments": [
+   "Booster Pack"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 3,
+  "augments": [
+   "reroll.exe"
+  ],
+  "units": [
+   {
+    "champion": "Kobuko",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Sparring Gloves"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ }
+}

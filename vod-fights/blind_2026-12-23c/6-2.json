@@ -1,0 +1,199 @@
+{
+ "name": "agrim's fourth recording, December 23, round 6-2",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. K'Sante's Thief's Gloves show Void Staff and Nashor's Tooth. b fields 11 units at level 10. b's Gnar is behind Varus at the start.",
+ "patch": "19.2b",
+ "stage": 6,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Gwen",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Hextech Gunblade",
+     "Crownguard",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Deathblade",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Striker's Flail",
+     "Infinity Edge",
+     "Manazane"
+    ]
+   },
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Arcanist Emblem"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 10,
+  "augments": [
+   "Cheat Code II",
+   "Twin Guardians",
+   "Max Build"
+  ],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor",
+     "Gargoyle Stoneplate",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   },
+   {
+    "champion": "Locke",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 2,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Bloodthirster",
+     "Zhonya's Paradox",
+     "Rapid Firecannon"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Morellonomicon",
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Zeri",
+    "star": 1,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Tear Of The Goddess",
+     "Deathblade",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Twisted Fate",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Jeweled Gauntlet",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ }
+}

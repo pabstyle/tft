@@ -1,0 +1,172 @@
+{
+ "name": "agrim's fourth recording, December 23, round 4-6",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b fields 10 units at level 9. b's Mel and Varus are partly covered at the start.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Gwen",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Chain Vest"
+    ]
+   },
+   {
+    "champion": "Aurora",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Striker's Flail",
+     "Infinity Edge",
+     "Manazane"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Cheat Code II",
+   "Twin Guardians",
+   "Max Build"
+  ],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 2,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Bloodthirster",
+     "Zhonya's Paradox",
+     "Rapid Firecannon"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Mel",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Zeri",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Jeweled Gauntlet",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ }
+}

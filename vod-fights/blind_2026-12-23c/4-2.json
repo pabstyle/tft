@@ -1,0 +1,145 @@
+{
+ "name": "agrim's fourth recording, December 23, round 4-2",
+ "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Booster Pack",
+   "Fighter Apprentice",
+   "Light up the Sky"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Shyvana",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Aurora",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Manazane",
+     "Deathblade"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Gold Destiny",
+   "Cheat Code II",
+   "Late Game Specialist",
+   "Max Build"
+  ],
+  "units": [
+   {
+    "champion": "Jax",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Aegis of Dawn",
+     "The Indomitable",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Spear of Shojin",
+     "Infinity Edge",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Morellonomicon",
+     "Bard's Horn of the Traveler"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ }
+}
