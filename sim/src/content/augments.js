@@ -62,6 +62,11 @@ export const AUGMENTS = {
   DA_CyberneticImplants_Gold(S, { units, v }) { for (const u of units) if (u.items.length) { S.mod(u, 'flatHp', v('HPfromGold')); S.mod(u, 'ad', v('ADFromGold')); } },
   // Only belts that aren't built into anything (guess), and the same for Wand Overflow's rods.
   DA_BeltOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'flatHp', v('BonusHealthPerBelt') * u.items.filter(i => i === "Giant's Belt").length); },
+  DA_SwordOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'as', v('AttackSpeedPerSword') * u.items.filter(i => i === 'B.F. Sword').length); },
+  // One count per ally, however many traits they share. Every trait counts, active or not (guess).
+  DA_VerticalityIII(S, { units, v }) {
+    for (const u of units) { const n = units.filter(k => k !== u && [...k.traits].some(t => u.traits.has(t))).length; for (const s of ['ad', 'ap']) S.mod(u, s, n * v('ADAP')); for (const s of ['armor', 'mr']) S.mod(u, s, n * v('Resists')); }
+  },
   DA_WandOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'as', v('AttackSpeedPerRod') * u.items.filter(i => i === 'Needlessly Large Rod').length); },
   // options.fanGifts: how many gifts the fans have given so far.
   DA_IonicSpark19_ForeverBurningBrighter(S, { units, v, opt }) { const k = (v('BaseBonusPercent') + v('BonusPercentPerStep') * Math.floor((opt.fanGifts ?? 0) / v('GiftsPerStep'))) / 100; for (const u of units) if (u.traits.has('Ionic Spark')) { S.mod(u, 'ad', k); S.mod(u, 'ap', k); } },

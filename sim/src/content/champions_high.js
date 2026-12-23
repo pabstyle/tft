@@ -310,7 +310,9 @@ export const HIGH = {
   },
   DA_Janna19: {
     status: 'built', notes: ['Her opening tornado goes straight up her own column, 1 hex wide'], ownTrait: true,
-    init(S, u, v) { S.on(u, 'start', () => { const x = u.x; later(S, u, 0.6, () => { for (const e of S.enemies(u)) if (Math.abs(e.x - x) <= 0.6) knock(S, u, e, v('UniqueKnockupDuration')); }); }); },
+    init(S, u, v) { S.on(u, 'start', () => { // only the strongest Janna sends the tornado
+      if (S.units.filter(k => k.team === u.team && k.name === u.name).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0] !== u) return;
+      const x = u.x; later(S, u, 0.6, () => { for (const e of S.enemies(u)) if (Math.abs(e.x - x) <= 0.6) knock(S, u, e, v('UniqueKnockupDuration')); }); }); },
     cast: { run(S, u, _t, v) {
       for (const e of S.nearest(u, open(S, u), v('NumMissiles'))) S.projectile(u, e, k => S.damage(u, k, S.ap(u, v('MissileDamageAP')), 'magic'));
       if (u.stats.casts >= v('NumCastsForStorm') && !u.storm) { u.storm = true; const gap = v('StormTickRate'), n = Math.round(v('StormDuration') / gap); S.every(u, gap, () => { for (const e of S.enemies(u)) S.damage(u, e, S.ap(u, v('StormDamageAP')) / n, 'magic'); }, n); }

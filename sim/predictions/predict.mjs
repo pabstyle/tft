@@ -20,7 +20,8 @@ const FIFTH={},INSTRUMENTS={'4-2':3,'4-3':3,'4-5':3,'4-6':3,'5-1':3,'5-2':3,'5-3
 for(const x in INSTRUMENTS)(FIFTH[x]??={}).a={mysticalInstruments:INSTRUMENTS[x]};
 for(const x in GIFTS)(FIFTH[x]??={}).b={fanGifts:GIFTS[x]};
 const GLOVES=[['3-2','b','Renekton',['Tear Of The Goddess',"Nashor's Tooth"]],['4-5','b','Swain',["Striker's Flail","Protector's Vow"]],['5-2','b','Swain',['Hand Of Justice',"Nashor's Tooth"]]];
-const EXTRA=fifth?FIFTH:fourth?FOURTH:third?THIRD:FIRST;
+// The sixth recording's fight files hold everything themselves, so nothing is added.
+const sixth=dir==='blind_2026-12-24',EXTRA=sixth?{}:fifth?FIFTH:fourth?FOURTH:third?THIRD:FIRST;
 if(third||fourth||fifth){
   const put=(k,n,l)=>{const u=sp[k].units.find(u=>u.champion===n);if(!u)throw new Error(n);return (u[l]??=[])};
   for(const [x,k,n,items] of fifth?GLOVES:fourth?[['5-3','b','Locke',['Sunfire Cape','Giant Slayer']],['6-1','a',"K'Sante",["Titan's Resolve",'Edge of Night']],['6-2','a',"K'Sante",['Void Staff',"Nashor's Tooth"]]]:[['4-5','b',"K'Sante",['Last Whisper','Void Staff']],['5-5','b','Syndra',['Spirit Visage',"Titan's Resolve"]]])if(r===x)put(k,n,'items').push(...items); // what Thief's Gloves held

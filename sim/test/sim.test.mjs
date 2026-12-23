@@ -612,3 +612,19 @@ test('Gu Feng gives 2% AD, AP and Health and 2 Armor and Magic Resist per level,
   near(plain.ad, 0.16); near(plain.pctHp, 0.16);
   near(beast.ad - plain.ad, 0.2); near(beast.ap - plain.ap, 0.2); near(beast.omnivamp - plain.omnivamp, 0.15); near(beast.manaRegen - plain.manaRegen, 3);
 });
+
+test("Gambler's Blade counts the bank up to 30 gold, and Mogul's Mail stacks 35 times", () => {
+  const as = gold => board({ units: [{ champion: 'Jinx', star: 1, row: 4, col: 4, items: ["Gambler's Blade"] }], options: { gold } }, { units: [{ champion: 'Leona', star: 1, row: 1, col: 4 }] }).units[0].s.as;
+  near(as(13) - as(0), 0.13); near(as(90) - as(0), 0.3);
+  const S = board({ units: [{ champion: 'Leona', star: 2, row: 1, col: 4, items: ["Mogul's Mail"] }] }, { units: [{ champion: 'Jinx', star: 2, row: 4, col: 4 }] }), u = S.units[0], was = [u.s.armor, u.s.flatHp];
+  for (let i = 0; i < 40; i++) S.damage(S.units[1], u, 1, 'true', 'attack');
+  near(u.s.armor - was[0], 35); near(u.s.flatHp - was[1], 105);
+});
+
+test('Verticality III counts allies that share a trait, and only the strongest Janna sends the tornado', () => {
+  const S = board({ augments: ['Verticality III'], units: [{ champion: 'Lulu', star: 1, row: 4, col: 1 }, { champion: 'Ziggs', star: 1, row: 4, col: 2 }, { champion: 'Leona', star: 1, row: 1, col: 4 }] }, { units: [{ champion: 'Olaf', star: 1, row: 1, col: 4 }] });
+  const plain = board({ units: [{ champion: 'Lulu', star: 1, row: 4, col: 1 }, { champion: 'Ziggs', star: 1, row: 4, col: 2 }, { champion: 'Leona', star: 1, row: 1, col: 4 }] }, { units: [{ champion: 'Olaf', star: 1, row: 1, col: 4 }] });
+  near(S.units[0].s.ap - plain.units[0].s.ap, 0.035); near(S.units[2].s.ap - plain.units[2].s.ap, 0);
+  const J = board({ units: [{ champion: 'Janna', star: 1, row: 4, col: 2 }, { champion: 'Janna', star: 2, row: 4, col: 6 }] }, { units: [2, 6].map(col => ({ champion: 'Leona', star: 1, row: 4, col: 8 - col })) });
+  J.run(); assert.equal(J.log.filter(e => e.type === 'stun' && e.t < 1.2 && J.units[e.u]?.name === 'Janna' && J.units[e.u].star === 1).length, 0);
+});

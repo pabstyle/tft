@@ -33,6 +33,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Saved [predictions for 20 fights](sim/predictions/2026-12-23d_20_fights.md) before any result, for the first time with where every unit walks. That makes it the fair test of the movement rules.
 - Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).
 
+**Gu Feng game**
+- agrim asked to do this game next. Saved [predictions for 17 fights](sim/predictions/2026-12-24_17_fights.md) before any result, unit routes included. This is the first fair test of when units drop their first target.
+- Added what its boards need: Gambler's Blade, Mogul's Mail, Verticality III and Sword Overflow. Only the strongest Janna sends the tornado now.
+
 **Reading**
 - Read the [boards of the Gu Feng game](vod-fights/blind_2026-12-24/README.md) for the next blind test, after agrim gave the go-ahead: 17 fights, with 4 left out because an item goes on mid-fight. The Mixer, contract, spotlight, Hype and gold are in the fight files this time. Results are held back until the predictions are saved.
 - Added player 2's Beach Pop instrument to 3-2 of the Baron Nashor game. It had been left off the board, and that was the one fight there the sim got completely wrong. The saved predictions were made without it.

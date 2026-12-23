@@ -104,6 +104,12 @@ export const ITEMS = {
     const k = v('ArmorSteal'), h = v('StageScalingMultiplier') * S.stage;
     S.every(u, v('AOEFrequency'), () => { for (const e of S.enemiesNear(u, 1)) { S.mod(e, 'armor', -k); S.mod(u, 'armor', k); } S.heal(u, u, h * u.s.armor); });
   },
+  // options.gold: the bank at the start of the fight. Gold it drops during the fight isn't added (guess).
+  DA_Artifact_GamblersBlade(S, u, v) { S.mod(u, 'as', v('ScalingAttackSpeed') * Math.min(v('MaxCoinScaling'), S.teamOpt?.[u.team]?.gold ?? 0)); },
+  DA_Artifact_MogulsMail(S, u, v) {
+    const a = v('ArmorPerStack'), m = v('MRPerStack'), h = v('HealthPerStack'), max = v('MaxStacks'); let n = 0;
+    S.on(u, 'taken', () => { if (n >= max || u.dead) return; n++; S.mod(u, 'armor', a); S.mod(u, 'mr', m); S.mod(u, 'flatHp', h); });
+  },
   DA_Artifact_Dawncore(S, u, v) {
     const min = v('MinimumMana'), k = 1 - v('ReductionOnSpellcastPercent') / 100, set = x => { u.base.maxMana = Math.max(Math.min(min, u.base.maxMana), x); };
     if (!u.usesMana) return; set(u.base.maxMana - v('FlatMaxManaReduction')); S.on(u, 'cast', () => set(u.base.maxMana * k));
@@ -186,7 +192,7 @@ export const BOOSTS = {
 };
 export const STATS_ONLY = new Set(['DA_TacticiansCape', 'DA_TacticiansCrown', 'DA_TacticiansShield', 'DA_ThiefsGloves', 'DA_Component_BFSword', 'DA_Component_ChainVest',
   'DA_Component_GiantsBelt', 'DA_Component_NeedlesslyLargeRod', 'DA_Component_NegatronCloak', 'DA_Component_RecurveBow', 'DA_Component_SparringGloves',
-  'DA_Component_TearOfTheGoddess', 'DA_Component_Spatula', 'DA_Component_FryingPan']);
+  'DA_Component_TearOfTheGoddess', 'DA_Component_Spatula', 'DA_Component_FryingPan', 'DA_Heavenscale19_DangerousItem']);
 export const plainId = id => id.replace(/_?Radiant$/, '');
 
 const LINE = { Health: ['flatHp', 1], AD: ['ad', .01], AP: ['ap', .01], 'Attack Speed': ['as', .01], Armor: ['armor', 1], MR: ['mr', 1], 'Mana Regen': ['manaRegen', 1],

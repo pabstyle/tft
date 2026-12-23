@@ -21,6 +21,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 | Third (Sona game, 19 fights) | Used. Blind result: 15 of 19 winners, 16 with misread stars corrected ([scores](predictions/2026-12-23b_scores.md)). Now a tuning set. |
 | Fourth (Ionic Spark game, 20 fights) | [Predictions](predictions/2026-12-23c_20_fights.md) saved in commit cf20695, before any result, with the code frozen in `predictions/frozen/20_fights_a4c3e7ee.tgz`. Blind result: 17 of 20 winners ([scores](predictions/2026-12-23c_scores.md)). Now a tuning set. |
 | Fifth (Baron Nashor game, 20 fights) | [Predictions](predictions/2026-12-23d_20_fights.md) saved in commit 6d4146f, with unit routes, before any result or path, code frozen in `predictions/frozen/20_fights_9f895859.tgz`. Blind result: 18 of 20 winners ([scores](predictions/2026-12-23d_scores.md)). Now a tuning set. |
+| Sixth (Gu Feng game, 17 fights) | [Predictions](predictions/2026-12-24_17_fights.md) saved, with unit routes, before any result, path or cast time, code frozen in `predictions/frozen/17_fights_bc66f92c.tgz`. **Results not read yet.** Score with `python3 predictions/score.py --sixth` and `node tools/paths.mjs blind_2026-12-24`. |
 
 Rounds where an item goes on a champion mid-fight are left out (agrim).
 
