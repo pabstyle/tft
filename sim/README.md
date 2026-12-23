@@ -216,4 +216,7 @@ The scores before and after are in `predictions/2026-12-23b_scores.md`.
 
 `tools/openings.mjs` and `tools/openings.py` compare where units stand 2.5s into these fights with the sim. The ones that never match are the leads for wrong movement or teleport rules.
 
-Open: the Infernal Idol does about 60% of his real damage in 3-1 and 4-2 to 4-6, but the right amount in 3-3. His slam line's length and his Health are guesses. Bard still does a third too little in 6-2 and 6-5, Smeech too much in 6-5, and Dr. Mundo dies too early in 6-1. In 3-2 the Idol loses far more Health than he really does.
+- Yunara's orbs, with agrim's rule and the timing from the recording.
+- The Infernal Idol. Enemies pick him like a Tank, and his Health grows 35% per star level among the Rock champions, on top of each other (1,163 with four, 1,570 with five). Found in 3-6: with the real opening forced, Olaf lost Health too fast because three enemies hit him and nobody hit the Idol. With both changes his Health reads 98, 53, 54, 19, 17% at 10, 12, 14, 16 and 18s (really 96, 51, 51, 22, 20).
+
+Open: with its real opening forced, agrim still wins only 5% of 3-6. The two sides stay within a few points of the recording for about 16s; then the enemy Zoe's second ball reaches Yunara, which it didn't really do. 6-1 is at 43%. The Idol does about 60% of his real damage in 3-1 and 4-2 to 4-6, but the right amount in 3-3. Bard still does a third too little in 6-2 and 6-5, Smeech too much in 6-5, and Dr. Mundo dies too early in 6-1. Evelynn's teleport doesn't match in 2-6, 6-1 and 6-5 (`vod-fights/blind_2026-12-23b/readings_after_scoring.md`).

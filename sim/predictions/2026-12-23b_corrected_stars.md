@@ -1,4 +1,4 @@
-# Third recording: four fights predicted again with corrected star levels
+# Third recording: fights predicted again with corrected boards
 
 The board files had wrong stars, found from the damage panels: agrim's Bard is 2 star in 5-5, 5-6 and 6-1 (was 1), the enemy's Jax is 2 star in 5-6 (was 3), agrim's Vi is 2 star in 6-5 (was 1). With only three 3-star champions left in 5-6, Seraphine is a Rising Star there, not a Superstar.
 
@@ -169,3 +169,26 @@ Survivors: b Gragas+Evelynn+Ekko+Qiyana+Graves+Kai'Sa 5.7%; b Kennen+K'Sante+Gra
 | a:Rakan | 88.2% | 15.6 (8.9 to 25.0) | 714 (396 to 1285) | 4.0 (4.0 to 4.4) 100%; 8.7 (6.1 to 9.1) 96%; 13.5 (11.0 to 14.6) 70%; 17.2 (15.1 to 19.0) 39% |
 | b:Training Dummy | 100.0% | 8.0 (6.2 to 10.0) | 0 (0 to 0) |  |
 
+## 3-2
+
+Added later on December 23: the enemy "Evelynn" on this board was really Neeko, misread by the fight reader. Run again with the same frozen code (600 runs), after the first results were known, so it replaces the first 3-2 only for a fair comparison.
+
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 18.5 (17.8 to 20.9)s.
+
+Survivors: a Sett+Olaf+Swain+Camille+Kayn+Yunara+Infernal Idol 34.5%; a Sett+Olaf+Swain+Camille+Kayn+Yunara 32.3%; a Sett+Olaf+Swain+Kayn+Yunara+Infernal Idol 27.5%; a Sett+Olaf+Swain+Yunara+Infernal Idol 3.8%; a Sett+Olaf+Swain+Camille+Yunara 1.3%
+
+| Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) |
+|---|---|---|---|---|
+| a:Sett | 0.0% |  | 936 (851 to 1219) | 11.2 (6.2 to 12.5) 100% |
+| a:Olaf | 0.0% |  | 625 (490 to 769) |  |
+| a:Swain | 0.0% |  | 248 (198 to 351) | 17.4 (11.6 to 19.2) 32% |
+| a:Camille | 31.5% | 11.2 (11.0 to 16.5) | 1437 (666 to 1810) | 3.9 (3.8 to 4.3) 100%; 8.1 (7.9 to 8.5) 100%; 12.3 (12.2 to 12.8) 76%; 16.7 (16.4 to 17.3) 70% |
+| a:Kayn | 5.5% | 16.5 (16.3 to 17.6) | 855 (652 to 1086) | 3.9 (3.5 to 3.9) 100%; 7.1 (6.8 to 7.2) 100%; 10.4 (10.0 to 10.6) 100%; 13.7 (13.3 to 14.8) 100%; 17.3 (16.6 to 18.5) 67% |
+| a:Yunara | 0.0% |  | 1913 (1705 to 2496) | 2.7 (2.7 to 2.7) 100%; 9.5 (9.5 to 9.5) 100%; 16.5 (15.0 to 16.8) 100% |
+| b:Ezreal | 100.0% | 18.3 (17.0 to 20.9) | 2188 (1788 to 2625) | 4.6 (4.6 to 4.7) 100%; 10.1 (10.0 to 10.2) 100%; 15.5 (15.5 to 15.7) 100% |
+| b:Neeko | 100.0% | 18.0 (16.8 to 19.2) | 571 (547 to 670) | 5.2 (5.2 to 5.2) 100%; 10.9 (10.9 to 10.9) 100%; 15.9 (15.9 to 15.9) 100% |
+| b:Gragas | 100.0% | 10.8 (9.5 to 16.0) | 382 (211 to 573) | 7.1 (6.9 to 9.3) 100% |
+| b:Lillia | 100.0% | 14.3 (9.7 to 15.2) | 416 (347 to 543) | 9.4 (6.2 to 11.2) 100% |
+| b:Taric | 100.0% | 4.8 (4.7 to 5.5) | 98 (87 to 127) |  |
+| b:Gragas | 100.0% | 11.9 (10.5 to 16.4) | 396 (271 to 594) | 8.3 (8.1 to 9.9) 100% |
+| a:Infernal Idol | 33.8% | 11.1 (10.3 to 11.1) | 286 (181 to 447) |  |
