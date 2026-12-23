@@ -514,3 +514,9 @@ test('Dr. Mundo: Health from contract kills can make him Pumped Up', () => {
   const at = n => { const S = board({ options: { contractKills: n }, units: [{ champion: 'Dr. Mundo', star: 2, row: 1, col: 4, items: ['Lightshield Crest', "Protector's Vow", 'Spirit Visage'] }] }, wall), hp = S.units[0].maxHp; S.run(); return [hp, !!S.units[0].pumped]; };
   const [a, no] = at(0), [b] = at(4), [, yes] = at(40); assert.equal(Math.round(b - a), 100); assert.equal(no, false); assert.equal(yes, true);
 });
+test("Yunara's leftover orbs go to her next target when hers dies (agrim)", () => {
+  const S = board({ units: [{ champion: 'Yunara', star: 2, row: 4, col: 4 }] }, { units: [{ champion: 'Sett', star: 1, row: 1, col: 4 }, { champion: 'Braum', star: 1, row: 1, col: 5 }] }), [y, ...foes] = S.units; y.orbs = 6; y.base.hp = y.hp = y.maxHp = 90000;
+  let first = null; S.on(y, 'attack', a => { if (!first) { first = a.tgt; a.tgt.hp = 90; for (const f of foes) f.stunUntil = 999; } }); S.run();
+  const next = foes.find(f => f !== first), orbs = S.log.filter(e => e.type === 'damage' && e.u === y.i && e.by === 'orb'), died = first.stats.diedAt, attack2 = S.log.find(e => e.type === 'damage' && e.v === next.i && e.by === 'attack' && e.u === y.i).t;
+  assert.ok(orbs.filter(e => e.v === next.i && e.t > died && e.t < attack2).length >= 3); assert.equal(orbs.filter(e => e.t < attack2).length, 6);
+});

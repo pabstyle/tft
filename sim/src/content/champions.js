@@ -18,6 +18,9 @@ function straightBehind(S, u, t) {
   return top.length ? top[(S.rand() * top.length) | 0] : -1;
 }
 
+/** Yunara's first orb lands 0.07 to 0.10s after her attack and the rest 0.017s apart (3-6 and 2-5 of the third recording). */
+const ORB_DELAY = 0.085, ORB_GAP = 0.017;
+
 // More champions are in champions_mid.js (2- and 3-costs) and champions_high.js (4-costs and up).
 export const CHAMPIONS = {
   ...MID, ...HIGH,
@@ -295,8 +298,17 @@ export const CHAMPIONS = {
     cast: { time: 1.65, at: 0, run(S, u, t, v) { S.after(0.98, () => { const e = live(S, u, t); if (e && !u.dead) S.damage(u, e, v('NumBaseSwords') * (S.ad(u, v('DamagePerSwordAD')) + S.ap(u, v('DamagePerSwordAP'))), 'physical', 'ability', { by: 'swords' }); }); } },
   },
   DA_Yunara19: {
-    status: 'built', notes: ['Extra orbs stack with each cast (agrim). That they all hit the attack target is a guess'],
-    init(S, u, v) { S.on(u, 'attack', a => { for (let k = 0; k < (u.orbs ?? 0); k++) S.projectile(u, a.tgt, e => S.damage(u, e, S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical', 'ability', { by: 'orb' }), { look: 'small' }); }); },
+    status: 'built', notes: ['Extra orbs stack with each cast. They hit the enemy she is attacking, and any left over when that enemy dies go to her next target (agrim)'],
+    init(S, u, v) {
+      const hit = e => S.damage(u, e, S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical', 'ability', { by: 'orb' });
+      // An orb whose target is dead waits for the next enemy she picks and flies on to them.
+      const orb = (t, tries = 60) => {
+        if (S.over || u.dead) return; const e = t.dead ? u.target : t;
+        if (!e || e.dead) { if (tries > 0) S.after(S.dt, () => orb(t, tries - 1)); return; }
+        S.projectile(u, e, x => (x.dead ? orb(x) : hit(x)), { look: 'small' });
+      };
+      S.on(u, 'attack', a => { for (let k = 0, n = u.orbs ?? 0; k < n; k++) S.after(ORB_DELAY + k * ORB_GAP, () => orb(a.tgt)); });
+    },
     cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { u.orbs = (u.orbs ?? 0) + v('NumOrbsToAdd'); } },
   },
   DA_Ziggs19: {
