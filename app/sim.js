@@ -1,4 +1,5 @@
-// The page: a board editor that hands over to a replay. The engine is already loaded as m_* scopes.
+// The Simulator tab: a board editor that hands over to a replay. The engine is already loaded as m_* scopes.
+const view = document.getElementById('viewSim'), away = () => view.hidden; // keys and pastes meant for another tab are left alone
 const { X, Y, N, NEIGHBOURS } = m_hex, $ = i => document.getElementById(i), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const cv = $('c'), g = cv.getContext('2d'), COL = ['#86ccff', '#ff9b7d'], RH = Math.sqrt(3) / 2, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const patch = D.patch, champs = new Map(patch.champions.map(c => [c.name, c])), items = new Map(patch.items.map(i => [i.name, i]));
@@ -104,9 +105,9 @@ let W = 0, H = 0, k = 40;
 const sx = x => (x + 0.55) * k, sy = y => H - (y + 0.72) * k;
 /** The board takes whatever room is left, so the lists and the buttons are always on screen with it. */
 function fit() {
-  const main = document.querySelector('main'), total = main.clientWidth, st = $('stage'); if (innerWidth <= 560 || !total) { main.style.removeProperty('--bw'); return; }
+  const main = view, total = main.clientWidth, st = $('stage'); if (innerWidth <= 560 || !total) { main.style.removeProperty('--bw'); return; }
   for (let i = 0; i < 2; i++) {
-    const others = [...st.children].reduce((a, c) => a + (c === cv || c.hidden ? 0 : c.offsetHeight + 10), 24), tall = Math.max(280, innerHeight - others);
+    const others = [...st.children].reduce((a, c) => a + (c === cv || c.hidden ? 0 : c.offsetHeight + 10), 24), tall = Math.max(280, innerHeight - $('nav').offsetHeight - others);
     main.style.setProperty('--bw', Math.floor(Math.min(total - 32 - Math.max(210, total * .36), tall * 7.6 / (7 * RH + 1.5))) + 'px');
   }
 }
@@ -211,6 +212,7 @@ cv.addEventListener('keydown', e => {
 });
 cv.addEventListener('focus', () => draw()); cv.addEventListener('blur', () => draw());
 addEventListener('keydown', e => {
+  if (away()) return;
   if (e.key === 'Escape') { stop(); disarm(); refresh(); return; }
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? travel(future, past) : travel(past, future); return; }
@@ -338,6 +340,7 @@ async function pasteTeam(i) {
   $('boards').open = true; $('text').value = ''; $('text').focus(); say(`Press Ctrl+V to paste onto the ${SIDE[i].toLowerCase()} team. The browser won't let this page read what you copied by itself.`);
 }
 addEventListener('paste', e => {
+  if (away()) return;
   const box = e.target === $('text'); if (mode !== 'edit' || (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && !(box && waiting >= 0))) return;
   if (!box && clip && fresh && !e.clipboardData?.getData('text').includes('"units"')) { e.preventDefault(); return pasteTeam(side); }
   if (pasteText(e.clipboardData?.getData('text') ?? '', waiting)) e.preventDefault(); else say('That text isn\'t a team or a board.');
@@ -429,7 +432,7 @@ function drawFight() {
   $('seek').value = t; $('clock').textContent = `${t.toFixed(1)} / ${S.over.time.toFixed(1)}s`; $('play').textContent = playing ? 'Pause' : t >= S.over.time ? 'Replay' : 'Play';
   const tot = rows.map(() => 0); for (const e of S.log) { if (e.t > t) break; if (e.type === 'damage' && e.u >= 0 && e.u < tot.length) tot[e.u] += e.amt; } const m = Math.max(500, ...tot); rows.forEach((o, i) => { o.b.style.width = 100 * tot[i] / m + '%'; o.n.textContent = Math.round(tot[i]); o.d.classList.toggle('dead', !pos[i]); });
 }
-function tick(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing && S && mode === 'fight') { t = Math.min(S.over.time, t + dt * $('speed').value); if (t >= S.over.time) playing = false; draw(); } requestAnimationFrame(tick); }
+function tick(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing && S && mode === 'fight' && !away()) { t = Math.min(S.over.time, t + dt * $('speed').value); if (t >= S.over.time) playing = false; draw(); } requestAnimationFrame(tick); }
 $('play').onclick = () => { if (t >= S.over.time) t = 0; playing = !playing; draw(); }; $('seek').oninput = e => { playing = false; t = +e.target.value; draw(); };
 $('usual').onclick = () => { load(sum.typical_run_seed); playing = true; }; $('again').onclick = () => { load(1e6 + Math.floor(Math.random() * 1e9)); playing = true; };
 
@@ -439,5 +442,7 @@ function start(h) {
   clip ??= h?.team ?? null; const kept = h?.spec ?? (D.sum ? null : store.get(KEY)); if (kept) try { board = fromSpec(kept); } catch { /* from an older patch: keep the example */ }
   drawSaved(); picker(); if (D.sum && !h?.spec) { P = m_setup.prepare({ ...D.spec, patch: patch.patch }, patch, D.rules); sum = D.sum; show('fight'); } refresh(); size(); requestAnimationFrame(n => { last = n; tick(n); });
 }
-const ro = new ResizeObserver(size); ro.observe(document.querySelector('main')); ro.observe($('editBar')); addEventListener('resize', size);
-const hot = window.claude?.hot; hot?.snapshot?.(() => ({ spec: toSpec(), team: clip })); if (hot?.ready) hot.ready(start); else start(hot?.data);
+const ro = new ResizeObserver(size); ro.observe(view); ro.observe($('editBar')); addEventListener('resize', size);
+/** Another tab hands over a board. Undo brings back what was here. */
+const open = (spec, note) => { if (job) return 'The simulator is still running. Try again when it finishes.'; if (!loadBoard(spec, note)) return $('msg').textContent; };
+app.sim = { start, open, icon, champOf, keep: () => ({ spec: toSpec(), team: clip }) };

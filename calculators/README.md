@@ -15,8 +15,9 @@ From code, `roll_odds()` returns the same thing as a dictionary. Its docstring e
 |---|---|
 | `roll_odds.py` | The calculator |
 | `test_roll_odds.py` | Hand-worked cases, plus a separate simulation of real bags (about a minute) |
-| `page/build_page.py` | Builds `page/roll_odds.html`, the version for people. Rerun after each patch, then republish. |
-| `page/test_page.py` | Checks that the page's maths matches `roll_odds.py` (needs Node) |
+| `test_page_math.py` | Checks that the maths in the app's Roll odds tab matches `roll_odds.py` (needs Node) |
+
+The version for people is the Roll odds tab in [`../app`](../app/README.md).
 
 ### Rules it uses
 

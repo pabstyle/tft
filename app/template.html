@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>TFT fight sim</title>
-<meta name="claude:search" content="A Teamfight Tactics fight simulator with a board editor. Drag champions and items onto two sides of a hex board, right click to remove them, press run, then watch the fight play out and see the win odds over many runs. Shows active traits, damage by unit and which champions are simplified. Also called a combat simulator, team builder, board planner or fight replay.">
+<title>TFT tools</title>
+<meta name="claude:search" content="Tools for Teamfight Tactics in one page, on three tabs. The simulator has a hex board: drag champions and items onto two sides, run the fight, watch it play out and see the win odds. Recorded fights lists real rounds that open in the simulator. Roll odds gives the exact chance of hitting a champion for your level and gold. Also called a combat simulator, board planner or reroll calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d2226);--ink:light-dark(#10272b,#e9f3f2);--soft:light-dark(#50676b,#9fb9bb);--line:light-dark(#d5dfdf,#24454a);--tile:light-dark(#eef3f3,#17343a);--field:#12434a;--a:light-dark(#0b6fc2,#86ccff);--b:light-dark(#c8431f,#ff9b7d);--on:light-dark(#fff,#10272b);--warn:light-dark(#fff0c2,#4b3f14);--go:#ffd76a}
+:root{color-scheme:light dark;--nav:52px;--bg:light-dark(#fff,#0d2226);--ink:light-dark(#10272b,#e9f3f2);--soft:light-dark(#50676b,#9fb9bb);--line:light-dark(#d5dfdf,#24454a);--tile:light-dark(#eef3f3,#17343a);--field:#12434a;--a:light-dark(#0b6fc2,#86ccff);--b:light-dark(#c8431f,#ff9b7d);--on:light-dark(#fff,#10272b);--warn:light-dark(#fff0c2,#4b3f14);--go:#ffd76a;--hot:light-dark(#c8431f,#ff9b7d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1400px;margin:auto;display:grid;grid-template-columns:calc(var(--bw,480px) + 32px) minmax(0,1fr)}
+#viewSim{max-width:1400px;margin:auto;display:grid;grid-template-columns:calc(var(--bw,480px) + 32px) minmax(0,1fr)}
 h1{font-size:32px;line-height:1.1;margin:0 0 4px}h2{font-size:18px;margin:22px 0 8px}p{margin:0 0 8px}.soft{color:var(--soft);font-size:15px}
 button,select,input,textarea{font:600 16px Outfit,system-ui,sans-serif;color:inherit;border-radius:8px;border:1px solid var(--line);background:var(--tile);min-height:44px;padding:0 12px}
 input,textarea{font-weight:400}button{cursor:pointer}button:hover:not(:disabled){border-color:currentColor}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #e0a800;outline-offset:2px}
-#stage{background:var(--field);color:#eaf6f5;padding:12px 16px;min-height:100vh;min-height:100dvh}
+#stage{background:var(--field);color:#eaf6f5;padding:12px 16px;min-height:calc(100vh - var(--nav));min-height:calc(100dvh - var(--nav))}
 #stage,#editSide{user-select:none;-webkit-user-select:none}#editSide input{user-select:text;-webkit-user-select:text}
 canvas{display:block;width:var(--bw,100%)}canvas.grab{cursor:grab}.dragging,.dragging *{cursor:grabbing!important}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
@@ -28,7 +28,7 @@ aside{padding:20px 20px 28px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg button{min-width:44px}.seg [aria-pressed=true],.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tabs{display:none;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-#editSide{align-self:start;height:100vh;height:100dvh;min-height:480px;display:flex;flex-direction:column;padding:12px 16px}
+#editSide{align-self:start;height:calc(100vh - var(--nav));height:calc(100dvh - var(--nav));min-height:480px;display:flex;flex-direction:column;padding:12px 16px}
 #head{min-height:118px}@media(max-width:1100px){#head{min-height:150px}#editSide h1{font-size:24px}}#unit .seg{gap:4px}#unit .seg button{min-width:38px;min-height:42px;padding:0 6px}#held{gap:4px}#uInfo{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#uName{line-height:1.2}#find{width:100%}
 .pane{display:flex;flex-direction:column;flex:3 1 0;min-height:0}#paneI{flex-grow:2}
 .paneHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.paneHead h2{margin:0}.paneHead select{min-height:36px;font-size:15px}
@@ -58,10 +58,58 @@ textarea{width:100%;min-height:110px;padding:10px;font:13px/1.4 ui-monospace,mon
 #notes{grid-column:1/-1;border-top:1px solid var(--line);padding:20px 20px 40px}#notes ul{margin:0;padding-left:20px;columns:2;column-gap:40px}#notes li{break-inside:avoid;margin-bottom:6px}
 #warn{background:var(--warn);padding:12px 14px;border-radius:8px;margin-bottom:16px;max-width:70ch}
 @media(max-width:760px){#notes ul{columns:1}.u{grid-template-columns:26px 62px minmax(0,1fr) 42px 40px;gap:5px;font-size:14px}}
-@media(max-width:560px){main{display:block}#stage{min-height:0;padding:12px 10px}canvas{width:100%}#editSide{height:auto;display:block}.tabs{display:grid}.paneHead h2{display:none}.paneHead select{width:100%;min-height:44px}.pane[data-off]{display:none}.grid{max-height:360px}}
+@media(max-width:560px){#viewSim{display:block}#stage{min-height:0;padding:12px 10px}canvas{width:100%}#editSide{height:auto;display:block}.tabs{display:grid}.paneHead h2{display:none}.paneHead select{width:100%;min-height:44px}.pane[data-off]{display:none}.grid{max-height:360px}}
 @media(max-width:480px){#teams{grid-template-columns:1fr}#teams section+section{border-left:0;border-top:1px solid var(--line)}}
+
+/* The tabs */
+nav{--soft:#a9c6c8;display:flex;gap:4px;align-items:center;height:var(--nav);padding:0 16px;background:#0b2d33;color:#eaf6f5;font-weight:600}
+nav b{margin-right:16px;font-size:18px}nav a{color:var(--soft);text-decoration:none;height:100%;display:flex;align-items:center;padding:0 14px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-bottom-color:var(--go)}
+@media(max-width:560px){nav{padding:0 4px}nav b{display:none}nav a{flex:1;justify-content:center;padding:0 4px;font-size:15px;white-space:nowrap}}
+
+/* Recorded fights */
+#viewFights{max-width:1240px;margin:auto;padding:24px 20px 48px;
+h2{font-size:22px;margin:32px 0 2px}ul{list-style:none;margin:12px 0 0;padding:0}li{border-top:1px solid var(--line)}
+li button{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) 150px;gap:16px;align-items:center;width:100%;padding:10px 8px;border:0;border-radius:0;background:none;text-align:left}
+li button:hover{background:var(--tile)}.round{font-size:20px;font-weight:700}
+.crew{display:flex;flex-wrap:wrap;gap:4px}.crew .ic{width:38px;height:38px;border-width:2px;border-radius:6px}.crew .name{flex-basis:100%;font-size:14px;line-height:1.2}
+.res{font-size:15px;line-height:1.3}.res b{display:block;font-size:17px}.res span{font-weight:400;color:var(--soft)}
+@media(max-width:760px){li button{grid-template-columns:44px minmax(0,1fr);gap:8px 12px}.crew,.res{grid-column:2}.round{align-self:start}}
+}
+
+/* Roll odds */
+#viewOdds{
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pad{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.result{background:var(--go);color:#10272b;display:flex;flex-direction:column}
+h1{margin:0 0 18px}h2{font-size:22px;margin:0 0 4px;line-height:1.2}
+#goal{font-size:20px;font-weight:600;line-height:1.3;margin:0}
+#big{font-size:clamp(76px,13vw,168px);font-weight:700;line-height:1;letter-spacing:-.04em;margin:.08em 0;font-variant-numeric:tabular-nums}
+#most{font-weight:600;min-height:1.5em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:auto 0 0;padding-top:20px}
+.facts dt{font-size:14px;line-height:1.3}.facts dd{margin:0;font-size:26px;font-weight:600}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.wide{grid-column:1/-1}
+label,.lab{display:block;font-size:15px;font-weight:400;margin-bottom:4px}
+input[type=number],select{width:100%;font-weight:400}
+input[type=range]{width:100%;margin:0;padding:0;border:0;background:none;accent-color:var(--hot)}
+.goldrow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;margin:0}.check input{accent-color:var(--hot);flex:none}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 0}
+#error{color:var(--hot);font-weight:600;margin:0}
+.lower{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px clamp(28px,5vw,72px);border-top:1px solid var(--line)}
+svg{display:block;width:100%;height:280px;margin-top:12px}svg text{font:14px Outfit,system-ui,sans-serif;fill:var(--soft)}svg .now{fill:var(--ink);font-weight:600}
+.bars{margin-top:14px;display:grid;gap:8px}.lvl{display:grid;grid-template-columns:76px minmax(0,1fr) 58px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.lvl i{display:block;height:20px;background:var(--line);border-radius:3px;min-width:2px}.lvl.on{font-weight:600}.lvl.on i{background:var(--hot)}.lvl span:last-child{text-align:right}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#chips button[data-s=open]{background:var(--ink);color:var(--bg)}#chips button[data-s=faded]{border:2px dashed var(--hot)}
+#oddsNotes{margin:0;padding-left:20px;display:grid;gap:8px;max-width:75ch}
+.foot{border-top:1px solid var(--line)}
+@media(max-width:640px){.top,.lower{grid-template-columns:minmax(0,1fr)}.facts dd{font-size:22px}}
+}
 </style></head><body>
-<main>
+<nav id="nav" aria-label="Tools"><b>TFT tools</b><a href="#sim">Simulator</a><a href="#fights">Recorded fights</a><a href="#odds">Roll odds</a></nav>
+<main id="viewSim">
 <section id="stage" aria-label="Board">
 <canvas id="c" tabindex="0" role="application" aria-label="Hex board. In the editor, use arrow keys to move, Enter to place a pick or step a champion's stars, 1 to 3 to set stars, Delete to remove."></canvas>
 <div class="bar" id="editBar"><button class="go" id="watch">Watch one fight</button><button id="run">Run odds</button><select id="runs" aria-label="Number of runs"><option value="200">200 runs</option><option value="1000" selected>1,000 runs</option><option value="5000">5,000 runs</option></select>
@@ -72,7 +120,7 @@ textarea{width:100%;min-height:110px;padding:10px;font:13px/1.4 ui-monospace,mon
 <button id="usual">Typical fight</button><button id="again">New random fight</button></div>
 <p id="msg" aria-live="polite"></p></section>
 
-<aside id="editSide"><div id="head"><div id="intro"><h1>TFT fight sim</h1><p class="soft" id="how"></p></div>
+<aside id="editSide"><div id="head"><div id="intro"><h1>Simulator</h1><p class="soft" id="how"></p></div>
 <div id="unit" hidden><div class="row" style="flex-wrap:nowrap"><span id="uIcon"></span><div style="flex:1"><h2 id="uName"></h2><span class="soft" id="uInfo"></span></div><button id="uRemove">Remove</button></div>
 <div class="row" style="margin-top:8px"><div class="row seg" id="uStars" role="group" aria-label="Star level"></div><div class="row" id="held"></div><label id="biasBox" hidden><input type="checkbox" id="bias">Heartsteel Bias</label><label id="bandBox" hidden>Featured band <select id="band"></select></label></div></div></div>
 <input id="find" type="search" placeholder="Search champions, traits or items" aria-label="Search">
@@ -89,12 +137,61 @@ textarea{width:100%;min-height:110px;padding:10px;font:13px/1.4 ui-monospace,mon
 <textarea id="text" aria-label="Board as text" placeholder="Paste a board or a team here"></textarea><div class="row"><button id="copy">Copy this board</button><button id="paste">Load pasted text</button></div></details>
 <section id="notes" hidden><div id="warn">This is a simulation, not a recording. Until it's been checked against real fights, treat the odds as untested.</div><h2 style="margin-top:0">What's simplified in this fight</h2><ul id="list"></ul></section>
 </main>
+<main id="viewFights" hidden><h1>Recorded fights</h1><p class="soft">Fights read from your recordings. Pick one to open its board in the simulator. Blue is always the bottom side.</p><p id="fightMsg" role="alert"></p><div id="fightList"></div></main>
+<main id="viewOdds" hidden>
+<div class="top">
+ <section class="result pad" aria-live="polite">
+  <p id="goal"></p><div id="big">–</div><div id="most"></div>
+  <dl class="facts"><div><dt>See one per shop</dt><dd id="pershop"></dd></div><div><dt>Gold for 50%</dt><dd id="g50"></dd></div><div><dt>Gold for 90%</dt><dd id="g90"></dd></div></dl>
+ </section>
+ <section class="pad">
+  <h1>Roll odds</h1>
+  <div class="form">
+   <div class="wide"><label for="champ">Champion</label><select id="champ"></select></div>
+   <div class="wide"><span class="lab" id="starlab">Going for</span><div class="seg" id="stars" role="group" aria-labelledby="starlab"><button data-w="1">1 star</button><button data-w="3">2 star</button><button data-w="9">3 star</button></div></div>
+   <div class="wide"><label for="gold">Gold you have</label><div class="goldrow"><input type="range" id="goldr" min="0" max="150" aria-label="Gold slider"><input type="number" id="gold" min="0" max="300" inputmode="numeric"></div></div>
+   <div><label for="level">Level</label><select id="level"></select></div>
+   <div><label for="owned">Copies you have</label><input type="number" id="owned" min="0" inputmode="numeric"></div>
+   <div><label for="taken">Copies others have</label><input type="number" id="taken" min="0" inputmode="numeric"></div>
+   <div><label for="tier" id="tierlab"></label><input type="number" id="tier" min="0" inputmode="numeric"></div>
+   <div><label for="keep">Gold to keep</label><input type="number" id="keep" min="0" max="300" inputmode="numeric"></div>
+   <div><label for="free">Free rerolls</label><input type="number" id="free" min="0" max="60" inputmode="numeric"></div>
+   <div class="wide" id="lockopts">
+    <label class="check"><input type="checkbox" id="just"> Just unlocked, so the next shop has one</label>
+    <label class="check"><input type="checkbox" id="faded"> Unlocked a while ago and never bought</label>
+    <label class="check"><input type="checkbox" id="four"> 4 or more players have it unlocked</label>
+   </div>
+   <p id="error" class="wide" role="alert" hidden></p>
+  </div>
+ </section>
+</div>
+<div class="lower pad">
+ <section><h2>Chance by gold</h2><p class="hint">Gold you're willing to spend, after what you keep.</p><svg id="curve" role="img" aria-label="Chance of hitting by gold spent"></svg></section>
+ <section><h2>Same gold at other levels</h2><p class="hint">Doesn't include the cost of levelling.</p><div class="bars" id="levels"></div></section>
+ <section id="poolsec"><h2 id="poolhead"></h2><p class="hint">They add to the pool you're rolling through. Tap once for unlocked, twice for unlocked but never bought (shows up at 20% of its normal rate).</p><div id="chips"></div></section>
+ <section><h2>Copies you end on</h2><div class="bars" id="final"></div></section>
+</div>
+<section class="pad foot"><h2>What this assumes</h2><ul id="oddsNotes"></ul></section>
+</main>
 <script id="engine">
 /*ENGINE*/
 </script>
 <script>
+const app = {}; // what each tab shares with the others
 {
 const D = /*DATA*/, ICONS = /*ICONS*/;
-/*APP*/
+/*SIM*/
+}
+{
+const FIGHTS = /*FIGHTS*/;
+/*FIGHTSTAB*/
+}
+{
+const DATA = /*ODDSDATA*/;
+/*ODDSMATH*/
+/*ODDSTAB*/
+}
+{
+/*SHELL*/
 }
 </script></body></html>

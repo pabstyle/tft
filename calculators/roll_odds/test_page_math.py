@@ -1,10 +1,9 @@
-"""Run: python3 test_page.py   Checks core.js against roll_odds.py on 300 random cases. Needs Node."""
+"""Run: python3 test_page_math.py   Checks app/odds-math.js against roll_odds.py on 300 random cases. Needs Node."""
 import json
 import random
 import subprocess
 from pathlib import Path
 
-from build_page import page_data
 from roll_odds import load, roll_odds, tier
 
 rng = random.Random(7)
@@ -28,10 +27,12 @@ while len(cases) < 300:
     cases.append(s)
     expected.append([r["chance"], r["chance_to_see_one_per_shop"], *r["chance_by_gold"]])
 
-js = ("const {rollOdds}=require(process.argv[1]);const {data,cases}=JSON.parse(require('fs').readFileSync(0));"
-      "console.log(JSON.stringify(cases.map(s=>{const r=rollOdds(data,s);return [r.chance,r.perShop,...r.curve]})))")
-got = json.loads(subprocess.run(["node", "-e", js, str(Path(__file__).with_name("core.js").resolve())],
-                                input=json.dumps({"data": page_data(), "cases": cases}),
+APP = Path(__file__).resolve().parents[2] / "app"
+js = ("const {rollOdds}=require(process.argv[1]);const cases=JSON.parse(require('fs').readFileSync(0));"
+      "import(require('url').pathToFileURL(process.argv[2])).then(m=>{const data=m.oddsData();"
+      "console.log(JSON.stringify(cases.map(s=>{const r=rollOdds(data,s);return [r.chance,r.perShop,...r.curve]})))})")
+got = json.loads(subprocess.run(["node", "-e", js, str(APP / "odds-math.js"), str(APP / "build.mjs")],
+                                input=json.dumps(cases),
                                 capture_output=True, text=True, check=True).stdout)
 worst = max(abs(a - b) for e, g in zip(expected, got) for a, b in zip(e, g, strict=True))
 print(f"{len(cases)} cases, largest difference {worst:.1e}")
