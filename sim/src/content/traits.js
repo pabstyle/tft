@@ -84,7 +84,11 @@ export const TRAITS = {
     if (v('OceanBreezeHealing') > 0) each(members, u => S.every(u, v('OceanBreezeAfterXSeconds'), () => { S.heal(u, u, v('OceanBreezeHealing') * u.maxHp); S.gainMana(u, v('OceanBreezeMana'), { grant: true }); }));
   },
   // Prodigies get the team's Mana as well as their own. Inferred from Neeko's five casts in 3-1 of the December 23 game (3.7, 7.8, 12.0, 15.8, 20.5s).
-  DA_Prodigy19: (S, { units, members, v }) => each(units, u => S.mod(u, 'manaRegen', v('AllyBonusManaRegen') + (members.includes(u) ? v('ProdigyBonusManaRegen') : 0))),
+  DA_Prodigy19: (S, { units, members, v }) => {
+    each(units, u => S.mod(u, 'manaRegen', v('AllyBonusManaRegen') + (members.includes(u) ? v('ProdigyBonusManaRegen') : 0)));
+    const h = v('PercentDamageAllyHeal'); // tier 5. The panel gives the healing to the Prodigy who dealt the damage
+    if (h > 0) each(members, u => S.on(u, 'dealt', i => { if (i.kind !== 'ability') return; const a = S.allies(u).sort((x, y) => S.frac(x) - S.frac(y))[0]; if (a) S.heal(u, a, h * i.lost); }));
+  },
   DA_Renegade19: (S, { members, v }) => each(members, u => { S.mod(u, 'precision', 1); S.mod(u, 'crit', v('CritChance')); S.mod(u, 'critDmg', v('CritDamage')); if (v('Durability') > 0) S.durability(u, v('Durability')); }),
   DA_KDA19: (S, { members, v, tier }) => {
     const m = tier >= 4 ? v('PreviousTraitBoost') : 1, half = v('MidCombatTrigger');
@@ -159,5 +163,5 @@ export const TRAIT_NOTES = {
   DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
   DA_Illbeats19: 'Decibels go to Health first unless the fight gives a mix (options.mixer)',
   DA_TrueDamage19: 'A-Side is assumed unless the fight says otherwise. Bonus is based on damage after defences (guess)', DA_Heartsteel19: 'A Bias upgrade only works if the fight names the Bias',
-  DA_Prodigy19: 'The tier 5 heal is not included', DA_Heavenscale19: 'Scrolls are not included',
+  DA_Heavenscale19: 'Scrolls are not included',
 };

@@ -19,7 +19,16 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim asked whether damage, tanked and healed from the recordings are used. Damage already was. Blocked, and shields and healing, are now predicted and scored too. Blocked turned out to mean damage stopped by Armor, Magic Resist and damage reduction. The sim gets it within 9% for a typical unit, and healing within 13%, with some clear errors to fix (Nunu, Galio, Olaf).
 - agrim asked whether the Ionic Spark charms were counted. They weren't, so fight files can now list the charms and stat boosters used on a champion. With agrim's five charms the odds in 5-2 went from 2 to 21% and in 5-3 from 19 to 36%, which explains only part of why the sim rates agrim's side too low. The blind score stays as it was.
 
+**3-6 of the third recording**
+- Found why the enemy Taric lives too long and Sett dies early, which agrim asked about: the sim sends units to the wrong places at the start. Put where they really stood, Taric, Renekton and the Idol die within 2 seconds of their real times ([details](sim/STATUS.md)).
+- agrim found wins easily in the app. The app's older code gives 11% and the newest gives 1%, because the new turn order makes most runs open the same wrong way. The turn order was then tested on the Baron Nashor paths and kept.
+- agrim saw 46% in the updated app. That was a changed board (stage 4, and something else): on the recorded one the app gives 1% too.
+
 **Baron Nashor game**
+- Scored the [blind predictions](sim/predictions/2026-12-23d_scores.md): the right winner in 18 of 20 fights. The two misses are fights agrim lost, so the sim doesn't always rate agrim's side too low. 3-2 was a gap in the board: the enemy's Beach Pop instrument was missing. With it, the sim favours the right side there too.
+- The second movement rules did not put more units right in these unseen fights (81.0% after 1s, before and after). Letting a unit drop its first target when another enemy is fewer steps away did (83.3%), and helps in the other two recordings as well, so that is in.
+- Added the healing that five Prodigy champions give. Healing errors in this game fell from 42 to 18%, but 5-3 now leans agrim's way, and agrim lost it. The sim still makes the enemy too weak in the late fights.
+- The Record Contracts in the third recording were read (Zeri, Vi, Sona), which lifts agrim's odds in 6-5, a fight agrim won, from 22 to 35%.
 - Built Baron Nashor's cast from the recording, after saving the predictions.
 - Saved [predictions for 20 fights](sim/predictions/2026-12-23d_20_fights.md) before any result, for the first time with where every unit walks. That makes it the fair test of the movement rules.
 - Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).

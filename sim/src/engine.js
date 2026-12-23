@@ -372,7 +372,9 @@ export class Fight {
   openingTarget(u) {
     if (!this.R.keep_opening_target || !u.opening) return false; u.opening = false;
     if (this.units.some(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e))) return false;
-    return !!u.target && this.targetable(u.target) && !u.taunt && this.stepsTo(this.flood(u), u.target, this.reach(u)) < Infinity;
+    if (!u.target || !this.targetable(u.target) || u.taunt) return false;
+    const D = this.flood(u), r = this.reach(u), steps = this.stepsTo(D, u.target, r); if (steps === Infinity) return false;
+    return this.R.keep_opening_target !== 'unless_closer' || !this.units.some(e => e.team !== u.team && this.targetable(e) && this.stepsTo(D, e, r) < steps);
   }
   /** Still on its way into range: its hex counts already, but it isn't standing there yet. */
   walking(u, e) { return !!e.move && Math.hypot(u.x - e.x, u.y - e.y) > (this.range(u) > 1 ? this.reach(u) : 1) + this.R.target_leash; }

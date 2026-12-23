@@ -598,3 +598,10 @@ test('consumables: charms and boosters raise stats without taking an item slot',
   near(u.s.armor - plain.s.armor, 10); near(u.s.manaRegen - plain.s.manaRegen, 1); assert.ok(u.maxHp > plain.maxHp); assert.equal(u.itemCount, plain.itemCount);
   assert.throws(() => make(['Reforger']), /doesn't raise/);
 });
+
+test('five Prodigies heal the ally with the least Health for 10% of their ability damage, and get the credit', () => {
+  const five = [['Neeko', 5], ['Lux', 4], ['Malzahar', 7], ['Alune', 6], ['Ekko', 3]].map(([champion, col]) => ({ champion, star: 2, row: champion === 'Ekko' ? 1 : 4, col, items: [] }));
+  const healed = units => { const S = board({ units }, { units: [{ champion: 'Olaf', star: 2, row: 1, col: 4, items: [] }, { champion: 'Leona', star: 2, row: 1, col: 5, items: [] }] }); S.run(); return S.log.filter(e => e.type === 'heal' && S.units[e.u]?.name === 'Malzahar').map(e => S.units[e.v].name); };
+  const five5 = healed(five); assert.ok(five5.length > 0 && five5.every(n => n !== 'Malzahar') && five5.includes('Ekko'), five5.join());
+  assert.equal(healed(five.filter(u => u.champion !== 'Neeko')).length, 0);
+});
