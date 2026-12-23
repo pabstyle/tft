@@ -12,7 +12,6 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **Ionic Spark game scored** ([scores](sim/predictions/2026-12-23c_scores.md))
 - The blind predictions had the right winner in 17 of 20 fights. Two of the three misses were near coin flips, and 5-2 was a clear one.
 - agrim asked whether damage, tanked and healed from the recordings are used. Damage already was. Blocked, and shields and healing, are now predicted and scored too. Blocked turned out to mean damage stopped by Armor, Magic Resist and damage reduction. The sim gets it within 9% for a typical unit, and healing within 13%, with some clear errors to fix (Nunu, Galio, Olaf).
-
 - agrim asked whether the Ionic Spark charms were counted. They weren't, so fight files can now list the charms and stat boosters used on a champion. With agrim's five charms the odds in 5-2 went from 2 to 21% and in 5-3 from 19 to 36%, which explains only part of why the sim rates agrim's side too low. The blind score stays as it was.
 
 **Baron Nashor game**
