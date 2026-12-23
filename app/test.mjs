@@ -1,6 +1,6 @@
 // node --test app/test.mjs   The browser side is checked by hand; this covers what a data or file change can break.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { editorPage, fights, oddsData } from './build.mjs'; import { loadFight, loadPatch, loadRules } from '../sim/src/load.js';
+import { build } from '../sim/src/setup.js'; import { editorPage, fights, oddsData } from './build.mjs'; import { loadFight, loadPatch, loadRules } from '../sim/src/load.js';
 
 test('every recorded fight loads in the simulator', () => {
   for (const g of fights()) { assert.ok(g.fights.length, g.title); for (const f of g.fights) assert.doesNotThrow(() => loadFight(f.spec), `${g.title}, ${f.round}`); }
@@ -15,4 +15,12 @@ test('the page is complete and its scripts parse', () => {
   assert.equal(new Set(ids).size, ids.length, 'two elements share an id');
   for (const m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[1]));
   assert.ok(oddsData().champions.length > 50);
+});
+test('the replay shows every bit of damage, auto attacks apart from the rest', () => {
+  const src = fs.readFileSync(new URL('./sim.js', import.meta.url), 'utf8'), makeLabels = new Function(src.slice(src.indexOf('const LABEL_TIME'), src.indexOf('const relabel')) + 'return makeLabels;')();
+  const S = build(loadFight(fights()[0].fights.find(f => f.round === '3-6').spec), 3, true); S.run();
+  const labels = makeLabels(S.log), total = (l, on) => Math.round(l.filter(on).reduce((n, e) => n + e.amt, 0));
+  assert.equal(total(labels, l => l.lane === 'attack'), total(S.log, e => e.type === 'damage' && e.kind === 'attack'));
+  assert.equal(total(labels, l => l.lane === 'ability'), total(S.log, e => e.type === 'damage' && e.kind !== 'attack'));
+  const big = makeLabels(S.log, 60).filter(l => l.lane !== 'cast'); assert.ok(big.length && big.every(l => l.amt >= 60)); // the small numbers switched off
 });

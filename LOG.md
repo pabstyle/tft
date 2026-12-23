@@ -5,6 +5,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 ## December 23, 2026
 
 **The app and the repo**
+- The fight viewer now shows all damage. It used to hide any hit under 60, so Yunara's orbs (about 24 each) and most early auto attacks never appeared, which agrim noticed. Hits that land together are added up, with auto attacks on the left of a unit and everything else on the right. At agrim's request, a checkbox hides numbers under 60.
 - agrim is now listed as the author of commits, with Claude as co-author, because agrim directs the work. Earlier commits keep Claude as the author.
 - Started this log and `ARCHITECTURE.md`, at agrim's request. Entries before this one were put together afterwards from the project's notes and commits.
 - Put the simulator, recorded fights and roll odds in one web app (`app/`), because agrim wanted one simple place to open. It took over the old simulator link, so saved boards carry on. The separate simulator and roll odds pages were removed from the code.
