@@ -25,6 +25,7 @@ const json = (...p) => JSON.parse(fs.readFileSync(path.join(REPO, ...p), 'utf8')
 
 // ---- recorded fights -----------------------------------------------------------------------------
 const RECORDINGS = [ // newest first. A new recording is one more line here.
+  { title: 'December 24, sixth recording', dir: 'vod-fights/blind_2026-12-24' },
   { title: 'December 23, fifth recording', dir: 'vod-fights/blind_2026-12-23d' },
   { title: 'December 24, sixth recording', dir: 'vod-fights/blind_2026-12-24' },
   { title: 'December 23, fourth recording', dir: 'vod-fights/blind_2026-12-23c' },
