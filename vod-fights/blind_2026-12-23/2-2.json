@@ -1,0 +1,74 @@
+{
+ "name": "agrim's normal game, December 23, round 2-2",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Level of b is its unit count. Stand-ins: Ezreal.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Shopping Spree"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Kraken's Fury"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Kayn",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Titan's Resolve",
+     "Sterak's Gage"
+    ]
+   },
+   {
+    "champion": "Katarina",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ }
+}

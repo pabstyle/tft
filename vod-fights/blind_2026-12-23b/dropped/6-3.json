@@ -1,0 +1,200 @@
+{
+ "name": "agrim's third recording, December 23, round 6-3",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. Sett's Thief's Gloves show Steadfast Heart and Quicksilver. Rakan's first item is partly hidden and taken from his clones. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7.",
+ "patch": "19.2b",
+ "stage": 6,
+ "a": {
+  "level": 10,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Protector's Vow",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Rakan",
+    "star": 1,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Crownguard",
+     "Ionic Spark",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Sona",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Zeri",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "clones": [
+    {
+     "row": 3,
+     "col": 5
+    },
+    {
+     "row": 4,
+     "col": 5
+    }
+   ],
+   "sonaBand": "Heartsteel"
+  }
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Lifeguard on Duty",
+   "Blind Box II",
+   "Giant and Mighty",
+   "Beltsmith II"
+  ],
+  "units": [
+   {
+    "champion": "Xayah",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Hextech Gunblade",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Lee Sin",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Sett",
+    "star": 3,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Sterak's Gage",
+     "Bloodthirster",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Sterak's Gage",
+     "Sunfire Cape",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   }
+  ]
+ }
+}

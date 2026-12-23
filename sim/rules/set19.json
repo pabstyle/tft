@@ -1,0 +1,72 @@
+{
+  "id": "set19",
+  "since": "18.1",
+  "about": "How fights work, separate from champion numbers. status: 'riot' = Riot said it, 'reported' = a guide or wiki says it without showing evidence, 'inferred' = worked out from data, 'player' = agrim knows it from playing, 'measured' = timed frame by frame in a real fight, 'guess' = placeholder to be tuned against VODs.",
+  "rules": {
+    "tick_rate": { "value": 30, "status": "guess", "note": "Steps per second" },
+    "hex_size": { "value": 214.5, "status": "inferred", "source": "Kayn's ability is 2 hexes long and 429 units long in the game data" },
+    "move_speed": { "value": 500, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "move_speed_bonus_fighter_assassin": { "value": 50, "status": "guess", "note": "tftips.app/en/specs/roles says they move a little faster but gives no number" },
+    "leave_hex_when_moving": { "value": true, "status": "guess", "note": "The old hex frees up as soon as a unit starts to move" },
+
+    "targeting": { "value": "steps_then_distance_then_role", "status": "reported", "source": "Tank and Assassin tie-break: Riot patch 15.1. Full order: tftips.app/en/specs/battle" },
+    "targeting_distance_tolerance": { "value": 0.05, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "range_extra": { "value": 0.65, "status": "measured", "source": "agrim's game, December 22: 4-range units attack from 4.36 to 4.58 hexes in a straight line without moving, and step closer from 5.00 (round 2-6) and 5.29. Between hex centres. Added to every range: units with 1 range still walk at 1.73, so it is between 0.58 and 0.73 if it is the same for all" },
+    "target_leash": { "value": 0.25, "status": "guess", "note": "tftips says a unit keeps a target that steps slightly out of range, without a number" },
+    "retarget_after_cc": { "value": false, "status": "riot", "source": "Patch 18.1 notes" },
+
+    "untargetable_blocks_damage": { "value": false, "status": "player", "source": "agrim, December 22: untargetable doesn't mean invincible" },
+    "attacks_in_flight_hit_untargetable": { "value": true, "status": "guess", "note": "Whether an attack already in the air still lands" },
+
+    "panel_counts_overkill": { "value": true, "status": "measured", "source": "agrim's game, December 22, round 2-3: the enemies had 2,950 Health in total and the damage panel showed 3,129. Health they healed back or shields could hide a little of that, but none was seen" },
+    "keep_opening_target": { "value": true, "status": "inferred", "source": "agrim's game, December 22, round 3-1: Swain went for Katarina and kept hitting her with Lillia, a Tank, next to him as well. One case" },
+    "keep_target_reached": { "value": true, "status": "inferred", "source": "agrim's game, December 22, round 3-1: Swain went for Katarina and kept hitting her with Lillia, a Tank, next to him as well. One case. tftips also says units re-pick after each hex only until they are in range" },
+    "first_target_before_moving": { "value": true, "status": "measured", "source": "agrim's game, December 22, round 2-5: all three casters opened on Annie, the closest enemy before anyone moved, and not on Lillia, who stepped closer at once" },
+    "opening_teleport_at": { "value": 0.1, "status": "measured", "source": "agrim's game, December 22: Evelynn vanishes at 0.12s, just after the others set off, and is back at about 0.42s. She takes only the hex straight behind her target, seen in 4 openings. In round 2-5 it was taken and she stayed on her own hex" },
+    "attack_waits_for_walker": { "value": true, "status": "measured", "source": "agrim's game, December 22, round 2-2: Katarina stood still and first hit Nasus about 0.4s after he had walked up, not while he was walking" },
+
+    "attack_speed_cap": { "value": 5, "status": "reported", "source": "tftips.app/en/specs/stats" },
+    "attack_windup": { "value": 0.27, "status": "guess", "note": "Share of one attack that passes before it lands or fires. Seraphine looked like 25 to 28% in agrim's December 22 fight (two samples)" },
+    "ball_half_width": { "value": 0.5, "status": "guess", "note": "Hexes from the middle of a flying shot to the middle of an enemy that counts as a touch. Used unless the ability has its own" },
+    "projectile_speed": { "value": 10, "status": "guess", "note": "Hexes per second, for attacks and abilities" },
+
+    "mana_per_attack": { "value": { "Tank": 5, "Fighter": 10, "Assassin": 10, "Marksman": 10, "Caster": 7, "Specialist": 0 }, "status": "riot", "source": "Patch 15.1 notes and Set 19 role text" },
+    "caster_mana_regen": { "value": 2, "status": "riot", "source": "Set 19 role text" },
+    "tank_mana_pre": { "value": 0.01, "status": "reported", "source": "wiki.leagueoflegends.com TFT:Mana" },
+    "tank_mana_post": { "value": 0.03, "status": "reported", "source": "wiki.leagueoflegends.com TFT:Mana" },
+    "tank_mana_from_damage_over_time": { "value": true, "status": "guess", "note": "Toxin gave Annie no Mana in round 2-6 (45 from 7.7 to 9.9s). tank_mana_rounded already explains that, since each small tick rounds to 0, so no special rule is needed" },
+    "trait_clock_start": { "value": 0.1, "status": "measured", "source": "agrim's game, December 22. Beach Pop pays at 6.06, 9.10, 15.10 and 18.10s in 2-5 and 6.13 and 9.10s in 3-1, and K/DA's second round comes at about 8.1s. Units start moving about 0.1s before the round timer flips to 30" },
+    "tank_mana_rounded": { "value": true, "status": "inferred", "source": "agrim's game, December 22. Single hits read from Mana bars come out near whole numbers: 1.0 to 1.1 for Neeko's, Annie's and Evelynn's attacks on Illaoi (0.9 to 1.5 unrounded), 1.1 and 1.2 for Annie's and Gragas's on Lillia (1.57), 2.7 for Renekton's on Lillia (2.36), 12 for his spin (11.1). Unrounded, Lillia's casts in 2-5 come 0.5s late" },
+    "tank_mana_cap": { "value": 42.5, "status": "reported", "note": "Per hit. The wiki says 42.5, tftips says 50 for each part" },
+    "shield_blocks_mana": { "value": true, "status": "measured", "note": "A champion gets no Mana while a shield from their own cast is up. Read from the bars on December 23 for Taric (two casts), Shyvana, Braum and K'Sante, and nothing contradicts it. One K'Sante cast stayed blocked about 0.8s longer than his shield. Shields from items and allies aren't checked and don't count here" },
+    "mana_lock": { "value": 0, "status": "measured", "note": "Shortest lock in seconds. A unit gets no Mana until its cast is over: Renekton 1.6 to 1.85s in five casts, Renata 1.15 to 1.25s in four, Syndra 1.9s in seven. An earlier version had at least 1s" },
+    "mana_while_stunned": { "value": false, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "mana_overflow": { "value": true, "status": "reported", "source": "wiki.leagueoflegends.com TFT:Mana" },
+
+    "cast_after_attack": { "value": 0.26, "status": "measured", "source": "agrim's game, December 22, round 2-2: seconds from the attack that fills the Mana to the cast. Katarina 4 times, Seraphine once. Round 2-6: Evelynn 0.27 and 0.23, Neeko 0.23, Syndra 0.23" },
+    "cast_after_full": { "value": 0.23, "status": "measured", "source": "agrim's game, December 22, rounds 2-5 and 3-1: seconds from Syndra's Mana filling to her bar emptying, 0.17 to 0.28 in 7 casts, and 0.23 in round 2-6" },
+    "cast_resets_attack": { "value": true, "status": "inferred", "source": "agrim's game, December 22: the next attack comes sooner after a cast than the normal gap allows. Evelynn 1.00 to 1.07s after her last attack instead of 1.17 (5 casts, rounds 2-5 and 2-6), Neeko 1.25 to 1.32 instead of 1.45 (4 casts), Jax 0.63 to 0.70s after the cast (5 casts)" },
+    "full_mana_stops_attack": { "value": true, "status": "inferred", "source": "agrim's game, December 22, round 3-1: twice Syndra's Mana filled just after her next attack should have started, and she cast without that attack leaving her hand" },
+    "mana_grants_ignore_lock": { "value": true, "status": "measured", "source": "Same 7 casts: they only fit if Beach Pop's 5 Mana every 3s arrives during a cast, while regeneration waits for the cast to end" },
+    "cast_time": { "value": 1.1, "status": "guess", "note": "Used unless a champion has its own. The middle of the cast times read so far. The old 0.5 was too short for every champion it was used for in agrim's game of December 23" },
+    "stun_interrupts_cast": { "value": true, "status": "guess", "note": "The mana is kept and the cast starts again after the stun" },
+    "ability_crit_roll": { "value": "per_hit", "status": "guess", "note": "per_hit or per_cast" },
+
+    "crit_overflow": { "value": 0.5, "status": "reported", "source": "tftips.app/en/specs/stats" },
+    "extra_precision_crit_damage": { "value": 0.1, "status": "riot", "source": "Set 19 keyword text" },
+    "durability_stacking": { "value": "multiply", "status": "guess", "note": "multiply or add" },
+    "fighter_attack_speed_by_stage": { "value": [0.05, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30], "status": "guess", "note": "Riot gives only the 5-30% range. Index 0 is stage 1" },
+    "assassin_reduction": { "value": 0.15, "status": "riot", "source": "Set 19 role text" },
+    "flat_health_3_star": { "value": { "4": 1000, "5": 5000 }, "status": "reported", "source": "tftips.app/en/specs/stats" },
+    "three_star_5_cost_bonus": { "value": { "manaRegen": 20, "unstoppable": true }, "status": "riot", "source": "Patch 15.1 notes. Not checked since" },
+
+    "overtime_start": { "value": 30, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "overtime_length": { "value": 15, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "overtime_growth": { "value": 1.1, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "overtime_first_step": { "value": 0, "status": "inferred", "note": "Seconds into overtime of the first 10% step. 0 is the only start that matches tftips' own chart (1.8, 2.9 and 4.2 at 5, 10 and 14 seconds)" },
+    "overtime_heal_step": { "value": 0.1, "status": "reported", "note": "Healing, shields and crowd control lose this much per step" },
+    "overtime_heal_floor": { "value": 0.3, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "overtime_cc_immune": { "value": 8, "status": "reported", "source": "tftips.app/en/specs/battle" },
+    "overtime_move_speed": { "value": 700, "status": "reported", "source": "tftips.app/en/specs/battle" }
+  }
+}

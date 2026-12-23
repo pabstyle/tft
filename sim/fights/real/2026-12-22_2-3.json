@@ -1,0 +1,97 @@
+{
+ "name": "agrim's normal game, December 22, round 2-3 against rexsw",
+ "about": "Read from the recording, 8:31.9 to 8:44.6. agrim confirmed the units on December 22 (stars and items not mentioned). Death times are to within about 0.3 seconds.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Flowing Tears"
+  ],
+  "units": [
+   {
+    "champion": "Renekton",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Katarina",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Viego",
+    "star": 1,
+    "row": 2,
+    "col": 7
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "units": [
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   }
+  ]
+ },
+ "vod": {
+  "winner": "a",
+  "seconds": 12.6,
+  "survivors": {
+   "a": [
+    "Renekton",
+    "Illaoi",
+    "Katarina",
+    "Viego"
+   ],
+   "b": []
+  },
+  "damage": {
+   "a": {
+    "Katarina": 1119,
+    "Renekton": 911,
+    "Viego": 828,
+    "Illaoi": 271
+   }
+  }
+ },
+ "deaths_seen": {
+  "Annie": 5.3,
+  "Elise": 5.4,
+  "Karthus": 11.4,
+  "Malzahar": 12.6
+ }
+}

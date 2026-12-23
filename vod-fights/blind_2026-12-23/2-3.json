@@ -1,0 +1,71 @@
+{
+ "name": "agrim's normal game, December 23, round 2-3",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Level of b is its unit count. Stand-ins: Qiyana, Senna. True Damage side (A or B) not known, please run both.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Shopping Spree"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Giant's Belt",
+     "Kraken's Fury"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "units": [
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ }
+}

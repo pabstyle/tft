@@ -1,0 +1,172 @@
+{
+ "name": "agrim's third recording, December 23, round 5-2",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. b's level is its unit count. a's contract (Record Mogul) isn't read. b's dummy is listed under others, not units.",
+ "late_items": "Dr. Mundo has Protector's Vow by about 0.5s. Zeri gets Last Whisper at about 2s. One more small item is used at about 3s and isn't identified.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Crownguard",
+     "Ionic Spark",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 1,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Zeri",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Piñata",
+   "Plot Armor",
+   "Beltsmith II"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Evelynn",
+    "star": 2,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Rabadon's Deathcap",
+     "Void Staff",
+     "Nashor's Tooth"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Evenshroud",
+     "Spirit Visage",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Qiyana",
+    "star": 3,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Deathblade",
+     "Edge of Night",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Graves",
+    "star": 2,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Adaptive Helm",
+     "Giant Slayer"
+    ]
+   }
+  ],
+  "others": [
+   {
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt",
+     "Giant's Belt",
+     "Giant's Belt"
+    ],
+    "name": "Training Dummy"
+   }
+  ]
+ }
+}

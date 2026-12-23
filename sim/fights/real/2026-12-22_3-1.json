@@ -1,0 +1,218 @@
+{
+ "name": "agrim's normal game, December 22, round 3-1 against Badger",
+ "about": "Read from the recording, 13:40.7 to 13:59.4. agrim confirmed the units on December 22 (stars and items not mentioned). Death times are to within about 0.3 seconds.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Flowing Tears"
+  ],
+  "units": [
+   {
+    "champion": "Renekton",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Negatron Cloak",
+     "Adaptive Helm",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Zoe",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Void Staff"
+    ]
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Renata Glasc",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Hextech Gunblade",
+     "Archangel's Staff",
+     "Blue Buff"
+    ]
+   }
+  ]
+ },
+ "vod": {
+  "winner": "a",
+  "seconds": 18.7,
+  "survivors": {
+   "a": [
+    "Renekton",
+    "Swain",
+    "Karthus",
+    "Zoe",
+    "Syndra"
+   ],
+   "b": []
+  },
+  "damage": {
+   "a": {
+    "Syndra": 1962,
+    "Karthus": 1534,
+    "Renekton": 1199,
+    "Swain": 575,
+    "Zoe": 497
+   }
+  },
+  "first_attack": {
+   "a": {
+    "Renekton": "Lillia",
+    "Swain": "Katarina"
+   }
+  },
+  "casts": {
+   "a": {
+    "Syndra": 4,
+    "Karthus": 2,
+    "Zoe": 1,
+    "Swain": 1
+   }
+  },
+  "luck": {
+   "first_to_hex": [
+    ["b:Lillia", "a:Renekton"],
+    ["a:Swain", "b:Katarina"]
+   ],
+   "attack_crits": {
+    "a:Renekton": "01000100011",
+    "a:Karthus": "1100110000",
+    "a:Swain": "00000010"
+   }
+  },
+  "clock_start": -0.07,
+  "events": [
+   ["a:Renekton", "attack", "Lillia", 0.8, 42],
+   ["a:Swain", "attack", "Katarina", 0.97, 26],
+   ["a:Karthus", "attack", "Katarina", 1.1, 28],
+   ["a:Renekton", "attack", "Lillia", 2.0, 59],
+   ["a:Renekton", "cast", null, 2.4],
+   ["a:Karthus", "attack", "Katarina", 2.43, 28],
+   ["a:Swain", "attack", "Katarina", 2.7, 26],
+   ["a:Syndra", "cast", null, 3.17],
+   ["a:Renekton", "hit", "Lillia", 3.4, 178],
+   ["a:Renekton", "hit", "Jax", 3.4, 169],
+   ["a:Karthus", "attack", "Katarina", 3.7, 18],
+   ["b:Jax", "cast", null, 3.7],
+   ["a:Swain", "attack", "Katarina", 4.37, 24],
+   ["a:Renekton", "attack", "Lillia", 4.57, 38],
+   ["a:Syndra", "hit", "Lillia", 4.57, 334],
+   ["a:Karthus", "attack", "Katarina", 5.03, 18],
+   ["a:Renekton", "attack", "Lillia", 5.7, 38],
+   ["b:Lillia", "cast", null, 5.95],
+   ["a:Karthus", "cast", null, 6.0],
+   ["a:Swain", "attack", "Katarina", 6.03, 24],
+   ["a:Karthus", "attack", "Katarina", 6.37, 28],
+   ["b:Jax", "cast", null, 6.8],
+   ["a:Renekton", "attack", "Lillia", 7.03, 38],
+   ["a:Karthus", "hit", "Katarina", 7.03, 366],
+   ["a:Syndra", "cast", null, 7.17],
+   ["a:Swain", "attack", "Katarina", 7.7, 21],
+   ["a:Zoe", "cast", null, 8.2],
+   ["a:Renekton", "attack", "Lillia", 8.23, 47],
+   ["a:Karthus", "attack", "Katarina", 8.3, 28],
+   ["a:Syndra", "hit", "Lillia", 8.57, 300],
+   ["a:Swain", "cast", null, 8.67],
+   ["a:Renekton", "attack", "Lillia", 9.43, 33],
+   ["a:Zoe", "hit", "Jax", 9.6, 282],
+   ["a:Karthus", "attack", "Katarina", 9.63, 20],
+   ["b:Jax", "cast", null, 9.67],
+   ["a:Renekton", "cast", null, 10.1],
+   ["a:Swain", "attack", "Katarina", 10.37, 21],
+   ["a:Renekton", "hit", "Lillia", 11.0, 191],
+   ["a:Renekton", "hit", "Jax", 11.0, 181],
+   ["a:Karthus", "attack", "Katarina", 11.03, 20],
+   ["a:Syndra", "cast", null, 11.3],
+   ["a:Swain", "attack", "Katarina", 12.03, 33],
+   ["a:Renekton", "attack", "Lillia", 12.2, 38],
+   ["a:Karthus", "attack", "Katarina", 12.37, 18],
+   ["b:Jax", "cast", null, 12.4],
+   ["a:Syndra", "hit", "Lillia", 12.75],
+   ["b:Lillia", "death", null, 12.75],
+   ["a:Karthus", "cast", null, 13.3],
+   ["a:Renekton", "attack", "Jax", 13.4, 36],
+   ["a:Karthus", "attack", "Katarina", 13.63, 18],
+   ["a:Swain", "attack", "Katarina", 13.77, 24],
+   ["a:Karthus", "hit", "Katarina", 14.3],
+   ["b:Katarina", "death", null, 14.3],
+   ["a:Renekton", "attack", "Jax", 14.7, 56],
+   ["b:Jax", "cast", null, 14.87],
+   ["a:Syndra", "cast", null, 15.2],
+   ["a:Karthus", "hit", "Jax", 15.7],
+   ["b:Jax", "death", null, 15.7],
+   ["a:Karthus", "hit", "Renata Glasc", 17.1],
+   ["b:Renata Glasc", "death", null, 17.1],
+   ["a:Karthus", "hit", "Syndra", 18.4],
+   ["b:Syndra", "death", null, 18.4]
+  ]
+ },
+ "deaths_seen": {
+  "Lillia": 12.9,
+  "Katarina": 14.1,
+  "Jax": 15.7
+ }
+}

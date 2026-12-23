@@ -1,0 +1,208 @@
+{
+ "name": "agrim's third recording, December 23, round 6-5",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. Sona's hex is 4.5 or possibly 4.4. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7. b's dummy is listed under others, not units.",
+ "patch": "19.2b",
+ "stage": 6,
+ "a": {
+  "level": 10,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Protector's Vow",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Rakan",
+    "star": 1,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Crownguard",
+     "Ionic Spark",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Sona",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Archangel's Staff",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Zeri",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "clones": [
+    {
+     "row": 3,
+     "col": 3
+    },
+    {
+     "row": 4,
+     "col": 1
+    }
+   ],
+   "sonaBand": "Heartsteel"
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Piñata",
+   "Plot Armor",
+   "Beltsmith II"
+  ],
+  "units": [
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Gragas",
+    "star": 3,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Evelynn",
+    "star": 3,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Rabadon's Deathcap",
+     "Void Staff",
+     "Nashor's Tooth"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 3,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Evenshroud",
+     "Spirit Visage",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Qiyana",
+    "star": 3,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Deathblade",
+     "Edge of Night",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Graves",
+    "star": 2,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Striker's Flail",
+     "Adaptive Helm",
+     "Giant Slayer"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ],
+  "others": [
+   {
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Giant's Belt",
+     "Giant's Belt"
+    ],
+    "name": "Training Dummy"
+   }
+  ]
+ }
+}

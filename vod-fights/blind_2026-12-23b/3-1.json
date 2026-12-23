@@ -1,0 +1,98 @@
+{
+ "name": "agrim's third recording, December 23, round 3-1",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. b shows a Hype counter \"31/50\".",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Speedy Double Kill"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Camille",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 2,
+    "col": 4
+   }
+  }
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Sunfire Cape",
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Kobuko",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Jeweled Gauntlet",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "name": "agrim's normal game, December 22, round 2-5 against Yamataka",
+ "about": "Read from the recording, 10:17.1 to 10:41.7. agrim confirmed the units on December 22 (stars and items not mentioned). Death times are to within about 0.3 seconds.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Flowing Tears"
+  ],
+  "units": [
+   {
+    "champion": "Renekton",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Zoe",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ },
+ "vod": {
+  "winner": "a",
+  "seconds": 24.5,
+  "survivors": {
+   "a": [
+    "Renekton",
+    "Karthus",
+    "Syndra",
+    "Zoe"
+   ],
+   "b": []
+  },
+  "damage": {
+   "a": {
+    "Renekton": 2205,
+    "Syndra": 2015,
+    "Karthus": 1794,
+    "Zoe": 1019,
+    "Illaoi": 317
+   }
+  },
+  "first_attack": {
+   "a": {
+    "Renekton": "Lillia",
+    "Illaoi": "Annie"
+   }
+  },
+  "casts": {
+   "a": {
+    "Renekton": 3,
+    "Syndra": 5,
+    "Karthus": 3,
+    "Zoe": 2
+   }
+  },
+  "luck": {
+   "attack_crits": {
+    "a:Karthus": "?????0001001010",
+    "a:Renekton": "000000000000000"
+   },
+   "first_to_hex": [
+    ["b:Lillia", "a:Renekton"],
+    ["a:Illaoi", "b:Annie"]
+   ]
+  },
+  "clock_start": -0.03,
+  "events": [
+   ["a:Renekton", "cast", null, 2.6],
+   ["a:Syndra", "cast", null, 3.3],
+   ["b:Evelynn", "cast", null, 4.9],
+   ["b:Neeko", "cast", null, 5.1],
+   ["a:Karthus", "cast", null, 6.1],
+   ["b:Annie", "death", null, 7.1],
+   ["a:Karthus", "hit", "Annie", 7.1],
+   ["a:Syndra", "cast", null, 7.67],
+   ["b:Lillia", "cast", null, 7.7],
+   ["a:Illaoi", "cast", null, 8.25],
+   ["a:Zoe", "cast", null, 8.33],
+   ["a:Karthus", "hit", "Gragas", 8.5, 215],
+   ["b:Gragas", "cast", null, 8.73],
+   ["b:Evelynn", "cast", null, 9.5],
+   ["b:Neeko", "cast", null, 10.7],
+   ["a:Renekton", "cast", null, 11.0],
+   ["a:Syndra", "cast", null, 12.03],
+   ["b:Evelynn", "cast", null, 12.93],
+   ["a:Illaoi", "death", null, 13.0],
+   ["a:Karthus", "cast", null, 14.7],
+   ["a:Syndra", "cast", null, 15.47],
+   ["b:Gragas", "death", null, 15.7],
+   ["a:Karthus", "hit", "Gragas", 15.7],
+   ["b:Neeko", "cast", null, 15.8],
+   ["b:Evelynn", "cast", null, 16.67],
+   ["a:Karthus", "hit", "Evelynn", 17.1, 256],
+   ["a:Zoe", "cast", null, 18.67],
+   ["a:Renekton", "cast", null, 19.0],
+   ["b:Lillia", "cast", null, 19.47],
+   ["a:Syndra", "cast", null, 19.8],
+   ["b:Lillia", "death", null, 21.2],
+   ["b:Evelynn", "cast", null, 21.3],
+   ["b:Neeko", "cast", null, 21.4],
+   ["a:Karthus", "cast", null, 23.5],
+   ["b:Evelynn", "death", null, 23.6],
+   ["b:Neeko", "death", null, 24.5]
+  ]
+ },
+ "deaths_seen": {
+  "Annie": 7.1,
+  "Illaoi (agrim)": 13.0,
+  "Gragas": 15.9,
+  "Lillia": 21.2,
+  "Evelynn": 23.6,
+  "Neeko": 24.5
+ }
+}

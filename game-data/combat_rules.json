@@ -1,0 +1,42 @@
+[
+ {
+  "rule": "max_health",
+  "patch": "19.2b",
+  "formula": "bonus = (star_base + flat) * (1 + percent) - star_base; max_health = ceil(star_base + bonus * bonus_multiplier)",
+  "terms": {
+   "star_base": "base Health x 1.8 for each star above 1",
+   "flat": "flat bonus Health, such as Heartsteel's 75 and Frontman's team 100",
+   "percent": "max Health bonuses such as Frontman's own 15%, which also apply to flat Health",
+   "bonus_multiplier": "1.3 for Sett, 1 for everyone else"
+  },
+  "evidence": [
+   {
+    "case": "1-star Sett, Heartsteel (1)",
+    "star_base": 700,
+    "flat": 75,
+    "percent": 0,
+    "bonus_multiplier": 1.3,
+    "shown": 798
+   },
+   {
+    "case": "2-star Sett, 6 Heartsteel, Frontman and Bodyguard",
+    "star_base": 1260,
+    "flat": 175,
+    "percent": 0.15,
+    "bonus_multiplier": 1.3,
+    "shown": 1768
+   },
+   {
+    "case": "2-star Sett, 7 Heartsteel, Frontman and Bodyguard",
+    "star_base": 1260,
+    "flat": 265,
+    "percent": 0.15,
+    "bonus_multiplier": 1.3,
+    "shown": 1902
+   }
+  ],
+  "source": "Worked out from agrim's in-game screenshots, December 22",
+  "trust": "medium",
+  "note": "Fits all three screenshots, all of Sett. Frontman (2) is assumed, since agrim said it was active but not at which tier. Rounding up, and how several percent bonuses combine, are not tested."
+ }
+]

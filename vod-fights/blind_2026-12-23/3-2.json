@@ -1,0 +1,96 @@
+{
+ "name": "agrim's normal game, December 23, round 3-2",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Level of b is its unit count. Stand-ins: Draven, Samira. Least fair fight. Rock (3) gives b an Infernal Idol (1-star, row 1 col 5). Camille also gets a Guinsoo's Rageblade about 1s in, and Kayn an Edge of Night by 2.5s and a Tear of the Goddess or Blue Buff by 4.5s; why isn't known (perhaps an augment). Illbeats (2) is on for a: the game set the mixer by itself (Health first, as the mixer rule says).",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Shopping Spree",
+   "Pandora's Items III"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Samira",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Sparring Gloves"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Needlessly Large Rod",
+     "Kraken's Fury",
+     "Radiant Striker's Flail"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Radiant Crownguard"
+    ]
+   },
+   {
+    "champion": "Camille",
+    "star": 2,
+    "row": 1,
+    "col": 1,
+    "items": [
+     "Edge of Night",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Kayn",
+    "star": 2,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ }
+}

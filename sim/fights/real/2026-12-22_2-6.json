@@ -1,0 +1,123 @@
+{
+ "name": "Yamataka against Badger, December 22, round 2-6 (agrim watching)",
+ "about": "Read from the recording, 11:32.2 to 11:50.9. agrim was watching, not playing. No damage pop-ups are visible for either side. agrim has not checked the units. Death and cast times are to about 0.1 to 0.3 seconds.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Flowing Tears"
+  ],
+  "units": [
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Renata Glasc",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Archangel's Staff",
+     "Blue Buff"
+    ]
+   }
+  ]
+ },
+ "vod": {
+  "winner": "a",
+  "seconds": 18.7,
+  "survivors": {
+   "a": [
+    "Lillia",
+    "Annie",
+    "Evelynn",
+    "Neeko"
+   ],
+   "b": []
+  },
+  "luck": {
+   "teleports": {
+    "a:Evelynn": "b r2c3"
+   }
+  },
+  "clock_start": 0.07,
+  "events": [
+   ["b:Renata Glasc", "cast", null, 2.8],
+   ["a:Evelynn", "cast", null, 4.6],
+   ["b:Katarina", "cast", null, 4.6],
+   ["b:Syndra", "cast", null, 4.7],
+   ["a:Neeko", "cast", null, 5.2],
+   ["a:Gragas", "cast", null, 5.7],
+   ["b:Lillia", "cast", null, 6.2],
+   ["b:Renata Glasc", "cast", null, 7.2],
+   ["a:Evelynn", "cast", null, 9.2],
+   ["b:Lillia", "death", null, 9.23],
+   ["b:Katarina", "cast", null, 10.2],
+   ["a:Gragas", "death", null, 10.8],
+   ["a:Neeko", "cast", null, 11.1],
+   ["b:Syndra", "cast", null, 11.2],
+   ["b:Renata Glasc", "cast", null, 11.4],
+   ["a:Evelynn", "cast", null, 12.6],
+   ["b:Katarina", "death", null, 12.7],
+   ["a:Lillia", "cast", null, 12.9],
+   ["b:Renata Glasc", "cast", null, 15.7],
+   ["a:Annie", "cast", null, 15.8],
+   ["a:Neeko", "cast", null, 16.0],
+   ["b:Syndra", "cast", null, 16.1],
+   ["a:Evelynn", "cast", null, 16.4],
+   ["b:Syndra", "death", null, 16.65],
+   ["b:Renata Glasc", "death", null, 18.65]
+  ]
+ }
+}

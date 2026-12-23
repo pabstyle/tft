@@ -1,0 +1,469 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Fight } from '../src/engine.js';
+import { fromSeat, DIST, X, Y, N } from '../src/hex.js';
+import { loadFight, loadPatch, loadRules } from '../src/load.js';
+import { resolveRules, build, prepare, simplified } from '../src/setup.js';
+import { statLine } from '../src/content/items.js';
+import { parseAbility, READING_IDS } from '../src/content/standin.js';
+import { lineUp, readLuck } from '../src/lineup.js';
+import { runMany, summarise, compare } from '../src/batch.js';
+
+const files = loadRules(), patch = loadPatch('19.2b');
+const near = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} should be ${b}`);
+const fight = (o = {}, id = 'set19') => new Fight({ rules: resolveRules(files, id, o).values, seed: 1, stage: 4, record: true });
+const unit = (S, team, r, c, o = {}) => S.addUnit({ team, name: 'Dummy', role: 'Marksman', hp: 1000, ad: 50, attackSpeed: 1, range: 1, armor: 0, mr: 0, crit: 0, maxMana: 0, hex: fromSeat(team, r, c), ...o });
+const ready = S => { S._overtime(); return S; };
+const one = (champion, x = {}) => ({ champion, star: 2, row: 1, col: 4, ...x });
+const spec = (a, b, x = {}) => ({ patch: '19.2b', stage: 4, a: { units: a }, b: { units: b }, ...x });
+
+test('board: the two halves are the same, turned around', () => {
+  for (let r = 1; r <= 4; r++) for (let c = 1; c <= 7; c++) { const a = fromSeat(0, r, c), b = fromSeat(1, r, c); near(X[a] + X[b], 6.5); near(Y[a] + Y[b], 7 * Math.sqrt(3) / 2); }
+  assert.equal(DIST[fromSeat(0, 1, 1)][fromSeat(0, 1, 7)], 6);
+  for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) assert.ok(Math.hypot(X[a] - X[b], Y[a] - Y[b]) <= DIST[a][b] + 1e-9);
+});
+
+test('damage: armor, crit, amp, durability and vulnerable, worked by hand', () => {
+  const S = ready(fight()), a = unit(S, 0, 1, 4), b = unit(S, 1, 1, 4, { armor: 100, mr: 50, hp: 1e6 });
+  near(S.damage(a, b, 200, 'physical', 'ability'), 100);
+  near(S.damage(a, b, 150, 'magic', 'ability'), 100);
+  near(S.damage(a, b, 100, 'true', 'ability'), 100);
+  S.mod(a, 'amp', 0.2); near(S.damage(a, b, 200, 'physical', 'ability'), 120); near(S.damage(a, b, 200, 'physical', 'item'), 100);
+  near(S.damage(a, b, 200, 'physical', 'attack', { crit: true }), 168);
+  S.durability(b, 0.2); S.applyDebuff(a, b, 'vulnerable', 0.1, 5); near(S.damage(a, b, 200, 'physical', 'item'), 90); // 0.8 + 0.1
+  S.applyDebuff(a, b, 'sunder', 0.3, 5); S.applyDebuff(a, b, 'sunder', 0.2, 9); near(S.damage(a, b, 170, 'physical', 'item'), 90); // 70 armor
+});
+
+test('crits: chance over 100% becomes crit damage, extra Precision adds 10%', () => {
+  const S = ready(fight()), a = unit(S, 0, 1, 4, { crit: 1.1 }); near(S.critDamage(a), 1.45); S.mod(a, 'precision', 2); near(S.critDamage(a), 1.55);
+});
+
+test('health: matches the three Sett screenshots', () => {
+  for (const [base, flat, pct, shown] of [[700, 75, 0, 798], [1260, 175, 0.15, 1768], [1260, 265, 0.15, 1902]]) {
+    const S = ready(fight()), u = unit(S, 0, 1, 4, { hp: base }); u.hpBonusMult = 1.3; S.mod(u, 'flatHp', flat); S.mod(u, 'pctHp', pct); assert.equal(u.maxHp, shown);
+  }
+});
+
+test('health: an in-game Sett board gives the number on screen', () => {
+  const S = build(loadFight(spec([one('Sett', { star: 1 })], [one('Lillia')]))); assert.equal(S.units[0].maxHp, 798);
+});
+
+test('shields: the one ending soonest goes first, and omnivamp ignores them', () => {
+  const S = ready(fight()), a = unit(S, 0, 1, 4), b = unit(S, 1, 1, 4); S.shield(b, b, 100, 8); const s = S.shield(b, b, 100, 2);
+  a.hp = 500; S.mod(a, 'omnivamp', 0.5); S.damage(a, b, 150, 'true', 'item'); near(S.shieldTotal(b), 50); near(s.value, 0); near(a.hp, 500);
+  S.damage(a, b, 150, 'true', 'item'); near(a.hp, 550);
+});
+
+test('attacks: attack speed gives the right number of attacks, up to the cap', () => {
+  for (const [as, want] of [[0.7, 15], [1.13, 23], [9, 100]]) {
+    const S = fight(); const a = unit(S, 0, 1, 4, { attackSpeed: as }); unit(S, 1, 1, 4, { hp: 1e7, canAttack: false, hex: S.units[0].hex + 7 });
+    S._overtime(); for (let k = 1; k <= 20 * 30; k++) { S.tick = k; S.time = k / 30; const q = S.queue.get(k); if (q) q.forEach(f => f()); S.units.forEach(u => S.act(u)); }
+    assert.ok(Math.abs(a.stats.attacks - want) <= 1, `${as}: ${a.stats.attacks} attacks, expected about ${want}`);
+  }
+});
+
+test('mana: a cast waits 0.25s after filling, and trait grants arrive during a cast', () => {
+  for (const on of [true, false]) {
+    const S = ready(fight({ mana_grants_ignore_lock: on })), t = unit(S, 0, 1, 4, { maxMana: 100 }); t.manaLockUntil = 1;
+    S.gainMana(t, 5); near(t.mana, 0); S.gainMana(t, 5, { grant: true }); near(t.mana, 0); t.manaLockUntil = -1; S.queue.forEach(q => q.forEach(f => f())); near(t.mana, on ? 5 : 0);
+  }
+  const S = ready(fight()), u = unit(S, 0, 1, 4, { maxMana: 10, ability: { name: 'x', run() {} } }); u.target = unit(S, 1, 1, 4);
+  S.gainMana(u, 10); near(u.castFrom, S.R.cast_after_full); assert.equal(S.tryCast(u), false);
+  u.castFrom = S.time; assert.equal(S.tryCast(u), true);
+});
+
+test('mana: role amounts, tank mana from damage, lock and stun', () => {
+  const S = ready(fight()), t = unit(S, 0, 1, 4, { role: 'Tank', maxMana: 100, armor: 100 }), e = unit(S, 1, 1, 4);
+  S.damage(e, t, 200, 'physical', 'item'); near(t.mana, 200 * 0.01 + 100 * 0.03);
+  t.mana = 0; S.stun(e, t, 1); S.gainMana(t, 10); near(t.mana, 0);
+  t.stunUntil = -1; t.manaLockUntil = 1; S.gainMana(t, 10); near(t.mana, 0);
+  const T = fight(), a = unit(T, 0, 1, 4, { maxMana: 1000 }); unit(T, 1, 1, 4, { hp: 1e7, canAttack: false }); T.R.overtime_start = 5; T.R.overtime_length = 0; T.run(); near(a.mana, a.stats.attacks * 10);
+});
+
+test('casting: overflow carries over, and a stun gives the cast back', () => {
+  const S = ready(fight()); let ran = 0; const u = unit(S, 0, 1, 4, { maxMana: 60, ability: { name: 'x', run: () => ran++ } }), e = unit(S, 1, 1, 4); u.target = e; u.mana = 70;
+  S.cast(u); near(u.mana, 10); S.stun(e, u, 1); near(u.mana, 70); assert.equal(u.stats.casts, 0); S.queue.forEach(q => q.forEach(f => f())); assert.equal(ran, 0);
+});
+
+test('overtime: growth matches the TFTips chart', () => {
+  const S = fight(); for (const [t, g] of [[29.9, 1], [35, 1.8], [40, 2.9], [44, 4.2]]) { S.time = t; S._overtime(); near(S.otGrowth, g, 0.06); }
+  S.time = 36; S._overtime(); near(S._heal, 0.3); S.time = 38; S._overtime(); assert.equal(S.stun(null, unit(S, 0, 1, 1), 1), false);
+});
+
+test('burn: 1% max Health a second, once, whoever applies it', () => {
+  const S = fight(), a = unit(S, 0, 4, 1, { canAttack: false }), b = unit(S, 1, 4, 1, { canAttack: false, hp: 1000 });
+  S.on(a, 'start', () => { S.applyDebuff(a, b, 'burn', 0.01, 5); S.applyDebuff(a, b, 'burn', 0.01, 5); }); S.R.overtime_start = 20; S.R.overtime_length = 0; S.run(); near(b.stats.taken, 50);
+});
+
+test('targeting: closest first, tanks win ties, and before 15.1 ties were a coin flip', () => {
+  // The two enemies are the same distance from A.
+  const pick = (id, seed) => { const S = new Fight({ rules: resolveRules(files, id).values, seed }); const a = unit(S, 0, 1, 4, { range: 4 }); const [x, y] = [a.hex + 7, a.hex + 7].map((h, k) => h - k);
+    unit(S, 1, 4, 1, { name: 'M', hex: x }); unit(S, 1, 4, 2, { name: 'T', role: 'Tank', hex: y }); S._overtime(); S.chooseTarget(a); return a.target.name; };
+  const count = id => Array.from({ length: 200 }, (_, k) => pick(id, k)).filter(n => n === 'T').length;
+  assert.equal(count('set19'), 200); const c = count('pre-15'); assert.ok(c > 70 && c < 130, `coin flip gave ${c} of 200`);
+  const S = ready(fight()), a = unit(S, 0, 4, 4, { range: 4 }); unit(S, 1, 1, 4, { name: 'Tank', role: 'Tank' }); unit(S, 0, 1, 1); const m = unit(S, 1, 4, 4, { name: 'close', hex: a.hex + 14 }); S.chooseTarget(a); assert.equal(a.target, m);
+});
+
+test('targeting: a walled-off enemy is skipped', () => {
+  const S = ready(fight()), a = unit(S, 0, 1, 4), walled = unit(S, 1, 4, 4, { name: 'walled', hex: 0 }); unit(S, 0, 4, 2, { hex: 1 }); unit(S, 0, 3, 1, { hex: 7 }); unit(S, 0, 3, 2, { hex: 8 });
+  const far = unit(S, 1, 4, 1, { name: 'far' }); S.chooseTarget(a); assert.equal(a.target, far); assert.notEqual(a.target, walled);
+});
+
+test('targeting: after a stun, only the older rules pick again', () => {
+  for (const [id, want] of [['set19', 'first'], ['pre-18', 'tank']]) {
+    const S = ready(fight({}, id)), a = unit(S, 0, 1, 4, { range: 4 }), x = unit(S, 1, 1, 1, { name: 'first', hex: a.hex + 7 }); a.target = x; unit(S, 1, 1, 2, { name: 'tank', role: 'Tank', hex: a.hex + 6 });
+    a.wasStunned = true; S.time = 1; S.act(a); assert.equal(a.target.name, want);
+  }
+});
+
+test('untargetable: loses aggro but still takes area damage', () => {
+  const S = ready(fight()), a = unit(S, 0, 1, 4, { range: 4 }), b = unit(S, 1, 1, 4, { hex: a.hex + 7 }); S.untargetable(b, 1); S.chooseTarget(a); assert.equal(a.target, null);
+  assert.deepEqual(S.enemiesNear(a, 1), [b]); near(S.damage(a, b, 100, 'magic', 'ability'), 100); near(b.hp, 900);
+});
+
+test('Olaf: drops aggro and survives while reviving, then taunts', () => {
+  const S = build(prepare(spec([one('Olaf')], [one('Leona', { row: 1 }), one('Neeko', { row: 4 })]), patch, files), 1, true), o = S.units[0]; let sawDrop = false, hits = 0;
+  const act = S.act.bind(S), taunts = []; const t0 = S.taunt.bind(S); S.taunt = (s, e, d) => { taunts.push([S.time, o.reviving]); t0(s, e, d); };
+  S.act = u => { act(u); if (o.reviving) { sawDrop ||= S.units.slice(1).every(e => e.target !== o || !S.canHit(e, o)); if (!hits++) S.damage(null, o, 1e6, 'true', 'item'); assert.equal(o.dead, false); } }; S.run();
+  const back = S.log.find(e => e.type === 'revive'); assert.ok(back && sawDrop && taunts.length > 0); near(taunts[0][0], back.t + 0.8, 0.05); assert.equal(taunts[0][1], false);
+});
+
+test('Kennen: his reduction comes off each hit, after armor, and never heals him', () => {
+  const S = build(prepare(spec([one('Kennen')], [one('Sett')]), patch, files), 1), k = S.units[0], e = S.units[1]; ready(S); k.s.armor = k.s.mr = 0;
+  near(S.damage(e, k, 100, 'physical', 'item'), 84); near(S.damage(e, k, 10, 'physical', 'item'), 0);
+});
+
+test('casting: waits for the attack animation to finish', () => {
+  const S = ready(fight()), u = unit(S, 0, 1, 4, { maxMana: 10, ability: { name: 'x', run() {} } }), e = unit(S, 1, 1, 4, { canAttack: false }); u.target = e;
+  S.launch(u, e); assert.equal(S.tryCast(u), false); S.time += 0.28; assert.equal(S.tryCast(u), true);
+});
+
+test('Viego lands his swords as one hit, Nasus heals himself for the whole field', () => {
+  const S = build(prepare(spec([one('Viego')], [one('Leona', { star: 3 })]), patch, files), 1, true); S.run();
+  const casts = S.log.filter(e => e.type === 'cast' && e.u === 0).length, swords = S.log.filter(e => e.by === 'swords').length; assert.ok(casts >= 1); assert.equal(swords, casts);
+  const T = ready(build(prepare(spec([one('Nasus')], [one('Leona')]), patch, files), 1, true)), n = T.units[0]; n.mana = 75; T.on(n, 'cast', () => { n.hp = 100; }); T.units[1].canAttack = false; T.units[1].usesMana = false; T.run();
+  assert.equal(T.log.filter(e => e.type === 'heal' && e.v === 0 && e.t < 7).length, 10);
+});
+
+test('simple abilities: corrected readings point at real champions and real hits', () => {
+  const by = new Map(patch.champions.map(c => [c.id, c])), read = n => { const c = patch.champions.find(k => k.name === n); return parseAbility(c.ability.text, c.id); };
+  for (const id of READING_IDS) { const c = by.get(id); assert.ok(c, id); for (const d of parseAbility(c.ability.text, id).damage) assert.ok(d.parts && d.hits && d.n, `${id} lost a hit`); }
+  assert.equal(read('Zeri').damage[0].n, 6); assert.equal(read('Ashe').attacks.next, 6); assert.equal(read('Vi').damage[1].hits, 'others'); assert.equal(read('Janna').damage[1].once, 4);
+});
+
+test('first real fight (round 2-2): casts and deaths land close to the recording', () => {
+  const P = loadFight('fights/real/2026-12-22_2-2.json'), mid = l => l.sort((a, b) => a - b)[l.length >> 1], casts = [[], [], [], []], deaths = { Kennen: [], Nasus: [], Lillia: [], Seraphine: [] };
+  for (let k = 1; k <= 80; k++) {
+    const S = build(P, k, true); S.run(); if (S.units[2].stats.first !== 'Nasus') continue; // she did in the recording
+    S.log.filter(e => e.type === 'cast' && e.u === 2).slice(0, 4).forEach((e, n) => casts[n].push(e.t)); for (const n in deaths) deaths[n].push(S.units.find(u => u.name === n).stats.diedAt);
+  }
+  [4.2, 9.0, 13.8, 18.6].forEach((t, n) => near(mid(casts[n]), t, 0.3)); for (const [n, t] of Object.entries({ Kennen: 11.1, Nasus: 14.5, Lillia: 19.6, Seraphine: 23.8 })) near(mid(deaths[n]), t, 1.5);
+});
+
+test('Briar gets no Mana from her fast attacks, Karthus recasts on a kill, Evelynn starts untargetable', () => {
+  const S = build(prepare(spec([one('Briar', { star: 3 })], [one('Leona', { star: 3 })]), patch, files), 1, true), b = S.units[0]; let seen = 0;
+  const launch = S.launch.bind(S); S.launch = (u, t) => { const f = u.frenzy, m = u.mana; launch(u, t); if (u === b && f) { seen++; assert.ok(u.mana <= m); } }; S.run(); assert.ok(seen >= 3);
+  const T = ready(build(prepare(spec([one('Karthus', { row: 4 })], [one('Neeko', { col: 3 }), one('Zoe', { col: 5 })]), patch, files), 1)), k = T.units[0]; T.units[1].hp = T.units[2].hp = 1; k.target = T.units[1];
+  k.ability.run(T, k, k.target); for (let n = 0; n < 90; n++) { T.tick++; T.time = T.tick * T.dt; const q = T.queue.get(T.tick) ?? []; T.queue.delete(T.tick); q.forEach(f => f()); } assert.ok(T.units[1].dead && T.units[2].dead);
+  const E = build(prepare(spec([one('Evelynn')], [one('Leona')]), patch, files), 1, true); E.run(); assert.ok(E.log.some(e => e.type === 'dash' && e.u === 0)); assert.ok(!E.log.some(e => e.type === 'damage' && e.v === 0 && e.kind === 'attack' && e.t < 15));
+});
+
+test('K/DA: shields come at the start and again at 8 seconds', () => {
+  const S = build(prepare(spec([one('Lillia', { star: 3 }), one('Gragas', { col: 3 })], [one('Leona'), one('Braum', { col: 3 })]), patch, files), 1, true); S.run();
+  const t = S.log.filter(e => e.type === 'shield' && e.v === 0 && e.dur === 8).map(e => e.t); assert.equal(t.length, 2); near(t[0], 0, 0.05); near(t[1], 8.1, 0.05);
+});
+
+test('Beach Pop: the instrument empowers those beside it, and does nothing else', () => {
+  const go = instruments => build(prepare(spec([], [one('Leona'), one('Sett', { col: 3 })], { a: { options: { instruments }, units: [one('Taric', { col: 3 }), one('Zoe', { row: 4, col: 1 }), one('Renekton', { col: 5 })] } }), patch, files), 1, true);
+  const S = go([{ row: 1, col: 4 }]), [t, z, r] = S.units; near(t.s.as, 0.25); near(r.s.as, 0.25); near(z.s.as, 0); near(t.s.armor, go([]).units[0].s.armor);
+  const heals = []; S.heal = (a, b) => { heals.push([S.time, b.name]); }; S.run(); assert.ok(heals.some(([w, n]) => n === 'Taric' && Math.abs(w - 3.1) < 0.05)); assert.ok(!S.log.some(e => e.kind === 'knock up')); assert.throws(() => go([{ row: 9, col: 4 }]), /row 9/); assert.throws(() => go([{ row: 1, col: 3 }]), /Taric/);
+});
+
+test('Kayn: his Heartsteel form drops aggro at 70% Health, only with the bias', () => {
+  for (const biases of [[], ['Kayn']]) { const x = spec([one('Kayn')], [one('Leona')]); x.a.options = { biases }; const S = build(prepare(x, patch, files), 1, true); S.run(); assert.equal(S.log.some(e => e.type === 'untargetable'), biases.length > 0); }
+});
+
+test('same seed, same fight; units never share a hex', () => {
+  const P = loadFight(new URL('../fights/example.json', import.meta.url).pathname.replace(/^/, '')), a = build(P, 7, true), b = build(P, 7, true); a.run(); b.run(); assert.deepEqual(a.log, b.log);
+  const S = build(P, 3); const act = S.act.bind(S); S.act = u => { act(u); const h = S.units.filter(k => !k.dead).map(k => k.hex); assert.equal(new Set(h).size, h.length); for (const k of S.units) if (!k.dead) assert.equal(S.grid[k.hex], k.i); assert.equal(S.grid.filter(g => g >= 0).length, h.length); }; S.run();
+});
+
+test('a mirror match is close to 50/50', () => {
+  const t = loadFight(new URL('../fights/example.json', import.meta.url).pathname).spec.a, P = prepare({ patch: '19.2b', stage: 3, a: t, b: t }, patch, files), n = 1200, s = summarise(P, runMany(P, { runs: n }));
+  assert.ok(Math.abs(s.win_share.a - s.win_share.b) < 0.09, JSON.stringify(s.win_share));
+});
+
+test('every champion runs at every star level', () => {
+  for (const c of patch.champions) for (const star of [1, 2, 3]) {
+    const P = prepare(spec([one(c.id, { star })], [one('Leona', { star: 3 }), one('Neeko', { row: 4 })]), patch, files), S = build(P, 1), o = S.run();
+    assert.ok(Number.isFinite(o.time)); for (const u of S.units) for (const k of ['hp', 'mana', 'x', 'maxHp']) assert.ok(Number.isFinite(u[k]), `${c.name} ${star}: ${u.name} ${k} is ${u[k]}`); for (const u of S.units) assert.ok(u.hp <= u.maxHp && Number.isFinite(u.stats.damage));
+  }
+});
+
+test('every item runs, and stats are read from the tooltip', () => {
+  assert.deepEqual(statLine('300 20 Armor 20% Crit Chance'), [['flatHp', 300], ['armor', 20], ['crit', 0.2]]);
+  for (const it of patch.items) { const P = prepare(spec([one('Kayn', { items: [it.id] })], [one('Lillia'), one('Neeko', { row: 4 })]), patch, files), S = build(P, 2); S.run(); for (const u of S.units) assert.ok(Number.isFinite(u.stats.damage) && Number.isFinite(u.hp), it.name); }
+  for (const it of patch.items.filter(i => i.group === 'Completed items')) { const P = prepare(spec([one('Kayn', { items: [it.id] })], [one('Lillia')]), patch, files); assert.equal(P.notes.items.size, 0, it.name); }
+});
+
+test('every trait runs at every tier, on real boards', () => {
+  for (const t of patch.traits.filter(t => t.type !== 'unique')) {
+    const who = patch.champions.filter(c => c.traits.includes(t.name)), S0 = 10; if (!who.length) continue;
+    for (let n = 1; n <= Math.min(S0, who.length); n++) { const P = prepare(spec(who.slice(0, n).map((c, k) => ({ champion: c.id, star: 2, row: 1 + (k / 7 | 0), col: 1 + k % 7 })), [one('Leona'), one('Neeko', { row: 4 })]), patch, files), S = build(P, 1); S.run(); for (const u of S.units) assert.ok(Number.isFinite(u.hp) && Number.isFinite(u.stats.damage), t.name); }
+  }
+});
+
+test('tooltip numbers: Bodyguard (2), Arcanist (2), Swiftstriker (3)', () => {
+  let S = build(prepare(spec([one('Lillia', { col: 1 }), one('Kennen', { col: 2 }), one('Kayn', { col: 3 })], [one('Leona')]), patch, files)); 
+  const base = n => patch.champions.find(c => c.name === n).stats; near(S.units[0].s.armor, base('Lillia').armor + 15 + 22); near(S.units[2].s.armor, base('Kayn').armor + 15);
+  S = build(prepare(spec([one('Ziggs', { col: 1 }), one('Zoe', { col: 2 }), one('Kayn', { col: 3 })], [one('Leona')]), patch, files)); near(S.units[0].s.ap, 0.25); near(S.units[2].s.ap, 0.12);
+});
+
+test('compare: an ordinary run is normal, a freak result is flagged', () => {
+  const P = loadFight(new URL('../fights/example.json', import.meta.url).pathname), res = runMany(P, { runs: 300 }), s = summarise(P, res);
+  const usual = s.win_share.a > s.win_share.b ? 'a' : 'b', seen = compare(P, res, { winner: usual, seconds: s.seconds.typical }); assert.ok(seen.every(c => c.verdict === 'normal'));
+  assert.equal(compare(P, res, { seconds: 5 })[0].verdict, 'unlikely to be fight randomness');
+});
+
+test('first targets are picked before anyone moves', () => {
+  // agrim's round 2-5: the casters opened on Annie, though Lillia stepped closer to them right away.
+  const P = loadFight(new URL('../fights/real/2026-12-22_2-5.json', import.meta.url).pathname);
+  for (let seed = 1; seed <= 20; seed++) { const S = build(P, seed); S.run(); for (const n of ['Syndra', 'Zoe', 'Karthus']) assert.equal(S.units.find(u => u.team === 0 && u.name === n).stats.first, 'Annie'); }
+});
+
+test('emblems: extra effects, and the missing ones are listed', () => {
+  const go = item => { const P = prepare(spec([one('Lucian', { row: 3, items: [item] })], [one('Sett'), one('Nasus', { col: 3 })]), patch, files), S = build(P, 1, true); S.run(); return { P, S, u: S.units[0], hits: S.log.filter(e => e.type === 'damage' && e.u === 0 && e.by === item) }; };
+  let r = go('Swiftstriker Emblem'); assert.ok(r.hits.length > 3); near(r.hits[0].amt, 33, 0.05); // stage 4
+  r = go('Frontman Emblem'); assert.ok(r.hits.length >= 1 && r.hits[0].t >= 5); for (let k = 1; k < r.hits.length; k++) assert.ok(r.hits[k].t - r.hits[k - 1].t >= 5 - 1e-6);
+  assert.deepEqual(simplified(go('Manager Emblem').P).items_with_stats_only, ['Manager Emblem']); assert.deepEqual(simplified(r.P).items_with_stats_only, []);
+});
+
+test("Evelynn's openings land where they did in agrim's recording", () => {
+  // [her row, col] [target row, col] [hexes she may land on]; seats are each side's own view
+  for (const [e, t, ok] of [[[2, 3], [1, 5], [[2, 4], [2, 5]]], [[3, 4], [1, 5], [[2, 5]]], [[3, 4], [1, 4], [[2, 3]]]]) for (let seed = 1; seed <= 6; seed++) {
+    const S = build(prepare(spec([one('Leona', { row: t[0], col: t[1] })], [one('Evelynn', { row: e[0], col: e[1] })]), patch, files), seed, true); S.run();
+    const d = S.log.find(x => x.type === 'dash' && x.u === 1); assert.ok(d && ok.some(([r, c]) => fromSeat(0, r, c) === d.to));
+  }
+  // Round 2-5: Illaoi steps up to her, Renekton is on the hex behind him, so she stays put and hits Illaoi.
+  let stayed = 0; const P = loadFight(new URL('../fights/real/2026-12-22_2-5.json', import.meta.url).pathname);
+  for (let seed = 1; seed <= 40; seed++) {
+    const S = build(P, seed, true), at = n => S.units.find(u => u.name === n).i, E = at('Evelynn'), I = at('Illaoi'); S.run();
+    if (S.log.find(x => x.type === 'move' && x.u === I && x.t < 0.1)?.to !== fromSeat(0, 1, 6) || S.log.some(x => x.type === 'move' && x.u === at('Renekton') && x.t < 0.1)) continue;
+    stayed++; assert.ok(!S.log.some(x => x.type === 'dash' && x.u === E && x.t < 1)); assert.equal(S.log.find(x => x.type === 'damage' && x.u === E).v, I);
+  }
+  assert.ok(stayed > 0);
+});
+
+test("round 2-5: Karthus goes Annie, Gragas, Evelynn when it opens as agrim's did", () => {
+  const [P, luck] = recorded25(); let n = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const S = build(P, seed, true, luck), by = x => S.units.find(u => u.name === x); S.run();
+    if (by('Renekton').stats.first !== 'Lillia' || by('Illaoi').stats.first !== 'Annie') continue;
+    n++; assert.deepEqual(S.log.filter(e => e.type === 'target' && e.u === by('Karthus').i).slice(0, 3).map(e => S.units[e.v].name), ['Annie', 'Gragas', 'Evelynn']);
+  }
+  assert.ok(n > 0);
+});
+
+test("Zoe's ball: hits whoever is in its path when it gets there, and flies on after she dies", () => {
+  const go = (walk, dies) => { const S = build(prepare(spec([one('Zoe', { row: 4, col: 4 })], [one('Leona', { row: 1, col: 1 }), one('Neeko', { row: 4, col: 4 })]), patch, files), 1), [z, l, n] = S.units, hits = [];
+    S.damage = (u, e) => { hits.push(e.name); return 1; }; z.ability.run(S, z, n);
+    for (let k = 1; k < 60 && !hits.length; k++) { S.tick = k; S.time = k * S.dt; if (k === 18) { if (walk) { l.x = (z.x + n.x) / 2; l.y = (z.y + n.y) / 2; } if (dies) z.dead = true; } const q = S.queue.get(k) ?? []; S.queue.delete(k); q.forEach(f => f()); } return hits; };
+  assert.deepEqual(go(false, false), ['Neeko']); assert.deepEqual(go(true, false), ['Leona']); assert.deepEqual(go(false, true), ['Neeko']);
+});
+
+test("round 2-5: Zoe's second ball passes Evelynn and hits Neeko", () => {
+  const [P, luck] = recorded25(); let n = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const S = build(P, seed, true, luck), by = x => S.units.find(u => u.name === x), Z = by('Zoe').i; S.run(); if (by('Renekton').stats.first !== 'Lillia' || by('Illaoi').stats.first !== 'Annie') continue;
+    const casts = S.log.filter(e => e.type === 'cast' && e.u === Z); if (!casts[1]) continue;
+    const hit = S.log.find(e => e.type === 'damage' && e.kind === 'ability' && e.u === Z && e.t > casts[1].t); if (!hit) continue; n++; assert.equal(hit.v, by('Neeko').i);
+  }
+  assert.ok(n > 0);
+});
+
+test('4 range reaches 4.58 hexes in a straight line but not 5.29, and 1 range only reaches neighbours', () => {
+  const first = (n, row, col, to) => { const S = build(prepare(spec([one('Leona', { row: to[0], col: to[1] })], [one(n, { row, col })]), patch, files), 1), [e, u] = S.units; return S.inRange(u, e); };
+  assert.equal(first('Neeko', 4, 1, [2, 5]), true); assert.equal(first('Seraphine', 4, 7, [1, 5]), false);
+  assert.equal(first('Sett', 1, 4, [1, 4]), true); assert.equal(first('Sett', 1, 4, [2, 4]), false);
+});
+
+test('bad input says what is wrong', () => {
+  assert.throws(() => prepare(spec([one('Lilia')], [one('Leona')]), patch, files), /No champion called/);
+  assert.throws(() => prepare(spec([one('Kayn', { row: 5 })], [one('Leona')]), patch, files), /off the board/);
+  assert.throws(() => prepare(spec([one('Kayn')], [one('Leona')]), patch, files, { cast_tme: 1 }), /No rule called/);
+});
+
+test("round 3-1: Swain sets out for Katarina and stays on her with Lillia beside him, as in agrim's fight", () => {
+  const P = loadFight('fights/real/2026-12-22_3-1.json'); let seen = 0;
+  for (let s = 1; s <= 60; s++) {
+    const S = build(P, s, true), U = S.units, at = (n, t) => U.find(u => u.team === t && u.name === n); S.run();
+    const moved = u => S.log.some(e => e.type === 'move' && e.u === u.i && e.t < 1);
+    if (!moved(at('Lillia', 1)) || moved(at('Katarina', 1)) || !moved(at('Swain', 0)) || moved(at('Renekton', 0))) continue;
+    seen++; assert.equal(at('Swain', 0).stats.first, 'Katarina');
+  }
+  assert.ok(seen > 5, `${seen} runs opened that way`);
+});
+
+test('matched runs: forced luck is obeyed, the rest stays random, and 3-1 lines up with the recording', () => {
+  const P = loadFight('fights/real/2026-12-22_3-1.json'), L = readLuck(P, P.spec.vod.luck);
+  for (let s = 1; s <= 20; s++) {
+    const S = build(P, s, true, L); S.run();
+    const swain = S.log.filter(e => e.type === 'damage' && e.kind === 'attack' && e.u === 1).slice(0, 8).map(e => (e.crit ? '1' : '0')).join('');
+    assert.equal(swain, '00000010'.slice(0, swain.length)); assert.ok(!S.log.some(e => e.type === 'move' && e.u === 0 && e.t < 1), 'Renekton lost his hex');
+  }
+  const m = lineUp(P, P.spec.vod, { runs: 60 }), at = (who, kind, n = 1) => m.rows.find(r => r.who === who && r.kind === kind && r.n === n);
+  assert.ok(m.odds[0].share > 0.2 && m.odds[0].share < 0.3);
+  for (const who of ['b:Katarina', 'b:Lillia', 'b:Jax']) assert.ok(Math.abs(at(who, 'death').simT - at(who, 'death').t) < 0.4, who);
+  for (const n of [1, 2, 3, 4]) assert.ok(Math.abs(at('a:Syndra', 'cast', n).simT - at('a:Syndra', 'cast', n).t) < 0.4, `Syndra cast ${n}`);
+  assert.throws(() => readLuck(P, { first_to_hex: [['a:Annie', 'b:Jax']] }), /not in this fight/);
+});
+test("Renata's Toxin takes two unpoisoned enemies first, and Syndra's ball bounces to the farthest", () => {
+  const P = loadFight('fights/real/2026-12-22_3-1.json'), S = build(P, 1, true, readLuck(P, P.spec.vod.luck)); S.run();
+  const first = S.log.filter(e => e.type === 'debuff' && e.kind === 'captivated' && S.units[e.u].name === 'Renata Glasc').slice(0, 6).map(e => S.units[e.v].name);
+  // Karthus and Zoe are equally far from Renekton, so either may come first; nobody gets it twice while another has none.
+  assert.deepEqual([first[0], first[3]], ['Renekton', 'Renekton']); assert.deepEqual(first.filter(n => n !== 'Renekton').sort(), ['Karthus', 'Swain', 'Syndra', 'Zoe']);
+  assert.ok(!S.log.some(e => e.type === 'damage' && e.kind === 'ability' && e.u === 4 && S.units[e.v].name === 'Katarina'));
+});
+
+test('round 2-6: Evelynn lands on b r2c3 when Katarina stands beside her target', () => {
+  const S = build(prepare(spec([{ champion: 'Evelynn', row: 1, col: 2 }], [{ champion: 'Lillia', row: 1, col: 4 }, { champion: 'Katarina', row: 1, col: 3 }]), patch, files), 1, true); S.run();
+  assert.equal(S.log.find(e => e.type === 'dash').to, fromSeat(1, 2, 3));
+});
+
+test("K/DA's cheaper casts come again at 8s, so Evelynn needs 4, 4, 3, 3 and 4 attacks for her casts in 2-5", () => {
+  const P = loadFight('fights/real/2026-12-22_2-5.json'), S = build(P, 91, true, readLuck(P, P.spec.vod.luck)), eve = S.units.find(u => u.name === 'Evelynn'), casts = [], base = eve.base.maxMana;
+  S.on(eve, 'cast', () => casts.push(eve.stats.attacks)); S.after(7, () => near(S.maxMana(eve), base * 0.92)); S.after(9, () => near(S.maxMana(eve), base * 0.92 ** 2)); S.run();
+  assert.deepEqual(casts.slice(0, 5).map((n, i) => n - (casts[i - 1] ?? 0)), [4, 4, 3, 3, 4]);
+});
+
+test("Syndra's launches in 3-1 come long, short, and start over after a cast, as read from agrim's game", () => {
+  const P = loadFight('fights/real/2026-12-22_3-1.json'), S = build(P, 1, true, readLuck(P, P.spec.vod.luck)), u = S.units.find(x => x.team === 0 && x.name === 'Syndra'), at = [];
+  S.on(u, 'attack', () => at.push(S.time)); S.run();
+  [0.20, 1.27, 2.07, 5.17, 6.20, 9.13, 10.20, 11.03].forEach((t, i) => near(at[i], t, 0.25));
+});
+test('matched runs: a landing hex the sim could not pick is not forced', () => {
+  const P = loadFight('fights/real/2026-12-22_2-6.json'), land = h => { const S = build(P, 1, true, readLuck(P, { teleports: { 'a:Evelynn': h } })); S.run(); return S.log.find(e => e.type === 'dash').to; };
+  assert.equal(land('b r2c3'), fromSeat(1, 2, 3)); assert.equal(land('b r2c4'), fromSeat(1, 2, 3)); assert.throws(() => land('r2c3'), /landing hex/);
+});
+
+test("Mana from a hit is rounded in two parts, so Annie's first 7.7s in 2-6 are only her own attacks", () => {
+  for (const [over, want] of [[{}, 45], [{ tank_mana_rounded: false }, null]]) {
+    const S = build(loadFight('fights/real/2026-12-22_2-6.json', { overrides: over }), 1), u = S.units.find(x => x.name === 'Annie'); let m; S.after(7.8, () => { m = u.mana; }); S.run();
+    if (want) near(m, want); else assert.ok(m > 45.5);
+  }
+  const S = build(loadFight('fights/real/2026-12-22_2-5.json'), 1);
+  assert.deepEqual([0.5, 0.75, 1.5, 1.61, 3.52].map(x => S.manaPart(x)), [0, 1, 1, 2, 4]);
+});
+
+const recorded25 = () => { const f = 'fights/real/2026-12-22_2-5.json', P = loadFight(f); return [P, readLuck(P, JSON.parse(readFileSync(f)).vod.luck)]; };
+
+test("round 2-5: Renekton's first spin does 251 to Lillia, and Evelynn's first burst reaches him behind Illaoi", () => {
+  const [P, luck] = recorded25(), S = build(P, 2, true, luck), by = x => S.units.find(u => u.name === x).i; S.run();
+  const hits = (u, v) => S.log.filter(e => e.type === 'damage' && e.kind === 'ability' && e.u === by(u) && e.v === by(v));
+  near(Math.floor(hits('Renekton', 'Lillia')[0].amt), 251); assert.ok(Math.abs(hits('Evelynn', 'Renekton')[0].t - 4.9) < 0.1);
+});
+
+test("round 2-5: with the recording's luck, the enemy Lillia casts within 0.3s of the real 7.7s and Illaoi within 0.7s of 8.3s", () => {
+  const [P, luck] = recorded25();
+  for (let seed = 1; seed <= 20; seed++) { const S = build(P, seed, true, luck), first = n => S.log.find(e => e.type === 'cast' && S.units[e.u].name === n).t; S.run(); assert.ok(Math.abs(first('Lillia') - 7.7) < 0.3); assert.ok(Math.abs(first('Illaoi') - 8.3) < 0.7); }
+});
+
+test("Adaptive Helm also raises the starting Mana other items give: agrim's Renekton opens at 83", () => {
+  for (const r of ['2-5', '3-1']) near(build(loadFight(`fights/real/2026-12-22_${r}.json`), 1).units.find(x => x.name === 'Renekton' && x.team === 0).mana, 83);
+});
+
+test('Illbeats: 10 Decibels go to Health, in full for Illbeats champions and half for the rest', () => {
+  const go = options => build(prepare(spec([one('Illaoi'), one('Draven', { row: 4, col: 1 }), one('Gnar', { row: 4, col: 5 })], [one('Leona')], options ? { a: { options, units: [one('Illaoi'), one('Draven', { row: 4, col: 1 }), one('Gnar', { row: 4, col: 5 })] } } : {}), patch, files), 1).units;
+  const [i, d, g] = go(); near(i.s.pctHp, 0.16); near(d.s.pctHp, 0.16); near(g.s.pctHp, 0.08); near(d.s.ad, 0);
+  const [, d2, g2] = go({ mixer: { ad: 10 } }); near(d2.s.pctHp, 0); near(d2.s.ad, 0.28); near(g2.s.ad, 0.14);
+});
+
+// One cast at 1 star, no bonuses, against four enemies who have no resistances and don't act.
+function oneCast(name, { hp = 20000, tweak } = {}) {
+  const patch = loadPatch('19.2b'), melee = patch.champions.find(c => c.name === name).stats.range === 1;
+  const P = prepare({ patch: '19.2b', stage: 1, a: { level: 3, units: [{ champion: name, star: 1, row: melee ? 1 : 2, col: 4 }] }, b: { level: 3, units: ['Yunara', 'Varus', 'Ziggs', 'Karthus'].map((n, i) => ({ champion: n, star: 1, row: i < 3 ? 1 : 2, col: 3 + i % 3 })) } }, patch, loadRules(), {});
+  const S = build(P, 3, true), u = S.units[0]; u.s.crit = u.s.ad = u.s.ap = u.s.amp = 0; u.base.hp = hp; S.refreshHp(u);
+  for (const e of S.units.slice(1)) { e.base.hp = 100000; S.refreshHp(e); e.s.armor = e.s.mr = 0; e.canAttack = e.canMove = e.usesMana = false; e.ability = null; e.hooks = {}; }
+  u.mana = S.maxMana(u); S.R = { ...S.R, overtime_start: 6, overtime_length: 0 }; tweak?.(S, u); S.run();
+  const end = S.log.filter(e => e.type === 'cast' && e.u === 0)[1]?.t ?? 99, hits = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.t < end && e.kind === 'ability' && !e.by);
+  const sum = l => Math.round(l.reduce((a, e) => a + e.amt, 0)); return { S, u, total: sum(hits), on: n => sum(hits.filter(e => S.units[e.v].name === n)), healed: sum(S.log.filter(e => e.type === 'heal' && e.v === 0 && e.t < end)) };
+}
+test('every champion has its own code and survives a fight with finite numbers at 1, 2 and 3 stars', () => {
+  const patch = loadPatch('19.2b'), rules = loadRules(), foes = ['Sett', 'Illaoi', 'Lillia', 'Neeko', 'Zoe', 'Gnar'];
+  for (const c of patch.champions) for (const star of [1, 2, 3]) {
+    const P = prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: c.name, star, row: c.stats.range > 1 ? 4 : 1, col: 4 }, ...['Taric', 'Annie'].filter(n => n !== c.name).map((n, i) => ({ champion: n, star: 2, row: 1, col: 3 + 2 * i }))], options: { biases: [c.name] } }, b: { units: foes.filter(n => n !== c.name).map((n, i) => ({ champion: n, star: 2, row: i < 3 ? 1 : 4, col: i + 1 })) } }, patch, rules, {});
+    assert.equal(P.notes.standin.size, 0, `${c.name} still uses a simple version`);
+    const S = build(P, star); S.run(); for (const u of S.units) for (const x of [u.hp, u.maxHp, u.mana, u.stats.damage]) assert.ok(Number.isFinite(x), `${c.name} ${star}-star gave ${u.name} a broken number`);
+  }
+});
+test('one cast does what the ability text says', () => {
+  const near = (x, y, what) => assert.ok(Math.abs(x - y) <= 3, `${what}: ${x}, the text says ${y}`);
+  near(oneCast('Ezreal').on('Varus'), 230, 'Ezreal'); near(oneCast('Ezreal').on('Ziggs'), 76, 'Ezreal beside');
+  const d = oneCast('Draven'); near(d.total, 155 + 3 * 140, 'Draven'); near(d.on('Ziggs'), 105, 'Draven vortex');
+  const mf = oneCast('Miss Fortune', { tweak: S => { S.R.overtime_start = 20; } }), ball = mf.S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability').slice(0, 12).map(e => Math.round(e.amt)); assert.ok(ball.length >= 3, 'Miss Fortune hits several times'); assert.deepEqual(ball.slice(0, 7), [165, 116, 81, 57, 40, 33, 33].slice(0, ball.length), 'Miss Fortune');
+  near(oneCast('Akali (True Damage)').total, 550 + 560, 'Akali'); near(oneCast('Yone').total, 10 * 42 + 235, 'Yone'); near(oneCast('Xayah').total, 780, 'Xayah');
+  near(oneCast('Lee Sin').on('Varus'), 215 + 290, 'Lee Sin'); near(oneCast('Vi').on('Varus'), 650, 'Vi'); near(oneCast('Alune').total, 315 + 340, 'Alune');
+  const low = { tweak: (S, u) => S.after(0.02, () => { u.hp = 1000; }) }; near(oneCast('Zac', low).healed, 475 + 0.12 * 20000, 'Zac heal'); near(oneCast('Yorick', low).healed, 475 + 0.08 * 20000, 'Yorick heal');
+});
+test("Rakan's clones have half his Health, deal 30% and copy finished items; Sona gains the trait of her band", () => {
+  const P = prepare({ patch: '19.2b', stage: 5, a: { units: [{ champion: 'Rakan', star: 1, row: 1, col: 4, items: ["Warmog's Armor", "Giant's Belt"] }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), S = build(P, 1);
+  const me = S.units.filter(u => u.name === 'Rakan'); assert.equal(me.length, 3); assert.equal(new Set(me.map(u => u.hex)).size, 3);
+  const belt = build(prepare({ patch: '19.2b', stage: 5, a: { units: [{ champion: 'Rakan', star: 1, row: 1, col: 4, items: ["Warmog's Armor"] }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 1).units[0].maxHp;
+  for (const c of me.slice(1)) { near(c.maxHp, belt / 2, 1); assert.equal(c.dmgMult, 0.3); }
+  S.run(); assert.ok(S.over);
+  const T = prepare({ patch: '19.2b', a: { units: [{ champion: 'Sona', row: 4, col: 4 }, { champion: 'Kayn', row: 1, col: 4 }], options: { sonaBand: 'Heartsteel' } }, b: { units: [{ champion: 'Sett', row: 1, col: 4 }] } }, patch, files, {}).teams[0]; assert.equal(T.active.find(a => a.t.name === 'Heartsteel').count, 2);
+});
+
+test("Nunu keeps rolling and never attacks, and the ball hits each enemy at most once a second (agrim)", () => {
+  const S = build(prepare({ patch: '19.2b', stage: 5, a: { units: [{ champion: 'Nunu & Willump', star: 2, row: 1, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 2, row: 1, col: 4 }, { champion: 'Illaoi', star: 2, row: 2, col: 2 }, { champion: 'Zoe', star: 2, row: 4, col: 6 }] } }, patch, files, {}), 2, true); S.run();
+  const hits = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.by === 'disco ball'), moves = S.log.filter(e => e.type === 'move' && e.u === 0);
+  assert.equal(S.units[0].stats.attacks, 0); assert.ok(moves.length >= 5, 'he keeps moving'); assert.ok(new Set(hits.map(e => e.v)).size >= 2, 'he hits more than one enemy');
+  for (const v of [1, 2, 3]) { const l = hits.filter(e => e.v === v).map(e => e.t); for (let k = 1; k < l.length; k++) assert.ok(l[k] - l[k - 1] > 0.98); }
+});
+
+test("Taric gets no Mana from hits while his own cast's shield is up, and gets it again once it is gone", () => {
+  const spec = { patch: '19.2b', stage: 3, a: { units: [{ champion: 'Taric', star: 2, row: 1, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 2, row: 1, col: 4 }] } };
+  const S = build(prepare(spec, patch, files, {}), 3, true), u = S.units[0]; u.shields.push({ value: 1e6, until: 99, own: true });
+  const was = u.mana; S.gainMana(u, 10); assert.equal(u.mana, was);
+  u.shields = [{ value: 1e6, until: 99, own: false }]; S.gainMana(u, 10); assert.equal(u.mana, was + 10); // a shield from an item or an ally doesn't count
+});
+
+test("Yunara, Ashe and Kayle have no cast time (agrim)", () => {
+  for (const c of ['Ashe', 'Kayle', 'Yunara']) {
+    const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: c, star: 2, row: 3, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true); S.units[1].hp = S.units[1].maxHp = 30000; let seen = 0; S.on(S.units[0], 'cast', () => { seen++; assert.ok(S.units[0].cast.end <= S.time + 1e-6, c); }); S.run(); assert.ok(seen > 0, c);
+  }
+});
+
+test("Yunara has no cast time: her attacks keep their rhythm through a cast (agrim)", () => {
+  const S = build(prepare({ patch: '19.2b', stage: 3, a: { units: [{ champion: 'Yunara', star: 2, row: 3, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true); S.units[1].hp = S.units[1].maxHp = 30000; S.run();
+  const casts = S.log.filter(e => e.type === 'cast' && e.u === 0), l = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.by === 'attack' && e.t < 25).map(e => e.t), gaps = l.slice(1).map((t, k) => t - l[k]).slice(2);
+  assert.ok(casts.length >= 1); assert.ok(Math.max(...gaps) - Math.min(...gaps) < 0.12, gaps.join(' '));
+});
+
+test("Kayle doesn't attack while her swords land (agrim)", () => {
+  const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Kayle', star: 2, row: 3, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true), u = S.units[0]; S.units[1].hp = S.units[1].maxHp = 60000;
+  const casts = [], attacks = []; S.on(u, 'cast', () => casts.push(S.time)); S.on(u, 'attack', () => attacks.push(S.time)); S.run();
+  assert.ok(casts.length >= 1); for (const c of casts) assert.ok(!attacks.some(t => t > c + 4.52 && t < c + 4.78), `cast ${c}`);
+});
+
+test('Celestial Blessing III gives 25% Omnivamp, and healing past full Health becomes a shield of at most 1,000 (rounds 4-1, 4-5 and 5-2 of December 23)', () => {
+  const S = build(prepare({ patch: '19.2b', stage: 4, a: { augments: ['Celestial Blessing III', 'Shopping Spree'], units: [{ champion: 'Sett', star: 2, row: 1, col: 4 }] }, b: { units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4 }] } }, patch, files, {}), 1, true), u = S.units[0];
+  assert.equal(u.s.omnivamp, 0.25); assert.equal(S.units[1].s.omnivamp, 0);
+  S._heal = 1; u.hp = u.maxHp - 100; S.heal(u, u, 400); assert.equal(Math.round(u.hp), Math.round(u.maxHp)); assert.equal(Math.round(S.shieldTotal(u)), 300);
+  S.heal(u, u, 5000); assert.equal(Math.round(S.shieldTotal(u)), 1000);
+});
+
+test("Kai'Sa has no cast time (read from her casts in 4-1, 4-2 and 5-1 of December 23)", () => {
+  const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: "Kai'Sa", star: 2, row: 4, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true), u = S.units[0]; S.units[1].hp = S.units[1].maxHp = 60000;
+  let seen = 0; S.on(u, 'cast', () => { seen++; assert.ok(u.cast.end <= S.time + 1e-6); }); S.run(); assert.ok(seen > 0);
+});
+
+test('Glass Cannon II starts the back row at 80% Health with 25% Damage Amp, and nobody else', () => {
+  const S = build(prepare({ patch: '19.2b', stage: 4, a: { augments: ['Glass Cannon II'], units: [{ champion: 'Draven', star: 2, row: 4, col: 6 }, { champion: 'Illaoi', star: 2, row: 1, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 2, row: 1, col: 4 }] } }, patch, files, {}), 1, true);
+  assert.equal(S.units[0].s.amp, 0.25); assert.equal(S.units[1].s.amp, 0); S.fire(S.units[0], 'start'); assert.equal(Math.round(S.units[0].hp), Math.round(0.8 * S.units[0].maxHp));
+});
+
+test('An item put on during the fight counts from that moment', () => {
+  const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Sett', star: 2, row: 1, col: 4, added: [{ item: 'Bramble Vest', at: 2 }] }] }, b: { units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4 }] } }, patch, files, {}), 1, true), u = S.units[0], got = [];
+  for (const t of [1.9, 2.1]) S.after(t, () => got.push(u.s.armor)); S.run(); assert.ok(got[1] > got[0]);
+});

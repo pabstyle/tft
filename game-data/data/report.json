@@ -1,0 +1,1115 @@
+{
+ "patch": "19.2b",
+ "built": "2026-12-22",
+ "sources": {
+  "base": "snapshots/metatft/19.2.0.6144448_2026-12-15_4cadea27.json",
+  "corrections": [
+   "19.2b-jax",
+   "19.2b-annie",
+   "19.2-kayle",
+   "19.2-ashe",
+   "base-health-tibbers",
+   "base-health-locke",
+   "base-health-shyvana",
+   "base-health-sona",
+   "19.2b-heartsteel-bug"
+  ],
+  "reference": "reference/19.2b_reference.md",
+  "live_ids": "snapshots/data_dragon/16.24.1.json"
+ },
+ "counts": {
+  "champions": 94,
+  "other_units": 29,
+  "traits": 50,
+  "items": 183,
+  "augments": 373,
+  "encounters": 25
+ },
+ "corrections": [
+  {
+   "id": "19.2b-jax",
+   "patch": "19.2b",
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/ (mid-patch update, December 18)",
+   "trust": "high",
+   "note": "Riot gives stars 1 to 3 only. The 4-star value is still the 19.2.0 one.",
+   "result": "applied",
+   "detail": "APDamage: file had [200, 300, 480], correction is [200, 300, 480] to [190, 285, 450]",
+   "entity": "DA_Jax19"
+  },
+  {
+   "id": "19.2b-annie",
+   "patch": "19.2b",
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/ (mid-patch update, December 18)",
+   "trust": "high",
+   "note": "Riot gives stars 1 to 3 only. The 4-star value is still the 19.2.0 one.",
+   "result": "applied",
+   "detail": "ShieldAP: file had [325, 375, 525], correction is [325, 375, 525] to [300, 350, 475]",
+   "entity": "DA_Annie19"
+  },
+  {
+   "id": "19.2-kayle",
+   "patch": "19.2b",
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
+   "trust": "high",
+   "note": "The 19.2 notes changed this from 4s to 4.5s, but MetaTFT's December 15 file still has 4.",
+   "result": "applied",
+   "detail": "Duration: file had [4, 4, 4], correction is [4, 4, 4] to [4.5, 4.5, 4.5]",
+   "entity": "DA_Kayle19"
+  },
+  {
+   "id": "19.2-ashe",
+   "patch": "19.2b",
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
+   "trust": "high",
+   "note": "The 19.2 notes changed on-hit effectiveness from 60% to 45%. MetaTFT's December 15 file has 40%, which looks like an earlier test value.",
+   "result": "applied",
+   "detail": "OnHitEffectivenessPerFlurryArrow: file had [0.4, 0.4, 0.4], correction is [0.4, 0.4, 0.4] to [0.45, 0.45, 0.45]",
+   "entity": "DA_Ashe19"
+  },
+  {
+   "id": "base-health-tibbers",
+   "patch": "19.2b",
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion.",
+   "result": "applied",
+   "detail": "hp: file had None, correction is None to 1000",
+   "entity": "DA_Tibbers19"
+  },
+  {
+   "id": "base-health-locke",
+   "patch": "19.2b",
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion.",
+   "result": "applied",
+   "detail": "hp: file had None, correction is None to 1000",
+   "entity": "DA_Locke19"
+  },
+  {
+   "id": "base-health-shyvana",
+   "patch": "19.2b",
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion.",
+   "result": "applied",
+   "detail": "hp: file had None, correction is None to 1000",
+   "entity": "DA_Shyvana19"
+  },
+  {
+   "id": "base-health-sona",
+   "patch": "19.2b",
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion.",
+   "result": "applied",
+   "detail": "hp: file had None, correction is None to 1000",
+   "entity": "DA_Sona19"
+  },
+  {
+   "id": "19.2b-heartsteel-bug",
+   "patch": "19.2b",
+   "source": "agrim's in-game screenshots, December 22",
+   "trust": "high",
+   "note": "Riot's notes and the tooltip say 140%, but the live bonus is 120%. This stops applying once the file's working value, StanPercentIncrease, is no longer 1.2.",
+   "result": "applied",
+   "detail": "StanIncreaseTooltip1: file had [1.4, 1.4, 1.4], correction is [1.4, 1.4, 1.4] to [1.2, 1.2, 1.2]",
+   "entity": "DA_Heartsteel19"
+  }
+ ],
+ "patch_note_checks": [
+  {
+   "change": "Arcanist: 6-piece team AP",
+   "old": [
+    0.3
+   ],
+   "new": [
+    0.35
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Arcanist: 6-piece Arcanist AP",
+   "old": [
+    0.75
+   ],
+   "new": [
+    0.8
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Classical: 4-piece heal",
+   "old": [
+    0.1
+   ],
+   "new": [
+    0.08
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Classical: 6-piece Damage Amp",
+   "old": [
+    0.35
+   ],
+   "new": [
+    0.38
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Heartsteel: 7-piece bonus",
+   "old": [
+    1.2
+   ],
+   "new": [
+    1.4
+   ],
+   "result": "overridden in game",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Hitmaker: 4-piece Big Shot AD",
+   "old": [
+    0.4
+   ],
+   "new": [
+    0.45
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Lillia: heal",
+   "old": [
+    305,
+    375,
+    575
+   ],
+   "new": [
+    330,
+    400,
+    600
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Neeko: damage",
+   "old": [
+    70,
+    105,
+    155
+   ],
+   "new": [
+    74,
+    110,
+    165
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Varus: max Mana",
+   "old": [
+    70
+   ],
+   "new": [
+    65
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Ziggs: on-hit damage",
+   "old": [
+    37,
+    56,
+    84
+   ],
+   "new": [
+    33,
+    50,
+    75
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Ashe: on-hit effectiveness",
+   "old": [
+    0.6
+   ],
+   "new": [
+    0.45
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Camille: damage AD",
+   "old": [
+    180,
+    270,
+    450
+   ],
+   "new": [
+    195,
+    290,
+    475
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Gragas: heal",
+   "old": [
+    60,
+    66,
+    74
+   ],
+   "new": [
+    55,
+    60,
+    65
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Jax: EDM laser",
+   "old": [
+    50,
+    75,
+    115
+   ],
+   "new": [
+    42,
+    63,
+    100
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Renata Glasc: damage",
+   "old": [
+    160,
+    240,
+    580
+   ],
+   "new": [
+    175,
+    260,
+    600
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Seraphine: damage",
+   "old": [
+    550,
+    825,
+    1160
+   ],
+   "new": [
+    520,
+    780,
+    1150
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Tristana: damage",
+   "old": [
+    135,
+    205,
+    310
+   ],
+   "new": [
+    140,
+    210,
+    315
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Briar: enhanced attack",
+   "old": [
+    80,
+    120,
+    190
+   ],
+   "new": [
+    83,
+    125,
+    210
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Ekko: rewind",
+   "old": [
+    0.3
+   ],
+   "new": [
+    0.35
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Evelynn: resist ignore",
+   "old": [
+    0.4
+   ],
+   "new": [
+    0.35
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "K'Sante: shield",
+   "old": [
+    550,
+    650,
+    800
+   ],
+   "new": [
+    600,
+    700,
+    850
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Aurora: max leap range",
+   "old": [
+    10
+   ],
+   "new": [
+    4
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Graves: on-hit effectiveness",
+   "old": [
+    0.6
+   ],
+   "new": [
+    0.4
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Jinx: damage per missile",
+   "old": [
+    43,
+    65
+   ],
+   "new": [
+    45,
+    68
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Kayle: duration",
+   "old": [
+    4
+   ],
+   "new": [
+    4.5
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Thresh: initial heal",
+   "old": [
+    320,
+    440
+   ],
+   "new": [
+    340,
+    475
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Yuumi: disc damage",
+   "old": [
+    195,
+    295
+   ],
+   "new": [
+    200,
+    300
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Yuumi: topple to main target",
+   "old": [
+    0.4
+   ],
+   "new": [
+    0.45
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Akali: vulnerable",
+   "old": [
+    0.1
+   ],
+   "new": [
+    0.08
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Aphelios: base AD",
+   "old": [
+    60
+   ],
+   "new": [
+    65
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Dr. Mundo: resists",
+   "old": [
+    60
+   ],
+   "new": [
+    65
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Dr. Mundo: upfront heal",
+   "old": [
+    0.3
+   ],
+   "new": [
+    0.4
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Dr. Mundo: heal, max Health share",
+   "old": [
+    0.1
+   ],
+   "new": [
+    0.12
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Dr. Mundo: flat heal",
+   "old": [
+    425,
+    475
+   ],
+   "new": [
+    450,
+    550
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Disco: Nunu's casts for Disco Fever",
+   "old": [
+    6
+   ],
+   "new": [
+    5
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Smeech: swipe damage",
+   "old": [
+    200,
+    300
+   ],
+   "new": [
+    215,
+    330
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Smeech: shield",
+   "old": [
+    200,
+    300
+   ],
+   "new": [
+    250,
+    325
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Twisted Fate: main damage",
+   "old": [
+    110,
+    165
+   ],
+   "new": [
+    125,
+    190
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Jax: ability damage (19.2b)",
+   "old": [
+    200,
+    300,
+    480
+   ],
+   "new": [
+    190,
+    285,
+    450
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Annie: shield (19.2b)",
+   "old": [
+    325,
+    375,
+    525
+   ],
+   "new": [
+    300,
+    350,
+    475
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Adaptive Helm: resists",
+   "old": [
+    30
+   ],
+   "new": [
+    35
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Radiant Adaptive Helm: resists",
+   "old": [
+    80
+   ],
+   "new": [
+    85
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Dragon's Claw: max Health",
+   "old": [
+    0.06
+   ],
+   "new": [
+    0.09
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Nashor's Tooth: Attack Speed",
+   "old": [
+    0.1
+   ],
+   "new": [
+    0.15
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Steadfast Heart: Health",
+   "old": [
+    250
+   ],
+   "new": [
+    300
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Blighting Jewel: MR reduction",
+   "old": [
+    3
+   ],
+   "new": [
+    2
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Forbidden Idol: shield converted",
+   "old": [
+    0.4
+   ],
+   "new": [
+    0.5
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Lich Bane: damage at stages 1, 3, 4, 5 and 6",
+   "old": [
+    200,
+    300,
+    400,
+    500,
+    600
+   ],
+   "new": [
+    175,
+    275,
+    375,
+    475,
+    575
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Rapid Firecannon: Damage Amp",
+   "old": [
+    0.05
+   ],
+   "new": [
+    0.08
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Seeker's Armguard: Armor and MR",
+   "old": [
+    10
+   ],
+   "new": [
+    15
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Seeker's Armguard: Omnivamp",
+   "old": [
+    0.2
+   ],
+   "new": [
+    0.25
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Death by a Thousand Cuts: gold",
+   "old": [
+    12
+   ],
+   "new": [
+    7
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Cognitive Overload: gold",
+   "old": [
+    7
+   ],
+   "new": [
+    11
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Dig on This: stat bonus",
+   "old": [
+    1.5
+   ],
+   "new": [
+    2.2
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Dummify: Health from allies",
+   "old": [
+    0.6
+   ],
+   "new": [
+    0.75
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Epoch: rerolls",
+   "old": [
+    2
+   ],
+   "new": [
+    3
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Epoch+: rerolls",
+   "old": [
+    2
+   ],
+   "new": [
+    3
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "FOURcing: Health",
+   "old": [
+    100
+   ],
+   "new": [
+    120
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Level Up!: starting XP",
+   "old": [
+    10
+   ],
+   "new": [
+    8
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Mad Science: huge ally AD and AP",
+   "old": [
+    0.2
+   ],
+   "new": [
+    0.16
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Makeshift Armor II: resists",
+   "old": [
+    50
+   ],
+   "new": [
+    55
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Management Track+: gold for cashout",
+   "old": [
+    25
+   ],
+   "new": [
+    20
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Promised Protection: bonus Mana",
+   "old": [
+    0.2
+   ],
+   "new": [
+    0.15
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Randuin's Omen: resists",
+   "old": [
+    33
+   ],
+   "new": [
+    40
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Small Squad: stat increase",
+   "old": [
+    1.25
+   ],
+   "new": [
+    1.4
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Submit to the Pit: AD and AP per second",
+   "old": [
+    0.03
+   ],
+   "new": [
+    0.025
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  },
+  {
+   "change": "Aim High: gold",
+   "old": [],
+   "new": [
+    7
+   ],
+   "result": "confirmed",
+   "patch": "19.2 and 19.2b"
+  }
+ ],
+ "open_differences": [],
+ "accepted_differences": [
+  {
+   "where": "Akali (K/DA) ability",
+   "built": "only here: [19496.8]",
+   "reference": "only here: [19496.75]",
+   "reason": "Rounding at 3 stars."
+  },
+  {
+   "where": "Vladimir ability",
+   "built": "only here: [5.0]",
+   "reference": "only here: []",
+   "reason": "Wording only: '5th' against '5'."
+  },
+  {
+   "where": "Sona ability",
+   "built": "only here: [1.0]",
+   "reference": "only here: []",
+   "reason": "MetaTFT adds her Mana per attack to the 30/30/100, but she can't attack."
+  },
+  {
+   "where": "8-Bit text",
+   "built": "Keep score of your team's damage dealt, with Miss Fortune’s damage contributing triple. When you beat a high score, get a prize.\nHigh Scores:\n 50000\n 80000\n 125000\n 175000\n 275000\n 500000\n 700000\n 1000000",
+   "reference": [
+    50000.0,
+    80000.0,
+    125000.0,
+    175000.0,
+    275000.0,
+    500000.0,
+    700000.0,
+    1000000.0
+   ],
+   "reason": "The same score list, shown as a table in the reference."
+  },
+  {
+   "where": "Beat Master text",
+   "built": "At 50% Health, Rell mounts up and fully heals over 1.5 seconds.\nWhile mounted, her max Mana is reduced by 45 and every 3rd attack deals 0.7/1.05/500% of her total Armor and Magic Resist as magic damage in a line.",
+   "reference": [
+    0.7,
+    1.05
+   ],
+   "reason": "MetaTFT's tooltip prints 0.7/1.05/500% for 70%/105%/500%."
+  },
+  {
+   "where": "trait Mystical Instrument",
+   "built": true,
+   "reference": false,
+   "reason": "Baron Nashor's unlock instruments. The reference covers them in Baron's unlock line."
+  },
+  {
+   "where": "True Damage (5)",
+   "built": "5) 67% true damage. 10 Bling on kill + 30 if you win combat.\nPrismatic: KNOW MY NAME blasts from the record player! \nTrue Damage members deal 99% bonus true damage and earn double the bling.",
+   "reference": "(5) A-Side: 30% bonus true damage. Gain 4 Bling per kill, plus 20 for winning. (5) B-Side: each round after combat, heal 2 player Health and gain 2 XP. (5, prismatic) Members deal 99% bonus true damage. The A-Side earns double Bling. The B-Side drops gold on kills, and winning no longer costs Bling.",
+   "reason": "Prismatic tier: 67% in the value table against 99% in the tooltip. Left unconfirmed, see unconfirmed.json."
+  },
+  {
+   "where": "item Champion Duplicator",
+   "built": "only here: []",
+   "reference": "only here: [3.0]",
+   "reason": "The reference also describes the Lesser and Tiny versions here."
+  },
+  {
+   "where": "item Hand Of Justice",
+   "built": "only here: [2.0]",
+   "reference": "only here: []",
+   "reason": "Wording only: 'Gain 2 effects'."
+  },
+  {
+   "where": "item Heartsteel Prismatic Quest",
+   "built": "only here: []",
+   "reference": "only here: [7.0, 32000.0, 100000.0, 150000.0, 175000.0]",
+   "reason": "MetaTFT's file has only a short line for this quest. The reference's version is in 'details'."
+  },
+  {
+   "where": "item Ionic Spark Prismatic Quest",
+   "built": "only here: [1.0]",
+   "reference": "only here: [2.0, 7.0, 10.0]",
+   "reason": "MetaTFT's file has only a short line for this quest. The reference's version is in 'details'."
+  },
+  {
+   "where": "item Pentakill Prismatic Quest",
+   "built": "only here: []",
+   "reference": "only here: [7.0, 10.0, 55.0]",
+   "reason": "MetaTFT's file has only a short line for this quest. The reference's version is in 'details'."
+  },
+  {
+   "where": "item True Damage Prismatic Quest",
+   "built": "only here: []",
+   "reference": "only here: [5.0, 40.0]",
+   "reason": "MetaTFT's file has only a short line for this quest. The reference's version is in 'details'."
+  },
+  {
+   "where": "augment Hustler (Gold)",
+   "built": "You no longer gain interest but gain 3 gold at the start of every player combat round. Gain 3 gold now.\nInterest is extra gold you gain per 10g saved.",
+   "reference": "You no longer gain interest but gain 3 gold at the start of every player combat round. Gain 3 gold now.",
+   "reason": "Wording only. The numbers agree. MetaTFT adds a line explaining interest."
+  },
+  {
+   "where": "augment Pyramid Scheme, Level 2",
+   "built": true,
+   "reference": false,
+   "reason": "The weaker copies passed on by Pyramid Scheme. They are never offered as a choice."
+  },
+  {
+   "where": "augment Pyramid Scheme, Level 3",
+   "built": true,
+   "reference": false,
+   "reason": "The weaker copies passed on by Pyramid Scheme. They are never offered as a choice."
+  },
+  {
+   "where": "augment Pyramid Scheme, Level 4",
+   "built": true,
+   "reference": false,
+   "reason": "The weaker copies passed on by Pyramid Scheme. They are never offered as a choice."
+  },
+  {
+   "where": "augment Pyramid Scheme, Level 5",
+   "built": true,
+   "reference": false,
+   "reason": "The weaker copies passed on by Pyramid Scheme. They are never offered as a choice."
+  },
+  {
+   "where": "augment Pyramid Scheme, Level 6",
+   "built": true,
+   "reference": false,
+   "reason": "The weaker copies passed on by Pyramid Scheme. They are never offered as a choice."
+  },
+  {
+   "where": "augment Pyramid Scheme, Level 7",
+   "built": true,
+   "reference": false,
+   "reason": "The weaker copies passed on by Pyramid Scheme. They are never offered as a choice."
+  },
+  {
+   "where": "augment Pyramid Scheme, Level 8",
+   "built": true,
+   "reference": false,
+   "reason": "The weaker copies passed on by Pyramid Scheme. They are never offered as a choice."
+  },
+  {
+   "where": "augment Team Building (Silver)",
+   "built": "Gain a Lesser Champion Duplicator. Gain another after 5 player combats.\nThis item allows you to copy a 3-cost or less champion.",
+   "reference": "Gain a Lesser Champion Duplicator. Gain another after 5 player combats.",
+   "reason": "Wording only. The numbers agree. MetaTFT adds a line explaining the duplicator."
+  }
+ ],
+ "not_in_data_dragon": [
+  "items: Ability Power Booster",
+  "items: Armor and Magic Resist Booster",
+  "items: Attack Damage Booster",
+  "items: Attack Speed Booster",
+  "items: Bias Selector #1",
+  "items: Bias Selector #2",
+  "items: Dr. Mundo's Record Contract",
+  "items: Health Booster",
+  "items: Hyperpop Emblem",
+  "items: Mana Regen Booster",
+  "items: Manager Emblem",
+  "items: Sniper's Focus",
+  "items: Sona's Homemade Cookies",
+  "augments: Bronze For Life",
+  "augments: Bronze For Life II",
+  "augments: Challenger's Grace",
+  "augments: Clockwork Accelerator",
+  "augments: Cognitive Tax",
+  "augments: Cognitive Tax+",
+  "augments: Component Buffet",
+  "augments: Explosive Growth",
+  "augments: Explosive Growth+",
+  "augments: Going Long",
+  "augments: Know Your Enemy",
+  "augments: Loaded Dice",
+  "augments: Malicious Monetization",
+  "augments: Pyramid Scheme, Level 2",
+  "augments: Pyramid Scheme, Level 3",
+  "augments: Pyramid Scheme, Level 4",
+  "augments: Pyramid Scheme, Level 5",
+  "augments: Pyramid Scheme, Level 6",
+  "augments: Pyramid Scheme, Level 7",
+  "augments: Pyramid Scheme, Level 8",
+  "augments: Retribution",
+  "augments: Stand United"
+ ]
+}

@@ -1,0 +1,5 @@
+{
+  "id": "pre-15", "extends": "pre-18", "since": "0",
+  "about": "Before patch 15.1, ties on distance were a coin flip. Only targeting is described here; mana also worked differently then.",
+  "rules": { "targeting": { "value": "steps_then_distance", "status": "riot", "source": "Patch 15.1 notes" } }
+}

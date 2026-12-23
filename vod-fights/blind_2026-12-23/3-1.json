@@ -1,0 +1,103 @@
+{
+ "name": "agrim's normal game, December 23, round 3-1",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Level of b is its unit count. Stand-ins: Draven, Samira. Maracas on b row 3 col 3, touching Taric, Renekton, Katarina, Neeko and Zoe. Illbeats (2) is on for a: the game set the mixer by itself (Health first, as the mixer rule says).",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Shopping Spree"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Samira",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Striker's Flail",
+     "Kraken's Fury"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Prodigy Emblem",
+     "K/DA Emblem",
+     "Classical Emblem"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Zoe",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Recurve Bow",
+     "Jeweled Gauntlet"
+    ]
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 3,
+     "col": 3
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "name": "agrim's normal game, December 23, round 3-6",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. b really has two Ezreals.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Shopping Spree",
+   "Pandora's Items III"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Needlessly Large Rod",
+     "Kraken's Fury"
+    ]
+   },
+   {
+    "champion": "Draven",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Radiant Striker's Flail",
+     "Radiant Infinity Edge"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Flexible",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Prodigy Emblem",
+     "Radiant Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Sett",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   }
+  ]
+ }
+}

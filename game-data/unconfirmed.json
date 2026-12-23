@@ -1,0 +1,9 @@
+[
+ {
+  "kind": "traits",
+  "names": [
+   "True Damage"
+  ],
+  "note": "Prismatic tier bonus true damage: 67% in MetaTFT's value table, 99% in the tooltip and the reference. Not checked in game. agrim says it doesn't matter, because reaching it wins the game anyway."
+ }
+]

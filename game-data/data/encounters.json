@@ -1,0 +1,544 @@
+[
+ {
+  "id": "DA_19_2CostStart",
+  "name": "2 Cost Start",
+  "chance": "3.76%",
+  "text": "Start with a random 2-cost champion this game.",
+  "details": "Start with a random 2-cost champion",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_3CostStart",
+  "name": "3 Cost Start",
+  "chance": "3.76%",
+  "text": "Start with a random 3-cost champion this game.",
+  "details": "Start with a random 3-cost champion",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_CrescendoEncounter",
+  "name": "Augment Crescendo",
+  "chance": "6.02%",
+  "text": "Malzahar changes augments this game to be silver, gold, then prismatic tier.",
+  "details": "Augments are silver, then gold, then prismatic",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_StimmyEncounter",
+  "name": "Beat Drop",
+  "chance": "3.01%",
+  "text": "Braum drops you powerful loot at 40 player health.",
+  "details": "Gain powerful loot when you reach 40 player Health",
+  "loot": {
+   "text": "At 40 player Health you get one orb: standard 82% of the time, high quality 18%.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Standard orb": "25 gold",
+       "Chance": "20%"
+      },
+      {
+       "Standard orb": "Thief's Gloves, 5 gold",
+       "Chance": "15%"
+      },
+      {
+       "Standard orb": "2 Component Anvils",
+       "Chance": "15%"
+      },
+      {
+       "Standard orb": "Spatula, 10 gold",
+       "Chance": "10%"
+      },
+      {
+       "Standard orb": "Frying Pan, 10 gold",
+       "Chance": "10%"
+      },
+      {
+       "Standard orb": "Completed Item Anvil, Component Anvil",
+       "Chance": "10%"
+      },
+      {
+       "Standard orb": "4 random 4-costs, 4 gold",
+       "Chance": "10%"
+      },
+      {
+       "Standard orb": "2 random 5-costs, 10 gold",
+       "Chance": "10%"
+      }
+     ]
+    },
+    {
+     "caption": null,
+     "rows": [
+      {
+       "High quality orb": "40 gold",
+       "Chance": "30%"
+      },
+      {
+       "High quality orb": "2 Thief's Gloves, 14 gold",
+       "Chance": "15%"
+      },
+      {
+       "High quality orb": "2 Completed Item Anvils, 4 gold",
+       "Chance": "15%"
+      },
+      {
+       "High quality orb": "2 Component Anvils, 17 gold",
+       "Chance": "15%"
+      },
+      {
+       "High quality orb": "3 random 5-costs, 20 gold",
+       "Chance": "10%"
+      },
+      {
+       "High quality orb": "Random radiant item, 5 gold",
+       "Chance": "5%"
+      },
+      {
+       "High quality orb": "Tactician's Crown, 5 gold",
+       "Chance": "5%"
+      },
+      {
+       "High quality orb": "Radiant Thief's Gloves, 3 gold",
+       "Chance": "5%"
+      }
+     ]
+    }
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_CheaperLevels",
+  "name": "Cheaper Levels",
+  "chance": "6.02%",
+  "text": "Janna modifies each level to cost 2 XP less.",
+  "details": "Each level costs 2 less XP",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_Encounter_CompletedAnvil",
+  "name": "Completed Item Anvil",
+  "chance": "4.51%",
+  "text": "Ekko grants you a completed item anvil.",
+  "details": "Start with a Completed Item Anvil",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_AnvilComponents",
+  "name": "Component Anvils",
+  "chance": "4.51%",
+  "text": "Jinx gives you two component anvils.",
+  "details": "Start with 2 Component Anvils",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_EmblemEnsemble",
+  "name": "Emblem Ensemble",
+  "chance": "3.01%",
+  "text": "Smeech begins your journey with 3 random emblems.",
+  "details": "Start with 3 random emblems",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_GoldSubscription",
+  "name": "Gold Subscription",
+  "chance": "4.51%",
+  "text": "Illaoi grants you gold at the start of every stage.",
+  "details": "Gain gold at the start of every stage",
+  "loot": {
+   "text": "One row is rolled for the game, and pays at the start of each stage.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Chance": "35%",
+       "Stage 1": "1",
+       "2": "2",
+       "3": "3",
+       "4": "4",
+       "5": "5",
+       "6": "6",
+       "7": "7",
+       "8": "8"
+      },
+      {
+       "Chance": "25%",
+       "Stage 1": "2",
+       "2": "4",
+       "3": "6",
+       "4": "8",
+       "5": "10",
+       "6": "12",
+       "7": "14",
+       "8": "16"
+      },
+      {
+       "Chance": "23%",
+       "Stage 1": "3",
+       "2": "6",
+       "3": "9",
+       "4": "12",
+       "5": "15",
+       "6": "18",
+       "7": "21",
+       "8": "24"
+      },
+      {
+       "Chance": "15%",
+       "Stage 1": "0",
+       "2": "1",
+       "3": "1",
+       "4": "2",
+       "5": "2",
+       "6": "3",
+       "7": "3",
+       "8": "4"
+      },
+      {
+       "Chance": "2%",
+       "Stage 1": "8",
+       "2": "16",
+       "3": "24",
+       "4": "32",
+       "5": "40",
+       "6": "48",
+       "7": "56",
+       "8": "64"
+      }
+     ]
+    }
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_GoldenFinale",
+  "name": "Golden Finale",
+  "chance": "4.51%",
+  "text": "Rell turns the last augment to gold this game.",
+  "details": "The last augment is gold",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_GoldenGala",
+  "name": "Golden Gala",
+  "chance": "6.02%",
+  "text": "Mel changes all augments to gold tier this game.",
+  "details": "All augments are gold",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_GoldenPrelude",
+  "name": "Golden Prelude",
+  "chance": "4.51%",
+  "text": "Ahri changes the first augment to be gold this game.",
+  "details": "The first augment is gold",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_SalvagerEncounter",
+  "name": "Gwen's Gifts",
+  "chance": "4.51%",
+  "text": "After the first 2 carousels, Gwen gifts players a component and a special pair of scissors.",
+  "details": "After the first 2 carousels, gain a component and scissors that break an item apart",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_ItemForge",
+  "name": "Item Forge",
+  "chance": "4.51%",
+  "text": "On Stage 3-3, all players gain 2 random completed items and 2 Reforgers.",
+  "details": "At 3-3, everyone gains 2 random completed items and 2 Reforgers",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_RadiantItemEncounter",
+  "name": "Lucky Treasure",
+  "chance": "2.26%",
+  "text": "On Stage 3-5, all players gain a Radiant Lucky Item Chest.",
+  "details": "At 3-5, everyone gains a Radiant Lucky Item Chest",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_LastAugmentPrismatic",
+  "name": "Prismatic Finale",
+  "chance": "3.01%",
+  "text": "Nunu & Willump make the final augment round prismatic!",
+  "details": "The last augment is prismatic",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_PrismaticOpener",
+  "name": "Prismatic Opener",
+  "chance": "3.01%",
+  "text": "Akali changes the first augment to prismatic this game.",
+  "details": "The first augment is prismatic",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_PrismaticParty",
+  "name": "Prismatic Party",
+  "chance": "3.01%",
+  "text": "Rakan changes all augments to prismatic tier this game.",
+  "details": "All augments are prismatic",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_PrismaticTour",
+  "name": "Prismatic Tour",
+  "chance": "2.26%",
+  "text": "All augments offered this game will be prismatic tier. Gain 3 different 1-cost Prismatic Tour members.",
+  "details": "All augments are prismatic, and you gain 3 different 1-cost Prismatic Tour band members",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_RerollSubscription",
+  "name": "Reroll Subscription",
+  "chance": "4.51%",
+  "text": "Teemo grants you free Shop rerolls every stage.",
+  "details": "Free shop rerolls every stage",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_ScoutingParty",
+  "name": "Scouting Party",
+  "chance": "6.02%",
+  "text": "Gain +1 Augment rerolls this game.",
+  "details": "+1 augment reroll",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_ScuttleParty",
+  "name": "Scuttle Party",
+  "chance": "4.51%",
+  "text": "The stage is overrun with crabs that drop bonus loot!",
+  "details": "Monster rounds become crabs with bonus loot",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_5CostEncounter",
+  "name": "Star Attraction",
+  "chance": "3.01%",
+  "text": "Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6.",
+  "details": "Gain a 5-cost champion holding a recommended item. It can't be fielded until 4-6.",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_SuperstarEncounter",
+  "name": "Superstar",
+  "chance": "1.5%",
+  "text": "Gain another copy of your starting champion every 3 combats.",
+  "details": "Gain another copy of your starting champion every 3 combats",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ },
+ {
+  "id": "DA_19_UpgradedStart",
+  "name": "Upgraded Start",
+  "chance": "3.76%",
+  "text": "Kobuko upgrades your starting champion to 2-star.",
+  "details": "Your starting champion is 2-star",
+  "loot": null,
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "from_reference": [
+    "chance",
+    "details",
+    "loot"
+   ]
+  }
+ }
+]

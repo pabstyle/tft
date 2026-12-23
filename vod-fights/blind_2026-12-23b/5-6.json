@@ -1,0 +1,167 @@
+{
+ "name": "agrim's third recording, December 23, round 5-6",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. b shows a Hype counter \"327/350\". a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Protector's Vow",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Crownguard",
+     "Ionic Spark",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Zeri",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Portable Forge",
+   "It's Me, Baby",
+   "Arcane Viktor-y"
+  ],
+  "units": [
+   {
+    "champion": "Ziggs",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Nashor's Tooth",
+     "Guinsoo's Rageblade",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 3,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Edge of Night",
+     "Jeweled Gauntlet",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 3,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Archangel's Staff",
+     "Red Buff",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Kobuko",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Amumu",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate",
+     "Horizon Focus"
+    ]
+   }
+  ]
+ }
+}

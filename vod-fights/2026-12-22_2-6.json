@@ -1,0 +1,141 @@
+{
+ "name": "Yamataka against Badger, December 22, round 2-6 (agrim watching)",
+ "about": "Read from the recording, 11:32.2 to 11:50.9. agrim was watching, not playing. No damage pop-ups are visible for either side. agrim has not checked the units. Death and cast times are to about 0.1 to 0.3 seconds.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Flowing Tears"
+  ],
+  "units": [
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Renata Glasc",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Archangel's Staff",
+     "Blue Buff"
+    ]
+   }
+  ]
+ },
+ "vod": {
+  "winner": "a",
+  "seconds": 18.7,
+  "survivors": {
+   "a": [
+    "Lillia",
+    "Annie",
+    "Evelynn",
+    "Neeko"
+   ],
+   "b": []
+  }
+ },
+ "deaths_seen": {
+  "Lillia (Badger)": 9.23,
+  "Gragas": 10.8,
+  "Katarina": 12.7,
+  "Syndra": 16.65,
+  "Renata Glasc": 18.65
+ },
+ "casts_seen": {
+  "a": {
+   "Gragas": [
+    5.7
+   ],
+   "Lillia": [
+    12.9
+   ],
+   "Annie": [
+    15.8
+   ],
+   "Evelynn": [
+    4.6,
+    9.2,
+    12.6,
+    16.4
+   ],
+   "Neeko": [
+    5.2,
+    11.1,
+    16.0
+   ]
+  },
+  "b": {
+   "Lillia": [
+    6.2
+   ],
+   "Katarina": [
+    4.6,
+    10.2
+   ],
+   "Syndra": [
+    4.7,
+    11.2,
+    16.1
+   ],
+   "Renata Glasc": [
+    2.8,
+    7.2,
+    11.4,
+    15.7
+   ]
+  }
+ }
+}

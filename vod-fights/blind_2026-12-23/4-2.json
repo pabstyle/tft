@@ -1,0 +1,145 @@
+{
+ "name": "agrim's normal game, December 23, round 4-2",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. b's Infernal Idol (from Rock) shows a 2-star badge and stands around row 2, col 5; it is large, so the hex is a guess. a has a third (gold) augment that is not read.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Shopping Spree",
+   "Pandora's Items III",
+   "Glass Cannon II"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Crownguard",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Draven",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Radiant Striker's Flail",
+     "Radiant Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Radiant Last Whisper",
+     "Kraken's Fury"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Radiant Relics",
+   "Golden Gamble+",
+   "Gilded Steel"
+  ],
+  "units": [
+   {
+    "champion": "Vayne",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Kraken's Fury",
+     "Radiant Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Camille",
+    "star": 2,
+    "row": 1,
+    "col": 1,
+    "items": [
+     "Giant Slayer",
+     "Hand Of Justice",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Radiant Bramble Vest",
+     "Gargoyle Stoneplate",
+     "Radiant Crownguard"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   }
+  ]
+ }
+}

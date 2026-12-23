@@ -1,0 +1,211 @@
+{
+ "name": "agrim's third recording, December 23, round 6-2",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. agrim picks Heartsteel for Sona during planning. Annie's star is hidden, 1 is assumed. b's Illbeats mix isn't read. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7. b's dummy is listed under others, not units.",
+ "patch": "19.2b",
+ "stage": 6,
+ "a": {
+  "level": 10,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Protector's Vow",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Crownguard",
+     "Ionic Spark",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Rakan",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Sona",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Zeri",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "clones": [
+    {
+     "row": 3,
+     "col": 5
+    },
+    {
+     "row": 4,
+     "col": 5
+    }
+   ],
+   "sonaBand": "Heartsteel"
+  }
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Spreading Roots",
+   "Sacrificial Dummy",
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Kraken's Fury",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "IllBeats Emblem"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Jazz Emblem"
+    ]
+   },
+   {
+    "champion": "Yuumi",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Blue Buff",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Shyvana",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Classical Emblem",
+     "Horizon Focus"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   }
+  ],
+  "others": [
+   {
+    "star": 3,
+    "row": 4,
+    "col": 4,
+    "name": "Training Dummy"
+   }
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "patch": "19.2b",
+ "live_from": "2026-12-18",
+ "next_patch": "2027-01-06",
+ "about": "Values to change in MetaTFT's file. Each one is applied only where the file still holds the old value, so a newer file that already has the fix is left alone and a value that matches neither is reported as a conflict.",
+ "corrections": [
+  {
+   "id": "19.2b-jax",
+   "kind": "units",
+   "id_in_file": "DA_Jax19",
+   "row": "APDamage",
+   "stars_1_to_3": {
+    "old": [
+     200,
+     300,
+     480
+    ],
+    "new": [
+     190,
+     285,
+     450
+    ]
+   },
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/ (mid-patch update, December 18)",
+   "trust": "high",
+   "note": "Riot gives stars 1 to 3 only. The 4-star value is still the 19.2.0 one."
+  },
+  {
+   "id": "19.2b-annie",
+   "kind": "units",
+   "id_in_file": "DA_Annie19",
+   "row": "ShieldAP",
+   "stars_1_to_3": {
+    "old": [
+     325,
+     375,
+     525
+    ],
+    "new": [
+     300,
+     350,
+     475
+    ]
+   },
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/ (mid-patch update, December 18)",
+   "trust": "high",
+   "note": "Riot gives stars 1 to 3 only. The 4-star value is still the 19.2.0 one."
+  },
+  {
+   "id": "19.2-kayle",
+   "kind": "units",
+   "id_in_file": "DA_Kayle19",
+   "row": "Duration",
+   "stars_1_to_3": {
+    "old": [
+     4,
+     4,
+     4
+    ],
+    "new": [
+     4.5,
+     4.5,
+     4.5
+    ]
+   },
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
+   "trust": "high",
+   "note": "The 19.2 notes changed this from 4s to 4.5s, but MetaTFT's December 15 file still has 4."
+  },
+  {
+   "id": "19.2-ashe",
+   "kind": "units",
+   "id_in_file": "DA_Ashe19",
+   "row": "OnHitEffectivenessPerFlurryArrow",
+   "stars_1_to_3": {
+    "old": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "new": [
+     0.45,
+     0.45,
+     0.45
+    ]
+   },
+   "source": "Riot patch 19.2 notes: https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
+   "trust": "high",
+   "note": "The 19.2 notes changed on-hit effectiveness from 60% to 45%. MetaTFT's December 15 file has 40%, which looks like an earlier test value."
+  },
+  {
+   "id": "base-health-tibbers",
+   "kind": "units",
+   "id_in_file": "DA_Tibbers19",
+   "stat": "hp",
+   "old": null,
+   "new": 1000,
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion."
+  },
+  {
+   "id": "base-health-locke",
+   "kind": "units",
+   "id_in_file": "DA_Locke19",
+   "stat": "hp",
+   "old": null,
+   "new": 1000,
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion."
+  },
+  {
+   "id": "base-health-shyvana",
+   "kind": "units",
+   "id_in_file": "DA_Shyvana19",
+   "stat": "hp",
+   "old": null,
+   "new": 1000,
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion."
+  },
+  {
+   "id": "base-health-sona",
+   "kind": "units",
+   "id_in_file": "DA_Sona19",
+   "stat": "hp",
+   "old": null,
+   "new": 1000,
+   "source": "agrim's reference, citing the League of Legends Wiki. Confirmed by agrim on December 22.",
+   "trust": "high",
+   "note": "MetaTFT's file has no base Health for this champion."
+  },
+  {
+   "id": "19.2b-heartsteel-bug",
+   "kind": "traits",
+   "id_in_file": "DA_Heartsteel19",
+   "row": "StanIncreaseTooltip1",
+   "stars_1_to_3": {
+    "old": [
+     1.4,
+     1.4,
+     1.4
+    ],
+    "new": [
+     1.2,
+     1.2,
+     1.2
+    ]
+   },
+   "only_while": {
+    "row": "StanPercentIncrease",
+    "tier": 4,
+    "value": 1.2
+   },
+   "source": "agrim's in-game screenshots, December 22",
+   "trust": "high",
+   "note": "Riot's notes and the tooltip say 140%, but the live bonus is 120%. This stops applying once the file's working value, StanPercentIncrease, is no longer 1.2."
+  }
+ ]
+}

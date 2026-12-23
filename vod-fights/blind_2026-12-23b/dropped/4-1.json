@@ -1,0 +1,151 @@
+{
+ "name": "agrim's third recording, December 23, round 4-1",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. Jinx's Adaptive Helm goes on as the fight starts. b's dummy is listed under others, not units.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Camille",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Sparring Gloves",
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 3,
+    "col": 4
+   }
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Piñata",
+   "Plot Armor"
+  ],
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Graves",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Evelynn",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Recurve Bow"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Qiyana",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Deathblade",
+     "Edge of Night",
+     "Hand Of Justice"
+    ]
+   }
+  ],
+  "others": [
+   {
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Giant's Belt",
+     "Giant's Belt"
+    ],
+    "name": "Training Dummy"
+   }
+  ]
+ }
+}

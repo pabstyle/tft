@@ -1,0 +1,3 @@
+# grab.sh outdir scale t...
+o=$1; s=$2; shift 2; mkdir -p $o
+printf "%s\n" "$@" | xargs -P4 -I{} sh -c 'ffmpeg -v error -ss {} -i "$0" -frames:v 1 -vf scale=$1:-1 -q:v 2 "$2/{}.jpg"' "$HOME/mnt/Screen Recordings/Screen Recording 2026-12-22 233414.mp4" $s $o

@@ -1,0 +1,156 @@
+{
+ "name": "agrim's third recording, December 23, round 4-2",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. b has a pink turntable (True Damage) with a \"45/60\" counter; which side pink means is not confirmed.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Camille",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Sparring Gloves",
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 2,
+    "col": 7
+   }
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Backline Blueprint",
+   "Salvage Bin",
+   "Beltsmith II"
+  ],
+  "units": [
+   {
+    "champion": "Ezreal",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Hitmaker Emblem",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Red Buff",
+     "Jeweled Gauntlet",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Crownguard"
+    ]
+   }
+  ]
+ }
+}

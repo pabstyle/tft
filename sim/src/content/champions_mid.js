@@ -1,0 +1,172 @@
+// The 2- and 3-costs that aren't in champions.js, with the same layout. Built from the ability text and data on December 23.
+// No `time` on a cast means its length hasn't been read from a recording, so the usual 1.1s applies.
+import { NEIGHBOURS, X, Y } from '../hex.js';
+import { adjacent, live, volley, repeat, later, split, sidestep, empower, freshAttackSpeed } from './kit.js';
+
+export const MID = {
+  DA_Amumu19: {
+    status: 'built', notes: ['The stun and the damage land together'], // December 23: heal at 0.1s, bandages at 0.2 to 0.3s, next attack at 1.2 to 1.5s
+    // Emo, his own trait: extra Armor and Magic Resist if no ally stands next to him when the fight starts.
+    ownTrait: true,
+    init(S, u, v) { S.on(u, 'start', () => { if (S.within(u.hex, 1, u.team).length > 1) return; S.mod(u, 'armor', v('BonusArmorMR')); S.mod(u, 'mr', v('BonusArmorMR')); }); },
+    cast: { noTarget: true, time: 0.9, at: 0.11, run(S, u, _t, v) {
+      S.heal(u, u, S.ap(u, v('HealAP')));
+      for (const e of S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), v('NumTargets'))) S.projectile(u, e, k => { S.stun(u, k, v('StunDuration')); S.damage(u, k, S.ap(u, v('SpellDamageAP')), 'magic'); });
+    } },
+  },
+  DA_Ashe19: {
+    status: 'built', notes: ['Items that work on hit trigger once per flurry at full strength, not three times at 45%'],
+    cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { // no cast time (agrim)
+      empower(S, u, v('NumFlurryAttacks'), v('SpellASBase') + S.ap(u, v('SpellASAP')), e => { for (let k = 0; k < v('ArrowsPerFlurry'); k++) S.damage(u, e, S.ad(u, v('ArrowDamageAD')), 'physical'); });
+    } },
+  },
+  DA_Bard19: {
+    status: 'built', notes: ['He is assumed to still have his Horn', 'The meeps fly 1 hex wide, all the way across the board'],
+    init(S, u, v) { S.mod(u, 'manaPerAttack', v('ManaPerAttack')); },
+    cast: { run(S, u, t, v) {
+      S.onLine(u, t, 99, 0.6).forEach((e, k) => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('Meeps Damage')) * Math.max(v('MinimumDamagePercent'), 1 - v('FalloffPerUnit') * k), 'magic')));
+    } },
+  },
+  DA_Braum19: {
+    status: 'built', notes: [], // his slam lands 0.42 to 0.46s after his Mana empties (three casts, December 23)
+    cast: { noTarget: true, at: 0, run(S, u, _t, v) {
+      S.shield(u, u, S.ap(u, v('ShieldAP')) + v('ShieldHPPercent') * u.maxHp, v('ShieldDuration'));
+      later(S, u, 0.44, () => { for (const e of adjacent(S, u)) { S.stun(u, e, v('StunDuration')); S.damage(u, e, S.ap(u, v('DamageAP')), 'magic'); } });
+    } },
+  },
+  DA_Draven19: {
+    // Rounds 4-3 and 4-6 of December 23: the record and the vortex's first hit land together 0.90 to 0.97s after his Mana empties, then the vortex hits every 0.5s, six times in all.
+    status: 'built', notes: ['The vortex stays where the record landed'],
+    cast: { time: 1.3, run(S, u, t, v) {
+      volley(S, u, 1, 0.15, m => { const e = live(S, u, t); if (!e) return; S.projectile(u, e, k => {
+        const at = k.hex; S.damage(u, k, m * S.ad(u, v('BladeDamage')), 'physical');
+        const spin = () => { if (!S.over) split(S, u, S.enemiesNear(u, 1, at), 0.5 * m * (S.ad(u, v('BladeRiftPerSecondAD')) + S.ap(u, v('BladeRiftPerSecondAP'))), 'physical'); };
+        spin(); for (let j = 1; j < 2 * v('Duration'); j++) S.after(j / 2, spin);
+      }); });
+    } },
+  },
+  DA_Ekko19: {
+    status: 'built', notes: ['Rewinding is a heal, so Wound reduces it', 'Damage a Shield takes is not rewound'],
+    init(S, u, v) {
+      u.rewind = []; const gap = v('RewindTickRate'), n = Math.round(v('RewindOverTime') / gap);
+      S.on(u, 'taken', i => { if (i.lost > 0 && !u.dead) u.rewind.push({ each: i.lost * v('RewindPercent') / n, left: n }); });
+      S.every(u, gap, () => { let x = 0; for (const r of u.rewind) { x += r.each; r.left--; } u.rewind = u.rewind.filter(r => r.left > 0); S.heal(u, u, x); });
+    },
+    // December 23: healed 0.1s after his Mana empties, whack at 0.2 to 0.25s, Mana back from about 0.9s.
+    cast: { time: 0.9, at: 0.11, run(S, u, t, v) {
+      const x = u.rewind.reduce((a, r) => a + r.each * r.left, 0); u.rewind = []; S.heal(u, u, x + S.ap(u, v('BaseHealAP')));
+      later(S, u, 0.13, () => { const e = live(S, u, t); if (e) S.damage(u, e, S.ap(u, v('BaseDamageAP')), 'magic'); });
+    } },
+  },
+  DA_Ezreal19: {
+    status: 'built', notes: ['Which of his missiles Encore repeats is a guess: the blast that detonates'],
+    cast: { time: 1.2, run(S, u, t, v) {
+      const wide = u.bias && u.stats.casts % 3 === 0 ? 2 : 1, more = u.bias ? 1 + v('HeartsteelStan_PercentIncreasedAbilityDamage') : 1;
+      volley(S, u, 1, 0.2, m => { const e = live(S, u, t); if (!e) return; S.projectile(u, e, k => {
+        const x = m * more * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), rest = S.enemiesNear(u, wide, k.hex).filter(o => o !== k);
+        S.damage(u, k, x, 'physical'); for (const o of rest) S.damage(u, o, x * v('AoEPercentDamage'), 'physical');
+      }); });
+    } },
+  },
+  DA_Galio19: {
+    status: 'built', notes: [],
+    cast: { noTarget: true, at: 0, run(S, u, _t, v) {
+      S.shield(u, u, S.ap(u, v('ShieldAP')) + v('ShieldHPPercent') * u.maxHp, v('ShieldDuration'));
+      const e = S.enemies(u).filter(k => S.targetable(k)).sort((a, b) => b.stats.damage - a.stats.damage)[0]; if (e) { S.stun(u, e, v('StunDuration')); S.damage(u, e, S.ap(u, v('Damage')), 'magic'); }
+    } },
+  },
+  DA_KSante19: {
+    // Eight casts from December 22 and 23: he reaches his target 0.38s after his Mana empties, slams at 0.75s and gets no Mana while his shield is up. In five of them he
+    // pushed the target one hex straight back and took its hex. In three nobody changed hex, once with the hex behind clearly taken.
+    status: 'partial', notes: ['If the hex behind his target is taken, nobody moves (guess)', 'Enemies within 0.9 hexes of his charge line are caught too (guess)', 'His taunt after the charge reaches 2 hexes for 1.5s: both are guesses'],
+    init(S, u, v) { if (u.bias) { S.mod(u, 'armor', v('HeartsteelStan_ArmorMR')); S.mod(u, 'mr', v('HeartsteelStan_ArmorMR')); S.on(u, 'hit', e => S.damage(u, e, v('HeartsteelStan_ArmorMRPercentDamageOnAttack') * (u.s.armor + u.s.mr), 'physical', 'ability', { by: 'Heartsteel' })); } },
+    cast: { at: 0, run(S, u, t, v) {
+      S.shield(u, u, S.ap(u, v('APShield')), v('ShieldDuration'));
+      later(S, u, 0.38, () => {
+        const e = live(S, u, t); if (!e || S.dist(u, e) > 1) return; const hit = S.onLine(u, e, 2, 0.9); if (!hit.includes(e)) hit.push(e);
+        for (const k of hit) S.stun(u, k, v('StunDuration'));
+        const dx = X[e.hex] - X[u.hex], dy = Y[e.hex] - Y[u.hex], back = NEIGHBOURS[e.hex].find(h => Math.hypot(X[h] - X[e.hex] - dx, Y[h] - Y[e.hex] - dy) < 0.1), was = e.hex;
+        if (back !== undefined && S.grid[back] === -1 && !S.ccImmune(e) && S.dash(e, back, 0.5)) S.dash(u, was, 0.1);
+        later(S, u, 0.37, () => { for (const k of hit) if (!k.dead) S.damage(u, k, S.ad(u, v('ADDamage')), 'physical'); for (const k of S.enemiesNear(u, 2)) S.taunt(u, k, 1.5); });
+      });
+    } },
+  },
+  DA_Lucian19: {
+    status: 'built', notes: ['He dashes to the free hex next to him that is farthest from enemies and still in range'],
+    cast: { time: 1.15, at: 0, run(S, u, t, v) {
+      const h = sidestep(S, u, t); if (h >= 0) S.dash(u, h, 0.07); // dash over by 0.07s, shots at 0.20 and 0.33s (December 22)
+      later(S, u, 0.2, () => volley(S, u, 2, 0.13, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => S.damage(u, k, m * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical')); }));
+    } },
+  },
+  DA_Lulu19: {
+    status: 'built', notes: ['Whimsy goes to the ally who has dealt the most damage and Wild Growth to the ally with the lowest share of Health. Both are guesses', 'Whimsy comes first (guess)'],
+    cast: { noTarget: true, run(S, u, _t, v) {
+      const allies = S.allies(u).filter(a => a !== u); if (!allies.length) allies.push(u);
+      if (u.stats.casts % 2) {
+        const a = allies.sort((x, y) => y.stats.damage - x.stats.damage)[0], until = S.time + v('WhimsyDuration'), dmg = S.ap(u, v('WhimsyMagicDamageBonus'));
+        S.decaying(a, 'as', v('WhimsyASFlat') + S.ap(u, v('WhimsyAS_AP')), v('WhimsyDuration')); S.on(a, 'hit', e => { if (S.time <= until) S.damage(a, e, dmg, 'magic', 'ability', { by: 'Whimsy' }); });
+      } else {
+        const a = allies.sort((x, y) => S.frac(x) - S.frac(y))[0], gap = v('WildGrowthTickInterval'); S.mod(a, 'flatHp', S.ap(u, v('WildGrowthHealth')), v('WildGrowthDuration'));
+        S.every(a, gap, () => { for (const e of S.enemiesNear(a, 1)) S.damage(u, e, S.ap(u, v('WildGrowthPerTickDamage')), 'magic'); }, Math.round(v('WildGrowthDuration') / gap));
+      }
+    } },
+  },
+  DA_Lux19: {
+    status: 'built', notes: ['The second beam goes to the enemy nearest her target'],
+    cast: { time: 1.5, at: 0.6, run(S, u, t, v) {
+      const other = S.nearest(t, S.enemies(u).filter(e => e !== t && S.targetable(e)), v('NumSecondaryTargets')), hit = (e, x) => { S.damage(u, e, S.ap(u, x), 'magic'); if (e.dead) S.gainMana(u, v('ManaRefundOnKill'), { grant: true }); };
+      if (!t.dead) hit(t, v('PrimaryDamageAP')); for (const o of other) if (!o.dead) hit(o, v('SecondaryDamageAP')); // both beams hit together at about 0.9s (December 23)
+    } },
+  },
+  DA_Malzahar19: {
+    status: 'built', notes: ['Composer (Ability Power from instruments) is not included'],
+    cast: { time: 2.45, at: 0.05, run(S, u, t, v) {
+      const gap = v('PrimaryTickRate'), sec = v('DamageOverSecondsDONTCHANGE'), n = Math.round(sec / gap);
+      for (let k = 1; k <= n; k++) later(S, u, k * gap, () => {
+        if (u.stunUntil > S.time) return; const e = live(S, u, t); if (!e) return; S.damage(u, e, S.ap(u, v('DamageAP')) / n, 'magic');
+        if (k % Math.round(n / 4) === 0) for (const o of S.enemiesNear(u, v('AOEHexRange'), e.hex)) { S.applyDebuff(u, o, 'shred', v('ShredPercent') / 100, v('ShredDuration')); S.damage(u, o, S.ap(u, v('SecondaryDamageAP')), 'magic'); }
+      });
+    } },
+  },
+  DA_Qiyana19: {
+    status: 'built', notes: ['Her ring color when she casts is random', 'She ends up where she started. Whether the dash moves her is unknown'],
+    cast: { time: 0.75, run(S, u, t, v) {
+      const pick = () => ['red', 'green', 'blue'][(S.rand() * 3) | 0], ring = pick(), x = S.ad(u, v('DamageAD')) + S.ap(u, v('DamageAP')), m = ring === 'red' ? 1 + v('RedBonusDamagePercent') : 1;
+      let dealt = S.damage(u, t, x * m, 'physical'); for (const e of S.onLine(u, t, 1 + v('WaveNumHexesBehindTarget'))) if (e !== t) dealt += S.damage(u, e, x * m * v('SecondaryDamagePercent'), 'physical');
+      if (ring === 'green') S.heal(u, u, dealt * v('GreenHealPercent')); if (ring === 'blue') S.gainMana(u, v('BlueManaRefund'), { grant: true });
+    } },
+  },
+  DA_Samira19: {
+    status: 'built', notes: ['Her bullets are physical damage, 0.1s apart'],
+    init(S, u, v) { S.on(u, 'dealt', i => { if (i.crit) S.captivate(u, i.tgt, v('CaptivateDuration')); }); },
+    cast: { time: 1.1, at: 0.1, run(S, u, t, v) { volley(S, u, v('NumBullets'), 0.1, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => S.damage(u, k, m * (S.ad(u, v('DamageAD')) + S.ap(u, v('DamageAP'))), 'physical')); }); } },
+  },
+  DA_Senna19: {
+    status: 'built', notes: [],
+    init(S, u, v) { u.marks = new Map(); u.detonated = () => S.mod(u, 'amp', v('BonusDA')); S.onTeam(u.team, 'enemyDeath', (e, src) => { if (src === u && !u.dead && u.marks.get(e) > S.time) { u.marks.delete(e); u.detonated(); } }); },
+    cast: { time: 1, run(S, u, t, v) {
+      S.projectile(u, t, k => {
+        if (k.dead) return; const marked = u.marks.get(k) > S.time, x = S.ad(u, v('SpellAD')) + S.ap(u, v('SpellAP'));
+        if (marked) { u.marks.delete(k); u.detonated(); } else u.marks.set(k, S.time + v('Duration'));
+        S.damage(u, k, x * (marked ? v('MarkerPercentOfSpellAD') : 1), 'physical');
+      });
+    } },
+  },
+  DA_Tibbers19: {
+    // agrim is checking whether becoming enraged drops aggro. Until then it doesn't.
+    status: 'built', notes: ['Annie counts as the strongest if she has the most stars'],
+    init(S, u, v) {
+      const rage = () => { if (u.enraged || u.dead) return; u.enraged = true; S.mod(u, 'flatHp', v('EnrageHealth')); S.mod(u, 'ad', v('EnrageAD')); freshAttackSpeed(S, u, v('EnrageAS'), v('DecayOverSeconds')); S.ev('form', { v: u.i, name: 'Enraged' }); };
+      S.on(u, 'taken', () => { if (u.hp > 0 && S.frac(u) <= v('EnrageThreshold')) rage(); });
+      S.onTeam(u.team, 'allyDeath', a => { if (a.name === 'Annie' && !S.units.some(k => k !== a && k.team === u.team && k.name === 'Annie' && (k.star > a.star || (k.star === a.star && !k.dead)))) rage(); });
+    },
+    cast: { noTarget: true, run(S, u, _t, v) { S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); if (u.enraged) freshAttackSpeed(S, u, v('EnrageAS'), v('DecayOverSeconds')); } },
+  },
+  DA_Tristana19: {
+    status: 'built', notes: ['The bombs go off 0.25s apart, nearest enemy last'],
+    cast: { run(S, u, _t, v) {
+      const l = S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), 3).reverse();
+      repeat(S, u, l.length, 0.25, k => S.projectile(u, l[k], e => S.damage(u, e, (k === l.length - 1 ? v('FinalShotPercentOfNormalShot') : 1) * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical')));
+    } },
+  },
+};

@@ -1,0 +1,111 @@
+{
+ "name": "One-cost fight, stage 3",
+ "about": "Made-up stage 3 board, used to try the engine. Not from a VOD. Row 1 is the front, column 1 is the player's own left.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor",
+     "Bramble Vest"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Kayn",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "units": [
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Katarina",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Varus",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Spear of Shojin",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper"
+    ]
+   }
+  ]
+ }
+}

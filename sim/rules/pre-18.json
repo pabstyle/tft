@@ -1,0 +1,5 @@
+{
+  "id": "pre-18", "extends": "set19", "since": "15.1",
+  "about": "Before patch 18.1, units picked a new target after crowd control.",
+  "rules": { "retarget_after_cc": { "value": true, "status": "riot", "source": "Patch 18.1 notes" } }
+}

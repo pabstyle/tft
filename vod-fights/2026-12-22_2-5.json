@@ -1,0 +1,122 @@
+{
+ "name": "agrim's normal game, December 22, round 2-5 against Yamataka",
+ "about": "Read from the recording, 10:17.1 to 10:41.7. agrim confirmed the units on December 22 (stars and items not mentioned). Death times are to within about 0.3 seconds.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Flowing Tears"
+  ],
+  "units": [
+   {
+    "champion": "Renekton",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Zoe",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "name": "Bongos",
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ },
+ "vod": {
+  "winner": "a",
+  "seconds": 24.5,
+  "survivors": {
+   "a": [
+    "Renekton",
+    "Karthus",
+    "Syndra",
+    "Zoe"
+   ],
+   "b": []
+  },
+  "damage": {
+   "a": {
+    "Renekton": 2205,
+    "Syndra": 2015,
+    "Karthus": 1794,
+    "Zoe": 1019,
+    "Illaoi": 317
+   }
+  }
+ },
+ "deaths_seen": {
+  "Annie": 7.1,
+  "Illaoi (agrim)": 13.0,
+  "Gragas": 15.7,
+  "Lillia": 21.2,
+  "Evelynn": 23.6,
+  "Neeko": 24.5
+ }
+}

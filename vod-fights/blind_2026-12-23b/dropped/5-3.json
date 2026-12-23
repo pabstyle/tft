@@ -1,0 +1,154 @@
+{
+ "name": "agrim's third recording, December 23, round 5-3",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. K'Sante's Thief's Gloves show Striker's Flail and Adaptive Helm. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7.",
+ "late_items": "Dr. Mundo gets Lightshield Crest at about 1s. Leona gets Sunfire Cape at about 1.8s and Crownguard at about 2.8s.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Crownguard",
+     "Ionic Spark",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 1,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Protector's Vow",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Zeri",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Portable Forge",
+   "Magic Roll",
+   "Heroic Grab Bag"
+  ],
+  "units": [
+   {
+    "champion": "Jax",
+    "star": 3,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Spear of Shojin",
+     "Lich Bane"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 3,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Nasus",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Warmog's Armor",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 3,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Nashor's Tooth",
+     "Rabadon's Deathcap",
+     "Archangel's Staff"
+    ]
+   }
+  ]
+ }
+}

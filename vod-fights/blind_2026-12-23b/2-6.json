@@ -1,0 +1,94 @@
+{
+ "name": "agrim's third recording, December 23, round 2-6",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. b's dummy is listed under others, not units.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Speedy Double Kill"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Piñata"
+  ],
+  "units": [
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Edge of Night",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ],
+  "others": [
+   {
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Giant's Belt",
+     "Giant's Belt"
+    ],
+    "name": "Training Dummy"
+   }
+  ]
+ }
+}

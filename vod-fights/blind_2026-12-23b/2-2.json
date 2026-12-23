@@ -1,0 +1,77 @@
+{
+ "name": "agrim's third recording, December 23, round 2-2",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. b has Heartsteel (3); its Bias is not read.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Speedy Double Kill"
+  ],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 3,
+  "augments": [
+   "Spreading Roots"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Tear Of The Goddess"
+    ]
+   },
+   {
+    "champion": "Kayn",
+    "star": 1,
+    "row": 1,
+    "col": 1,
+    "items": [
+     "B.F. Sword"
+    ]
+   }
+  ]
+ }
+}

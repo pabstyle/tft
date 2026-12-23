@@ -1,0 +1,145 @@
+{
+ "name": "agrim's third recording, December 23, round 4-3",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. b shows a Hype counter of 174; the target is hidden.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Camille",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Last Whisper",
+     "Adaptive Helm"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 2,
+    "col": 7
+   }
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Portable Forge",
+   "It's Me, Baby",
+   "Arcane Viktor-y"
+  ],
+  "units": [
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Jeweled Gauntlet",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Kobuko",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Amumu",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate",
+     "Horizon Focus"
+    ]
+   }
+  ]
+ }
+}

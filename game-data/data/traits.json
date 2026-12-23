@@ -1,0 +1,7259 @@
+[
+ {
+  "id": "DA_MissFortune19_UniqueTrait",
+  "name": "8-Bit",
+  "type": "unique",
+  "text": "Keep score of your team's damage dealt, with Miss Fortune’s damage contributing triple. When you beat a high score, get a prize.\nHigh Scores:\n 50000\n 80000\n 125000\n 175000\n 275000\n 500000\n 700000\n 1000000",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Miss Fortune"
+  ],
+  "details": "*Miss Fortune*\n\nKeeps score of your team's damage, with Miss Fortune's counting triple. Each new high score gives a prize:",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Score": "50,000",
+      "Prize": "4 gold"
+     },
+     {
+      "Score": "80,000",
+      "Prize": "Lesser Champion Duplicator, 4 gold"
+     },
+     {
+      "Score": "125,000",
+      "Prize": "Random 5-cost and random 4-cost champion"
+     },
+     {
+      "Score": "175,000",
+      "Prize": "Thief's Gloves"
+     },
+     {
+      "Score": "275,000",
+      "Prize": "Random completed item, 2 Reforgers"
+     },
+     {
+      "Score": "500,000",
+      "Prize": "Artifact Anvil"
+     },
+     {
+      "Score": "700,000",
+      "Prize": "Radiant Spear of Shojin, Radiant Infinity Edge, Radiant Deathblade, Golden Item Remover"
+     },
+     {
+      "Score": "1,000,000",
+      "Prize": "9 Champion Duplicators"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     85
+    ],
+    [
+     2,
+     127.5
+    ],
+    [
+     3,
+     190
+    ],
+    [
+     4,
+     250
+    ]
+   ],
+   "DamageReductionPerHit": [
+    [
+     1,
+     0.3
+    ],
+    [
+     4,
+     0.3
+    ]
+   ],
+   "8BitMissFortuneBonusScoreMultiplier": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "DamageAmountPhysical": [
+    [
+     1,
+     150
+    ],
+    [
+     2,
+     225
+    ],
+    [
+     3,
+     1337
+    ],
+    [
+     4,
+     9999
+    ]
+   ],
+   "DamageAmountMagic": [
+    [
+     1,
+     15
+    ],
+    [
+     2,
+     25
+    ],
+    [
+     3,
+     908
+    ],
+    [
+     4,
+     908
+    ]
+   ],
+   "PinballAimbotMaxAngleCheck": [
+    [
+     1,
+     30
+    ],
+    [
+     4,
+     30
+    ]
+   ],
+   "PinballBounceRandomAngleAmount": [
+    [
+     1,
+     25
+    ],
+    [
+     4,
+     25
+    ]
+   ],
+   "ProjectileSpeedIncrease": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "ProjectileSpeedMax": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "ProjectileSpeedBase": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "ProjectileHitNumBeforeExpire": [
+    [
+     1,
+     12
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "MinimumDamagePercent": [
+    [
+     1,
+     0.2
+    ],
+    [
+     4,
+     0.2
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  }
+ },
+ {
+  "id": "DA_Arcanist19",
+  "name": "Arcanist",
+  "type": "class",
+  "text": "Your team gains Ability Power, Arcanists gain more.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 12% AP, 25% AP for Arcanists"
+   },
+   {
+    "units": 4,
+    "text": "(4) 18% AP, 50% AP for Arcanists"
+   },
+   {
+    "units": 6,
+    "text": "(6) 35% AP, 80% AP for Arcanists"
+   }
+  ],
+  "champions": [
+   "Annie",
+   "Karthus",
+   "Mel",
+   "Swain",
+   "Vladimir",
+   "Ziggs",
+   "Zoe"
+  ],
+  "details": "*Ziggs (1), Zoe (1), Annie (2), Karthus (2), Swain (3), Mel (4), Vladimir (5)*\n\nYour team gains AP, and Arcanists gain more.\n- (2) 12% AP, or 25% for Arcanists\n- (4) 18% AP, or 50% for Arcanists\n- (6) 35% AP, or 80% for Arcanists",
+  "reward_tables": [],
+  "values": {
+   "ArcanistAP": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0.5
+    ],
+    [
+     3,
+     0.8
+    ]
+   ],
+   "NonArcanistAP": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.12
+    ],
+    [
+     2,
+     0.18
+    ],
+    [
+     3,
+     0.35
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_OceanSong19",
+  "name": "Beach Pop",
+  "type": "band",
+  "text": "Gain placeable instruments that empower adjacent allies. Empowered allies regenerate 2% Health every 3 seconds.\nEmpowered Beach Pop champions gain Attack Speed and also regenerate Mana every 3 seconds.",
+  "tiers": [
+   {
+    "units": 0,
+    "text": "Placeholder so validation lets me chuck it in"
+   }
+  ],
+  "champions": [
+   "Ashe",
+   "Graves",
+   "Renekton",
+   "Syndra",
+   "Taliyah",
+   "Taric",
+   "Zac",
+   "Zoe"
+  ],
+  "details": "*Taric (1), Zoe (1), Ashe (2), Renekton (2), Syndra (3), Graves (4), Zac (4), Taliyah (5)*\n\nGives you placeable instruments. Allies who start next to one are empowered and regenerate 2% Health every 3 seconds. Empowered Beach Pop champions also gain Attack Speed, and Mana every 3 seconds.\n- (3) 1 instrument: 25% Attack Speed, 5 Mana\n- (5) 2 instruments: 45% Attack Speed, 9 Mana\n- (7) Every 10 seconds, an ocean breeze heals Beach Pop champions for 20% Health and gives them 30 Mana\n\nEach instrument also has its own effect. The game data gives only these values:\n- **Bongos:** 1-second knock-up every 8 seconds\n- **Maracas:** 4% gold chance\n- **Pan Flute:** starts with 1 item and triggers every 5 seconds\n- **Rainstick:** 15% Mana gain, plus 5% more every 5 seconds\n- **Steel Drums:** 200 Armor and MR at the start, decaying over 15 seconds\n- **Ukelele:** 20% max Health over 4 seconds, within 2 hexes",
+  "reward_tables": [],
+  "values": {
+   "HPRegen": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.02
+    ],
+    [
+     3,
+     0.02
+    ]
+   ],
+   "AttackSpeed": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.25
+    ],
+    [
+     2,
+     0.45
+    ],
+    [
+     3,
+     0.45
+    ]
+   ],
+   "ArmorMR": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "TraitLevelMultiplier": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "ManaRegen": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "OceansongMultiplier": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "DamageAmp": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "MaxHealth": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "RainstickUniqueOverDuration": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "MaracasUniqueGoldPercent": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.04
+    ],
+    [
+     3,
+     0.04
+    ]
+   ],
+   "RainstickUniquePercentManaGain": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.15
+    ],
+    [
+     3,
+     0.15
+    ]
+   ],
+   "RainstickUniquePercentIncrease": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.05
+    ],
+    [
+     3,
+     0.05
+    ]
+   ],
+   "SteelDrumsUniqueDecayDuration": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     15
+    ],
+    [
+     3,
+     15
+    ]
+   ],
+   "BongoUniqueKnockupDuration": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "PanFluteUniqueStartNumItems": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "PanFluteUniqueEveryXSeconds": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "PanFluteUniqueTriggerNumItems": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "UkeleleUniqueHexRange": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "UkeleleUniquePercentMaxHealth": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.2
+    ],
+    [
+     3,
+     0.2
+    ]
+   ],
+   "UkeleleUniqueOverDuration": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "SteelDrumsUniqueStartARMRGain": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     200
+    ],
+    [
+     3,
+     200
+    ]
+   ],
+   "RainstickUniqueEveryXSeconds": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "BongoUniqueEveryXSeconds": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "ADAP": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "RegenEveryXSeconds": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "EmpowerEveryXSeconds": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "NumEmpoweredAttacks": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "EmpoweredAttackDamageAP": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "OceanBreezeAfterXSeconds": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "OceanBreezeHealing": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0.2
+    ]
+   ],
+   "OceanBreezeMana": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     30
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Rell19_UniqueTrait",
+  "name": "Beat Master",
+  "type": "unique",
+  "text": "At 50% Health, Rell mounts up and fully heals over 1.5 seconds.\nWhile mounted, her max Mana is reduced by 45 and every 3rd attack deals 0.7/1.05/500% of her total Armor and Magic Resist as magic damage in a line.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Rell"
+  ],
+  "details": "*Rell*\n\nAt 50% Health, Rell mounts up and heals to full over 1.5 seconds. While mounted, her max Mana is 45 lower, and every 3rd attack deals 70%/105%/500% of her total Armor and MR as magic damage in a line.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     50
+    ],
+    [
+     2,
+     75
+    ],
+    [
+     3,
+     112.5
+    ],
+    [
+     4,
+     150
+    ]
+   ],
+   "PercentArmorMRSpeakerDamage": [
+    [
+     1,
+     0.8
+    ],
+    [
+     2,
+     1.2
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     4,
+     15
+    ]
+   ],
+   "ShieldDuration": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ShieldAmount": [
+    [
+     1,
+     650
+    ],
+    [
+     2,
+     800
+    ],
+    [
+     3,
+     2000
+    ],
+    [
+     4,
+     2000
+    ]
+   ],
+   "SpeakerAttackSpeed": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "SlamDamageMultOfConeDamage": [
+    [
+     1,
+     1.8
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     4,
+     20
+    ]
+   ],
+   "Trait_PercentHealthTransform": [
+    [
+     1,
+     0.5
+    ],
+    [
+     4,
+     0.5
+    ]
+   ],
+   "Trait_ReviveTime": [
+    [
+     1,
+     1.5
+    ],
+    [
+     4,
+     1.5
+    ]
+   ],
+   "Trait_MaxManaReduction": [
+    [
+     1,
+     45
+    ],
+    [
+     4,
+     45
+    ]
+   ],
+   "Trait_LineDamagePercentArmorMR_Level1": [
+    [
+     1,
+     0.7
+    ],
+    [
+     4,
+     0.7
+    ]
+   ],
+   "Trait_LineDamagePercentArmorMR_Level2": [
+    [
+     1,
+     1.05
+    ],
+    [
+     4,
+     1.05
+    ]
+   ],
+   "Trait_LineDamagePercentArmorMR_Level3": [
+    [
+     1,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "SlamSingleTargetDamageMultOfConeDamage": [
+    [
+     1,
+     1.2
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     4,
+     20
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Bodyguard19",
+  "name": "Bodyguard",
+  "type": "class",
+  "text": "While at least one Bodyguard is alive, your team gains 15 Armor and Magic Resist. Bodyguards gain more.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 22 Armor and MR"
+   },
+   {
+    "units": 4,
+    "text": "(4) 55 Armor and MR"
+   },
+   {
+    "units": 6,
+    "text": "(6) 105 Armor and MR"
+   }
+  ],
+  "champions": [
+   "Jax",
+   "Kennen",
+   "K'Sante",
+   "Leona",
+   "Lillia",
+   "Nasus",
+   "Tibbers"
+  ],
+  "details": "*Kennen (1), Lillia (1), Jax (2), Nasus (2), K'Sante (3), Tibbers (3), Leona (4)*\n\nYour team gains 15 Armor and MR while at least one Bodyguard is alive. Bodyguards gain more on top.\n- (2) 22 more Armor and MR\n- (4) 55 more Armor and MR\n- (6) 105 more Armor and MR",
+  "reward_tables": [],
+  "values": {
+   "BodyguardDefensees": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     37
+    ],
+    [
+     2,
+     70
+    ],
+    [
+     3,
+     120
+    ]
+   ],
+   "NonBodyguardDefenses": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     15
+    ],
+    [
+     3,
+     15
+    ]
+   ],
+   "TooltipBodyguardExtraDefenses": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     22
+    ],
+    [
+     2,
+     55
+    ],
+    [
+     3,
+     105
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Rakan19_UniqueTrait",
+  "name": "Boy Band",
+  "type": "unique",
+  "text": "Rakan is accompanied by 2/2/9 placeable clones that have 50% of his max Health, deal 30% damage, and copy his completed, Radiant, and Emblem items.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Rakan"
+  ],
+  "details": "*Rakan*\n\nRakan brings 2/2/9 placeable clones. They have 50% of his max Health, deal 30% damage, and copy his completed, radiant and emblem items.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     60
+    ],
+    [
+     2,
+     90
+    ],
+    [
+     3,
+     135
+    ],
+    [
+     4,
+     180
+    ]
+   ],
+   "HexRange": [
+    [
+     1,
+     10
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "HealAP": [
+    [
+     1,
+     375
+    ],
+    [
+     2,
+     435
+    ],
+    [
+     3,
+     1500
+    ],
+    [
+     4,
+     2000
+    ]
+   ],
+   "HealPercentHealth": [
+    [
+     1,
+     0.12
+    ],
+    [
+     4,
+     0.12
+    ]
+   ],
+   "Damage": [
+    [
+     1,
+     70
+    ],
+    [
+     2,
+     105
+    ],
+    [
+     3,
+     1500
+    ],
+    [
+     4,
+     2000
+    ]
+   ],
+   "WeakenPercent": [
+    [
+     1,
+     10
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "WeakenDuration": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "PercentHealUpFront": [
+    [
+     1,
+     0.3
+    ],
+    [
+     4,
+     0.3
+    ]
+   ],
+   "HealOverSeconds": [
+    [
+     1,
+     0.9
+    ],
+    [
+     4,
+     0.9
+    ]
+   ],
+   "UniqueTrait_ShieldDuration": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "UniqueTrait_HealthThreshold": [
+    [
+     1,
+     0.35
+    ],
+    [
+     4,
+     0.35
+    ]
+   ],
+   "UniqueTrait_PercentHealShieldRepeat": [
+    [
+     1,
+     0.4
+    ],
+    [
+     4,
+     0.4
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Choreographer19",
+  "name": "Choreographer",
+  "type": "class",
+  "text": "Allies who start in the front 2 rows gain Shield. All other allies gain Damage Amp. Choreographers gain double.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 150 Shield; 6% Damage Amp"
+   },
+   {
+    "units": 3,
+    "text": "(3) 225 Shield; 9% Damage Amp"
+   },
+   {
+    "units": 4,
+    "text": "(4) 375 Shield; 13% Damage Amp"
+   },
+   {
+    "units": 5,
+    "text": "(5) 550 Shield; 18% Damage Amp"
+   }
+  ],
+  "champions": [
+   "Ahri",
+   "Garen",
+   "Lulu",
+   "Nidalee",
+   "Rakan",
+   "Renata Glasc",
+   "Syndra",
+   "Viego"
+  ],
+  "details": "*Lulu (2), Renata Glasc (2), Syndra (3), Viego (3), Ahri (4), Garen (4), Nidalee (5), Rakan (7)*\n\nAllies who start in the front 2 rows gain a shield. All other allies gain Damage Amp. Choreographers gain double.\n- (2) 150 shield or 6% Damage Amp\n- (3) 225 shield or 9% Damage Amp\n- (4) 375 shield or 13% Damage Amp\n- (5) 550 shield or 18% Damage Amp",
+  "reward_tables": [],
+  "values": {
+   "Shield": [
+    [
+     1,
+     150
+    ],
+    [
+     2,
+     225
+    ],
+    [
+     3,
+     375
+    ],
+    [
+     4,
+     550
+    ]
+   ],
+   "DamageAmp": [
+    [
+     1,
+     0.06
+    ],
+    [
+     2,
+     0.09
+    ],
+    [
+     3,
+     0.13
+    ],
+    [
+     4,
+     0.18
+    ]
+   ],
+   "ChoreographerPercentMult": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "DashPercentHealthTriger": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Virtuosos19",
+  "name": "Classical",
+  "type": "band",
+  "text": "Classical champions Captivate enemies in unique ways. They gain Damage Amp, increased by 1% every 6 seconds an enemy is Captivated.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 8% Damage Amp; the Captivated deal 10% reduced damage."
+   },
+   {
+    "units": 4,
+    "text": "(4) 20% Damage Amp; the Captivated throw roses on death, healing a Classical champion for 8% Health"
+   },
+   {
+    "units": 6,
+    "text": "(6) 38% Damage Amp; the Captivated have a 15% chance to join your bench on death."
+   }
+  ],
+  "champions": [
+   "Jhin",
+   "Katarina",
+   "Nasus",
+   "Renata Glasc",
+   "Samira",
+   "Thresh",
+   "Vladimir"
+  ],
+  "details": "*Katarina (1), Nasus (2), Renata Glasc (2), Samira (2), Jhin (4), Thresh (4), Vladimir (5)*\n\nClassical champions Captivate enemies, each in their own way. They gain Damage Amp, which rises by 1% for every 6 seconds an enemy spends Captivated.\n- (2) 8% Damage Amp. Captivated enemies deal 10% less damage.\n- (4) 20% Damage Amp. Captivated enemies throw roses on death, healing a Classical champion for 8%.\n- (6) 38% Damage Amp. Captivated enemies have a 15% chance to join your bench on death.",
+  "reward_tables": [],
+  "values": {
+   "VirtuosoDA": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.08
+    ],
+    [
+     2,
+     0.2
+    ],
+    [
+     3,
+     0.38
+    ]
+   ],
+   "NumVirtuososToHeal": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "PercentCaptivateToBench": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0.15
+    ]
+   ],
+   "SecondsPerDA": [
+    [
+     0,
+     6
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "DATickCheckRate": [
+    [
+     0,
+     0.25
+    ],
+    [
+     3,
+     0.25
+    ]
+   ],
+   "DAFromCaptivating": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.01
+    ],
+    [
+     3,
+     0.01
+    ]
+   ],
+   "CaptivateDamageReduction": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.1
+    ],
+    [
+     3,
+     0.1
+    ]
+   ],
+   "VirtuosoHeal": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0.08
+    ],
+    [
+     3,
+     0.08
+    ]
+   ],
+   "BLPIncreasePerMiss": [
+    [
+     0,
+     0.03
+    ],
+    [
+     3,
+     0.03
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Collab19",
+  "name": "Collab",
+  "type": "class",
+  "text": "Collab champions become inspired after taking or dealing damage 8 times, gaining Attack Damage and Ability Power.\nEvery 7 inspirations during player combat, gain copies of Collab champions.",
+  "tiers": [
+   {
+    "units": 3,
+    "text": "(3) 12% AD and AP"
+   },
+   {
+    "units": 5,
+    "text": "(5) 25% AD and AP"
+   }
+  ],
+  "champions": [
+   "Sona"
+  ],
+  "details": "*Sona (7)*\n\nA different set of champions gets the Collab trait each game. Sona always has it. A Collab champion becomes inspired after taking or dealing damage 8 times, gaining AD and AP. Every 7 inspirations in player combat, gain copies of Collab champions.\n- (3) 12% AD and AP\n- (5) 25% AD and AP\n\nA champion can only be inspired once per combat, but the count towards 7 carries over. Each payout is an orb at the start of the next planning phase, holding one of these sets of Collab champions:\n\n\nThe Collab group each game is one of these 40:\n\n1. Taric, Camille, Ezreal, Senna, Tibbers, Dr. Mundo\n2. Gnar, Camille, Nasus, Yuumi, Shyvana\n3. Kennen, Sett, Karthus, Bard, Evelynn, Twisted Fate\n4. Lillia, Karthus, Camille, Braum, Aurora\n5. Taric, Kayn, Renata Glasc, Bard, Shyvana\n6. Gnar, Kennen, Gragas, Amumu, Aurora\n7. Kayn, Varus, Karthus, Illaoi, Tibbers, Graves\n8. Elise, Kayn, Karthus, Malzahar, Jhin\n9. Sett, Yunara, Qiyana, Braum, Xayah\n10. Kennen, Gnar, Ezreal, Renata Glasc, Evelynn, Locke\n11. Kayn, Yunara, Nasus, Senna, Evelynn, Nunu & Willump\n12. Gnar, Yunara, Gragas, Qiyana, Syndra, Vladimir\n13. Varus, Zoe, Nasus, Bard, Draven\n14. Elise, Gnar, Gragas, Qiyana, Ezreal, Jinx\n15. Katarina, Lux, Renekton, K'Sante, Evelynn, Rell\n16. Lillia, Illaoi, Renata Glasc, Briar, Mel\n17. Katarina, Zoe, Gragas, Malzahar, Garen\n18. Lillia, Sett, Renata Glasc, Draven, Jinx, Vi\n19. Lillia, Ezreal, Renekton, Malzahar, Jinx, Zeri\n20. Katarina, Yunara, Renekton, Draven, Ahri\n21. Katarina, Taric, Karthus, Galio, Xayah\n22. Sett, Zoe, Renata Glasc, Senna, Tibbers, Rell\n23. Yunara, Zoe, Illaoi, K'Sante, Jhin\n24. Varus, Lux, Renekton, Braum, Garen\n25. Sett, Gragas, Karthus, Briar, Yuumi\n26. Lillia, Lux, Qiyana, Bard, Yorick\n27. Elise, Gragas, Renata Glasc, Draven, Graves\n28. Gnar, Taric, Illaoi, Malzahar, Ahri\n29. Katarina, Varus, Illaoi, Senna, Tibbers, Twisted Fate\n30. Elise, Zoe, Nasus, Braum, Yone\n31. Taric, Varus, Qiyana, Briar, Vayne, Miss Fortune\n32. Lillia, Yunara, Ezreal, Galio, Garen\n33. Gnar, Gragas, Renekton, K'Sante, Mel\n34. Kennen, Karthus, Renekton, Draven, Yone\n35. Sett, Varus, Nasus, Malzahar, Aurora\n36. Kennen, Zoe, Lux, Galio, Evelynn, Dr. Mundo\n37. Katarina, Lillia, Karthus, Syndra, Jinx, Nunu & Willump\n38. Kayn, Renata Glasc, Renekton, Braum, Evelynn, Dr. Mundo\n39. Zoe, Camille, Illaoi, Bard, Xayah\n40. Elise, Karthus, Qiyana, K'Sante, Ahri",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Contents": "1-cost",
+      "Stage 2": "18%",
+      "Stage 3": "–",
+      "Stage 4": "–",
+      "Stage 5+": "–"
+     },
+     {
+      "Contents": "1-cost x2",
+      "Stage 2": "40%",
+      "Stage 3": "18%",
+      "Stage 4": "–",
+      "Stage 5+": "–"
+     },
+     {
+      "Contents": "2-cost",
+      "Stage 2": "32%",
+      "Stage 3": "26%",
+      "Stage 4": "–",
+      "Stage 5+": "–"
+     },
+     {
+      "Contents": "2-cost, 1-cost",
+      "Stage 2": "–",
+      "Stage 3": "30%",
+      "Stage 4": "49%",
+      "Stage 5+": "–"
+     },
+     {
+      "Contents": "3-cost",
+      "Stage 2": "10%",
+      "Stage 3": "25%",
+      "Stage 4": "35%",
+      "Stage 5+": "–"
+     },
+     {
+      "Contents": "2-cost x2",
+      "Stage 2": "–",
+      "Stage 3": "–",
+      "Stage 4": "10%",
+      "Stage 5+": "29%"
+     },
+     {
+      "Contents": "3-cost, 1-cost",
+      "Stage 2": "–",
+      "Stage 3": "–",
+      "Stage 4": "1%",
+      "Stage 5+": "39%"
+     },
+     {
+      "Contents": "3-cost, 2-cost",
+      "Stage 2": "–",
+      "Stage 3": "–",
+      "Stage 4": "–",
+      "Stage 5+": "1%"
+     },
+     {
+      "Contents": "4-cost",
+      "Stage 2": "–",
+      "Stage 3": "1%",
+      "Stage 4": "4%",
+      "Stage 5+": "28%"
+     },
+     {
+      "Contents": "4-cost, 1-cost",
+      "Stage 2": "–",
+      "Stage 3": "–",
+      "Stage 4": "–",
+      "Stage 5+": "1%"
+     },
+     {
+      "Contents": "5-cost",
+      "Stage 2": "–",
+      "Stage 3": "–",
+      "Stage 4": "1%",
+      "Stage 5+": "2%"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "CollabDamageInstancesToTrigger": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "CollabInspirationToCashNum": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ]
+   ],
+   "CollabInspiredADAP": [
+    [
+     1,
+     0.12
+    ],
+    [
+     2,
+     0.25
+    ]
+   ],
+   "CollabInspiredPercentStatBonus": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  }
+ },
+ {
+  "id": "DA_Malzahar19_UniqueTrait",
+  "name": "Composer",
+  "type": "unique",
+  "text": "Mystical Instruments can appear in your Shop. There is one of each rarity. \nFor each one you have, your team gains 3% Ability Power. Malzahar gains double.\nIf he has dealt 60000 damage and you have all 5 instruments, Malzahar writes his masterpiece, unlocking Baron Nashor.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Malzahar"
+  ],
+  "details": "*Malzahar*\n\nFive Mystical Instruments can appear in your shop, one of each rarity: Drum, Accordion, Cello, Trumpet and Riff Herald (1 to 5 cost). They can't be fielded. Each one you hold gives your team 3% AP, and Malzahar gets double. Holding all five and dealing 60,000 damage with Malzahar unlocks Baron Nashor.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     35
+    ],
+    [
+     2,
+     52.5
+    ],
+    [
+     3,
+     78.75
+    ],
+    [
+     4,
+     105
+    ]
+   ],
+   "SecondaryDamageAP": [
+    [
+     1,
+     36
+    ],
+    [
+     2,
+     54
+    ],
+    [
+     3,
+     86
+    ],
+    [
+     4,
+     153
+    ]
+   ],
+   "DamageOverSecondsDONTCHANGE": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "ShredPercent": [
+    [
+     1,
+     30
+    ],
+    [
+     4,
+     30
+    ]
+   ],
+   "ShredDuration": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "UniqueTrait_GLP_NumShops": [
+    [
+     1,
+     10
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "UniqueTrait_GLP_NumInstruments": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "UniqueTrait_DamageDealt_TOOLTIPONLYEDITUNLOCKCONDITION": [
+    [
+     1,
+     60000
+    ],
+    [
+     4,
+     60000
+    ]
+   ],
+   "DamageAP": [
+    [
+     1,
+     275
+    ],
+    [
+     2,
+     415
+    ],
+    [
+     3,
+     660
+    ],
+    [
+     4,
+     1122
+    ]
+   ],
+   "PrimaryTickRate": [
+    [
+     1,
+     0.25
+    ],
+    [
+     4,
+     0.25
+    ]
+   ],
+   "AOEHexRange": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "UniqueTrait_APPerInstrument": [
+    [
+     1,
+     0.03
+    ],
+    [
+     4,
+     0.03
+    ]
+   ],
+   "UniqueTrait_MalzaharBonusAPPercent": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Alistar19_UniqueTrait",
+  "name": "Country",
+  "type": "unique",
+  "text": "Combat start: If your strongest Alistar has over 450 bonus Health, he gains 15% Durability.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Alistar"
+  ],
+  "details": "*Alistar*\n\nAlistar gains 15% Durability if he starts combat with over 450 bonus Health. Only your strongest Alistar counts.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     60
+    ],
+    [
+     2,
+     90
+    ],
+    [
+     3,
+     135
+    ],
+    [
+     4,
+     180
+    ]
+   ],
+   "HexRange": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "HealAP": [
+    [
+     1,
+     285
+    ],
+    [
+     2,
+     320
+    ],
+    [
+     3,
+     2000
+    ],
+    [
+     4,
+     3000
+    ]
+   ],
+   "HealingIncreaseBasedOnMissingHealthMax": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "Damage": [
+    [
+     1,
+     100
+    ],
+    [
+     2,
+     150
+    ],
+    [
+     3,
+     2500
+    ],
+    [
+     4,
+     1500
+    ]
+   ],
+   "StunDuration": [
+    [
+     1,
+     1.5
+    ],
+    [
+     2,
+     1.75
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "Country_HealthThreshold": [
+    [
+     1,
+     450
+    ],
+    [
+     4,
+     450
+    ]
+   ],
+   "Country_Durability": [
+    [
+     1,
+     0.15
+    ],
+    [
+     4,
+     0.15
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Nunu19_UniqueTrait",
+  "name": "Disco",
+  "type": "unique",
+  "text": "Your team heals for 0.8% max Health per second. \nEnter Disco Fever after casting 5 times, granting your team 125% Attack Speed.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Nunu & Willump"
+  ],
+  "details": "*Nunu & Willump*\n\nYour team heals 0.8% max Health per second. After Nunu casts 5 times, Disco Fever gives your team 125% Attack Speed.",
+  "reward_tables": [],
+  "values": {
+   "PercentAttackSpeed": [
+    [
+     0,
+     1.25
+    ],
+    [
+     1,
+     1.25
+    ]
+   ],
+   "PercentHealthPerSecond": [
+    [
+     0,
+     0.008
+    ],
+    [
+     1,
+     0.008
+    ]
+   ],
+   "PercentHealthTickRate": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "CastRequirement": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_EDM19",
+  "name": "EDM",
+  "type": "band",
+  "text": "",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) EDM Abilities become harder, better, faster, and stronger."
+   }
+  ],
+  "champions": [
+   "Jax",
+   "Vi"
+  ],
+  "details": "*Jax (2), Vi (5)*\n\n- (2) Upgrades the Abilities of EDM champions. See the EDM Upgrade lines on Jax and Vi.",
+  "reward_tables": [],
+  "values": {
+   "UpgradeAbility": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Amumu19_UniqueTrait",
+  "name": "Emo",
+  "type": "unique",
+  "text": "Amumu gains 25/40/55 Armor and Magic Resist if he starts combat with no adjacent allies.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Amumu"
+  ],
+  "details": "*Amumu*\n\nAmumu gains 25/40/55 Armor and MR if he starts combat with no adjacent allies.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     50
+    ],
+    [
+     2,
+     75
+    ],
+    [
+     3,
+     112.5
+    ],
+    [
+     4,
+     150
+    ]
+   ],
+   "SpellDamageAP": [
+    [
+     1,
+     100
+    ],
+    [
+     2,
+     150
+    ],
+    [
+     3,
+     240
+    ],
+    [
+     4,
+     410
+    ]
+   ],
+   "HealAP": [
+    [
+     1,
+     450
+    ],
+    [
+     2,
+     575
+    ],
+    [
+     3,
+     725
+    ],
+    [
+     4,
+     850
+    ]
+   ],
+   "StunDuration": [
+    [
+     1,
+     1.25
+    ],
+    [
+     2,
+     1.5
+    ],
+    [
+     3,
+     1.75
+    ],
+    [
+     4,
+     1.75
+    ]
+   ],
+   "TossHexRange": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "AOEHexRange": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "BonusArmorMR": [
+    [
+     1,
+     25
+    ],
+    [
+     2,
+     40
+    ],
+    [
+     3,
+     55
+    ],
+    [
+     4,
+     80
+    ]
+   ],
+   "NoAlliesWithinHexRangeTOOLTIPONLY": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "NumTargets": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Encore19",
+  "name": "Encore",
+  "type": "class",
+  "text": "When Encore champions fire projectiles with their Abilities, they fire an extra one with reduced effectiveness.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 25% effectiveness"
+   },
+   {
+    "units": 4,
+    "text": "(4) 50% effectiveness"
+   }
+  ],
+  "champions": [
+   "Ezreal",
+   "Jhin",
+   "Lucian",
+   "Neeko",
+   "Taliyah",
+   "Varus",
+   "Yuumi"
+  ],
+  "details": "*Neeko (1), Varus (1), Ezreal (2), Lucian (2), Jhin (4), Yuumi (4), Taliyah (5)*\n\nWhen an Encore champion's Ability fires projectiles, it fires an extra one at reduced strength.\n- (2) 25% strength\n- (4) 50% strength",
+  "reward_tables": [],
+  "values": {
+   "RecastEffectiveness": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0.5
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Akali_TrueDamage19_UniqueTrait",
+  "name": "Freestyle",
+  "type": "unique",
+  "text": "Akali gains a different passive on each side of the True Damage record. A-Side prints gold. B-Side restores player health.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Akali"
+  ],
+  "details": "*Akali (True Damage)*\n\nAkali gains a different passive on each True Damage side. The A-Side gives gold. The B-Side restores player Health.",
+  "reward_tables": [],
+  "values": {},
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Frontman19",
+  "name": "Frontman",
+  "type": "class",
+  "text": "Your team gains 100 Health. Frontmen gain more, which increases after the first time they cast.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 15% Health, increased to 25% Health"
+   },
+   {
+    "units": 4,
+    "text": "(4) 22% Health, increased to 40% Health"
+   },
+   {
+    "units": 6,
+    "text": "(6) 35% Health, increased to 60% Health"
+   }
+  ],
+  "champions": [
+   "Elise",
+   "Galio",
+   "Illaoi",
+   "Kobuko",
+   "Nunu & Willump",
+   "Renekton",
+   "Sett",
+   "Shyvana",
+   "Swain",
+   "Thresh"
+  ],
+  "details": "*Elise (1), Kobuko (1), Sett (1), Illaoi (2), Renekton (2), Galio (3), Swain (3), Shyvana (4), Thresh (4), Nunu & Willump (5)*\n\nYour team gains 100 Health. Frontmen gain bonus max Health, which increases after their first cast.\n- (2) 15%, then 25%\n- (4) 22%, then 40%\n- (6) 35%, then 60%",
+  "reward_tables": [],
+  "values": {
+   "AllyMaxHealth": [
+    [
+     0,
+     100
+    ],
+    [
+     3,
+     100
+    ]
+   ],
+   "TitanPreCast": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.15
+    ],
+    [
+     2,
+     0.22
+    ],
+    [
+     3,
+     0.35
+    ]
+   ],
+   "TitanPostCast": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.25
+    ],
+    [
+     2,
+     0.4
+    ],
+    [
+     3,
+     0.6
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Zeri19_UniqueTrait",
+  "name": "Goth",
+  "type": "unique",
+  "text": "The first time your strongest Zeri damages an enemy each combat, vampiric bats steal 8% Attack Damage from them, bringing it back to her.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Zeri"
+  ],
+  "details": "*Zeri*\n\nThe first time your strongest Zeri damages each enemy, bats steal 8% of its AD and bring it back to her.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     60
+    ],
+    [
+     2,
+     90
+    ],
+    [
+     3,
+     135
+    ],
+    [
+     4,
+     202.5
+    ]
+   ],
+   "LaserDamageAP": [
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     45
+    ],
+    [
+     3,
+     500
+    ],
+    [
+     4,
+     850
+    ]
+   ],
+   "LaserDamageAD": [
+    [
+     1,
+     125
+    ],
+    [
+     2,
+     190
+    ],
+    [
+     3,
+     1000
+    ],
+    [
+     4,
+     9999
+    ]
+   ],
+   "NumLasers": [
+    [
+     1,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "BonusTankDamage": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "BonusFighterDamage": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "UniqueTraitHealthThreshold": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "ArmorPen": [
+    [
+     1,
+     0.35
+    ],
+    [
+     4,
+     0.35
+    ]
+   ],
+   "UniqueTraitADSteal": [
+    [
+     1,
+     0.08
+    ],
+    [
+     4,
+     0.08
+    ]
+   ],
+   "SimulateAutoEveryXLasers": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Heavenscale19",
+  "name": "Gu Feng",
+  "type": "band",
+  "text": "Gu Feng champions gain stats, scaling with your player level.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 2% AD and AP and 2 Armor and MR per level."
+   },
+   {
+    "units": 3,
+    "text": "(3) and 2% Health per level."
+   },
+   {
+    "units": 4,
+    "text": "(4) Choose between two Scrolls that can be equipped by Gu Feng champions. One of the Scrolls opens a dangerous path to Level 11."
+   }
+  ],
+  "champions": [
+   "Janna",
+   "Lee Sin",
+   "Wukong",
+   "Xayah"
+  ],
+  "details": "*Wukong (4), Xayah (4), Janna (5), Lee Sin (5)*\n\nGu Feng champions gain stats that scale with your player level. Xayah is the only one in the shop at the start. The other three unlock through her.\n- (2) 2% AD and AP, and 2 Armor and MR, per level\n- (3) Also 2% Health per level\n- (4) Choose one of two Scrolls. The Scroll of The Beast opens the path to Level 11. See Special items.\n\n**Level 11:** The Beast gives 200 XP per win at Level 10, so Level 11 takes 5 wins there. Losing two player combats in a row knocks you out. A loss, a win, then a loss is safe.",
+  "reward_tables": [],
+  "values": {
+   "HeavenscaleStats": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "HeavenscaleUnitsBonusPercent": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "XPPerStage": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "Level11XP": [
+    [
+     0,
+     999
+    ],
+    [
+     3,
+     999
+    ]
+   ],
+   "TimeLeftInPhaseToOpenUltimatum": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "HeavenscaleHPPercent": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0.02
+    ],
+    [
+     3,
+     0.02
+    ]
+   ],
+   "FinaleXayahFeatherDamage": [
+    [
+     0,
+     500
+    ],
+    [
+     3,
+     500
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Heartsteel19",
+  "name": "Heartsteel",
+  "type": "band",
+  "text": "",
+  "tiers": [
+   {
+    "units": 1,
+    "text": "(1) Heartsteel members grant your team bonuses."
+   },
+   {
+    "units": 3,
+    "text": "(3) Choose a Bias, empowering their Ability."
+   },
+   {
+    "units": 5,
+    "text": "(5) Choose a 2nd Bias."
+   },
+   {
+    "units": 7,
+    "text": "(7) Heartsteel champions gain an additional 120% of active Heartsteel bonuses."
+   },
+   {
+    "units": 7,
+    "text": "(7) Heartsteel champions gain an additional 120% of active Heartsteel bonuses.\nPrismatic: Buckle up—HEARTSTEEL IS BACK!"
+   }
+  ],
+  "champions": [
+   "Alune",
+   "Aphelios",
+   "Ezreal",
+   "Kayn",
+   "K'Sante",
+   "Sett",
+   "Sona",
+   "Yone"
+  ],
+  "details": "*Kayn (1), Sett (1), Ezreal (2), K'Sante (3), Alune (4), Yone (4), Aphelios (5)*\n\nEach unique member on your board gives your whole team a bonus.\n\n\n- (1) Members grant their team bonuses\n- (3) Choose a Bias, which turns on that champion's Heartsteel Upgrade\n- (5) Choose a second Bias\n- (7) Heartsteel champions gain an extra 140% of the active bonuses. **Known bug:** it currently gives 120%.",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Member": "Sett",
+      "Team bonus": "75 Health"
+     },
+     {
+      "Member": "Kayn",
+      "Team bonus": "7% AD"
+     },
+     {
+      "Member": "Ezreal",
+      "Team bonus": "10% Crit Chance"
+     },
+     {
+      "Member": "K'Sante",
+      "Team bonus": "8 Armor and MR"
+     },
+     {
+      "Member": "Alune",
+      "Team bonus": "7% AP"
+     },
+     {
+      "Member": "Yone",
+      "Team bonus": "5% Omnivamp"
+     },
+     {
+      "Member": "Aphelios",
+      "Team bonus": "6% Attack Speed"
+     },
+     {
+      "Member": "Sona",
+      "Team bonus": "5% more healing and shielding"
+     },
+     {
+      "Member": "Emblem holder",
+      "Team bonus": "3% Durability"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "KaynAD": [
+    [
+     1,
+     0.07
+    ],
+    [
+     4,
+     0.07
+    ]
+   ],
+   "KSanteArmorMR": [
+    [
+     1,
+     8
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "SettHealth": [
+    [
+     1,
+     75
+    ],
+    [
+     4,
+     75
+    ]
+   ],
+   "AluneAP": [
+    [
+     1,
+     0.07
+    ],
+    [
+     4,
+     0.07
+    ]
+   ],
+   "YoneOmnivamp": [
+    [
+     1,
+     0.05
+    ],
+    [
+     4,
+     0.05
+    ]
+   ],
+   "ApheliosAS": [
+    [
+     1,
+     0.06
+    ],
+    [
+     4,
+     0.06
+    ]
+   ],
+   "StanIncreaseTooltip1": [
+    [
+     1,
+     1.2
+    ],
+    [
+     2,
+     1.2
+    ],
+    [
+     3,
+     1.2
+    ],
+    [
+     4,
+     1.2
+    ]
+   ],
+   "StanPercentIncrease": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     1.2
+    ]
+   ],
+   "EmblemDurability": [
+    [
+     1,
+     0.03
+    ],
+    [
+     4,
+     0.03
+    ]
+   ],
+   "NumBiases": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "SonaHealShieldPower": [
+    [
+     1,
+     0.05
+    ],
+    [
+     4,
+     0.05
+    ]
+   ],
+   "PrismaticCarHitMaxHealthDamage": [
+    [
+     1,
+     0.4
+    ],
+    [
+     4,
+     0.4
+    ]
+   ],
+   "PrismaticBonusADAP": [
+    [
+     1,
+     0.75
+    ],
+    [
+     4,
+     0.75
+    ]
+   ],
+   "PrismaticBonusARMR": [
+    [
+     1,
+     75
+    ],
+    [
+     4,
+     75
+    ]
+   ],
+   "PrismaticBonusAS": [
+    [
+     1,
+     1.5
+    ],
+    [
+     4,
+     1.5
+    ]
+   ],
+   "EzrealCritChance": [
+    [
+     1,
+     0.1
+    ],
+    [
+     4,
+     0.1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "corrections": [
+    {
+     "id": "19.2b-heartsteel-bug",
+     "result": "applied",
+     "source": "agrim's in-game screenshots, December 22",
+     "trust": "high",
+     "note": "Riot's notes and the tooltip say 140%, but the live bonus is 120%. This stops applying once the file's working value, StanPercentIncrease, is no longer 1.2."
+    }
+   ],
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  },
+  "confirmed_in_game": [
+   "2026-12-22: Heartsteel (7) gives an extra 120%, not 140%. From 6 to 7 Heartsteel, a 2-star Sett went from 7% to 15% AD and AP, 5% to 11% Omnivamp, 0.64 to 0.68 Attack Speed, and 47% Crit Chance with Ezreal added. At 140% these would be 17%, 12%, 0.69 and 49%."
+  ]
+ },
+ {
+  "id": "DA_Hitmaker19",
+  "name": "Hitmaker",
+  "type": "class",
+  "text": "Hitmakers gain 12% Attack Damage. The Hitmakers with the most items become Big Shots, gaining even more Attack Damage.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 1 Big Shot, 20% AD"
+   },
+   {
+    "units": 4,
+    "text": "(4) 2 Big Shots, 45% AD"
+   }
+  ],
+  "champions": [
+   "Jinx",
+   "Lucian",
+   "Miss Fortune",
+   "Senna",
+   "Tristana",
+   "Xayah"
+  ],
+  "details": "*Lucian (2), Tristana (2), Senna (3), Jinx (4), Xayah (4), Miss Fortune (5)*\n\nHitmakers gain 12% AD. The Hitmakers holding the most items become Big Shots and gain more.\n- (2) 1 Big Shot, 20% AD\n- (4) 2 Big Shots, 45% AD",
+  "reward_tables": [],
+  "values": {
+   "BaseAD": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.12
+    ],
+    [
+     2,
+     0.12
+    ]
+   ],
+   "BonusAD": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.2
+    ],
+    [
+     2,
+     0.45
+    ]
+   ],
+   "TopHitMakerPercentScaleIncrease": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1.1
+    ],
+    [
+     2,
+     1.1
+    ]
+   ],
+   "NumHitmakers": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Teemo19_UniqueTrait",
+  "name": "Hype Man",
+  "type": "unique",
+  "text": "",
+  "tiers": [
+   {
+    "units": 1,
+    "text": "Whenever a Hyperpop champion deals 2500 damage or takes 2500 damage, store an extra Hyperpop Hype."
+   }
+  ],
+  "champions": [
+   "Teemo"
+  ],
+  "details": "*Teemo*\n\nWhenever a Hyperpop champion deals or takes 2,500 damage, store 1 extra Hype.",
+  "reward_tables": [],
+  "values": {
+   "DamageDealtPerHype": [
+    [
+     0,
+     2500
+    ],
+    [
+     10,
+     2500
+    ]
+   ],
+   "DamageTakenPerHype": [
+    [
+     0,
+     2500
+    ],
+    [
+     10,
+     2500
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_GlitterBomb19",
+  "name": "Hyperpop",
+  "type": "band",
+  "text": "Hyperpop champions gain Health and Attack Speed. After player combat, they generate 3/6/12/40 Hype based on their star level + 1 Hype per takedown.\nEach time you hit a new Hype Level, gain special rewards! At higher trait tiers, gain more Hype!",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 100 Health, 10% Attack Speed"
+   },
+   {
+    "units": 3,
+    "text": "(3) 150 Health, 15% Attack Speed, 1.5x Hype"
+   },
+   {
+    "units": 4,
+    "text": "(4) 200 Health, 20% Attack Speed, 2.5x Hype"
+   },
+   {
+    "units": 5,
+    "text": "(5) 350 Health, 33% Attack Speed, 3x Hype"
+   }
+  ],
+  "champions": [
+   "Kobuko",
+   "Lulu",
+   "Teemo",
+   "Tristana",
+   "Ziggs"
+  ],
+  "details": "*Kobuko (1), Ziggs (1), Lulu (2), Tristana (2), Teemo (5)*\n\nHyperpop champions gain Health and Attack Speed. After player combat, each one generates 3/6/12 Hype by star level (40 at 4 stars), plus 1 per takedown.\n- (2) 100 Health, 10% Attack Speed\n- (3) 150 Health, 15% Attack Speed, 1.5x Hype\n- (4) 200 Health, 20% Attack Speed, 2.5x Hype\n- (5) 350 Health, 33% Attack Speed, 3x Hype",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Hype": "5",
+      "Reward": "1 gold"
+     },
+     {
+      "Hype": "15",
+      "Reward": "Tiny Champion Duplicator"
+     },
+     {
+      "Hype": "50",
+      "Reward": "2 gold"
+     },
+     {
+      "Hype": "100",
+      "Reward": "3 gold"
+     },
+     {
+      "Hype": "200",
+      "Reward": "Tiny Champion Duplicator, 1 gold"
+     },
+     {
+      "Hype": "350",
+      "Reward": "Choose copies of one: 3 Elise, Sett, Zoe or Yunara, or 2 Renekton, Illaoi, Lucian or Karthus"
+     },
+     {
+      "Hype": "450",
+      "Reward": "2 gold, 2 Item Removers"
+     },
+     {
+      "Hype": "600",
+      "Reward": "Lesser Champion Duplicator"
+     },
+     {
+      "Hype": "750",
+      "Reward": "Random component"
+     },
+     {
+      "Hype": "900",
+      "Reward": "9 gold (Teemo also unlocks at 900)"
+     },
+     {
+      "Hype": "1,050",
+      "Reward": "Random 4-cost champion: Ahri, Garen, Xayah, Locke or Shyvana"
+     },
+     {
+      "Hype": "1,300",
+      "Reward": "9 gold, 3 Component Anvils"
+     },
+     {
+      "Hype": "1,600",
+      "Reward": "Random 4-cost, and a random 5-cost: Dr. Mundo, Miss Fortune, Nidalee, Nunu & Willump, Rell, Twisted Fate, Vi or Zeri"
+     },
+     {
+      "Hype": "2,050",
+      "Reward": "2 copies of a random component"
+     },
+     {
+      "Hype": "2,400",
+      "Reward": "Random emblem: Arcanist, Choreographer, Frontman, Hitmaker or Swiftstriker"
+     },
+     {
+      "Hype": "2,650",
+      "Reward": "2 random 5-cost champions from the same list as 1,600"
+     },
+     {
+      "Hype": "2,900",
+      "Reward": "Artifact Anvil"
+     },
+     {
+      "Hype": "3,300",
+      "Reward": "50 gold"
+     },
+     {
+      "Hype": "3,750",
+      "Reward": "Hyperpop Radiant Finale, 80 gold, 2 Tactician's Crowns"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "AttackSpeedPerHypeLevel": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.03
+    ],
+    [
+     3,
+     0.05
+    ],
+    [
+     4,
+     0.06
+    ]
+   ],
+   "TakedownTimer": [
+    [
+     0,
+     0.5
+    ],
+    [
+     4,
+     0.5
+    ]
+   ],
+   "FlatHealthPerHypeLevel": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     4,
+     60
+    ]
+   ],
+   "BaseAttackSpeed": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.1
+    ],
+    [
+     3,
+     0.2
+    ],
+    [
+     4,
+     0.33
+    ]
+   ],
+   "BaseHealth": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     100
+    ],
+    [
+     3,
+     200
+    ],
+    [
+     4,
+     350
+    ]
+   ],
+   "PercentIncreasePerLevel": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "HypeMult": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1.5
+    ],
+    [
+     3,
+     2.5
+    ],
+    [
+     4,
+     3
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  },
+  "confirmed_in_game": [
+   "2026-12-22: Every tier matches the in-game tooltip, including the in-between ones: Hyperpop (3), Renegade (3) and Swiftstriker (4)."
+  ]
+ },
+ {
+  "id": "DA_Illbeats19",
+  "name": "Illbeats",
+  "type": "band",
+  "text": "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains 50% of the mix.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 10 Decibels"
+   },
+   {
+    "units": 3,
+    "text": "(3) 16 Decibels"
+   },
+   {
+    "units": 4,
+    "text": "(4) 18 Decibels. The mix is 50% stronger."
+   }
+  ],
+  "champions": [
+   "Braum",
+   "Draven",
+   "Illaoi",
+   "Yuumi"
+  ],
+  "details": "*Illaoi (2), Braum (3), Draven (3), Yuumi (4)*\n\nOpens the Mixer, where you split Decibels between Health, AD, AP and Gold Chance on Kill, up to 10 in each. Illbeats champions get the full mix. The rest of your team gets 50% of it.\n- (2) 10 Decibels\n- (3) 16 Decibels\n- (4) 18 Decibels, and the mix is 50% stronger\n\nA gold drop is worth 1 gold up to stage 4 and 2 from stage 5, in player combats only. Unspent Decibels fill Health first, then AD, AP and gold chance.\n\nEach cell is the bonus at 2 or 3 Illbeats, then at 4 Illbeats:",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Decibels": "1",
+      "Health": "1.8% / 2.7%",
+      "AD": "3.5% / 5.25%",
+      "AP": "3.2% / 4.8%",
+      "Gold chance on kill": "3% / 4.5%"
+     },
+     {
+      "Decibels": "2",
+      "Health": "3.6% / 5.4%",
+      "AD": "7% / 10.5%",
+      "AP": "6.4% / 9.6%",
+      "Gold chance on kill": "6% / 9%"
+     },
+     {
+      "Decibels": "3",
+      "Health": "5.2% / 7.8%",
+      "AD": "10.2% / 15.3%",
+      "AP": "9.4% / 14.1%",
+      "Gold chance on kill": "8.6% / 12.9%"
+     },
+     {
+      "Decibels": "4",
+      "Health": "6.8% / 10.2%",
+      "AD": "13.4% / 20.1%",
+      "AP": "12.4% / 18.6%",
+      "Gold chance on kill": "11.2% / 16.8%"
+     },
+     {
+      "Decibels": "5",
+      "Health": "8.4% / 12.6%",
+      "AD": "16.2% / 24.3%",
+      "AP": "14.9% / 22.35%",
+      "Gold chance on kill": "13.6% / 20.4%"
+     },
+     {
+      "Decibels": "6",
+      "Health": "10% / 15%",
+      "AD": "19% / 28.5%",
+      "AP": "17.4% / 26.1%",
+      "Gold chance on kill": "15.8% / 23.7%"
+     },
+     {
+      "Decibels": "7",
+      "Health": "11.6% / 17.4%",
+      "AD": "21.5% / 32.25%",
+      "AP": "19.7% / 29.55%",
+      "Gold chance on kill": "18% / 27%"
+     },
+     {
+      "Decibels": "8",
+      "Health": "13.2% / 19.8%",
+      "AD": "24% / 36%",
+      "AP": "22% / 33%",
+      "Gold chance on kill": "20.2% / 30.3%"
+     },
+     {
+      "Decibels": "9",
+      "Health": "14.6% / 21.9%",
+      "AD": "26% / 39%",
+      "AP": "24% / 36%",
+      "Gold chance on kill": "22.2% / 33.3%"
+     },
+     {
+      "Decibels": "10",
+      "Health": "16% / 24%",
+      "AD": "28% / 42%",
+      "AP": "26% / 39%",
+      "Gold chance on kill": "24.2% / 36.3%"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "MaxRemixPerChannel": [
+    [
+     1,
+     10
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "Remix": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     18
+    ]
+   ],
+   "SelflessStatMult": [
+    [
+     1,
+     0.5
+    ],
+    [
+     3,
+     0.5
+    ]
+   ],
+   "StacksPerSliderTick": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "StatMult": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1.5
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  }
+ },
+ {
+  "id": "DA_Seraphine19_IndieTrait",
+  "name": "Indie",
+  "type": "unique",
+  "text": "After combat, Seraphine attracts new followers, granting you a random champion. \nWhen you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward. \nAfter 3-starring 4 champions, she becomes a Superstar!",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Seraphine"
+  ],
+  "details": "*Seraphine*\n\nAfter each combat, Seraphine gives you a random champion. When you first 3-star a champion, she becomes a Rising Star, which upgrades her Ability and gives a subscriber reward. After you 3-star 4 champions, she becomes a Superstar.\n\nHer gifts are paid from a hidden bank, which grows after every combat. If she can afford a champion on your board (a tailored gift), she gives that. Otherwise she gives a random one you don't own. She won't repeat a champion within 4 gifts.\n\n\n\nRising Star gives a Lesser Champion Duplicator. Superstar gives 5 Component Anvils and 1 gold.",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Stage": "Bank gained per combat",
+      "1": "1",
+      "2": "1",
+      "3": "1.5",
+      "4": "1.5",
+      "5": "2",
+      "6+": "2.5"
+     }
+    ]
+   },
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Champion cost": "Bank spent on a random gift",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+     },
+     {
+      "Champion cost": "Bank spent on a tailored gift",
+      "1": "1.5",
+      "2": "3",
+      "3": "4",
+      "4": "5",
+      "5": "6"
+     },
+     {
+      "Champion cost": "Bank needed for a random gift",
+      "1": "–",
+      "2": "4",
+      "3": "6",
+      "4": "8",
+      "5": "10"
+     },
+     {
+      "Champion cost": "No more tailored copies once you own",
+      "1": "7",
+      "2": "7",
+      "3": "7",
+      "4": "2",
+      "5": "2"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     45
+    ],
+    [
+     3,
+     67.5
+    ],
+    [
+     4,
+     90
+    ]
+   ],
+   "ShieldAmount": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "DamageAP": [
+    [
+     1,
+     520
+    ],
+    [
+     2,
+     780
+    ],
+    [
+     3,
+     1150
+    ],
+    [
+     4,
+     1955
+    ]
+   ],
+   "HealRadius": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "HealAmount": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "ShieldDuration": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "RewardsForFirstUpgrade": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "PopularityPerFreeReroll": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "PopularityPerPaidReroll": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "RewardsForSecondUpgrade": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "PopularityForReward": [
+    [
+     1,
+     20
+    ],
+    [
+     4,
+     20
+    ]
+   ],
+   "HighNoteDamageAP": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     68
+    ],
+    [
+     3,
+     100
+    ],
+    [
+     4,
+     170
+    ]
+   ],
+   "ExtraNoteDamageAP": [
+    [
+     1,
+     20
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     3,
+     45
+    ],
+    [
+     4,
+     75
+    ]
+   ],
+   "RisingStarExtraNotes": [
+    [
+     1,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  }
+ },
+ {
+  "id": "DA_IonicSpark19",
+  "name": "Ionic Spark",
+  "type": "origin",
+  "text": "Fans cheer on Ionic Spark members with gifts every 4 seconds. Ionic Spark members gain Health.",
+  "tiers": [
+   {
+    "units": 3,
+    "text": "(3) 100 Health; Letters that restore 2% Health and grant 7% Attack Speed"
+   },
+   {
+    "units": 5,
+    "text": "(5) 225 Health; Personalized gifts that grant 25% AD or 25% AP"
+   },
+   {
+    "units": 7,
+    "text": "(7) 400 Health; Every 2 player combats, gain gold and a consumable!"
+   },
+   {
+    "units": 10,
+    "text": "(10) Fans rush the stage!"
+   }
+  ],
+  "champions": [
+   "Annie",
+   "Aurora",
+   "Briar",
+   "Elise",
+   "Gwen",
+   "Jinx",
+   "Lux",
+   "Shyvana",
+   "Sona",
+   "Tibbers",
+   "Yunara"
+  ],
+  "details": "*Elise (1), Yunara (1), Annie (2), Lux (2), Briar (3), Tibbers (3), Aurora (4), Jinx (4), Shyvana (4), Gwen (5)*\n\nIonic Spark champions gain Health, and fans send them gifts every 4 seconds.\n- (3) 100 Health. Letters restore 2% Health and grant 7% Attack Speed.\n- (5) 225 Health. Personal gifts grant 25% AD or 25% AP.\n- (7) 400 Health. Every 2 player combats, gain 5 gold and one charm: Energetic, Passion, Joyous or Fearless (25% each).\n- (10) Prismatic: 1200 Health, and fans rush the stage",
+  "reward_tables": [],
+  "values": {
+   "LetterASGain": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.07
+    ],
+    [
+     4,
+     0.07
+    ]
+   ],
+   "LetterFrequency": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "LetterHealPercent": [
+    [
+     0,
+     0.02
+    ],
+    [
+     4,
+     0.02
+    ]
+   ],
+   "GoldPercent": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.1
+    ],
+    [
+     4,
+     0.1
+    ]
+   ],
+   "BonusHealth": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     100
+    ],
+    [
+     2,
+     225
+    ],
+    [
+     3,
+     400
+    ],
+    [
+     4,
+     1200
+    ]
+   ],
+   "PersonalGiftAD": [
+    [
+     0,
+     0.25
+    ],
+    [
+     4,
+     0.25
+    ]
+   ],
+   "PersonalGiftAP": [
+    [
+     0,
+     0.25
+    ],
+    [
+     4,
+     0.25
+    ]
+   ],
+   "PerformanceNumRounds": [
+    [
+     0,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "FanGroupsVisible": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "EasterEggFanLetterSpeedMultiplier": [
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Jazz19",
+  "name": "Jazz",
+  "type": "band",
+  "text": "For each active trait (except uniques), your team gains bonus Health and Damage Amp.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 1% Health, 1% Damage Amp"
+   },
+   {
+    "units": 3,
+    "text": "(3) 1.5% Health, 1.5% Damage Amp"
+   },
+   {
+    "units": 4,
+    "text": "(4) Jazz champions gain 50% more from this bonus."
+   }
+  ],
+  "champions": [
+   "Bard",
+   "Galio",
+   "Lucian",
+   "Smeech"
+  ],
+  "details": "*Lucian (2), Bard (3), Galio (3), Smeech (7)*\n\nYour team gains Health and Damage Amp for each active trait, not counting unique traits.\n- (2) 1% Health and 1% Damage Amp per trait\n- (3) 1.5% Health and 1.5% Damage Amp per trait\n- (4) Jazz champions gain 50% more from this bonus",
+  "reward_tables": [],
+  "values": {
+   "JazzHealthPercent": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.01
+    ],
+    [
+     2,
+     0.015
+    ],
+    [
+     3,
+     0.015
+    ]
+   ],
+   "JazzDamageAmp": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.01
+    ],
+    [
+     2,
+     0.015
+    ],
+    [
+     3,
+     0.015
+    ]
+   ],
+   "JazzChampionBonus": [
+    [
+     0,
+     0.5
+    ],
+    [
+     3,
+     0.5
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Juggernaut19",
+  "name": "Juggernaut",
+  "type": "class",
+  "text": "Juggernauts gain Durability, increasing based on their missing Health.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 18% Dura to 25% Dura"
+   },
+   {
+    "units": 4,
+    "text": "(4) 28% Dura to 35% Dura"
+   },
+   {
+    "units": 6,
+    "text": "(6) 35% Dura to 48% Dura"
+   }
+  ],
+  "champions": [
+   "Annie",
+   "Braum",
+   "Ekko",
+   "Gragas",
+   "Olaf",
+   "Taric",
+   "Vi",
+   "Yorick",
+   "Zac"
+  ],
+  "details": "*Olaf (1), Taric (1), Annie (2), Gragas (2), Braum (3), Ekko (3), Yorick (4), Zac (4), Vi (5)*\n\nJuggernauts gain Durability, which rises as they lose Health.\n- (2) 18% to 25%\n- (4) 28% to 35%\n- (6) 35% to 48%",
+  "reward_tables": [],
+  "values": {
+   "BonusDurabilityFromTargettingUnits": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.05
+    ],
+    [
+     3,
+     0.05
+    ]
+   ],
+   "AllyDurability": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "FrontmanDurability": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.2
+    ],
+    [
+     3,
+     0.3
+    ]
+   ],
+   "MinFrontmanDurability": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.18
+    ],
+    [
+     2,
+     0.28
+    ],
+    [
+     3,
+     0.35
+    ]
+   ],
+   "MaxFrontmanDurability": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.25
+    ],
+    [
+     2,
+     0.35
+    ],
+    [
+     3,
+     0.48
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_KDA19",
+  "name": "K/DA",
+  "type": "band",
+  "text": "K/DA champions release new songs based on their total star level. At combat start and after 8 seconds, they gain power for each of their songs.",
+  "tiers": [
+   {
+    "units": 3,
+    "text": "(3star) POP/STARS: Abilities cost 8% less Mana."
+   },
+   {
+    "units": 5,
+    "text": "(5star) DRUM GO DUM: 12% Health Shield for 8 seconds."
+   },
+   {
+    "units": 7,
+    "text": "(7star) VILLAIN: 45% Attack Speed that decays over 8 seconds."
+   },
+   {
+    "units": 10,
+    "text": "(10star) I'LL SHOW YOU: Boost all previous effects by 25%."
+   },
+   {
+    "units": 13,
+    "text": "(13star) WATCH ME: Stun all enemies for 0.8 seconds."
+   },
+   {
+    "units": 15,
+    "text": "(15star) FIRESTARTER: Enemies take 8% max Health magic damage over 8 seconds."
+   },
+   {
+    "units": 21,
+    "text": "(21star) GIRLS: K/DA members ascend to 4-star."
+   }
+  ],
+  "champions": [
+   "Ahri",
+   "Akali",
+   "Evelynn",
+   "Gragas",
+   "Kai'Sa",
+   "Leona",
+   "Lillia",
+   "Neeko",
+   "Sona"
+  ],
+  "details": "*Lillia (1), Neeko (1), Gragas (2), Evelynn (3), Kai'Sa (3), Ahri (4), Leona (4), Akali (5)*\n\nCounts the **total star level** of your K/DA champions, not the number of champions. At combat start and again after 8 seconds, they gain the power of every song released.\n- (3★) POP/STARS: Abilities cost 8% less Mana\n- (5★) DRUM GO DUM: shield for 12% max Health for 8 seconds\n- (7★) VILLAIN: 45% Attack Speed, decaying over 8 seconds\n- (10★) I'LL SHOW YOU: all previous effects are 25% stronger\n- (13★) WATCH ME: stun all enemies for 0.8 seconds\n- (15★) FIRESTARTER: enemies take 8% max Health magic damage over 8 seconds\n- (21★) GIRLS: prismatic. K/DA champions become 4-star.",
+  "reward_tables": [],
+  "values": {
+   "DecayingAS": [
+    [
+     1,
+     0.45
+    ]
+   ],
+   "MaxHealthShield": [
+    [
+     1,
+     0.12
+    ]
+   ],
+   "ASDuration": [
+    [
+     1,
+     8
+    ]
+   ],
+   "ManaReduction": [
+    [
+     1,
+     0.08
+    ]
+   ],
+   "PreviousTraitBoost": [
+    [
+     1,
+     1.25
+    ]
+   ],
+   "PermanentADAP": [
+    [
+     1,
+     0.04
+    ]
+   ],
+   "TriggerOnCombatStart": [
+    [
+     1,
+     1
+    ]
+   ],
+   "MidCombatTrigger": [
+    [
+     1,
+     8
+    ]
+   ],
+   "PrismaticActive": [
+    [
+     1,
+     1
+    ]
+   ],
+   "PercentMaxHealthDamage": [
+    [
+     1,
+     0.08
+    ]
+   ],
+   "DamageOverSeconds": [
+    [
+     1,
+     8
+    ]
+   ],
+   "StunDuration": [
+    [
+     1,
+     0.8
+    ]
+   ],
+   "ShieldDuration": [
+    [
+     1,
+     8
+    ]
+   ],
+   "PrismaticStarLevels": [
+    [
+     1,
+     21
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Manager19",
+  "name": "Manager",
+  "type": "class",
+  "text": "Gain a spotlight hex. The ally standing in it gains bonuses at combat start and every 5 seconds.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 6% AD and AP"
+   },
+   {
+    "units": 3,
+    "text": "(3) AND 8 Mana"
+   },
+   {
+    "units": 4,
+    "text": "(4) AND they drop 1 Gold!"
+   }
+  ],
+  "champions": [
+   "Alune",
+   "Dr. Mundo",
+   "Leona"
+  ],
+  "details": "*Alune (4), Leona (4), Dr. Mundo (5)*\n\nGain a spotlight hex. The ally standing in it gains a bonus at combat start and every 5 seconds.\n- (2) 6% AD and AP\n- (3) Also 8 Mana\n- (4) Also drops 1 gold",
+  "reward_tables": [],
+  "values": {
+   "NumHexes": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "HealthPercent": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.15
+    ],
+    [
+     3,
+     0.25
+    ]
+   ],
+   "Mana": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "Interval": [
+    [
+     0,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "ADAP": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.06
+    ],
+    [
+     3,
+     0.06
+    ]
+   ],
+   "Gold": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "HexStatMultiplier": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Nidalee19_UniqueTrait",
+  "name": "Mariachi",
+  "type": "unique",
+  "text": "When Nidalee casts her Ability while above 75% Health, she transforms into Cougar Form and casts Pounce Party. Otherwise, she casts Dance of Life. \nWhenever she drops below 50% Health, she leaps away and transforms back to Human form.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Nidalee"
+  ],
+  "details": "*Nidalee*\n\nIf Nidalee casts above 75% Health, she takes Cougar Form and uses Pounce Party. Otherwise she uses Dance of Life. When she drops below 50% Health, she leaps away and returns to Human Form.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     50
+    ],
+    [
+     2,
+     75
+    ],
+    [
+     3,
+     112.5
+    ],
+    [
+     4,
+     150
+    ]
+   ],
+   "ExtraDamagePercentPerPounce": [
+    [
+     1,
+     0.4
+    ],
+    [
+     3,
+     0.75
+    ],
+    [
+     4,
+     0.75
+    ]
+   ],
+   "SpearDamageAP": [
+    [
+     1,
+     360
+    ],
+    [
+     2,
+     540
+    ],
+    [
+     3,
+     8000
+    ],
+    [
+     4,
+     9999
+    ]
+   ],
+   "PounceDamageAP": [
+    [
+     1,
+     150
+    ],
+    [
+     2,
+     225
+    ],
+    [
+     3,
+     4000
+    ],
+    [
+     4,
+     4000
+    ]
+   ],
+   "FlowerDamageAP": [
+    [
+     1,
+     80
+    ],
+    [
+     2,
+     120
+    ],
+    [
+     3,
+     500
+    ],
+    [
+     4,
+     850
+    ]
+   ],
+   "AOEHexRange": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "HealAP": [
+    [
+     1,
+     350
+    ],
+    [
+     2,
+     525
+    ],
+    [
+     3,
+     2000
+    ],
+    [
+     4,
+     5100
+    ]
+   ],
+   "NumPounces": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     99
+    ],
+    [
+     4,
+     99
+    ]
+   ],
+   "PounceSearchRadius": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "UniqueHumanDurability": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "UniqueCougarDA": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "HealthThresholdCougar": [
+    [
+     1,
+     0.75
+    ],
+    [
+     4,
+     0.75
+    ]
+   ],
+   "HealthThresholdHuman": [
+    [
+     1,
+     0.5
+    ],
+    [
+     4,
+     0.5
+    ]
+   ],
+   "WeakenLevel": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "WeakenDuration": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "NumFlowers": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "HealPercentWeaken": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "CougarManaReduction": [
+    [
+     1,
+     15
+    ],
+    [
+     4,
+     15
+    ]
+   ],
+   "3Star5CostMaxHealthRegen": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0.2
+    ],
+    [
+     4,
+     0.2
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Gwen19_UniqueTrait",
+  "name": "Melodic Heart",
+  "type": "unique",
+  "text": "For the first 12 seconds of combat, your strongest Gwen is surrounded by Mist and cannot be targeted by attacks. Allies gain 10% Durability while within the Mist.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Gwen"
+  ],
+  "details": "*Gwen*\n\nFor the first 12 seconds of combat, your strongest Gwen is surrounded by Mist and can't be targeted by attacks. Allies inside the Mist gain 10% Durability.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     3,
+     22.5
+    ],
+    [
+     4,
+     30
+    ]
+   ],
+   "BonusAutoDamageAP": [
+    [
+     1,
+     60
+    ],
+    [
+     2,
+     90
+    ],
+    [
+     3,
+     1000
+    ],
+    [
+     4,
+     9999
+    ]
+   ],
+   "BonusConeDamageAP": [
+    [
+     1,
+     22
+    ],
+    [
+     2,
+     35
+    ],
+    [
+     3,
+     500
+    ],
+    [
+     4,
+     9999
+    ]
+   ],
+   "RowDamageAP": [
+    [
+     1,
+     90
+    ],
+    [
+     2,
+     135
+    ],
+    [
+     3,
+     4000
+    ],
+    [
+     4,
+     99999
+    ]
+   ],
+   "SplitDamageAP": [
+    [
+     1,
+     870
+    ],
+    [
+     2,
+     1375
+    ],
+    [
+     3,
+     8000
+    ],
+    [
+     4,
+     99999
+    ]
+   ],
+   "RecastEffectiveness": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "UniqueTraitHexRange": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "UniqueTraitDR": [
+    [
+     1,
+     0.1
+    ],
+    [
+     4,
+     0.1
+    ]
+   ],
+   "UniqueTraitSeconds": [
+    [
+     1,
+     12
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "RefundManaAmount": [
+    [
+     1,
+     50
+    ],
+    [
+     3,
+     200
+    ],
+    [
+     4,
+     200
+    ]
+   ],
+   "RefundManaNumEnemies": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "ConeOnHitEffectiveness": [
+    [
+     1,
+     0.3
+    ],
+    [
+     4,
+     0.3
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_MysticInstrument19",
+  "name": "Mystical Instrument",
+  "type": "class",
+  "text": "Collect all five Mystical instruments to write Malzahar’s masterpiece and unlock Baron Nashor! \nCannot be fielded in combat.",
+  "tiers": [
+   {
+    "units": 0,
+    "text": ""
+   }
+  ],
+  "champions": [],
+  "details": null,
+  "reward_tables": [],
+  "values": {},
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true
+  }
+ },
+ {
+  "id": "DA_BaronNashor19_UniqueTrait",
+  "name": "One Monster Band",
+  "type": "unique",
+  "text": "Baron Nashor takes up 2 team slots and is unstoppable. \nAfter the first time Baron Nashor casts, he envelops the board in song, stealing 5%/5%/30% Attack Damage, Ability Power, Attack Speed, and Critical Strike Chance from all enemies.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Baron Nashor"
+  ],
+  "details": "*Baron Nashor*\n\nBaron takes 2 team slots and is Unstoppable. After his first cast, he steals 5%/5%/30% AD, AP, Attack Speed and Crit Chance from every enemy.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     140
+    ],
+    [
+     2,
+     210
+    ],
+    [
+     3,
+     315
+    ],
+    [
+     4,
+     535.5
+    ]
+   ],
+   "NumEnemiesToTarget": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "APDamage": [
+    [
+     1,
+     650
+    ],
+    [
+     2,
+     1000
+    ],
+    [
+     3,
+     3000
+    ],
+    [
+     4,
+     3000
+    ]
+   ],
+   "ADDamage": [
+    [
+     1,
+     550
+    ],
+    [
+     2,
+     825
+    ],
+    [
+     3,
+     2475
+    ],
+    [
+     4,
+     2475
+    ]
+   ],
+   "ADDamagePerSummonAttack": [
+    [
+     1,
+     35
+    ],
+    [
+     2,
+     55
+    ],
+    [
+     3,
+     250
+    ],
+    [
+     4,
+     250
+    ]
+   ],
+   "NumAttacksPerSummon": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "UniqueTrait_StatSteal": [
+    [
+     1,
+     0.05
+    ],
+    [
+     3,
+     0.3
+    ],
+    [
+     4,
+     0.3
+    ]
+   ],
+   "BenchPercentScaleDecrease": [
+    [
+     1,
+     0.9
+    ],
+    [
+     4,
+     0.9
+    ]
+   ],
+   "KnockupDuration": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Pentakill19",
+  "name": "Pentakill",
+  "type": "band",
+  "text": "Pentakill members gain Attack Damage and Ability Power. \nThe first few enemies to drop below 10% Health are executed and summon an allied ghoul in their place.",
+  "tiers": [
+   {
+    "units": 3,
+    "text": "(3) 15% AD and AP, 2 enemies"
+   },
+   {
+    "units": 5,
+    "text": "(5) 35% AD and AP, 3 enemies"
+   },
+   {
+    "units": 7,
+    "text": "(7) 40% AD and AP, 4 enemies. The first enemy to die summons the Iron Maiden instead."
+   },
+   {
+    "units": 7,
+    "text": "(7) 40% AD and AP. MOSH PIT!!!!!!!"
+   }
+  ],
+  "champions": [
+   "Gnar",
+   "Karthus",
+   "Kayle",
+   "Mordekaiser",
+   "Olaf",
+   "Sona",
+   "Viego",
+   "Yorick"
+  ],
+  "details": "*Gnar (1), Olaf (1), Karthus (2), Viego (3), Kayle (4), Yorick (4), Mordekaiser (5)*\n\nPentakill champions gain AD and AP. The first few enemies to drop below 10% Health are executed, and each is replaced by an allied ghoul.\n- (3) 15% AD and AP, 2 enemies\n- (5) 35% AD and AP, 3 enemies\n- (7) 40% AD and AP, 4 enemies. The first one summons the Iron Maiden instead.\n- (7, prismatic) MOSH PIT, from the Pentakill Prismatic Quest\n\n**Iron Maiden:** after 5 kills she heals to full and gives all allies 30% Attack Speed for the rest of combat, reviving first if she's dead. Her Health grows by stage: 1200 at stage 2, 1300, 1750, 2500, then 3000 from stage 6.",
+  "reward_tables": [],
+  "values": {
+   "ADAP": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.15
+    ],
+    [
+     2,
+     0.35
+    ],
+    [
+     3,
+     0.4
+    ]
+   ],
+   "ExecuteThreshold": [
+    [
+     0,
+     0.1
+    ],
+    [
+     3,
+     0.1
+    ]
+   ],
+   "NumGhouls": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "PrismaticMaxHealthDamagePerSecond": [
+    [
+     0,
+     0.12
+    ],
+    [
+     3,
+     0.12
+    ]
+   ],
+   "PrismaticMaxHealthHealPerSecond": [
+    [
+     0,
+     0.1
+    ],
+    [
+     3,
+     0.1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Prodigy19",
+  "name": "Prodigy",
+  "type": "class",
+  "text": "Your team gains 1 Mana Regen. Prodigies gain more.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 2 Mana Regen"
+   },
+   {
+    "units": 3,
+    "text": "(3) 3 Mana Regen"
+   },
+   {
+    "units": 4,
+    "text": "(4) 5 Mana Regen"
+   },
+   {
+    "units": 5,
+    "text": "(5) 6 Mana Regen; The lowest Health ally heals for 10% of damage dealt by Prodigies' abilties."
+   }
+  ],
+  "champions": [
+   "Alune",
+   "Ekko",
+   "Janna",
+   "Lux",
+   "Malzahar",
+   "Neeko"
+  ],
+  "details": "*Neeko (1), Lux (2), Ekko (3), Malzahar (3), Alune (4), Janna (5)*\n\nYour team gains 1 Mana Regen, and Prodigies gain more.\n- (2) 2 Mana Regen\n- (3) 3 Mana Regen\n- (4) 5 Mana Regen\n- (5) 6 Mana Regen, and the lowest Health ally heals for 10% of the damage dealt by Prodigy Abilities",
+  "reward_tables": [],
+  "values": {
+   "AllyBonusManaRegen": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "ProdigyBonusManaRegen": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "PercentDamageAllyHeal": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0.1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Sona19_UniqueTrait",
+  "name": "Producer",
+  "type": "unique",
+  "text": "When Sona is fielded, choose a band to feature, gaining their trait.\nSona converts all bonus Attack Damage and Attack Speed into Ability Power.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Sona"
+  ],
+  "details": "*Sona*\n\nWhen you field Sona, choose a band to feature: Heartsteel, Ionic Spark, K/DA, Pentakill or True Damage. She gains that trait. She converts all bonus AD and Attack Speed into AP.",
+  "reward_tables": [],
+  "values": {
+   "KDAPercentHealthPerMissile": [
+    [
+     1,
+     0.01
+    ],
+    [
+     2,
+     0.015
+    ],
+    [
+     3,
+     0.99
+    ]
+   ],
+   "KDAFrequency": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "KDAMultiplier": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "PentakillScreamADAPBoost": [
+    [
+     1,
+     0.1
+    ],
+    [
+     2,
+     0.15
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "PentakillNumItems": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "TrueDamageFrequency": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "TrueDamageDamageDealtPerBling": [
+    [
+     1,
+     10000000000
+    ],
+    [
+     3,
+     10000000000
+    ]
+   ],
+   "TrueDamagePercentDamageRepeat": [
+    [
+     1,
+     0.2
+    ],
+    [
+     2,
+     0.3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "IonicSparkPresentIncrease": [
+    [
+     1,
+     0.2
+    ],
+    [
+     2,
+     0.3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "IonicSparkPostCombatConsumables": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "HeartsteelGoldOnKill": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     50
+    ]
+   ],
+   "IonicSparkHealAmount": [
+    [
+     1,
+     300
+    ],
+    [
+     2,
+     400
+    ],
+    [
+     3,
+     1000
+    ]
+   ],
+   "IonicSparkHealFrequency": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "IonicSparkNumUnits": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "HeartsteelKillBuffer": [
+    [
+     1,
+     0.2
+    ],
+    [
+     3,
+     0.2
+    ]
+   ],
+   "KDA_ManaRegen": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "IonicSpark_AttackSpeed": [
+    [
+     1,
+     0.3
+    ],
+    [
+     3,
+     0.3
+    ]
+   ],
+   "Heartsteel_ADAP": [
+    [
+     1,
+     15
+    ],
+    [
+     3,
+     15
+    ]
+   ],
+   "Pentakill_Health": [
+    [
+     1,
+     200
+    ],
+    [
+     3,
+     200
+    ]
+   ],
+   "TrueDamage_PercentTrueDamage": [
+    [
+     1,
+     0.1
+    ],
+    [
+     3,
+     0.1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_RnB19",
+  "name": "R&B",
+  "type": "unique",
+  "text": "",
+  "tiers": [
+   {
+    "units": 1,
+    "text": "(1) Your team takes 6% less damage from Abilities."
+   },
+   {
+    "units": 2,
+    "text": "(2) Your strongest Mel and Rell are soul-linked. 70% of damage Mel takes is redirected to Rell. Rell heals for 25% of damage dealt by Mel."
+   }
+  ],
+  "champions": [
+   "Mel",
+   "Rell"
+  ],
+  "details": "*Mel, Rell*\n\n(1) Your team takes 6% less damage from Abilities. (2) Your strongest Mel and Rell are linked: 70% of the damage Mel takes goes to Rell instead, and Rell heals for 25% of the damage Mel deals.",
+  "reward_tables": [],
+  "values": {
+   "Level": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "DamageRedirection": [
+    [
+     1,
+     0.7
+    ],
+    [
+     2,
+     0.7
+    ]
+   ],
+   "AbilityDamageBlocked": [
+    [
+     1,
+     0.06
+    ],
+    [
+     2,
+     0.06
+    ]
+   ],
+   "MelGunblade": [
+    [
+     1,
+     0.25
+    ],
+    [
+     2,
+     0.25
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_DrMundo19_UniqueTrait",
+  "name": "Record Mogul",
+  "type": "unique",
+  "text": "Gain a Record Contract now and every 4 rounds. Contracted champions gain 5% Damage Amp and their kills grant Dr. Mundo 25 permanent Health. \nThe Record Contract is returned when the Recording Artist is sold or benched.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Dr. Mundo"
+  ],
+  "details": "*Dr. Mundo*\n\nGain a Record Contract now and every 4 rounds. A champion under contract gains 5% Damage Amp, and each of its kills gives Dr. Mundo 25 permanent Health. The contract comes back if you sell or bench that champion.",
+  "reward_tables": [],
+  "values": {
+   "PermanentHealth": [
+    [
+     1,
+     25
+    ]
+   ],
+   "HeadlinerDA": [
+    [
+     1,
+     0.05
+    ]
+   ],
+   "BaseNumContracts": [
+    [
+     1,
+     1
+    ]
+   ],
+   "NumRounds": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Renegade19",
+  "name": "Renegade",
+  "type": "class",
+  "text": "Renegades gain Precision, Critical Strike Chance, and Critical Strike Damage.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 15% Crit Chance, 12% Critdmg"
+   },
+   {
+    "units": 3,
+    "text": "(3) 20% Crit Chance, 16% Critdmg"
+   },
+   {
+    "units": 4,
+    "text": "(4) 25% Crit Chance, 20% Critdmg"
+   },
+   {
+    "units": 5,
+    "text": "(5) 35% Crit Chance, 22% Critdmg Additionally, Renegades gain 10% Durability."
+   }
+  ],
+  "champions": [
+   "Aurora",
+   "Evelynn",
+   "Graves",
+   "Pyke",
+   "Qiyana",
+   "Samira"
+  ],
+  "details": "*Qiyana (2), Samira (2), Evelynn (3), Aurora (4), Graves (4), Pyke (5)*\n\nRenegades gain Precision, Crit Chance and Crit Damage.\n- (2) 15% Crit Chance, 12% Crit Damage\n- (3) 20% Crit Chance, 16% Crit Damage\n- (4) 25% Crit Chance, 20% Crit Damage\n- (5) 35% Crit Chance, 22% Crit Damage and 10% Durability",
+  "reward_tables": [],
+  "values": {
+   "CritChance": [
+    [
+     1,
+     0.15
+    ],
+    [
+     3,
+     0.25
+    ],
+    [
+     4,
+     0.35
+    ]
+   ],
+   "CritDamage": [
+    [
+     1,
+     0.12
+    ],
+    [
+     3,
+     0.2
+    ],
+    [
+     4,
+     0.22
+    ]
+   ],
+   "Durability": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0.1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  },
+  "confirmed_in_game": [
+   "2026-12-22: Every tier matches the in-game tooltip, including the in-between ones: Hyperpop (3), Renegade (3) and Swiftstriker (4)."
+  ]
+ },
+ {
+  "id": "DA_Seraphine19_RisingStarTrait",
+  "name": "Rising Star",
+  "type": "unique",
+  "text": "After combat, Seraphine attracts new followers, granting you a random champion. \nWhen you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward. \nAfter 3-starring 4 champions, she becomes a Superstar!",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Seraphine"
+  ],
+  "details": "*Seraphine*\n\nAfter each combat, Seraphine gives you a random champion. When you first 3-star a champion, she becomes a Rising Star, which upgrades her Ability and gives a subscriber reward. After you 3-star 4 champions, she becomes a Superstar.\n\nHer gifts are paid from a hidden bank, which grows after every combat. If she can afford a champion on your board (a tailored gift), she gives that. Otherwise she gives a random one you don't own. She won't repeat a champion within 4 gifts.\n\n\n\nRising Star gives a Lesser Champion Duplicator. Superstar gives 5 Component Anvils and 1 gold.",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Stage": "Bank gained per combat",
+      "1": "1",
+      "2": "1",
+      "3": "1.5",
+      "4": "1.5",
+      "5": "2",
+      "6+": "2.5"
+     }
+    ]
+   },
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Champion cost": "Bank spent on a random gift",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+     },
+     {
+      "Champion cost": "Bank spent on a tailored gift",
+      "1": "1.5",
+      "2": "3",
+      "3": "4",
+      "4": "5",
+      "5": "6"
+     },
+     {
+      "Champion cost": "Bank needed for a random gift",
+      "1": "–",
+      "2": "4",
+      "3": "6",
+      "4": "8",
+      "5": "10"
+     },
+     {
+      "Champion cost": "No more tailored copies once you own",
+      "1": "7",
+      "2": "7",
+      "3": "7",
+      "4": "2",
+      "5": "2"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     45
+    ],
+    [
+     3,
+     67.5
+    ],
+    [
+     4,
+     90
+    ]
+   ],
+   "ShieldAmount": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "DamageAP": [
+    [
+     1,
+     520
+    ],
+    [
+     2,
+     780
+    ],
+    [
+     3,
+     1150
+    ],
+    [
+     4,
+     1955
+    ]
+   ],
+   "HealRadius": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "HealAmount": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "ShieldDuration": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "RewardsForFirstUpgrade": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "PopularityPerFreeReroll": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "PopularityPerPaidReroll": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "RewardsForSecondUpgrade": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "PopularityForReward": [
+    [
+     1,
+     20
+    ],
+    [
+     4,
+     20
+    ]
+   ],
+   "HighNoteDamageAP": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     68
+    ],
+    [
+     3,
+     100
+    ],
+    [
+     4,
+     170
+    ]
+   ],
+   "ExtraNoteDamageAP": [
+    [
+     1,
+     20
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     3,
+     45
+    ],
+    [
+     4,
+     75
+    ]
+   ],
+   "RisingStarExtraNotes": [
+    [
+     1,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  }
+ },
+ {
+  "id": "DA_DemonVision19",
+  "name": "Rock",
+  "type": "band",
+  "text": "",
+  "tiers": [
+   {
+    "units": 3,
+    "text": "(3) Summon the Infernal Idol."
+   },
+   {
+    "units": 4,
+    "text": "(4) He heals for 10% of damage dealt by Rock champions."
+   },
+   {
+    "units": 5,
+    "text": "(5) On cast, he fires a massive blast through the most enemies!"
+   },
+   {
+    "units": 7,
+    "text": "(7) Every 3 seconds he lives, 2 bolts blast nearby enemies, repeating 18% of damage dealt by Rock champions as magic damage."
+   }
+  ],
+  "champions": [
+   "Camille",
+   "Locke",
+   "Olaf",
+   "Pyke",
+   "Swain",
+   "Varus",
+   "Vayne"
+  ],
+  "details": "*Olaf (1), Varus (1), Camille (2), Swain (3), Locke (4), Vayne (4), Pyke (5)*\n\n- (3) Summon the Infernal Idol, who grows stronger with the star levels of your Rock champions\n- (4) The Idol heals for 10% of damage dealt by Rock champions\n- (5) On cast, the Idol fires a blast through the most enemies\n- (7) Every 3 seconds the Idol lives, 2 bolts hit nearby enemies, repeating 18% of Rock champions' damage as magic damage",
+  "reward_tables": [],
+  "values": {
+   "DamageRepeatPercent": [
+    [
+     1,
+     0.18
+    ],
+    [
+     4,
+     0.18
+    ]
+   ],
+   "DamageRepeatNumTargets": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "DamageRepeatDuration": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "HealPercent": [
+    [
+     1,
+     0.1
+    ],
+    [
+     4,
+     0.1
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Mosher19",
+  "name": "Slayer",
+  "type": "class",
+  "text": "Slayers gain Attack Speed and Omnivamp, which increases up to 100%, based on their missing Health.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 20% Attack Speed, 8% Omnivamp"
+   },
+   {
+    "units": 4,
+    "text": "(4) 35% Attack Speed, 10% Omnivamp"
+   },
+   {
+    "units": 6,
+    "text": "(6) 55% Attack Speed, 12% Omnivamp"
+   }
+  ],
+  "champions": [
+   "Briar",
+   "Camille",
+   "Katarina",
+   "Kayn",
+   "Smeech",
+   "Viego",
+   "Yasuo",
+   "Yone"
+  ],
+  "details": "*Katarina (1), Kayn (1), Camille (2), Briar (3), Viego (3), Yasuo (4), Yone (4), Smeech (7)*\n\nSlayers gain Attack Speed and Omnivamp. Both increase by up to 100% based on missing Health.\n- (2) 20% Attack Speed, 8% Omnivamp\n- (4) 35% Attack Speed, 10% Omnivamp\n- (6) 55% Attack Speed, 12% Omnivamp",
+  "reward_tables": [],
+  "values": {
+   "IncreaseMaxBasedOnMissingHealth": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "AttackSpeed": [
+    [
+     1,
+     0.2
+    ],
+    [
+     2,
+     0.35
+    ],
+    [
+     3,
+     0.55
+    ]
+   ],
+   "Omnivamp": [
+    [
+     1,
+     0.08
+    ],
+    [
+     2,
+     0.1
+    ],
+    [
+     3,
+     0.12
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Seraphine19_SuperstarTrait",
+  "name": "Superstar",
+  "type": "unique",
+  "text": "After combat, Seraphine attracts new followers, granting you a random champion. \nWhen you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward. \nAfter 3-starring 4 champions, she becomes a Superstar!",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Seraphine"
+  ],
+  "details": "*Seraphine*\n\nAfter each combat, Seraphine gives you a random champion. When you first 3-star a champion, she becomes a Rising Star, which upgrades her Ability and gives a subscriber reward. After you 3-star 4 champions, she becomes a Superstar.\n\nHer gifts are paid from a hidden bank, which grows after every combat. If she can afford a champion on your board (a tailored gift), she gives that. Otherwise she gives a random one you don't own. She won't repeat a champion within 4 gifts.\n\n\n\nRising Star gives a Lesser Champion Duplicator. Superstar gives 5 Component Anvils and 1 gold.",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Stage": "Bank gained per combat",
+      "1": "1",
+      "2": "1",
+      "3": "1.5",
+      "4": "1.5",
+      "5": "2",
+      "6+": "2.5"
+     }
+    ]
+   },
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Champion cost": "Bank spent on a random gift",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+     },
+     {
+      "Champion cost": "Bank spent on a tailored gift",
+      "1": "1.5",
+      "2": "3",
+      "3": "4",
+      "4": "5",
+      "5": "6"
+     },
+     {
+      "Champion cost": "Bank needed for a random gift",
+      "1": "–",
+      "2": "4",
+      "3": "6",
+      "4": "8",
+      "5": "10"
+     },
+     {
+      "Champion cost": "No more tailored copies once you own",
+      "1": "7",
+      "2": "7",
+      "3": "7",
+      "4": "2",
+      "5": "2"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     45
+    ],
+    [
+     3,
+     67.5
+    ],
+    [
+     4,
+     90
+    ]
+   ],
+   "ShieldAmount": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "DamageAP": [
+    [
+     1,
+     520
+    ],
+    [
+     2,
+     780
+    ],
+    [
+     3,
+     1150
+    ],
+    [
+     4,
+     1955
+    ]
+   ],
+   "HealRadius": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "HealAmount": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "ShieldDuration": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "RewardsForFirstUpgrade": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "PopularityPerFreeReroll": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "PopularityPerPaidReroll": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "RewardsForSecondUpgrade": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "PopularityForReward": [
+    [
+     1,
+     20
+    ],
+    [
+     4,
+     20
+    ]
+   ],
+   "HighNoteDamageAP": [
+    [
+     1,
+     45
+    ],
+    [
+     2,
+     68
+    ],
+    [
+     3,
+     100
+    ],
+    [
+     4,
+     170
+    ]
+   ],
+   "ExtraNoteDamageAP": [
+    [
+     1,
+     20
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     3,
+     45
+    ],
+    [
+     4,
+     75
+    ]
+   ],
+   "RisingStarExtraNotes": [
+    [
+     1,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  }
+ },
+ {
+  "id": "DA_Swiftstriker19",
+  "name": "Swiftstriker",
+  "type": "class",
+  "text": "Your team gains 10% Attack Speed. \nSwiftstrikers gain more every 2 seconds, up to 5 times.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 5% Attack Speed per stack"
+   },
+   {
+    "units": 3,
+    "text": "(3) 8% Attack Speed per stack"
+   },
+   {
+    "units": 4,
+    "text": "(4) 15% Attack Speed per stack"
+   },
+   {
+    "units": 5,
+    "text": "(5) 22% Attack Speed per stack"
+   }
+  ],
+  "champions": [
+   "Ashe",
+   "Bard",
+   "Jax",
+   "Kayle",
+   "Locke",
+   "Yunara",
+   "Zeri",
+   "Ziggs"
+  ],
+  "details": "*Yunara (1), Ziggs (1), Ashe (2), Jax (2), Bard (3), Kayle (4), Locke (4), Zeri (5)*\n\nYour team gains 10% Attack Speed. Swiftstrikers gain more every 2 seconds, up to 5 times.\n- (2) 5% per stack\n- (3) 8% per stack\n- (4) 15% per stack\n- (5) 22% per stack",
+  "reward_tables": [],
+  "values": {
+   "TeamAS": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.1
+    ],
+    [
+     4,
+     0.1
+    ]
+   ],
+   "SwiftieAS": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.05
+    ],
+    [
+     2,
+     0.08
+    ],
+    [
+     4,
+     0.22
+    ]
+   ],
+   "Period": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "Stacks": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  },
+  "confirmed_in_game": [
+   "2026-12-22: Every tier matches the in-game tooltip, including the in-between ones: Hyperpop (3), Renegade (3) and Swiftstriker (4)."
+  ]
+ },
+ {
+  "id": "DA_Garen19_UniqueTrait",
+  "name": "Synthwave",
+  "type": "unique",
+  "text": "At 35% Health, gain Shield for 4 seconds equal to 40% of Healing and Shielding received this combat.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Garen"
+  ],
+  "details": "*Garen*\n\nAt 35% Health, Garen gains a 4-second shield equal to 40% of the healing and shielding he received this combat.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     60
+    ],
+    [
+     2,
+     90
+    ],
+    [
+     3,
+     135
+    ],
+    [
+     4,
+     180
+    ]
+   ],
+   "HexRange": [
+    [
+     1,
+     10
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "HealAP": [
+    [
+     1,
+     375
+    ],
+    [
+     2,
+     435
+    ],
+    [
+     3,
+     1500
+    ],
+    [
+     4,
+     2000
+    ]
+   ],
+   "HealPercentHealth": [
+    [
+     1,
+     0.12
+    ],
+    [
+     4,
+     0.12
+    ]
+   ],
+   "Damage": [
+    [
+     1,
+     70
+    ],
+    [
+     2,
+     105
+    ],
+    [
+     3,
+     1500
+    ],
+    [
+     4,
+     2000
+    ]
+   ],
+   "WeakenPercent": [
+    [
+     1,
+     10
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "WeakenDuration": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "PercentHealUpFront": [
+    [
+     1,
+     0.3
+    ],
+    [
+     4,
+     0.3
+    ]
+   ],
+   "HealOverSeconds": [
+    [
+     1,
+     0.9
+    ],
+    [
+     4,
+     0.9
+    ]
+   ],
+   "UniqueTrait_ShieldDuration": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "UniqueTrait_HealthThreshold": [
+    [
+     1,
+     0.35
+    ],
+    [
+     4,
+     0.35
+    ]
+   ],
+   "UniqueTrait_PercentHealShieldRepeat": [
+    [
+     1,
+     0.4
+    ],
+    [
+     4,
+     0.4
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_TwistedFate19_UniqueTrait",
+  "name": "Tango",
+  "type": "unique",
+  "text": "Twisted Fate marks the nearest ally as his Tango Partner. They ignite with passion, gaining 15% Attack Speed. Their damage 1% Burns and 33% Wounds enemies for 3 seconds.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Twisted Fate"
+  ],
+  "details": "*Twisted Fate*\n\nThe nearest ally becomes his Tango Partner, gaining 15% Attack Speed. The partner's damage applies 1% Burn and 33% Wound for 3 seconds.",
+  "reward_tables": [],
+  "values": {
+   "1MatchGold": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     100
+    ],
+    [
+     4,
+     100
+    ]
+   ],
+   "2MatchGold": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     100
+    ],
+    [
+     4,
+     100
+    ]
+   ],
+   "APDamage": [
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     45
+    ],
+    [
+     3,
+     1000
+    ],
+    [
+     4,
+     2500
+    ]
+   ],
+   "AttackSpeed": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "AutoAttackDamage": [
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     45
+    ],
+    [
+     3,
+     67.5
+    ],
+    [
+     4,
+     90
+    ]
+   ],
+   "BurnPercent": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "Duration": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "LootChance": [
+    [
+     1,
+     0.1
+    ],
+    [
+     2,
+     0.2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "ManaGrant": [
+    [
+     1,
+     8
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "PercentDamagePerCost": [
+    [
+     1,
+     0.18
+    ],
+    [
+     4,
+     0.18
+    ]
+   ],
+   "PrimaryTargetDamage": [
+    [
+     1,
+     125
+    ],
+    [
+     2,
+     190
+    ],
+    [
+     3,
+     2000
+    ],
+    [
+     4,
+     5000
+    ]
+   ],
+   "SecondaryOnHitEffectiveness": [
+    [
+     1,
+     0.3
+    ],
+    [
+     4,
+     0.3
+    ]
+   ],
+   "TraitAttackSpeed": [
+    [
+     1,
+     0.15
+    ],
+    [
+     4,
+     0.15
+    ]
+   ],
+   "UniqueTrait_MaxHealthDamage": [
+    [
+     1,
+     0.2
+    ],
+    [
+     4,
+     0.2
+    ]
+   ],
+   "WoundPercent": [
+    [
+     1,
+     33
+    ],
+    [
+     4,
+     33
+    ]
+   ],
+   "3Star5CostDamage": [
+    [
+     1,
+     100
+    ],
+    [
+     2,
+     150
+    ],
+    [
+     3,
+     2000
+    ],
+    [
+     4,
+     5000
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_Trickshot19",
+  "name": "Trickshot",
+  "type": "class",
+  "text": "Trickshots' attacks and Abilities ricochet. Each ricochet deals a percentage of the previous bounce's damage.",
+  "tiers": [
+   {
+    "units": 2,
+    "text": "(2) 1 richochet; 22% of previous damage"
+   },
+   {
+    "units": 3,
+    "text": "(3) 1 richochet; 30% of previous damage"
+   },
+   {
+    "units": 4,
+    "text": "(4) 2 richochets; 30% of previous damage"
+   }
+  ],
+  "champions": [
+   "Draven",
+   "Gnar",
+   "Kai'Sa",
+   "Samira",
+   "Twisted Fate",
+   "Vayne"
+  ],
+  "details": "*Gnar (1), Samira (2), Draven (3), Kai'Sa (3), Vayne (4), Twisted Fate (5)*\n\nTrickshots' attacks and Abilities ricochet. Each bounce deals a share of the previous hit.\n- (2) 1 bounce, 22% damage\n- (3) 1 bounce, 30% damage\n- (4) 2 bounces, 30% damage",
+  "reward_tables": [],
+  "values": {
+   "NumRichochets": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "RichochetDamage": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.22
+    ],
+    [
+     2,
+     0.3
+    ],
+    [
+     3,
+     0.3
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ },
+ {
+  "id": "DA_TrueDamage19",
+  "name": "True Damage",
+  "type": "band",
+  "text": "While on the A-Side, earn Bling for winning player combat. On the B-Side, earn Bling for losing.\nEvery 4 rounds, choose to convert Bling into rewards or Keep Rising.",
+  "tiers": [
+   {
+    "units": 3,
+    "text": "A-Side: Win\n3) True Damage members deal 18% bonus true damage. Gain 2 Bling on kill + 15 if you win combat."
+   },
+   {
+    "units": 3,
+    "text": "B-Side: Lose\n3) After losing, gain 22 Bling + 4 per consecutive loss on the B-Side. If you win, lose 10% of your Bling."
+   },
+   {
+    "units": 5,
+    "text": "5) 30% true damage. 4 Bling on kill + 20 if you win combat."
+   },
+   {
+    "units": 5,
+    "text": "5) 67% true damage. 10 Bling on kill + 30 if you win combat.\nPrismatic: KNOW MY NAME blasts from the record player! \nTrue Damage members deal 99% bonus true damage and earn double the bling."
+   },
+   {
+    "units": 5,
+    "text": "5) Each round after combat, heal 2 player Health and gain 2 XP."
+   },
+   {
+    "units": 5,
+    "text": "5) Each round after combat, heal 2 player Health and gain 2 XP. \nPrismatic: GIANTS blasts from the record player! \nTrue Damage members deal 99% bonus true damage and drop gold on kill."
+   }
+  ],
+  "champions": [
+   "Akali",
+   "Ekko",
+   "Kennen",
+   "Qiyana",
+   "Senna",
+   "Sona",
+   "Yasuo"
+  ],
+  "details": "*Kennen (1), Qiyana (2), Ekko (3), Senna (3), Yasuo (4), Akali (5)*\n\nYou play one of two record sides, and can switch between them. The A-Side earns Bling for winning player combat. The B-Side earns it for losing. Every 4 rounds, choose to cash out your Bling or keep it.\n- (3) **A-Side:** members deal 18% bonus true damage. Gain 2 Bling per kill, plus 15 for winning.\n- (3) **B-Side:** gain 22 Bling after a loss, plus 4 per consecutive B-Side loss. A win costs 10% of your Bling.\n- (5) **A-Side:** 30% bonus true damage. Gain 4 Bling per kill, plus 20 for winning.\n- (5) **B-Side:** each round after combat, heal 2 player Health and gain 2 XP.\n- (5, prismatic) Members deal 99% bonus true damage. The A-Side earns double Bling. The B-Side drops gold on kills, and winning no longer costs Bling.\n\nA cashout gives one of these rewards at random:",
+  "reward_tables": [
+   {
+    "caption": null,
+    "rows": [
+     {
+      "Bling": "0",
+      "Possible rewards (equal chance)": "Item Remover · Reforger"
+     },
+     {
+      "Bling": "30",
+      "Possible rewards (equal chance)": "2 gold · random 2-cost · Qiyana"
+     },
+     {
+      "Bling": "60",
+      "Possible rewards (equal chance)": "random 2-cost and 3-cost · 5 gold · Lesser Champion Duplicator"
+     },
+     {
+      "Bling": "100",
+      "Possible rewards (equal chance)": "random component · 9 gold · 3 random 3-costs · 3 gold and 2 random 3-cost True Damage champions"
+     },
+     {
+      "Bling": "150",
+      "Possible rewards (equal chance)": "6 gold and 2 random 3-costs · 5 gold and a Lesser Champion Duplicator · component and 4 gold · Qiyana, Ekko and a component"
+     },
+     {
+      "Bling": "225",
+      "Possible rewards (equal chance)": "2 gold and an emblem · component, random 4-cost and 4 gold · 2 components · component and 12 gold"
+     },
+     {
+      "Bling": "300",
+      "Possible rewards (equal chance)": "2 components and 10 gold · 2 random 4-costs, component and 1 gold · completed item, Reforger and 10 gold · True Damage Emblem, component and 2 gold"
+     },
+     {
+      "Bling": "400",
+      "Possible rewards (equal chance)": "4 components and 8 gold · 2 random 4-costs, Lucky Item Chest and completed item · Spatula, Frying Pan and 15 gold · True Damage Emblem, 2 components and 2 random 5-costs · Artifact Anvil, completed item and 4 gold"
+     },
+     {
+      "Bling": "500",
+      "Possible rewards (equal chance)": "Radiant Lucky Item Chest plus one of: 55 gold · Tactician's Crown and 10 gold · 2 random 5-costs, radiant item and Reforger · 2 Completed Item Anvils and 8 gold"
+     },
+     {
+      "Bling": "600",
+      "Possible rewards (equal chance)": "Tactician's Crown, both Lucky Item Chests and 25 gold · 3 random 5-costs, Radiant Lucky Item Chest, 3 completed items and 10 gold · Yasuo, Yone, Hand of Justice, Radiant Sterak's Gage, Quicksilver and 20 gold · Akali, Radiant Infinity Edge, 2 Completed Item Anvils and 30 gold (all with Item Removers)"
+     },
+     {
+      "Bling": "800",
+      "Possible rewards (equal chance)": "Nunu, Mittens, Talisman of Ascension, 2 Tactician's Crowns, 2 Radiant Lucky Item Chests and 50 gold · 5 radiant items, 3 random 5-costs, removers and 30 gold · Vi, Akali, 3 radiant items (Infinity Edge, Hand of Justice, Edge of Night), Tactician's Crown and 45 gold"
+     },
+     {
+      "Bling": "1,000",
+      "Possible rewards (equal chance)": "100 gold, 8 Champion Duplicators, 3 radiant items and a tactician's item · 9 5-cost champions, a tactician's item and Radiant Blue Buff"
+     }
+    ]
+   }
+  ],
+  "values": {
+   "RoundsBetweenCashouts": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "SideA_RepGainOnLoss": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "SideA_BlingGainOnLoss": [
+    [
+     1,
+     22
+    ],
+    [
+     3,
+     22
+    ]
+   ],
+   "SideA_HealEachRound": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "SideA_XPGainEachRound": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "SideB_BonusTDPercent": [
+    [
+     1,
+     0.18
+    ],
+    [
+     2,
+     0.3
+    ],
+    [
+     3,
+     0.67
+    ]
+   ],
+   "SideB_BlingGainOnKill": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "SideB_BlingGainOnWin": [
+    [
+     1,
+     15
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     3,
+     30
+    ]
+   ],
+   "SideB_ExecuteThreshold": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "SideB_Omnivamp": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "SideA_BlingPercentLossOnWin": [
+    [
+     1,
+     0.1
+    ],
+    [
+     2,
+     0.1
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details",
+    "reward_tables"
+   ]
+  },
+  "unconfirmed": [
+   "Prismatic tier bonus true damage: 67% in MetaTFT's value table, 99% in the tooltip and the reference. Not checked in game. agrim says it doesn't matter, because reaching it wins the game anyway."
+  ]
+ },
+ {
+  "id": "DA_Janna19_UniqueTrait",
+  "name": "Windblessed",
+  "type": "unique",
+  "text": "Combat Start: Your strongest Janna releases a tornado that travels forward, knocking up enemies in its path for 1.25/1.75/99 seconds.",
+  "tiers": [
+   {
+    "units": 1,
+    "text": ""
+   }
+  ],
+  "champions": [
+   "Janna"
+  ],
+  "details": "*Janna*\n\nAt combat start, your strongest Janna sends a tornado forward that knocks up enemies in its path for 1.25/1.75/99 seconds.",
+  "reward_tables": [],
+  "values": {
+   "AutoAttackDamage": [
+    [
+     1,
+     35
+    ],
+    [
+     2,
+     52.5
+    ],
+    [
+     3,
+     78.75
+    ],
+    [
+     4,
+     105
+    ]
+   ],
+   "StormDamageAP": [
+    [
+     1,
+     1950
+    ],
+    [
+     2,
+     3000
+    ],
+    [
+     3,
+     9000
+    ],
+    [
+     4,
+     9000
+    ]
+   ],
+   "NumCastsForStorm": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "StormDuration": [
+    [
+     1,
+     45
+    ],
+    [
+     4,
+     45
+    ]
+   ],
+   "StormTickRate": [
+    [
+     1,
+     0.5
+    ],
+    [
+     4,
+     0.5
+    ]
+   ],
+   "NumMissiles": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "MissileDamageAP": [
+    [
+     1,
+     155
+    ],
+    [
+     2,
+     250
+    ],
+    [
+     3,
+     9999
+    ],
+    [
+     4,
+     20000
+    ]
+   ],
+   "MissileHexRange": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "UniqueKnockupDuration": [
+    [
+     1,
+     1.25
+    ],
+    [
+     2,
+     1.75
+    ],
+    [
+     3,
+     99
+    ],
+    [
+     4,
+     99
+    ]
+   ]
+  },
+  "sources": {
+   "base": "MetaTFT 19.2.0.6144448 (2026-12-15)",
+   "in_data_dragon": true,
+   "from_reference": [
+    "details"
+   ]
+  }
+ }
+]

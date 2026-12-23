@@ -1,0 +1,39 @@
+[
+ {
+  "kind": "traits",
+  "names": [
+   "Hyperpop",
+   "Renegade",
+   "Swiftstriker"
+  ],
+  "date": "2026-12-22",
+  "result": "Every tier matches the in-game tooltip, including the in-between ones: Hyperpop (3), Renegade (3) and Swiftstriker (4)."
+ },
+ {
+  "kind": "traits",
+  "names": [
+   "Heartsteel"
+  ],
+  "date": "2026-12-22",
+  "result": "Heartsteel (7) gives an extra 120%, not 140%. From 6 to 7 Heartsteel, a 2-star Sett went from 7% to 15% AD and AP, 5% to 11% Omnivamp, 0.64 to 0.68 Attack Speed, and 47% Crit Chance with Ezreal added. At 140% these would be 17%, 12%, 0.69 and 49%."
+ },
+ {
+  "kind": "champions",
+  "names": [
+   "Sett"
+  ],
+  "date": "2026-12-22",
+  "result": "Base stats are right: 700 Health, 45 AD, 30 Armor and MR, 0.6 Attack Speed at 1 star. His 30% passive raises only bonus Health, not base Health. See max_health in rules.json for how it stacks."
+ },
+ {
+  "kind": "champions",
+  "names": [
+   "Tibbers",
+   "Locke",
+   "Shyvana",
+   "Sona"
+  ],
+  "date": "2026-12-22",
+  "result": "Base Health is 1000 at 1 star. Confirmed by agrim."
+ }
+]

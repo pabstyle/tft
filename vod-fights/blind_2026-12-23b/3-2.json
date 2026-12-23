@@ -1,0 +1,120 @@
+{
+ "name": "agrim's third recording, December 23, round 3-2",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Camille",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Kayn",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 2,
+    "col": 4
+   }
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Backline Blueprint",
+   "Salvage Bin"
+  ],
+  "units": [
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Infinity Edge",
+     "Hitmaker Emblem"
+    ]
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Crownguard",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "name": "agrim's third recording, December 23, round 4-5",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. K'Sante's Thief's Gloves show Last Whisper and Void Staff.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Camille",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Last Whisper",
+     "Adaptive Helm"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 2,
+    "col": 7
+   }
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Portable Forge",
+   "Magic Roll",
+   "Heroic Grab Bag"
+  ],
+  "units": [
+   {
+    "champion": "Jax",
+    "star": 3,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Spear of Shojin",
+     "Lich Bane"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 3,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Nasus",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 3,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow",
+     "Rabadon's Deathcap",
+     "Archangel's Staff"
+    ]
+   }
+  ]
+ }
+}

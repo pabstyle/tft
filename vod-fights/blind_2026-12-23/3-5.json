@@ -1,0 +1,117 @@
+{
+ "name": "agrim's normal game, December 23, round 3-5",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (2): 5 Decibels in Health and 5 in Attack Damage.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Shopping Spree",
+   "Pandora's Items III"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Sparring Gloves",
+     "Radiant Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Needlessly Large Rod",
+     "Kraken's Fury",
+     "Radiant Striker's Flail"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Hedge Fund",
+   "The Immortal Journey"
+  ],
+  "units": [
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Spear of Shojin",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Radiant Morellonomicon",
+     "Archangel's Staff"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Renekton",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor"
+    ]
+   }
+  ]
+ }
+}

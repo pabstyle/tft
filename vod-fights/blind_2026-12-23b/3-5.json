@@ -1,0 +1,120 @@
+{
+ "name": "agrim's third recording, December 23, round 3-5",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Camille",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Zoe",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 3,
+    "col": 4
+   }
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Portable Forge",
+   "Magic Roll"
+  ],
+  "units": [
+   {
+    "champion": "Jax",
+    "star": 2,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Sparring Gloves",
+     "Lich Bane",
+     "Archangel's Staff"
+    ]
+   },
+   {
+    "champion": "Nasus",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ }
+}

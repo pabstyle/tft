@@ -1,0 +1,20 @@
+{
+ "name": "agrim's normal game, December 22, round 2-2 against Solidao",
+ "about": "Read from the recording, 7:24.97 to 7:48.80. Boards confirmed by agrim, December 22. Kennen was first read as Kobuko: no Mana bar means Kennen.",
+ "patch": "19.2b", "stage": 2,
+ "a": { "level": 4, "augments": ["Flowing Tears"], "units": [
+  { "champion": "Renekton", "star": 1, "row": 1, "col": 5, "items": ["Protector's Vow"] },
+  { "champion": "Illaoi", "star": 1, "row": 1, "col": 6 },
+  { "champion": "Katarina", "star": 2, "row": 2, "col": 4 },
+  { "champion": "Viego", "star": 1, "row": 2, "col": 7 } ] },
+ "b": { "level": 4, "augments": ["World Tour"], "units": [
+  { "champion": "Kennen", "star": 1, "row": 1, "col": 4 },
+  { "champion": "Nasus", "star": 1, "row": 1, "col": 5 },
+  { "champion": "Lillia", "star": 1, "row": 1, "col": 6 },
+  { "champion": "Seraphine", "star": 1, "row": 4, "col": 7 } ] },
+ "deaths_seen": { "Kennen": 11.1, "Nasus": 14.5, "Lillia": 19.6, "Seraphine": 23.8 },
+ "vod": { "winner": "a", "seconds": 23.8,
+  "survivors": { "a": ["Renekton", "Illaoi", "Katarina", "Viego"], "b": [] },
+  "damage": { "a": { "Katarina": 1962, "Viego": 1055, "Renekton": 548, "Illaoi": 443 } },
+  "casts": { "a": { "Katarina": 4 }, "b": { "Seraphine": 2, "Nasus": 1, "Lillia": 1 } } }
+}

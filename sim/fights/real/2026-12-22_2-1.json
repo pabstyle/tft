@@ -1,0 +1,96 @@
+{
+ "name": "agrim's normal game, December 22, round 2-1 against Constancy",
+ "about": "Read from the recording, 6:13.8 to 6:35.4. agrim confirmed the units on December 22 (stars and items not mentioned). Death times are to within about 0.3 seconds.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Flowing Tears"
+  ],
+  "units": [
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Katarina",
+    "star": 2,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Viego",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   }
+  ]
+ },
+ "b": {
+  "level": 3,
+  "units": [
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Steadfast Heart"
+    ]
+   },
+   {
+    "champion": "Camille",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Sparring Gloves"
+    ]
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   }
+  ]
+ },
+ "vod": {
+  "winner": "a",
+  "seconds": 21.6,
+  "survivors": {
+   "a": [
+    "Viego",
+    "Illaoi"
+   ],
+   "b": []
+  },
+  "damage": {
+   "a": {
+    "Katarina": 2242,
+    "Viego": 1116,
+    "Renekton": 517,
+    "Illaoi": 464
+   }
+  }
+ },
+ "deaths_seen": {
+  "Elise": 13.4,
+  "Camille": 14.3,
+  "Renekton (agrim)": 14.6,
+  "Katarina (agrim)": 20.8,
+  "Briar": 21.6
+ }
+}

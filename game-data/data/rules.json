@@ -1,0 +1,1086 @@
+{
+ "source": "19.2b_reference.md, which lists where each number came from. None of this is in MetaTFT's file. Each combat rule has its own source.",
+ "calculator_values": {
+  "source": "The reference's tables and sentences, typed as numbers",
+  "shop_odds_percent_by_level": {
+   "1": [
+    100,
+    0,
+    0,
+    0,
+    0
+   ],
+   "2": [
+    100,
+    0,
+    0,
+    0,
+    0
+   ],
+   "3": [
+    75,
+    25,
+    0,
+    0,
+    0
+   ],
+   "4": [
+    55,
+    30,
+    15,
+    0,
+    0
+   ],
+   "5": [
+    45,
+    33,
+    20,
+    2,
+    0
+   ],
+   "6": [
+    30,
+    40,
+    25,
+    5,
+    0
+   ],
+   "7": [
+    16,
+    30,
+    43,
+    10,
+    1
+   ],
+   "8": [
+    15,
+    20,
+    32,
+    30,
+    3
+   ],
+   "9": [
+    10,
+    17,
+    25,
+    33,
+    15
+   ],
+   "10": [
+    5,
+    10,
+    20,
+    40,
+    25
+   ],
+   "11": [
+    1,
+    2,
+    12,
+    50,
+    35
+   ]
+  },
+  "xp_to_next_level": {
+   "1": 2,
+   "2": 2,
+   "3": 6,
+   "4": 10,
+   "5": 20,
+   "6": 36,
+   "7": 60,
+   "8": 68,
+   "9": 68,
+   "10": null,
+   "11": null
+  },
+  "copies_in_pool_by_cost": {
+   "1": 30,
+   "2": 25,
+   "3": 18,
+   "4": 10,
+   "5": 9,
+   "7": 9
+  },
+  "champions_by_cost": {
+   "1": 15,
+   "2": 18,
+   "3": 16,
+   "4": 22,
+   "5": 19,
+   "7": 4
+  },
+  "free_xp_per_round": 2,
+  "xp_purchase": {
+   "gold": 4,
+   "xp": 4
+  },
+  "reroll_gold": 2,
+  "base_income_by_round": {
+   "1-2": 2,
+   "1-3": 2,
+   "1-4": 3,
+   "2-1": 4,
+   "later": 5
+  },
+  "interest": {
+   "gold_per_1_interest": 10,
+   "maximum": 5
+  },
+  "player_combat_win_gold": 1,
+  "streak_gold": {
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 2,
+   "6+": 3
+  },
+  "sell_value": "full price at 1 star and for any 1-cost; 1 gold less than paid at 2 stars and above",
+  "stage_damage": {
+   "1": 0,
+   "2": 2,
+   "3": 6,
+   "4": 7,
+   "5": 10,
+   "6": 12,
+   "7": 17,
+   "8+": 150
+  },
+  "damage_per_surviving_champion": 1,
+  "player_health": 100,
+  "bench_slots": 9
+ },
+ "combat_rules": [
+  {
+   "rule": "max_health",
+   "patch": "19.2b",
+   "formula": "bonus = (star_base + flat) * (1 + percent) - star_base; max_health = ceil(star_base + bonus * bonus_multiplier)",
+   "terms": {
+    "star_base": "base Health x 1.8 for each star above 1",
+    "flat": "flat bonus Health, such as Heartsteel's 75 and Frontman's team 100",
+    "percent": "max Health bonuses such as Frontman's own 15%, which also apply to flat Health",
+    "bonus_multiplier": "1.3 for Sett, 1 for everyone else"
+   },
+   "evidence": [
+    {
+     "case": "1-star Sett, Heartsteel (1)",
+     "star_base": 700,
+     "flat": 75,
+     "percent": 0,
+     "bonus_multiplier": 1.3,
+     "shown": 798
+    },
+    {
+     "case": "2-star Sett, 6 Heartsteel, Frontman and Bodyguard",
+     "star_base": 1260,
+     "flat": 175,
+     "percent": 0.15,
+     "bonus_multiplier": 1.3,
+     "shown": 1768
+    },
+    {
+     "case": "2-star Sett, 7 Heartsteel, Frontman and Bodyguard",
+     "star_base": 1260,
+     "flat": 265,
+     "percent": 0.15,
+     "bonus_multiplier": 1.3,
+     "shown": 1902
+    }
+   ],
+   "source": "Worked out from agrim's in-game screenshots, December 22",
+   "trust": "medium",
+   "note": "Fits all three screenshots, all of Sett. Frontman (2) is assumed, since agrim said it was active but not at which tier. Rounding up, and how several percent bonuses combine, are not tested."
+  }
+ ],
+ "sections": {
+  "The basics": {
+   "text": "- You start with 100 player Health and are out at 0.\n- Your bench has 9 slots. You can field as many champions as your level.\n- The planning phase before most fights lasts about 30 seconds.\n- On carousels, players with the least Health pick first. Riot hasn't published the exact release timing.",
+   "tables": []
+  },
+  "Levels and shop odds": {
+   "text": "You gain 2 XP each round for free. Buying XP costs 4 gold for 4 XP, and a shop reroll costs 2 gold.\n\nLevel 11 is only reachable through Gu Feng's Scroll of The Beast.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Level": "1",
+       "XP to next level": "2",
+       "Total XP to reach this level": "0",
+       "1-cost": "100%",
+       "2-cost": "–",
+       "3-cost": "–",
+       "4-cost": "–",
+       "5-cost": "–"
+      },
+      {
+       "Level": "2",
+       "XP to next level": "2",
+       "Total XP to reach this level": "2",
+       "1-cost": "100%",
+       "2-cost": "–",
+       "3-cost": "–",
+       "4-cost": "–",
+       "5-cost": "–"
+      },
+      {
+       "Level": "3",
+       "XP to next level": "6",
+       "Total XP to reach this level": "4",
+       "1-cost": "75%",
+       "2-cost": "25%",
+       "3-cost": "–",
+       "4-cost": "–",
+       "5-cost": "–"
+      },
+      {
+       "Level": "4",
+       "XP to next level": "10",
+       "Total XP to reach this level": "10",
+       "1-cost": "55%",
+       "2-cost": "30%",
+       "3-cost": "15%",
+       "4-cost": "–",
+       "5-cost": "–"
+      },
+      {
+       "Level": "5",
+       "XP to next level": "20",
+       "Total XP to reach this level": "20",
+       "1-cost": "45%",
+       "2-cost": "33%",
+       "3-cost": "20%",
+       "4-cost": "2%",
+       "5-cost": "–"
+      },
+      {
+       "Level": "6",
+       "XP to next level": "36",
+       "Total XP to reach this level": "40",
+       "1-cost": "30%",
+       "2-cost": "40%",
+       "3-cost": "25%",
+       "4-cost": "5%",
+       "5-cost": "–"
+      },
+      {
+       "Level": "7",
+       "XP to next level": "60",
+       "Total XP to reach this level": "76",
+       "1-cost": "16%",
+       "2-cost": "30%",
+       "3-cost": "43%",
+       "4-cost": "10%",
+       "5-cost": "1%"
+      },
+      {
+       "Level": "8",
+       "XP to next level": "68",
+       "Total XP to reach this level": "136",
+       "1-cost": "15%",
+       "2-cost": "20%",
+       "3-cost": "32%",
+       "4-cost": "30%",
+       "5-cost": "3%"
+      },
+      {
+       "Level": "9",
+       "XP to next level": "68",
+       "Total XP to reach this level": "204",
+       "1-cost": "10%",
+       "2-cost": "17%",
+       "3-cost": "25%",
+       "4-cost": "33%",
+       "5-cost": "15%"
+      },
+      {
+       "Level": "10",
+       "XP to next level": "–",
+       "Total XP to reach this level": "272",
+       "1-cost": "5%",
+       "2-cost": "10%",
+       "3-cost": "20%",
+       "4-cost": "40%",
+       "5-cost": "25%"
+      },
+      {
+       "Level": "11",
+       "XP to next level": "–",
+       "Total XP to reach this level": "–",
+       "1-cost": "1%",
+       "2-cost": "2%",
+       "3-cost": "12%",
+       "4-cost": "50%",
+       "5-cost": "35%"
+      }
+     ]
+    }
+   ]
+  },
+  "Champion pool": {
+   "text": "**Unlockable champions** don't appear in your shop until you meet their condition. An unlock lasts for the rest of the game.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Cost": "1",
+       "Copies of each": "30",
+       "Champions": "15",
+       "Of which unlockable": "1"
+      },
+      {
+       "Cost": "2",
+       "Copies of each": "25",
+       "Champions": "18",
+       "Of which unlockable": "5"
+      },
+      {
+       "Cost": "3",
+       "Copies of each": "18",
+       "Champions": "16",
+       "Of which unlockable": "2"
+      },
+      {
+       "Cost": "4",
+       "Copies of each": "10",
+       "Champions": "22",
+       "Of which unlockable": "9"
+      },
+      {
+       "Cost": "5",
+       "Copies of each": "9",
+       "Champions": "19",
+       "Of which unlockable": "11"
+      },
+      {
+       "Cost": "7",
+       "Copies of each": "9",
+       "Champions": "4",
+       "Of which unlockable": "4"
+      }
+     ]
+    }
+   ]
+  },
+  "Gold income": {
+   "text": "Interest is worked out before your base income is added. Streak gold is also paid on monster rounds.\n\n**Selling:** any 1-star champion and any 1-cost champion sells for everything you paid. Other champions at 2 stars or higher sell for 1 gold less than you paid. For example, a 2-star 4-cost sells for 11.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Source": "Base income",
+       "Gold": "2 at 1-2 and 1-3, 3 at 1-4, 4 at 2-1, then 5 every round from 2-2"
+      },
+      {
+       "Source": "Interest",
+       "Gold": "1 for every 10 gold you hold, up to 5 at 50 gold"
+      },
+      {
+       "Source": "Winning a player combat",
+       "Gold": "1"
+      },
+      {
+       "Source": "Win or loss streak of 2, 3 or 4",
+       "Gold": "1"
+      },
+      {
+       "Source": "Win or loss streak of 5",
+       "Gold": "2"
+      },
+      {
+       "Source": "Win or loss streak of 6 or more",
+       "Gold": "3"
+      }
+     ]
+    }
+   ]
+  },
+  "Player damage": {
+   "text": "When you lose a player combat, you take the stage's base damage plus 1 for each surviving enemy champion, whatever its cost or star level.\n\n\nFor example, losing at stage 4 to 5 surviving champions costs 12 Health.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Stage": "Base damage",
+       "1": "0",
+       "2": "2",
+       "3": "6",
+       "4": "7",
+       "5": "10",
+       "6": "12",
+       "7": "17",
+       "8+": "150"
+      }
+     ]
+    }
+   ]
+  },
+  "Round schedule": {
+   "text": "The stage 5 monster is a Dragon. From stage 6 it's an Elder Dragon. Both drop a silver orb at 66% Health, a blue orb at 33% and a Completed Item Anvil on death.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Stage": "1",
+       "-1": "Encounter",
+       "-2": "Monsters",
+       "-3": "Monsters",
+       "-4": "Monsters",
+       "-5": "–",
+       "-6": "–",
+       "-7": "–"
+      },
+      {
+       "Stage": "2",
+       "-1": "Augment, player combat",
+       "-2": "Player",
+       "-3": "Player",
+       "-4": "Carousel",
+       "-5": "Player",
+       "-6": "Player",
+       "-7": "Monsters"
+      },
+      {
+       "Stage": "3",
+       "-1": "Player",
+       "-2": "Augment, player combat",
+       "-3": "Player",
+       "-4": "Carousel",
+       "-5": "Player",
+       "-6": "Player",
+       "-7": "Monsters"
+      },
+      {
+       "Stage": "4",
+       "-1": "Player",
+       "-2": "Augment, player combat",
+       "-3": "Player",
+       "-4": "Carousel",
+       "-5": "Player",
+       "-6": "Player",
+       "-7": "Monsters"
+      },
+      {
+       "Stage": "5 and later",
+       "-1": "Player",
+       "-2": "Player",
+       "-3": "Player",
+       "-4": "Carousel",
+       "-5": "Player",
+       "-6": "Player",
+       "-7": "Monsters"
+      }
+     ]
+    }
+   ]
+  },
+  "Carousel": {
+   "text": "At stages 2 to 4, champions hold components: a normal mix 82% of the time, one of every component 15%, and Spatulas and Frying Pans with random components 3%.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Stage": "2",
+       "9 champions": "85%",
+       "11 champions": "12%",
+       "13 champions": "3%",
+       "Usual champion costs": "1 to 3 (92%)"
+      },
+      {
+       "Stage": "3",
+       "9 champions": "60%",
+       "11 champions": "37%",
+       "13 champions": "3%",
+       "Usual champion costs": "1 to 4 (90%)"
+      },
+      {
+       "Stage": "4",
+       "9 champions": "85%",
+       "11 champions": "12%",
+       "13 champions": "3%",
+       "Usual champion costs": "1 to 5 (80%)"
+      },
+      {
+       "Stage": "5 and 6",
+       "9 champions": "95%",
+       "11 champions": "–",
+       "13 champions": "5%",
+       "Usual champion costs": "3 to 5 (80%)"
+      },
+      {
+       "Stage": "7",
+       "9 champions": "100%",
+       "11 champions": "–",
+       "13 champions": "–",
+       "Usual champion costs": "3 to 5 (80%)"
+      }
+     ]
+    },
+    {
+     "caption": null,
+     "rows": [
+      {
+       "What champions hold from stage 5": "Random completed items",
+       "Stage 5": "25.4%",
+       "Stages 6 and 7": "–"
+      },
+      {
+       "What champions hold from stage 5": "Half completed items, half components",
+       "Stage 5": "–",
+       "Stages 6 and 7": "50%"
+      },
+      {
+       "What champions hold from stage 5": "Unbuilt completed items (as component pairs)",
+       "Stage 5": "25%",
+       "Stages 6 and 7": "25%"
+      },
+      {
+       "What champions hold from stage 5": "Completed items and 2 emblems",
+       "Stage 5": "15%",
+       "Stages 6 and 7": "15%"
+      },
+      {
+       "What champions hold from stage 5": "Completed items and 3 emblems",
+       "Stage 5": "10%",
+       "Stages 6 and 7": "10%"
+      },
+      {
+       "What champions hold from stage 5": "Items all built from one component (3% for each of the 8)",
+       "Stage 5": "24%",
+       "Stages 6 and 7": "–"
+      },
+      {
+       "What champions hold from stage 5": "All tactician's items",
+       "Stage 5": "0.6%",
+       "Stages 6 and 7": "–"
+      }
+     ]
+    }
+   ]
+  },
+  "Monster round loot": {
+   "text": "These are the total drops for each stage. Bold rows are upgraded loot. Stage 4 also always gives a Component Anvil. From stage 5, the Dragon drops above replace this.\n\n**Stage 1**\n\n\n**Stage 2**\n\n\n**Stage 3**\n\n\n**Stage 4**",
+   "tables": [
+    {
+     "caption": "Stage 1",
+     "rows": [
+      {
+       "Contents": "3 silver, 3 components",
+       "Chance": "31.9%"
+      },
+      {
+       "Contents": "1 blue, 3 components",
+       "Chance": "31.9%"
+      },
+      {
+       "Contents": "3 silver, 1 blue, 2 components",
+       "Chance": "12.4%"
+      },
+      {
+       "Contents": "2 blue, 2 components",
+       "Chance": "12.4%"
+      },
+      {
+       "Contents": "3 silver, 5 components",
+       "Chance": "2.8%"
+      },
+      {
+       "Contents": "1 blue, 5 components",
+       "Chance": "2.8%"
+      },
+      {
+       "Contents": "1 blue, 4 components",
+       "Chance": "2.3%"
+      },
+      {
+       "Contents": "2 blue, 3 components",
+       "Chance": "2.3%"
+      },
+      {
+       "Contents": "5 silver, 3 components",
+       "Chance": "1.1%"
+      }
+     ]
+    },
+    {
+     "caption": "Stage 2",
+     "rows": [
+      {
+       "Contents": "1 blue, 2 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "1 silver, 2 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "1 silver, 3 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "2 silver, 2 components",
+       "Chance": "13.3%"
+      },
+      {
+       "Contents": "1 blue, 3 components",
+       "Chance": "13.3%"
+      },
+      {
+       "Contents": "3 silver, 3 components",
+       "Chance": "5%"
+      },
+      {
+       "Contents": "1 silver, 1 gold, 2 components",
+       "Chance": "5%"
+      },
+      {
+       "Contents": "1 silver, 1 blue, 2 components",
+       "Chance": "4.4%"
+      },
+      {
+       "Contents": "2 blue, 2 components",
+       "Chance": "4.4%"
+      },
+      {
+       "Contents": "1 blue, 1 gold, 2 components",
+       "Chance": "1.4%"
+      }
+     ]
+    },
+    {
+     "caption": "Stage 3",
+     "rows": [
+      {
+       "Contents": "1 silver, 4 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "1 silver, 1 blue, 3 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "2 silver, 4 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "3 silver, 3 components",
+       "Chance": "13.3%"
+      },
+      {
+       "Contents": "2 blue, 3 components",
+       "Chance": "13.3%"
+      },
+      {
+       "Contents": "2 blue, 2 components",
+       "Chance": "4.4%"
+      },
+      {
+       "Contents": "1 blue, 4 components",
+       "Chance": "4.4%"
+      },
+      {
+       "Contents": "1 silver, 1 gold, 3 components",
+       "Chance": "3.5%"
+      },
+      {
+       "Contents": "1 silver, 5 components",
+       "Chance": "3.3%"
+      },
+      {
+       "Contents": "1 silver, 1 prismatic, 3 components",
+       "Chance": "2.8%"
+      },
+      {
+       "Contents": "1 blue, 1 gold, 3 components",
+       "Chance": "1.5%"
+      },
+      {
+       "Contents": "1 silver, 1 gold, 4 components",
+       "Chance": "0.2%"
+      }
+     ]
+    },
+    {
+     "caption": "Stage 4",
+     "rows": [
+      {
+       "Contents": "1 silver, 1 blue, 2 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "2 silver, 1 blue, 2 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "2 silver, 2 components",
+       "Chance": "17.7%"
+      },
+      {
+       "Contents": "1 silver, 3 components",
+       "Chance": "13.3%"
+      },
+      {
+       "Contents": "3 silver, 2 components",
+       "Chance": "13.3%"
+      },
+      {
+       "Contents": "2 blue, 1 component",
+       "Chance": "4.4%"
+      },
+      {
+       "Contents": "1 silver, 4 components",
+       "Chance": "4.4%"
+      },
+      {
+       "Contents": "1 silver, 1 gold, 2 components",
+       "Chance": "3.6%"
+      },
+      {
+       "Contents": "1 silver, 1 blue, 3 components",
+       "Chance": "3.4%"
+      },
+      {
+       "Contents": "2 silver, 1 prismatic, 1 component",
+       "Chance": "3.1%"
+      },
+      {
+       "Contents": "2 blue, 1 gold, 2 components",
+       "Chance": "0.9%"
+      },
+      {
+       "Contents": "1 gold, 1 prismatic, 1 component",
+       "Chance": "0.3%"
+      }
+     ]
+    }
+   ]
+  },
+  "What orbs contain": {
+   "text": "**Silver orb, stages 1 and 2**\n\n\n**Silver orb, stage 3 and later**\n\n\n**Blue orb, stages 1 to 3**\n\n\n**Blue orb, stage 4 and later**\n\n\n**Gold orb, stages 2 and 3**\n\n\n**Gold orb, stage 4 and later**\n\n\n**Prismatic orb, stage 3 and later**",
+   "tables": [
+    {
+     "caption": "Silver orb, stages 1 and 2",
+     "rows": [
+      {
+       "Contents": "Random 1-cost x2",
+       "Chance": "48%"
+      },
+      {
+       "Contents": "Random 2-cost",
+       "Chance": "47%"
+      },
+      {
+       "Contents": "2 gold, Reforger",
+       "Chance": "3%"
+      },
+      {
+       "Contents": "2 gold, Item Remover",
+       "Chance": "1%"
+      },
+      {
+       "Contents": "Lesser Champion Duplicator",
+       "Chance": "1%"
+      }
+     ]
+    },
+    {
+     "caption": "Silver orb, stage 3 and later",
+     "rows": [
+      {
+       "Contents": "Random 3-cost",
+       "Chance": "49%"
+      },
+      {
+       "Contents": "Random 2-cost, 1 gold",
+       "Chance": "46%"
+      },
+      {
+       "Contents": "3 gold, Reforger",
+       "Chance": "3%"
+      },
+      {
+       "Contents": "3 gold, Item Remover",
+       "Chance": "1%"
+      },
+      {
+       "Contents": "Lesser Champion Duplicator",
+       "Chance": "1%"
+      }
+     ]
+    },
+    {
+     "caption": "Blue orb, stages 1 to 3",
+     "rows": [
+      {
+       "Contents": "Random 3-cost x2",
+       "Chance": "33%"
+      },
+      {
+       "Contents": "Random 3-cost, 3 gold",
+       "Chance": "31%"
+      },
+      {
+       "Contents": "Random 2-cost x3",
+       "Chance": "31%"
+      },
+      {
+       "Contents": "Random 2-cost x2, Lesser Champion Duplicator",
+       "Chance": "2%"
+      },
+      {
+       "Contents": "6 gold, Reforger",
+       "Chance": "2%"
+      },
+      {
+       "Contents": "Random 3-cost, Champion Duplicator",
+       "Chance": "1%"
+      }
+     ]
+    },
+    {
+     "caption": "Blue orb, stage 4 and later",
+     "rows": [
+      {
+       "Contents": "Random 4-cost, 4 gold",
+       "Chance": "49%"
+      },
+      {
+       "Contents": "Random 3-cost x2, 2 gold",
+       "Chance": "47%"
+      },
+      {
+       "Contents": "8 gold, Reforger",
+       "Chance": "3%"
+      },
+      {
+       "Contents": "Champion Duplicator, 3 gold",
+       "Chance": "1%"
+      }
+     ]
+    },
+    {
+     "caption": "Gold orb, stages 2 and 3",
+     "rows": [
+      {
+       "Contents": "15 gold",
+       "Chance": "20%"
+      },
+      {
+       "Contents": "Completed Item Anvil",
+       "Chance": "18%"
+      },
+      {
+       "Contents": "Spatula, Frying Pan, Reforger, 4 gold",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Random 4-cost x2, 6 gold",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Random 3-cost x4, 2 gold",
+       "Chance": "13%"
+      },
+      {
+       "Contents": "Thief's Gloves, 1 gold",
+       "Chance": "10%"
+      },
+      {
+       "Contents": "Champion Duplicator, 6 gold",
+       "Chance": "3%"
+      },
+      {
+       "Contents": "Champion Duplicator, Lesser Champion Duplicator, 2 gold",
+       "Chance": "3%"
+      },
+      {
+       "Contents": "Random 3-cost x3, 5 gold",
+       "Chance": "3%"
+      }
+     ]
+    },
+    {
+     "caption": "Gold orb, stage 4 and later",
+     "rows": [
+      {
+       "Contents": "Random 5-cost, 13 gold",
+       "Chance": "21.1%"
+      },
+      {
+       "Contents": "2 Component Anvils, 2 gold",
+       "Chance": "21.1%"
+      },
+      {
+       "Contents": "Random 4-cost x2, 10 gold",
+       "Chance": "15.8%"
+      },
+      {
+       "Contents": "Completed Item Anvil, 2 gold",
+       "Chance": "15.8%"
+      },
+      {
+       "Contents": "Thief's Gloves, 3 gold",
+       "Chance": "10.5%"
+      },
+      {
+       "Contents": "Spatula, Frying Pan, Component Anvil, Reforger, 1 gold",
+       "Chance": "5.3%"
+      },
+      {
+       "Contents": "Champion Duplicator, 8 gold",
+       "Chance": "5.3%"
+      },
+      {
+       "Contents": "Random 5-cost x2, 7 gold",
+       "Chance": "5.3%"
+      }
+     ]
+    },
+    {
+     "caption": "Prismatic orb, stage 3 and later",
+     "rows": [
+      {
+       "Contents": "2 Artifact Anvils, Item Remover",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Masterwork Upgrades (probably 2; the count is unclear in the source), Component Anvil, Item Remover",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Masterwork Upgrade, 24 gold",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Completed Item Anvil, Component Anvil, Spatula, Reforger, 18 gold",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Completed Item Anvil, Component Anvil, Frying Pan, Reforger, 18 gold",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Radiant Lucky Item Chest, 10 gold",
+       "Chance": "15%"
+      },
+      {
+       "Contents": "Artifact Anvil, Item Remover, 25 gold",
+       "Chance": "10%"
+      }
+     ]
+    }
+   ]
+  },
+  "Augment tiers": {
+   "text": "Augments are offered at 2-1, 3-2 and 4-2. The tier of the first one is 26% silver, 65% gold or 9% prismatic. Later tiers depend on the earlier ones:",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "1st (2-1)": "Silver",
+       "2nd (3-2)": "Silver 36%",
+       "3rd (4-2)": "Gold 50%, Prismatic 50%"
+      },
+      {
+       "1st (2-1)": "Silver",
+       "2nd (3-2)": "Gold 61%",
+       "3rd (4-2)": "Gold 71%, Prismatic 29%"
+      },
+      {
+       "1st (2-1)": "Silver",
+       "2nd (3-2)": "Prismatic 4%",
+       "3rd (4-2)": "Prismatic 100%"
+      },
+      {
+       "1st (2-1)": "Gold",
+       "2nd (3-2)": "Silver 28%",
+       "3rd (4-2)": "Gold 90%, Prismatic 10%"
+      },
+      {
+       "1st (2-1)": "Gold",
+       "2nd (3-2)": "Gold 48%",
+       "3rd (4-2)": "Gold 65%, Prismatic 35%"
+      },
+      {
+       "1st (2-1)": "Gold",
+       "2nd (3-2)": "Prismatic 24%",
+       "3rd (4-2)": "Silver 35%, Gold 59%, Prismatic 6%"
+      },
+      {
+       "1st (2-1)": "Prismatic",
+       "2nd (3-2)": "Silver 50%",
+       "3rd (4-2)": "Gold 80%, Prismatic 20%"
+      },
+      {
+       "1st (2-1)": "Prismatic",
+       "2nd (3-2)": "Gold 30%",
+       "3rd (4-2)": "Gold 67%, Prismatic 33%"
+      },
+      {
+       "1st (2-1)": "Prismatic",
+       "2nd (3-2)": "Prismatic 20%",
+       "3rd (4-2)": "Gold 50%, Prismatic 50%"
+      }
+     ]
+    }
+   ]
+  },
+  "Roles": {
+   "text": "Each champion has a role, with Attack, Magic or Hybrid in front to show its damage type.\n\n\nTanks with no Mana bar (Kennen, Olaf) don't gain Mana.",
+   "tables": [
+    {
+     "caption": null,
+     "rows": [
+      {
+       "Role": "Tank",
+       "Mana per attack": "5",
+       "Role bonus": "Also gains Mana from taking damage. More likely to be targeted."
+      },
+      {
+       "Role": "Fighter",
+       "Mana per attack": "10",
+       "Role bonus": "5–30% Attack Speed, growing by stage"
+      },
+      {
+       "Role": "Assassin",
+       "Mana per attack": "10",
+       "Role bonus": "Takes 15% less damage from everyone except its current target"
+      },
+      {
+       "Role": "Marksman",
+       "Mana per attack": "10",
+       "Role bonus": "–"
+      },
+      {
+       "Role": "Caster",
+       "Mana per attack": "7",
+       "Role bonus": "+2 Mana Regen"
+      },
+      {
+       "Role": "Specialist",
+       "Mana per attack": "–",
+       "Role bonus": "Generates its resource in its own way"
+      }
+     ]
+    }
+   ]
+  },
+  "Keywords": {
+   "text": "- **Burn:** deals a percentage of max Health as true damage every second.\n- **Wound:** reduces healing received.\n- **Shred:** reduces Magic Resist. **Sunder:** reduces Armor.\n- **Weaken:** reduces the target's damage. **Vulnerable:** increases the damage it takes.\n- **Slow:** reduces Attack Speed.\n- **Durability:** reduces damage taken. **Damage Amp:** increases damage dealt. **Omnivamp:** heals for a share of damage dealt.\n- **Precision:** Ability damage can critically strike. Each extra source of Precision gives 10% Crit Damage instead.\n- **Captivate:** an enemy debuff that powers the Classical trait.\n- **Unstoppable:** immune to crowd control.\n- **Star levels:** each star multiplies Health by 1.8. Base crit is 25% chance for 40% extra damage.",
+   "tables": []
+  }
+ },
+ "not_published": [
+  "Aegis of Dawn: the healing percentage at each stage",
+  "Pentakill's MOSH PIT and Ionic Spark (10): full effect details",
+  "Zz'Rot Portal: the Voidspawn's stats at each stage",
+  "Loaded Dice: how much luckier your rolls get",
+  "Twisted Fate: the reward for five Twisted Fates"
+ ]
+}

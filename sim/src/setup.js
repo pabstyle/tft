@@ -1,0 +1,149 @@
+// Turns a fight file and a patch file into a ready Fight, and lists everything that was simplified.
+import { Fight } from './engine.js';
+import { fromSeat } from './hex.js';
+import { CHAMPIONS } from './content/champions.js';
+import { standinCast } from './content/standin.js';
+import { ITEMS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
+import { TRAITS, TRAIT_NOTES, TRAIT_STEPS } from './content/traits.js';
+import { AUGMENTS } from './content/augments.js';
+import { atStar, atTier, forPatch } from './content/util.js';
+
+/** Join a rules file with whatever it extends, then apply overrides such as { cast_time: 0.4 }. */
+export function resolveRules(files, id, overrides = {}) {
+  const f = files[id]; if (!f) throw new Error(`No rules called "${id}". There are: ${Object.keys(files).join(', ')}`);
+  const base = f.extends ? resolveRules(files, f.extends).detail : {}, detail = { ...base, ...f.rules };
+  for (const [k, value] of Object.entries(overrides)) { if (!(k in detail)) throw new Error(`No rule called "${k}"`); detail[k] = { ...detail[k], value, status: 'override' }; }
+  return { id, detail, values: Object.fromEntries(Object.entries(detail).map(([k, r]) => [k, r.value])) };
+}
+
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+function finder(list, what) {
+  const by = new Map(); for (const x of list) { by.set(norm(x.id), x); if (!by.has(norm(x.name))) by.set(norm(x.name), x); }
+  return name => { const x = by.get(norm(name)); if (x) return x; const near = list.filter(k => norm(k.name).includes(norm(name))).map(k => k.name); throw new Error(`No ${what} called "${name}"${near.length ? `. Did you mean ${near.slice(0, 4).join(', ')}?` : ''}`); };
+}
+
+/** A champion's own traits plus any from emblems. */
+export function unitTraits(c, items, patch) {
+  const traits = [...c.traits];
+  for (const it of items) if (/ Emblem$/.test(it.name)) { const t = patch.traits.find(k => norm(k.name) === norm(it.name.replace(/ Emblem$/, ''))); if (t && !traits.includes(t.name)) traits.push(t.name); }
+  return traits;
+}
+/** Every trait on a team with its count, the steps it has, and the tier reached (0 = not active). */
+export function teamTraits(units, patch) {
+  const count = new Map(), seen = new Set();
+  for (const u of units) for (const t of u.traits) { const k = u.name + '|' + t; if (!seen.has(k)) { seen.add(k); count.set(t, (count.get(t) ?? 0) + 1); } }
+  return [...count].flatMap(([name, n]) => {
+    const t = patch.traits.find(k => k.name === name); if (!t) return [];
+    const steps = TRAIT_STEPS[t.id] ?? [...new Set(t.tiers.map(x => x.units))].filter(x => x > 0);
+    // K/DA counts star levels instead of champions.
+    const total = name === 'K/DA' ? units.filter(u => u.traits.includes(name)).reduce((a, u) => a + u.star, 0) : n;
+    return [{ t, steps, count: total, tier: steps.filter(x => x <= total).length }];
+  });
+}
+/** How complete a champion is in the sim: 'built', 'partial', 'simple' or 'attacks'. */
+export function buildStatus(c, patch) {
+  const own = forPatch(CHAMPIONS[c.id], patch.patch); if (own) return own.status;
+  return standinCast(c.ability.text, c.id) && c.stats.max_mana > 0 && !c.role.endsWith('Specialist') ? 'simple' : 'attacks';
+}
+
+/** Everything about a fight that doesn't change between runs. */
+export function prepare(spec, patch, ruleFiles, overrides = {}) {
+  const rules = resolveRules(ruleFiles, spec.rules ?? patch.rules, { ...(spec.rule_overrides ?? {}), ...overrides });
+  const champ = finder(patch.champions, 'champion'), item = finder(patch.items, 'item');
+  const notes = { standin: new Map(), partial: new Map(), items: new Set(), traits: new Map(), augments: [] };
+  const teams = ['a', 'b'].map((side, team) => {
+    const T = spec[side]; if (!T?.units?.length) throw new Error(`Team ${side} has no units`);
+    const units = T.units.map(o => {
+      const c = champ(o.champion), star = o.star ?? 1; if (![1, 2, 3].includes(star)) throw new Error(`${c.name}: star must be 1, 2 or 3`);
+      const items = (o.items ?? []).map(item); if (items.length > 3) throw new Error(`${c.name} has more than 3 items`);
+      const traits = unitTraits(c, items, patch), band = c.name === 'Sona' && T.options?.sonaBand; // Producer: she gains the trait of the band she features
+      if (band) { const t = patch.traits.find(k => k.type === 'band' && norm(k.name) === norm(band)); if (!t) throw new Error(`No band called "${band}"`); if (!traits.includes(t.name)) traits.push(t.name); }
+      const own = forPatch(CHAMPIONS[c.id], patch.patch); let ability = null;
+      if (own) { if (own.cast) ability = { name: c.ability.name, ...own.cast }; if (own.status === 'partial') notes.partial.set(c.name, own.notes); }
+      else {
+        const s = standinCast(c.ability.text, c.id); if (s && c.stats.max_mana > 0) ability = { name: c.ability.name, ...s };
+        notes.standin.set(c.name, !ability || c.role.endsWith('Specialist') ? 'attacks only' : 'simple version of its ability');
+      }
+      const v = key => { const p = c.values[key]; if (!p) throw new Error(`${c.name} has no value "${key}" in patch ${patch.patch}`); return atStar(p, star); };
+      const run = ability && own?.cast ? { ...ability, run: (S, u, t) => own.cast.run(S, u, t, v) } : ability;
+      const effectOf = it => {
+        const id = plainId(it.id), f = forPatch(ITEMS[id], patch.patch);
+        const line = statLine(it.stats); if (STATS_ONLY.has(id)) return { line };
+        if (!f) { if (EMBLEMS_MISSING[id] || !/ Emblem$/.test(it.name)) notes.items.add(it.name); return { line }; }
+        const iv = (...ks) => { for (const k of ks) if (it.values[k]) return it.values[k][0][1]; throw new Error(`${it.name} has no value "${ks[0]}"`); };
+        iv.stage = (k, stage) => atStar(it.values[k], stage);
+        // A radiant version can hold different numbers. If one is missing, keep just the stats.
+        if (id !== it.id) { try { dryRun(f, iv); } catch { notes.items.add(it.name); return { line }; } }
+        return { line, f, iv };
+      };
+      const effects = items.map(effectOf), added = (o.added ?? []).map(k => ({ at: k.at, item: item(k.item) })).map(k => ({ ...k, e: effectOf(k.item) })); // added: items put on during the fight
+      return { c, star, traits, effects, added, items, own, v, ability: run, hex: fromSeat(team, o.row, o.col) };
+    });
+    const active = [];
+    for (const { t, steps, tier, count } of teamTraits(units.map(u => ({ name: u.c.name, star: u.star, traits: u.traits })), patch)) {
+      if (t.type === 'unique') { if (!units.some(u => u.own?.ownTrait && u.traits.includes(t.name))) notes.traits.set(t.name, 'unique trait, not included'); continue; }
+      if (!tier && steps.length) continue;
+      const f = forPatch(TRAITS[t.id], patch.patch);
+      active.push({ t, tier, count, f });
+      if (!f) notes.traits.set(t.name, 'not included'); else if (TRAIT_NOTES[t.id]) notes.traits.set(t.name, TRAIT_NOTES[t.id]);
+    }
+    const taken = new Set(); // an instrument fills its hex before the fight, then it is gone before anyone moves (agrim)
+    for (const i of T.options?.instruments ?? []) { const h = fromSeat(team, i.row, i.col), on = units.find(u => u.hex === h); if (on || taken.has(h)) throw new Error(`An instrument and ${on ? on.c.name : 'another instrument'} are on the same hex`); taken.add(h); }
+    const augments = []; for (const n of T.augments ?? []) { const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f }); else notes.augments.push(n); }
+    const idol = T.options?.idol, idolHex = idol && fromSeat(team, idol.row, idol.col);
+    if (idol && units.some(u => u.hex === idolHex)) throw new Error('The Infernal Idol is on the same hex as a champion');
+    return { units, active, augments, opt: { level: T.level ?? T.units.length, ...(T.options ?? {}), idolHex } };
+  });
+  return { spec, patch, rules, teams, notes, stage: spec.stage ?? 4 };
+}
+// Calls an item's code against a stand-in fight, only to see whether every number it wants exists.
+function dryRun(f, iv) {
+  const any = new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : any), apply: () => any });
+  f({ mod() {}, on() {}, onTeam() {}, every() {}, unstoppable() {}, after() {} }, { adMult: 1, apMult: 1, usesMana: true, mana: 0, role: 'Tank' }, iv);
+  f({ mod() {}, on() {}, onTeam() {}, every() {}, unstoppable() {}, after() {} }, { adMult: 1, apMult: 1, usesMana: true, mana: 0, role: 'Caster' }, iv);
+}
+
+export function build(P, seed = 1, record = false, luck = null) {
+  const S = new Fight({ rules: P.rules.values, seed, stage: P.stage, record }); S.luck = luck; // luck: see src/lineup.js
+  S.teamOpt = P.teams.map(T => T.opt);
+  P.teams.forEach((T, team) => {
+    for (const p of T.units) {
+      const { c, star } = p, s = c.stats, role = c.role.split(' ').pop();
+      const u = p.u = S.addUnit({ team, name: c.name, star, cost: c.cost, role, traits: p.traits, items: p.items.map(i => i.name), hex: p.hex, hp: s.hp[star - 1], ad: s.ad[star - 1],
+        attackSpeed: s.attack_speed, armor: s.armor, mr: s.mr, crit: s.crit_chance, critDmg: s.crit_damage, range: s.range, startingMana: s.starting_mana, maxMana: s.max_mana, ability: p.ability, canAttack: s.ad[star - 1] > 0,
+        flatHp: star >= 3 ? P.rules.values.flat_health_3_star[c.cost] ?? 0 : 0 });
+      if (star >= 3 && c.cost >= 5) { const b = P.rules.values.three_star_5_cost_bonus; u.s.manaRegen += b.manaRegen; if (b.unstoppable) S.unstoppable(u, 999); }
+      u.make = p; u.bias = (T.opt.biases ?? []).includes(c.name); u.shotSpeed = p.own?.shotSpeed; u.windups = p.own?.windups; u.swing = 0; p.own?.init?.(S, u, p.v);
+    }
+  });
+  // Copies of a champion join once everyone is on the board. They hold his items, but don't count for traits.
+  const copies = P.teams.map(T => T.units.flatMap(p => (p.own?.copies ? p.own.copies(S, p.u, p.v, T.opt, T.team) : []).map(u => ({ ...p, u, effects: p.effects.filter((_, i) => p.items[i].group) }))));
+  // Items first, then traits, since some traits look at items or at the whole team.
+  for (const [k, T] of P.teams.entries()) for (const p of [...T.units, ...copies[k]]) { const before = p.u.mana; for (const e of p.effects) {
+    for (const [k, x] of e.line) { if (k === 'dura') S.durability(p.u, x); else if (k === 'mana') { if (p.u.usesMana) p.u.mana += x; } else S.mod(p.u, k, x); }
+    e.f?.(S, p.u, e.iv);
+  }
+  // Adaptive Helm raises Mana from every source, starting Mana from items too: Renekton's bar opens at 83, not 80 (2-5 and 3-1).
+  p.u.mana = before + (p.u.mana - before) * (1 + p.u.s.manaMult); }
+  for (const T of P.teams) for (const p of T.units) for (const { at, e } of p.added) S.after(at, () => {
+    if (S.over || p.u.dead) return; for (const [k, x] of e.line) { if (k === 'dura') S.durability(p.u, x); else if (k !== 'mana') S.mod(p.u, k, x); } // starting Mana does nothing now
+    const start = p.u.hooks.start; p.u.hooks.start = []; e.f?.(S, p.u, e.iv); const mine = p.u.hooks.start; p.u.hooks.start = [...(start ?? []), ...mine]; for (const fn of mine) fn();
+  });
+  P.teams.forEach((T, team) => {
+    const units = [...T.units, ...copies[team]].map(p => p.u);
+    for (const { a, f } of T.augments) f(S, { units, opt: T.opt, v: n => atStar(a.values[n], 1) });
+    for (const a of T.active) a.f?.(S, { team, units, members: units.filter(u => u.traits.has(a.t.name)), tier: a.tier, count: a.count, opt: T.opt, activeTraits: T.active.length,
+      v: k => { const p = a.t.values[k]; if (!p) throw new Error(`${a.t.name} has no value "${k}"`); return atTier(p, a.tier); } });
+  });
+  return S;
+}
+
+/** Plain-language list of what this fight leaves out. */
+export function simplified(P) {
+  const n = P.notes;
+  return {
+    standin_champions: Object.fromEntries(n.standin), partly_built_champions: Object.fromEntries(n.partial),
+    items_with_stats_only: [...n.items], traits: Object.fromEntries(n.traits), augments_ignored: n.augments,
+    guessed_rules: Object.entries(P.rules.detail).filter(([, r]) => r.status === 'guess').map(([k]) => k),
+  };
+}

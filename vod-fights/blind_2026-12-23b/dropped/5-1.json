@@ -1,0 +1,150 @@
+{
+ "name": "agrim's third recording, December 23, round 5-1",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. Sett's Thief's Gloves show Spirit Visage and Edge of Night.",
+ "late_items": "Nunu gets Crownguard at about 1.3s. Shyvana gets Protector's Vow at about 2.5 to 3.5s, Giant's Belt at about 5s and Tear at about 5.7s, which makes Spirit Visage.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Speedy Double Kill",
+   "Portable Forge",
+   "Strange Duet II"
+  ],
+  "units": [
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Lightshield Crest",
+     "Crownguard",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Ionic Spark",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Shyvana",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Lifeguard on Duty",
+   "Blind Box II",
+   "Giant and Mighty",
+   "Beltsmith II"
+  ],
+  "units": [
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Blue Buff",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Sterak's Gage",
+     "Bloodthirster",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Sterak's Gage",
+     "Sunfire Cape",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Sett",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   }
+  ]
+ }
+}

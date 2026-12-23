@@ -1,0 +1,78 @@
+{
+ "name": "agrim's third recording, December 23, round 2-1",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Speedy Double Kill"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Last Whisper",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 3,
+  "augments": [
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Negatron Cloak"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Ziggs",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Archangel's Staff",
+     "Lich Bane"
+    ]
+   }
+  ]
+ }
+}

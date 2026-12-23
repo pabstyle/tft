@@ -1,0 +1,148 @@
+{
+ "name": "agrim's normal game, December 23, round 4-3",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. b really has two Amumus. What Neeko's Thief's Gloves gave isn't read. a has a third (gold) augment that is not read.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Shopping Spree",
+   "Pandora's Items III",
+   "Glass Cannon II"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Crownguard",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Draven",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Radiant Striker's Flail",
+     "Radiant Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Radiant Last Whisper",
+     "Kraken's Fury"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "The Trait Tree",
+   "Lucky Gloves+",
+   "The Drop II"
+  ],
+  "units": [
+   {
+    "champion": "Alune",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Radiant Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Void Staff",
+     "Adaptive Helm",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Jeweled Gauntlet",
+     "Striker's Flail"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Ionic Spark",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Amumu",
+    "star": 2,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Amumu",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Prodigy Emblem",
+     "Radiant Gargoyle Stoneplate"
+    ]
+   }
+  ]
+ }
+}

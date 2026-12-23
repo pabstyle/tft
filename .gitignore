@@ -1,0 +1,18 @@
+# Python and Node leftovers
+__pycache__/
+*.pyc
+node_modules/
+
+# Pages built from the source here (see README.md)
+sim/replay/editor.html
+calculators/roll_odds/page/roll_odds.html
+
+# Recordings and frames cut from them are too big for git
+*.mp4
+*.mkv
+*.mov
+frames/
+
+# Keys
+.env
+.env.*

@@ -1,0 +1,151 @@
+{
+ "name": "agrim's normal game, December 23, round 4-5",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. b has 560 of 600 Bling on the True Damage counter. a has a third (gold) augment that is not read.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Shopping Spree",
+   "Pandora's Items III",
+   "Glass Cannon II"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Crownguard",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Draven",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Tear Of The Goddess",
+     "Radiant Striker's Flail",
+     "Radiant Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Radiant Last Whisper",
+     "Kraken's Fury"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Pain into Passion",
+   "Celestial Blessing III",
+   "Booster Pack++"
+  ],
+  "units": [
+   {
+    "champion": "Miss Fortune",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Blue Buff",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Ionic Spark",
+     "Radiant Rabadon's Deathcap",
+     "Radiant Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Yasuo",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Yone",
+    "star": 2,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Striker's Flail",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

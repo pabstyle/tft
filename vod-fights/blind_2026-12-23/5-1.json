@@ -1,0 +1,143 @@
+{
+ "name": "agrim's normal game, December 23, round 5-1",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. What Nasus's Thief's Gloves gave isn't read. K'Sante also shows a Chain Vest from about 1.4s in, which turns into a Bramble Vest by 5.4s (put on during the fight); I don't know whether it counts. a has a third (gold) augment that is not read.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Shopping Spree",
+   "Pandora's Items III",
+   "Glass Cannon II"
+  ],
+  "units": [
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Braum",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Crownguard",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Draven",
+    "star": 3,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Tear Of The Goddess",
+     "Radiant Striker's Flail",
+     "Radiant Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Radiant Last Whisper",
+     "Kraken's Fury"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Build A Bud",
+   "Prismatic Ticket",
+   "Malicious Monetization"
+  ],
+  "units": [
+   {
+    "champion": "Nasus",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Striker's Flail",
+     "Blue Buff",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 3,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "K'Sante",
+    "star": 3,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Bloodthirster",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 3,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Titan's Resolve",
+     "Radiant Bloodthirster",
+     "Radiant Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Void Staff",
+     "Morellonomicon"
+    ]
+   }
+  ]
+ }
+}
