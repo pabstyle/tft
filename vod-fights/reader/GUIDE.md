@@ -1,0 +1,78 @@
+# Reading a new recording, start to finish
+
+For a Claude thread that has never done it. The scripts are in this folder and in `kit/`. A whole game (about 20 fights) takes most of a session, mainly the 90 to 170 s of computing per fight.
+
+## Before you start
+
+- **Recordings stay on agrim's computer** and are never changed or copied: `A:\recordings\` (read only, 1080p 60 fps) and the older ones in `D:\Agrim\Videos\Screen Recordings\`. Work in the device shell (`device_bash`), in `$HOME/w`. Its `/tmp` is emptied between calls, a call lasts 180 s at most, and nothing keeps running after it.
+- **Get pictures out** by writing them to `Screen Recordings/claude-stills/`, staging them with `device_stage_files`, waiting about 5 s, then opening them. Give a picture a new name if you staged that name before, or you may see the old one. Put many stills on one sheet instead of opening them one by one.
+- **Get scripts in** by putting an archive in `/mnt/project-files/tmp-transfer/`, waiting about 9 s, and using `device_commit_files` to `claude-stills`.
+- Opponents are "player 1" and so on in every file, never their names. Frames stay out of git.
+- **Blind test order:** boards go to the sim first, with no results. The sim's predictions are pushed. Only then are results and paths read, pushed or mentioned anywhere, memory included. If you see a winner while reading a board, keep it to yourself.
+
+Set up a working folder with a `game.json` (its format is at the top of `kit/clip.py`), and run everything from there.
+
+## Steps
+
+| | Do | With |
+|---|---|---|
+| 1 | Find each fight's start (zero): the frame where the clock at the top flips to 30 | `kit/zeros.py`, about 900 s of video a call. Sort out planning phases by eye |
+| 2 | Read the boards: side, stars, hex, items, augments | `kit/board.py`, then check against the stills |
+| 3 | Name the champions | The models, shop cards, and the damage panel's portraits (`kit/panels.py`) |
+| 4 | Drop rounds where an item goes on a champion mid-fight, on either side (agrim's rule) | `kit/board.py` lists items at 3 and 7 s |
+| 5 | Read what isn't on the board (next section) | `kit/bench.py`, `kit/tooltips.py`, `kit/shop.py` |
+| 6 | Write one board file per fight in a new `vod-fights/blind_<date>/`, copying the form of `blind_2026-12-23d/`. Doubts go in `about`. Push, then tell the sim's thread. **Stop here until its predictions are pushed** | Check every name against `game-data/data/` |
+| 7 | Follow every bar through each fight | `kit/read_all.sh`, one fight a call, then `kit/start.py` |
+| 8 | Read the final totals from the panel's three tabs | `kit/panels.py`, with `lengths` in `game.json` |
+| 9 | Settle winner and length from stills around the end | `kit/clip.py`'s `sheet` |
+| 10 | Write `totals.json` and `RESULTS.md` | `kit/summary.py`, `kit/results.py` |
+| 11 | Write the paths | `paths.py`, then `routes.py`. The median `late` should be about 0 |
+| 12 | Add the recording to `RECORDINGS` in `app/build.mjs`, rebuild and update the app, add to `LOG.md`, tell the sim's thread | [app/README.md](../../app/README.md) |
+
+## Easy to miss
+
+These changed fights and were found late, so look for each one in every game.
+
+- **Consumables.** Stat boosters and Ionic Spark's charms sit on the item bench for a few seconds and leave no mark on the champion. `bench.py` shows everything that passes through. The tooltip names both the item and the champion it is held over. An enemy's can't be seen: say so.
+- **Contracts.** Dr. Mundo's Record Contract (a dark brown sleeve on the bench) gives its holder 5% Damage Amp. Benching the holder returns it.
+- **Mystical Instruments** never stand on the board. Count them from the shop and from Malzahar's trait tooltip.
+- **Augments**, on both sides. Tiers I and II of some share an icon and differ in colour.
+- **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it), Heartsteel Biases, Sona's band.
+- **Things with a bar that aren't champions**: the Infernal Idol and the Training Dummy. Give them to the reader as units "Idol" and "Dummy". Left out, a dead unit's name moves to their bar and its death and path are wrong. This has happened twice.
+
+## Traps in reading a board
+
+- **Stars.** "◁" is 1, "◇" is 2, gold is 3. A wrong star makes the reader leave a unit unnamed. The panel's portraits show stars too, so check there before sending the boards: four were wrong in the third recording.
+- **Hexes.** A bar with items sits higher, up to 28 pixels at 1080p with three. That can put a unit one row off.
+- **Radiant items** match their normal version. A gold frame gives them away.
+- Two copies of a champion: the reader calls the second one `Malzahar (a)'`.
+
+## Traps in reading a result
+
+- **After a loss agrim's units come back at full Health** about 10 s later, so the reader says they lived. `summary.py` handles it. Units on the winning side "die" when the board is cleared.
+- **Names jump** when units dash through each other, or when a unit dies next to another (Amumu to Neeko in the fifth recording's 5-2). Signs: a dead unit comes back, or casts after its death. Units with items can be told apart by them.
+- **A cast on the losing side after everyone seems dead** means someone is still standing under another bar. Look at the stills (Ekko in the fifth recording's 5-6).
+- **The panel re-sorts** when agrim changes tab. Trust it only when the numbers go down the list. Rows without a unit are effects: a white spark is Ionic Spark's trait damage, a skull is Pentakill's ghoul, and a blue flame isn't known yet.
+- "Blocked" is damage stopped by Armor, Magic Resist and damage reduction.
+- Only agrim's own damage numbers pop up on the board. Enemy damage has to come from Health bars or the panel.
+- Gnar's lower bar is red with three segments. It isn't Mana.
+- Lost bars are commonest from 5-5 on. Mark a doubtful time with "?", and leave a value out rather than guess.
+
+## Reading how an ability works
+
+Make sheets of a small crop at 10 to 30 frames a second around one cast, and count from when the Mana bar empties. Mana starting to rise again marks the end of the cast. Numbers that repeat at a fixed gap on one enemy show how often something hits ([Baron Nashor's musicians](../blind_2026-12-23d/README.md) were read this way). Keep attacks (auto attacks) and abilities (casts) apart in everything you write.
+
+## The recordings so far
+
+| | File | State |
+|---|---|---|
+| 1 | `D:` "Screen Recording 2026-12-22 233414.mp4" | Done. Readings in [README.md](../README.md) |
+| 2 | `D:` "Screen Recording 2026-12-23 142220.mp4" | Done, [blind_2026-12-23](../blind_2026-12-23/) |
+| 3 | `A:` "2026-12-23 19-06-14.mp4", Sona | Done, [blind_2026-12-23b](../blind_2026-12-23b/) |
+| 4 | `A:` "2026-12-23 21-57-06.mp4", Ionic Spark | Done, [blind_2026-12-23c](../blind_2026-12-23c/). The charms aren't in its boards |
+| 5 | `A:` "2026-12-23 23-05-50.mp4", Baron Nashor | Done, [blind_2026-12-23d](../blind_2026-12-23d/). Its zeros are below |
+| 6 | `A:` "2026-12-24 00-30-00.mp4", Gu Feng, no level 11 | **Not started. agrim asked to wait for their go-ahead** |
+
+Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
+
+The fifth recording's zeros, as an example: 2-1 171.933, 2-2 248.9, 2-3 320.5, 2-5 434.933, 2-6 506.767, 3-1 634.1, 3-2 723.65, 3-3 792.583, 3-5 898.483, 3-6 980.967, 4-1 1087.633, 4-2 1175.83, 4-3 1242.0, 4-5 1342.947, 4-6 1407.617, 5-1 1520.817, 5-2 1591.08, 5-3 1661.653, 5-5 1764.497, 5-6 1826.703, 6-1 1925.57, 6-2 1988.35, 6-3 2045.18. It ends at 2080.5.

@@ -85,5 +85,6 @@ Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 | How all fights work | `sim/rules/set19.json`, and `sim/src/engine.js` if it needs new code |
 | A wrong game number | `game-data/corrections/`, then rebuild and freeze the patch again |
 | Add a recorded fight | `vod-fights/`, plus `RECORDINGS` in `app/build.mjs` for a new recording |
+| How recordings are read | `vod-fights/reader/`, starting with its `GUIDE.md`. `kit/` holds the scripts for boards, consumables, damage panels and results |
 | A button, tab or layout | `app/` |
 | Move to a new patch | The "each new patch" steps in `game-data/README.md`, then those in `sim/README.md` |
