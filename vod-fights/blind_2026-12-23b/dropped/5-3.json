@@ -1,6 +1,6 @@
 {
  "name": "agrim's third recording, December 23, round 5-3",
- "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. K'Sante's Thief's Gloves show Striker's Flail and Adaptive Helm. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7.",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. K'Sante's Thief's Gloves show Striker's Flail and Adaptive Helm. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7. Corrected after the predictions were saved: a's Bard is 2 star.",
  "late_items": "Dr. Mundo gets Lightshield Crest at about 1s. Leona gets Sunfire Cape at about 1.8s and Crownguard at about 2.8s.",
  "patch": "19.2b",
  "stage": 5,
@@ -65,7 +65,7 @@
    },
    {
     "champion": "Bard",
-    "star": 1,
+    "star": 2,
     "row": 4,
     "col": 1
    },
