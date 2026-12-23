@@ -393,7 +393,22 @@ function show(m) {
   if (f) { results(); load(sum.typical_run_seed); playing = !calm; } else { playing = false; draw(); }
 }
 $('edit').onclick = () => { show('edit'); say(''); refresh(); };
-function load(seed) { S = m_setup.build(P, seed, true); S.run(); t = calm ? Math.min(3, S.over.time) : 0; $('seek').max = S.over.time; const w = S.over.winner; $('thisRun').textContent = `This run: ${w < 0 ? 'a draw' : `team ${'AB'[w]} wins`} at ${S.over.time.toFixed(1)}s.`; draw(); }
+/** The words and numbers that pop up over units. Every hit counts: ones that land together from the same unit on the same target
+ *  are added up, with auto attacks kept apart from abilities, items and traits. Each label holds one slot, so none jump around. */
+const LABEL_TIME = .7; let labels = [];
+function makeLabels(log) {
+  const out = [], open = new Map(), busy = {};
+  for (const e of log) {
+    if (e.type === 'cast') { out.push({ t: e.t, on: e.u, lane: 'cast', name: e.name }); continue; }
+    if (e.type !== 'damage' || !(e.amt > 0)) continue;
+    const lane = e.kind === 'attack' ? 'attack' : 'ability', key = [e.u, e.v, lane, e.dtype].join(), was = open.get(key);
+    if (was && e.t - was.t < .05) { was.amt += e.amt; was.crit ||= !!e.crit; continue; }
+    const slots = busy[e.v + lane] ??= []; let slot = 0; while (slots[slot] > e.t) slot++; slots[slot] = e.t + LABEL_TIME;
+    const l = { t: e.t, on: e.v, lane, dtype: e.dtype, amt: e.amt, crit: !!e.crit, slot }; open.set(key, l); out.push(l);
+  }
+  return out;
+}
+function load(seed) { S = m_setup.build(P, seed, true); S.run(); labels = makeLabels(S.log); t = calm ? Math.min(3, S.over.time) : 0; $('seek').max = S.over.time; const w = S.over.winner; $('thisRun').textContent = `This run: ${w < 0 ? 'a draw' : `team ${'AB'[w]} wins`} at ${S.over.time.toFixed(1)}s.`; draw(); }
 const pc = x => (x > .995 && x < 1 ? 'over 99' : x > 0 && x < .005 ? 'under 1' : Math.round(100 * x)) + '%';
 function results() {
   const q = sum, s = q.simplified, L = []; $('title').textContent = P.spec.name || 'Fight result'; $('sub').textContent = `Patch ${q.patch}, stage ${P.stage}. Team A is blue (bottom), team B is orange (top).`;
@@ -424,11 +439,11 @@ function drawFight() {
     const w = k * .72, bx = x - w / 2, by = y - r - k * .17, tot = Math.max(max, hp + sh); g.fillStyle = '#0a2429'; g.fillRect(bx - 1, by - 1, w + 2, k * .1 + (mana >= 0 ? k * .06 : 0) + 2);
     g.fillStyle = u.team ? '#ff7a55' : '#52b5ff'; g.fillRect(bx, by, w * hp / tot, k * .1); g.fillStyle = '#f4f7f7'; g.fillRect(bx + w * hp / tot, by, w * sh / tot, k * .1);
     if (mana >= 0) { g.fillStyle = '#ffd76a'; g.fillRect(bx, by + k * .11, w * mana / 100, k * .045); } g.globalAlpha = 1; });
-  const stack = {}; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (const e of S.log) { if (e.t > t) break; const age = t - e.t; if (age > .7) continue;
-    if (e.type === 'damage' && e.amt >= 60 || e.type === 'cast') { const i = e.type === 'cast' ? e.u : e.v, p = pos[i] ?? lastPos(i, t), n = stack[i] = (stack[i] ?? 0) + 1; if (n > 4) continue; g.globalAlpha = 1 - age / .7;
-      g.font = `700 ${e.type === 'cast' ? 13 : e.crit ? 17 : 14}px Outfit,sans-serif`; g.fillStyle = e.type === 'cast' ? '#ffd76a' : e.dtype === 'magic' ? '#8fe3ff' : e.dtype === 'true' ? '#fff' : '#ffc2a8'; const o = e.type === 'cast' ? 0 : ((n % 3) - 1) * k * .3; g.lineWidth = 3; g.strokeStyle = '#0a2429';
-      const tx = Math.max(50, Math.min(W - 50, sx(p[0]) + o)), ty = sy(p[1]) - k * (.55 + age * .5), s = e.type === 'cast' ? e.name : Math.round(e.amt); g.strokeText(s, tx, ty); g.fillText(s, tx, ty); g.globalAlpha = 1; } }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const e of labels) { if (e.t > t) break; const age = t - e.t; if (age > LABEL_TIME) continue;
+    const p = pos[e.on] ?? lastPos(e.on, t), cast = e.lane === 'cast', px = cast ? 13 : Math.min(18, 12 + e.amt / 50) + (e.crit ? 2 : 0), text = cast ? e.name : (e.lane === 'ability' ? '✦' : '') + Math.max(1, Math.round(e.amt));
+    g.globalAlpha = 1 - (age / LABEL_TIME) ** 2; g.font = `700 ${px}px Outfit,sans-serif`; g.fillStyle = cast ? '#ffd76a' : e.dtype === 'magic' ? '#8fe3ff' : e.dtype === 'true' ? '#fff' : '#ffc2a8'; g.lineWidth = 3; g.strokeStyle = '#0a2429';
+    const edge = cast ? 50 : 18, tx = Math.max(edge, Math.min(W - edge, sx(p[0]) + (cast ? 0 : e.lane === 'attack' ? -.25 : .25) * k)), ty = Math.max(10, sy(p[1]) - k * (cast ? .62 + age * .3 : e.slot * .22 + age * .2 - .08)); g.strokeText(text, tx, ty); g.fillText(text, tx, ty); g.globalAlpha = 1; }
   $('seek').value = t; $('clock').textContent = `${t.toFixed(1)} / ${S.over.time.toFixed(1)}s`; $('play').textContent = playing ? 'Pause' : t >= S.over.time ? 'Replay' : 'Play';
   const tot = rows.map(() => 0); for (const e of S.log) { if (e.t > t) break; if (e.type === 'damage' && e.u >= 0 && e.u < tot.length) tot[e.u] += e.amt; } const m = Math.max(500, ...tot); rows.forEach((o, i) => { o.b.style.width = 100 * tot[i] / m + '%'; o.n.textContent = Math.round(tot[i]); o.d.classList.toggle('dead', !pos[i]); });
 }

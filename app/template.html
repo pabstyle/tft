@@ -21,6 +21,7 @@ canvas{display:block;width:var(--bw,100%)}canvas.grab{cursor:grab}.dragging,.dra
 #stage button,#stage select{border-color:#4b7f86;background:#1c5860;color:#fff}#stage button.go{background:var(--go);border-color:var(--go);color:#10272b;min-width:120px}
 #to{gap:4px;margin-left:auto;font-size:15px}#to button{min-height:36px;padding:0 10px;font-size:15px}#to{flex-wrap:nowrap}@media(max-width:1100px){#to span{display:none}}@media(max-width:560px){#to{display:none}}
 .side{display:inline-flex;align-items:center;gap:6px;margin-right:8px}.side b{font-size:15px}#stage .side .ta{color:#86ccff}#stage .side .tb{color:#ff9b7d}
+#stage .key{flex-basis:100%;margin:0;font-size:14px}
 #msg{min-height:44px;margin:6px 0 0;font-size:15px;line-height:22px}
 @media(pointer:fine){#stage button,#stage select{min-height:38px;padding:0 10px;font-size:15px}}
 #seek{flex:1 1 180px;padding:0;accent-color:var(--go);background:none;border:0}#clock{font-variant-numeric:tabular-nums;font-weight:600;min-width:104px;text-align:right}
@@ -117,7 +118,7 @@ svg{display:block;width:100%;height:280px;margin-top:12px}svg text{font:14px Out
 <span class="side"><b class="ta">Blue</b><button id="copyA" aria-label="Copy blue team">Copy</button><button id="pasteA" aria-label="Paste onto blue team">Paste</button></span><span class="side"><b class="tb">Red</b><button id="copyB" aria-label="Copy red team">Copy</button><button id="pasteB" aria-label="Paste onto red team">Paste</button></span></div>
 <div class="bar" id="fightBar" hidden><button class="go" id="edit">Edit board</button><button id="play">Pause</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Time in the fight"><span id="clock"></span>
 <select id="speed" aria-label="Speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select>
-<button id="usual">Typical fight</button><button id="again">New random fight</button></div>
+<button id="usual">Typical fight</button><button id="again">New random fight</button><p class="key">Left of a unit: auto attack damage. Right, with ✦: ability, item and trait damage.</p></div>
 <p id="msg" aria-live="polite"></p></section>
 
 <aside id="editSide"><div id="head"><div id="intro"><h1>Simulator</h1><p class="soft" id="how"></p></div>
