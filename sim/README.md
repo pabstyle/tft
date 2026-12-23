@@ -240,6 +240,15 @@ Guesses the texts leave open:
 
 Read from the recording: Light up the Sky strikes every 3.0s from 3.0s. Manazane fills the bar from the moment the first cast empties it, during casts too. Galio with The Indomitable walks at about a sixth of normal speed and pulled nobody in two rounds, so the pull in its text is left out.
 
+### Added for the fifth recording (December 24, before predicting it)
+
+Built from their texts: Sweet Treats, Cybernetic Implants, Forever Burning Brighter, U.R.F, Belt Overflow, Wand Overflow, Talisman of Ascension, and Malzahar's Composer trait. Two need a number that isn't on the board: `options.mysticalInstruments` (how many the player holds) and `options.fanGifts` (gifts Ionic Spark's fans have given).
+
+Guesses and gaps:
+- Sweet Treats counts components as items.
+- Belt Overflow and Wand Overflow count only components that aren't built into anything.
+- Heart of Steel isn't included, because the Health it has gained by then isn't known.
+
 ### Sett in 3-6 of the third recording, and Lightshield Crest (agrim's question, December 23)
 
 agrim asked if a Lightshield Crest bug makes Sett die early. It doesn't. In the half-second bar readings, Crest-sized shields show up just after multiples of 3s, on whoever has the lowest share of Health: Braum at 3.5, the Idol at 12.5, Camille at 24.5. Right after they land they are about 10%, 11% and 15% of the bar, where 147 (70% of 210) would be 11.5%, 12.6% and 15.9%. No shield is seen on Sett, and he is rarely the lowest.

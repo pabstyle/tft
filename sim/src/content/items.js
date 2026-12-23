@@ -136,6 +136,7 @@ export const ITEMS = {
   // The text also says it pulls the current target into melee range. No pull was seen in two rounds of the fourth recording, so it is left out.
   DA_Artifact_TheIndomitable(S, u, v) { S.mod(u, 'pctHp', over1(v('HealthMaxPercent'))); S.unstoppable(u, 999); S.mod(u, 'moveSpeed', (v('MovementSlow') - 1) * S.R.move_speed); },
   // The stored Health grows to 90% of max Health at 24 seconds.
+  DA_Item_Artifact_TalismanOfAscension(S, u, v) { S.on(u, 'start', () => S.after(v('DelayBeforeBuff'), () => { if (!u.dead) { S.mod(u, 'pctHp', v('HealthMultiplierBuff')); S.mod(u, 'manaRegen', v('ManaGen')); S.mod(u, 'amp', v('DamageAmpBuff')); } })); },
   DA_Artifact_VoidGauntlet(S, u, v) {
     const a = v('HealthStoreInitial'), k = v('HealthStoreTickAmount'), max = v('MaxTime');
     S.on(u, 'death', () => { const l = S.enemiesNear(u, 4), d = (a + k * Math.min(max, Math.floor(S.time))) * u.maxHp / l.length; for (const e of l) S.damage(u, e, d, 'magic', 'item', { by: 'Void Gauntlet' }); });

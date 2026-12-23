@@ -1,11 +1,12 @@
-"""Compares saved predictions for the third or fourth recording with its real results.
-   python3 score.py [--fourth] [predictions.md ...]   later files replace the rounds they hold. Add -v for every miss."""
+"""Compares saved predictions for the third, fourth or fifth recording with its real results.
+   python3 score.py [--fourth | --fifth] [predictions.md ...]   later files replace the rounds they hold. Add -v for every miss."""
 import pathlib, re, sys
 HERE = pathlib.Path(__file__).parent
-FOURTH = '--fourth' in sys.argv
-RESULTS = (HERE / f"../../vod-fights/blind_2026-12-23{'c' if FOURTH else 'b'}/RESULTS.md").read_text()
+FOLDER, SAVED = next((v for k, v in {'--fourth': ('c', ['2026-12-23c_20_fights.md']), '--fifth': ('d', ['2026-12-23d_20_fights.md'])}.items() if k in sys.argv),
+                     ('b', ['2026-12-23b_19_fights.md', '2026-12-23b_corrected_stars.md']))
+RESULTS = (HERE / f"../../vod-fights/blind_2026-12-23{FOLDER}/RESULTS.md").read_text()
 SIDE = {'4-2': 'A', '6-1': 'B', '6-5': 'B'}  # inferred from the opponent's Bling counter
-UNSURE = set() if FOURTH else {('5-5', 'b Zac'), ('6-1', 'b Evelynn'), ('6-2', 'b Annie'), ('4-6', 'b Taric'), ('4-6', 'b Renekton')}  # deaths the reader isn't sure of
+UNSURE = set() if FOLDER != 'b' else {('5-5', 'b Zac'), ('6-1', 'b Evelynn'), ('6-2', 'b Annie'), ('4-6', 'b Taric'), ('4-6', 'b Renekton')}  # deaths the reader isn't sure of
 ZERO = 0.1  # the recording's clock starts this much before the sim's
 
 def sections(text):
@@ -39,7 +40,7 @@ def main(files, verbose):
     for f in files:
         for title, part in sections(pathlib.Path(f).read_text()).items():
             r, side = title[:3], re.search(r'\((?:True Damage )?([AB])-Side', title)
-            if not side or side[1] == SIDE[r]: pred[r] = part
+            if not side or side[1] == SIDE[r]: pred[r] = part.split('\nWhere units stand')[0]  # tools/paths.mjs scores the places
     total, errors, off, team = {}, {'damage': [], 'blocked': [], 'shields and healing': []}, {'death': [], 'cast': []}, {}
     for title, part in sections(RESULTS).items():
         m = re.match(r'(\d-\d), ([ab]) wins, (~?)([\d.]+)s', title)
@@ -74,5 +75,5 @@ def main(files, verbose):
                 if not ok: print('    ', k, u, x, 'sim', q)
     print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in total.items()), *(f'median {k} error {100 * sorted(v)[len(v) // 2]:.0f}%,' for k, v in errors.items() if v), ', '.join(f'median {k} time off by {sorted(v)[len(v) // 2]:.2f}s' for k, v in off.items()))
 
-args = [a for a in sys.argv[1:] if a not in ('-v', '--fourth')]
-main(args or [HERE / '2026-12-23c_20_fights.md'] if FOURTH else args or [HERE / '2026-12-23b_19_fights.md', HERE / '2026-12-23b_corrected_stars.md'], '-v' in sys.argv)
+args = [a for a in sys.argv[1:] if a not in ('-v', '--fourth', '--fifth')]
+main(args or [HERE / f for f in SAVED], '-v' in sys.argv)
