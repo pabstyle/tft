@@ -11,7 +11,11 @@
 
     "targeting": { "value": "steps_then_distance_then_role", "status": "reported", "source": "Tank and Assassin tie-break: Riot patch 15.1. Full order: tftips.app/en/specs/battle" },
     "targeting_distance_tolerance": { "value": 0.05, "status": "reported", "source": "tftips.app/en/specs/battle" },
-    "range_extra": { "value": 0.65, "status": "measured", "source": "agrim's game, December 22: 4-range units attack from 4.36 to 4.58 hexes in a straight line without moving, and step closer from 5.00 (round 2-6) and 5.29. Between hex centres. Added to every range: units with 1 range still walk at 1.73, so it is between 0.58 and 0.73 if it is the same for all" },
+    "range_multiplier": { "value": 1.18, "status": "measured", "source": "First 5 seconds of 30 fights in agrim's third and fourth recordings, December 23, a position every 0.1s: units with 1 range stop at up to about 1.2 hexes from their target, 2 range always walks at 2.65, 4 range stops at up to about 4.75. December 22: 4 range attacks from 4.58 without moving and steps closer from 5.00. Replaces an extra 0.65 for every range" },
+    "walk_range_check": { "value": 0.22, "status": "measured", "source": "First 5 seconds of 30 fights in agrim's third and fourth recordings, December 23, a position every 0.1s: a walking unit stops once its target is in range, also between two hexes, but in 62 of 149 stops it still went on to the middle of the hex. That fits a look every 0.22s or so, starting at a random moment. Seconds between looks, 0 = only stops on hexes" },
+    "move_order": { "value": "front_row_first", "status": "inferred", "source": "First 5 seconds of 30 fights in agrim's third and fourth recordings, December 23, a position every 0.1s: who gets a contested hex. Average wrong first steps out of 384: 85 with a random order, 70 with each team's front-most row first, then the next one. Counting rows from the middle of the board gives 66, but contradicts rounds 2-5 and 3-1 of December 22, where Illaoi and Swain in agrim's second row beat the enemy front row to a hex. random or front_row_first. Within a row it stays random" },
+    "reserve_end_hex": { "value": true, "status": "guess", "note": "Whether a unit leaves alone the spot next to a target that a teammate is already walking to. Mixed evidence, first 5 seconds of 30 fights: fewer wrong first steps with it (71 to 66 of 384) and damage and lengths fit the third recording a little better, but units end up in the right place slightly less often (0.2 to 1.6 points)" },
+    "path_direction_order": { "value": ["DR", "DL", "R", "UL", "L", "UR"], "status": "inferred", "source": "First 5 seconds of 30 fights in agrim's third and fourth recordings, December 23, a position every 0.1s: which of several equally short paths a unit takes, as directions on agrim's screen. Picked on the third recording it also fits the fourth (31 wrong first steps, 39 with random picks), and the other way round" },
     "target_leash": { "value": 0.25, "status": "guess", "note": "tftips says a unit keeps a target that steps slightly out of range, without a number" },
     "retarget_after_cc": { "value": false, "status": "riot", "source": "Patch 18.1 notes" },
 
@@ -27,7 +31,7 @@
 
     "attack_speed_cap": { "value": 5, "status": "reported", "source": "tftips.app/en/specs/stats" },
     "attack_windup": { "value": 0.27, "status": "guess", "note": "Share of one attack that passes before it lands or fires. Seraphine looked like 25 to 28% in agrim's December 22 fight (two samples)" },
-    "ball_half_width": { "value": 0.5, "status": "guess", "note": "Hexes from the middle of a flying shot to the middle of an enemy that counts as a touch. Used unless the ability has its own" },
+    "ball_half_width": { "value": 0.6, "status": "measured", "source": "agrim's game, December 22: Zoe's ball hit Jax 0.55 off its line in 3-1 and passed Evelynn 0.71 off it in 2-5. Hexes from the middle of a flying shot to the middle of an enemy that counts as a touch. Used unless the ability has its own" },
     "projectile_speed": { "value": 10, "status": "guess", "note": "Hexes per second, for attacks and abilities" },
 
     "mana_per_attack": { "value": { "Tank": 5, "Fighter": 10, "Assassin": 10, "Marksman": 10, "Caster": 7, "Specialist": 0 }, "status": "riot", "source": "Patch 15.1 notes and Set 19 role text" },

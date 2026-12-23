@@ -1,5 +1,7 @@
 # TFT combat simulator
 
+New here? [STATUS.md](STATUS.md) has where things stand, the open problems in order, and what was already tried.
+
 Plays a board against a board, many times, and shows the spread of results. Plain JavaScript, no installs beyond Node 20. The same engine runs on the command line and inside the board editor page.
 
 **Checked against five real fights so far** (`fights/real/`), and partly tuned on those same fights. Until more are in, treat the odds as untested.
@@ -128,9 +130,7 @@ Sim damage counts overkill (`panel_counts_overkill`), as the in-game panel does:
 
 **Shots that can be blocked.** Zoe's ball and Elise's web fly across the board (`S.ball`) and hit the first enemy they touch at that moment, so someone can walk into the path or out of it. Zoe's is set from four casts in agrim's game: thrown away from her aim at once, back over her after 1.15s, then about 11.5 hexes a second. It hit Jax 0.55 hexes off its line and passed Evelynn 0.71 off it, so it touches anyone within 0.6. In 2-5 it hits Evelynn for 196 (really 195) and then Neeko for 470 (really 470). How far back it goes (3.5 hexes) is an estimate, and where it goes after a kill is a guess. Elise's web uses guessed numbers.
 
-**How far units reach.** A unit hits anyone whose centre is within its range plus 0.65 hexes in a straight line (`range_extra`). In agrim's recording 4-range units attack from 4.36 and 4.58 hexes, which is 5 steps, and walk closer from 5.00 (one case, round 2-6) and 5.29. Units always finish their step on a hex centre. In the recording 23 of 23 stops after walking were within 0.1 hexes of one, including Zoe and Syndra at the end of 3-1, who only look off it because they float. They don't stop when the target comes into range. A version where they did was tried and removed. Targets of normal size are reached from there too, so it isn't Renekton growing with each cast. A bigger unit might add reach on top, and nothing has shown that either way.
-
-**Who gets a contested hex.** When two units want the same empty hex on their first step, it's a coin flip in the sim. In 9 clear cases from the recording, the away side got it 5 times and the home side 2 (PvE 1 each), and both happened inside 2-5 and inside 3-1. So it isn't decided by side, and Katarina lost to slower Tanks twice, so it isn't speed. A hidden order can't be ruled out. An earlier version had a `moves_first` setting for this. It was removed. An untested idea, set aside by agrim so as not to overfit: the unit whose target is further in a straight line goes first (2.0 hexes against 1.73). It fits the three clear cases in 2-5 and 3-1, but those two boards are nearly the same.
+**How far units reach, how they walk, and who gets a contested hex.** Rewritten from every unit's path in the first 5 seconds of 30 fights. The rules, the evidence for each and what didn't work are in [STATUS.md](STATUS.md#how-units-move). `tools/paths.mjs` compares any version with the recorded paths.
 
 ## What's known and what isn't
 

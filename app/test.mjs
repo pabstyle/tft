@@ -6,7 +6,7 @@ test('every recorded fight loads in the simulator', () => {
   for (const g of fights()) { assert.ok(g.fights.length, g.title); for (const f of g.fights) assert.doesNotThrow(() => loadFight(f.spec), `${g.title}, ${f.round}`); }
 });
 test('real results are picked up from both places they are kept', () => {
-  const [, second, first] = fights(), of = (g, r) => g.fights.find(f => f.round === r).result;
+  const [second, first] = fights().slice(-2), of = (g, r) => g.fights.find(f => f.round === r).result;
   assert.deepEqual(of(second, '3-6'), { winner: 'a', seconds: 17.5 }); assert.deepEqual(of(first, '2-5'), { winner: 'a', seconds: 24.5 });
   assert.ok(second.fights.every(f => f.result));
 });

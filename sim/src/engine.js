@@ -1,6 +1,6 @@
 // The fight engine. It knows the board, movement, targeting, attacks, mana, damage and status
 // effects. It knows nothing about particular champions, items or traits: those attach hooks.
-import { N, X, Y, DIST, NEIGHBOURS, WITHIN, inReach } from './hex.js';
+import { N, X, Y, DIST, NEIGHBOURS, WITHIN, inReach, direction } from './hex.js';
 import { rng } from './rng.js';
 import { TARGETING } from './targeting.js';
 
@@ -94,7 +94,7 @@ export class Fight {
   }
   range(u) { return u.base.range + u.s.range; }
   /** How far a unit can hit in a straight line, in hexes. A bit more than its range. */
-  reach(u) { return this.range(u) + this.R.range_extra; }
+  reach(u) { return this.range(u) * this.R.range_multiplier; }
   inRange(u, e) { return Math.hypot(X[u.hex] - X[e.hex], Y[u.hex] - Y[e.hex]) <= this.reach(u) + 1e-9; }
   maxMana(u) { return u.base.maxMana * u.maxManaMult; }
   frac(u) { return u.hp / u.maxHp; }
@@ -362,7 +362,7 @@ export class Fight {
     const D = this.flood(u), r = this.reach(u), c = [];
     for (const e of this.units) if (e.team !== u.team && this.targetable(e)) { const s = this.stepsTo(D, e, r); if (s < Infinity) c.push({ e, steps: s }); }
     const p = c.length ? this.pick(this, u, c) : null, was = u.target;
-    u.target = p ? p.e : null;
+    u.target = p ? p.e : null; u.goal = -1;
     if (u.target && u.target !== was) this.ev('target', { u: u.i, v: u.target.i });
     return p ? p.steps : Infinity;
   }
@@ -382,30 +382,39 @@ export class Fight {
     return u.lastHit === e && Math.hypot(u.x - e.x, u.y - e.y) <= this.reach(u) + this.R.target_leash;
   }
   step(u) {
-    const r = this.reach(u); let goalD = null, tgt = u.target;
-    if (tgt) {
-      // Work backwards from the hexes that are in range, so every first step is on a shortest route.
-      goalD = this._back(u, inReach(tgt.hex, r), false);
-    } else {
-      // Nobody can be reached: close the gap as far as the crowd allows.
-      const e = this.nearest(u, this.enemies(u).filter(k => this.targetable(k)))[0]; if (!e) return;
-      tgt = e; goalD = this._back(u, inReach(e.hex, r), true);
+    const r = this.reach(u);
+    if (u.target) {
+      // A spot a teammate is already walking to is left alone while there is another one.
+      const spots = inReach(u.target.hex, r), taken = this.R.reserve_end_hex ? this.units.filter(k => k !== u && !k.dead && k.team === u.team && k.goal >= 0).map(k => k.goal) : [];
+      const way = this.route(u, spots.filter(h => !taken.includes(h))) ?? this.route(u, spots);
+      if (way) { u.goal = way.end; this.stepTo(u, way.step); }
+      return;
     }
-    this._walk(u, goalD, tgt);
-  }
-  _walk(u, goalD, tgt) {
-    const here = goalD[u.hex] < 0 ? 999 : goalD[u.hex]; let best = -1, bs = Infinity, bd = Infinity;
-    for (const n of NEIGHBOURS[u.hex]) {
-      if (this.grid[n] !== -1 || goalD[n] < 0 || goalD[n] >= here) continue;
-      const d = Math.hypot(X[n] - tgt.x, Y[n] - tgt.y) + this.rand() * 1e-3;
-      if (goalD[n] < bs || (goalD[n] === bs && d < bd)) { bs = goalD[n]; bd = d; best = n; }
-    }
+    // Nobody can be reached: close the gap as far as the crowd allows.
+    const e = this.nearest(u, this.enemies(u).filter(k => this.targetable(k)))[0]; if (!e) return;
+    const goalD = this._back(u, inReach(e.hex, r), true), here = goalD[u.hex] < 0 ? 999 : goalD[u.hex]; let best = -1, bs = Infinity;
+    for (const n of this.neighbours(u.hex)) if (this.grid[n] === -1 && goalD[n] >= 0 && goalD[n] < here && goalD[n] < bs) { bs = goalD[n]; best = n; }
     if (best >= 0) this.stepTo(u, best);
+  }
+  /** The hexes next door, in the order a unit tries them. */
+  neighbours(h) {
+    this._next ??= NEIGHBOURS.map((ns, a) => ns.slice().sort((p, q) => this.R.path_direction_order.indexOf(direction(a, p)) - this.R.path_direction_order.indexOf(direction(a, q))));
+    return this._next[h];
+  }
+  /** Shortest way to the first free hex among `goals`: its first step and where it ends. Null if there is none. */
+  route(u, goals) {
+    const from = this._dist, q = this._q; from.fill(-1); from[u.hex] = u.hex; q[0] = u.hex; let a = 0, b = 1;
+    while (a < b) {
+      const h = q[a++];
+      if (h !== u.hex && goals.includes(h)) { let step = h; while (from[step] !== u.hex) step = from[step]; return { step, end: h }; }
+      for (const n of this.neighbours(h)) if (from[n] === -1 && this.grid[n] === -1) { from[n] = h; q[b++] = n; }
+    }
+    return null;
   }
   /** Start walking to the free hex next door. */
   stepTo(u, best) {
-    const dur = this.R.hex_size / (this._speed + u.s.moveSpeed);
-    u.move = { from: u.hex, to: best, start: this.time - (u.carry ?? 0), dur }; u.carry = 0;
+    const dur = Math.hypot(X[best] - u.x, Y[best] - u.y) * this.R.hex_size / (this._speed + u.s.moveSpeed); // it may be standing between two hexes
+    u.move = { from: u.hex, to: best, x: u.x, y: u.y, start: this.time - (u.carry ?? 0), dur, check: this.time + this.rand() * this.R.walk_range_check }; u.carry = 0;
     if (this.R.leave_hex_when_moving) this.grid[u.hex] = -1;
     u.hex = best; this.grid[best] = u.i; this.ev('move', { u: u.i, from: u.move.from, to: best, dur: +dur.toFixed(3) });
   }
@@ -422,13 +431,21 @@ export class Fight {
     const as = this.attackSpeed(u);
     u.ready = u.ready >= 1 - EPS ? 1 : u.ready + as * dt; // only the part of a tick just passed carries over, not time spent waiting
     if (u.s.manaRegen > 0) this.gainMana(u, u.s.manaRegen * dt);
-    if (t < u.stunUntil - EPS) { if (u.move) u.move.start += dt; return; }
+    if (t < u.stunUntil - EPS) { if (u.move) { u.move.start += dt; u.move.check += dt; } return; }
     if (u.wasStunned) { u.wasStunned = false; if (R.retarget_after_cc) u.target = null; }
 
     if (u.move) {
       const m = u.move, k = (t - m.start) / m.dur;
-      if (k < 1 - EPS) { u.x = X[m.from] + (X[m.to] - X[m.from]) * k; u.y = Y[m.from] + (Y[m.to] - Y[m.from]) * k; return; }
-      u.x = X[m.to]; u.y = Y[m.to]; u.carry = Math.min(dt, t - m.start - m.dur); u.move = null;
+      if (k < 1 - EPS) {
+        u.x = m.x + (X[m.to] - m.x) * k; u.y = m.y + (Y[m.to] - m.y) * k;
+        // Every so often it checks whether its target is in range, and stops if so, even between two hexes. The hex it was walking to is still its own.
+        if (!R.walk_range_check || t < m.check - EPS) return;
+        m.check += R.walk_range_check;
+        const e = u.target, stop = e && this.canHit(u, e) && Math.hypot(u.x - X[e.hex], u.y - Y[e.hex]) <= this.reach(u);
+        if (!stop) return;
+        u.carry = 0; this.ev('stop', { u: u.i, x: +u.x.toFixed(2), y: +u.y.toFixed(2) });
+      } else { u.x = X[m.to]; u.y = Y[m.to]; u.carry = Math.min(dt, t - m.start - m.dur); }
+      u.move = null;
       if (!R.leave_hex_when_moving && this.grid[m.from] === u.i) this.grid[m.from] = -1;
       if (!(R.keep_target_reached && this.canHit(u, u.target))) u.target = null; // otherwise re-picked after every hex
     }
@@ -510,6 +527,7 @@ export class Fight {
     for (const u of this.units) u.hp = u.maxHp;
     // Which unit moves first within a tick is part of fight randomness.
     const order = this.units.slice(); for (let k = order.length - 1; k > 0; k--) { const j = (this.rand() * (k + 1)) | 0; [order[k], order[j]] = [order[j], order[k]]; }
+    if (this.R.move_order === 'front_row_first') { const row = u => { const r = (u.hex / 7) | 0; return u.team ? r : 7 - r; }, front = [0, 1].map(t => Math.min(...order.filter(u => u.team === t).map(row))); order.sort((a, b) => row(a) - front[a.team] - row(b) + front[b.team]); }
     // A recording can show who won a contested hex: that unit acts before the other one.
     const pairs = this.luck?.first ?? [], wrong = () => pairs.find(([a, b]) => order.findIndex(u => u.i === a) > order.findIndex(u => u.i === b));
     for (let p, k = 0; (p = wrong()); k++) { if (k > 50) throw new Error('first_to_hex contradicts itself'); const i = order.findIndex(u => u.i === p[0]), j = order.findIndex(u => u.i === p[1]); [order[i], order[j]] = [order[j], order[i]]; }

@@ -31,7 +31,7 @@ def main(files, verbose):
         for title, part in sections(pathlib.Path(f).read_text()).items():
             r, side = title[:3], re.search(r'\((?:True Damage )?([AB])-Side', title)
             if not side or side[1] == SIDE[r]: pred[r] = part
-    total, errors, team = {}, [], {}
+    total, errors, off, team = {}, [], {'death': [], 'cast': []}, {}
     for title, part in sections(RESULTS).items():
         m = re.match(r'(\d-\d), ([ab]) wins, (~?)([\d.]+)s', title)
         if not m: continue
@@ -45,12 +45,12 @@ def main(files, verbose):
             if '?' not in dies and dies and (r, u) not in UNSURE:
                 lives = dies == 'alive'; checks.append(('survival', u, dies, s[1], share < 50 if lives else share >= 50))
                 if re.match(r'~?[\d.]+$', dies):
-                    x = float(dies.strip('~')) + ZERO; q = spread(s[2]) if s[2] else None; checks.append(('death', u, round(x, 1), s[2], bool(q and share >= 5 and q[1] - .1 <= x <= q[2] + .1)))
+                    x = float(dies.strip('~')) + ZERO; q = spread(s[2]) if s[2] else None; off['death'] += [abs(q[0] - x)] if q else []; checks.append(('death', u, round(x, 1), s[2], bool(q and share >= 5 and q[1] - .1 <= x <= q[2] + .1)))
             if re.match(r'\d+$', dealt):
                 x, q = float(dealt), spread(s[3]); checks.append(('damage', u, x, s[3], q[1] <= x <= q[2])); errors.append(abs(q[0] - x) / max(x, 1)); t = team.setdefault((r, u[0]), [0, 0]); t[0] += x; t[1] += q[0]
             if '?' not in casts:
                 for k, (x, q) in enumerate(zip(re.findall(r'\d+\.\d', casts), [q for q in map(spread, s[4].split(';')) if q])):
-                    x = float(x) + ZERO; checks.append(('cast', f'{u} #{k + 1}', round(x, 1), q, q[1] - .15 <= x <= q[2] + .15))
+                    x = float(x) + ZERO; off['cast'].append(abs(q[0] - x)); checks.append(('cast', f'{u} #{k + 1}', round(x, 1), q, q[1] - .15 <= x <= q[2] + .15))
         d = {}
         for k, *_, ok in checks:
             for t in (d, total): t.setdefault(k, [0, 0]); t[k][1] += 1; t[k][0] += ok
@@ -58,7 +58,7 @@ def main(files, verbose):
         if verbose:
             for k, u, x, q, ok in checks:
                 if not ok: print('    ', k, u, x, 'sim', q)
-    errors.sort(); print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in total.items()), f'median damage error {100 * errors[len(errors) // 2]:.0f}%')
+    errors.sort(); print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in total.items()), f'median damage error {100 * errors[len(errors) // 2]:.0f}%,', ', '.join(f'median {k} time off by {sorted(v)[len(v) // 2]:.2f}s' for k, v in off.items()))
 
 args = [a for a in sys.argv[1:] if a != '-v']
 main(args or [HERE / '2026-12-23b_19_fights.md', HERE / '2026-12-23b_corrected_stars.md'], '-v' in sys.argv)

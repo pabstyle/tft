@@ -15,6 +15,8 @@ for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
   const d = Math.hypot(X[a] - X[b], Y[a] - Y[b]);
   if (a !== b && d < 1.01) NEIGHBOURS[a].push(b);
 }
+/** Which way a neighbour lies on the player's screen (team A at the bottom): R, UR, UL, L, DL or DR. */
+export const direction = (a, b) => ['R', 'UR', 'UL', 'L', 'DL', 'DR'][Math.round((Math.atan2(Y[b] - Y[a], X[b] - X[a]) * 180 / Math.PI + 360) / 60) % 6];
 // Hex distance by search, so it can't disagree with the layout above.
 for (let a = 0; a < N; a++) {
   const seen = new Set([a]); let ring = [a], d = 0;

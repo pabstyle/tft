@@ -1,9 +1,12 @@
 // Targeting rules, by name. A rules file picks one, so a patch that changes targeting gets a new
 // entry here and older patches keep theirs. Each gets the reachable enemies as { e, steps }.
-import { DIST } from './hex.js';
+import { DIST, X, Y } from './hex.js';
 
 const PRIORITY = { Tank: 0, Assassin: 2 };
 const keep = (list, f, tol = 0) => { if (list.length < 2) return list; let m = Infinity; for (const c of list) { const v = f(c); if (v < m) m = v; } return list.filter(c => f(c) <= m + tol + 1e-9); };
+// Between the hexes the two units hold, not where they stand: units can stop between two hexes, and Karthus in 2-5 still
+// saw Lillia and Gragas as equally far.
+const between = (u, e) => Math.hypot(X[u.hex] - X[e.hex], Y[u.hex] - Y[e.hex]);
 const role = c => PRIORITY[c.e.role] ?? 1;
 const pickAny = (S, l) => l[l.length === 1 ? 0 : (S.rand() * l.length) | 0];
 
@@ -17,7 +20,7 @@ export const TARGETING = {
   // in 2-5 after Lillia stepped up level with her, so the previous target has to come before it.
   steps_then_distance_then_role(S, u, cands) {
     const tol = S.R.targeting_distance_tolerance, steps = c => c.steps, hexes = c => DIST[u.hex][c.e.hex];
-    const line = c => Math.hypot(u.x - c.e.x, u.y - c.e.y), prev = c => c.e === u.prevTarget ? 0 : 1;
+    const line = c => between(u, c.e), prev = c => c.e === u.prevTarget ? 0 : 1;
     const health = c => c.e.hp;
     let l = keep(keep(cands, steps), hexes);
     let p = pickAny(S, keep(keep(keep(keep(l, line, tol), role), prev), health));
@@ -28,6 +31,6 @@ export const TARGETING = {
   // Before patch 15.1: the same, with a coin flip on ties.
   steps_then_distance(S, u, cands) {
     const tol = S.R.targeting_distance_tolerance;
-    return pickAny(S, keep(keep(keep(cands, c => c.steps), c => DIST[u.hex][c.e.hex]), c => Math.hypot(u.x - c.e.x, u.y - c.e.y), tol));
+    return pickAny(S, keep(keep(keep(cands, c => c.steps), c => DIST[u.hex][c.e.hex]), c => between(u, c.e), tol));
   },
 };

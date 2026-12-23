@@ -12,7 +12,7 @@ An AI system with the game understanding of a 1k LP Challenger player: given wha
 |---|---|
 | Game data | Built for patch 19.2b |
 | Roll odds calculator | Built. An economy calculator isn't started. |
-| Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. |
+| Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. Open problems in order: [sim/STATUS.md](sim/STATUS.md) |
 | Fight reading | Works on agrim's recordings, partly by script and partly by eye |
 | The app | Built: simulator, recorded fights and roll odds |
 | Event logging and tracker, playbook, exam | Not started |
