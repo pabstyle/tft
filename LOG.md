@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Champion abilities** (agrim: "try to get champion abilities near completion")
+- Checked all 94 champions' ability text against the code and wrote [the list of what isn't complete](sim/ABILITIES.md), with the recorded fights each one is in. It is made from the notes in the code, and a test keeps it up to date. Only Alistar and K/DA Akali are in no recording.
+- Added [a script](sim/tools/score_all.py) that runs every recorded fight and shows how far off each champion is. It found a dozen that miss in the same direction in most fights (Nunu, Rell, K'Sante, Olaf and Qiyana most), so those are read from the recordings first.
+- On-hit effects now work at 45% per arrow for Ashe and 40% per bullet for Graves, as Riot's notes say. Olaf's revive is a heal that Wound cuts, which the damage panels show. Viego's extra swords, Neeko's kills and Illaoi's Platinum count if a fight lists them.
+
 **The app**
 - The app now shows its version in the top bar, because agrim was playing an older sim than the one being tested and nobody could tell. The build takes it from git by itself ([how to read it](app/README.md#which-version-is-this)).
 - The live app moved to the current sim, with the second movement pass and the charms. Before this it ran the code from commit bb61f83, on the evening of December 23.

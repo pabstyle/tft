@@ -628,3 +628,28 @@ test('Verticality III counts allies that share a trait, and only the strongest J
   const J = board({ units: [{ champion: 'Janna', star: 1, row: 4, col: 2 }, { champion: 'Janna', star: 2, row: 4, col: 6 }] }, { units: [2, 6].map(col => ({ champion: 'Leona', star: 1, row: 4, col: 8 - col })) });
   J.run(); assert.equal(J.log.filter(e => e.type === 'stun' && e.t < 1.2 && J.units[e.u]?.name === 'Janna' && J.units[e.u].star === 1).length, 0);
 });
+
+test('ABILITIES.md matches the notes in the code and the recorded boards', async () => {
+  const { execFileSync } = await import('node:child_process'); execFileSync(process.execPath, [new URL('../tools/abilities.mjs', import.meta.url).pathname, '--check']);
+});
+
+test("on-hit effects work at 45% for each of Ashe's three arrows and at 40% for each of Graves's five bullets (reference)", () => {
+  for (const [champion, share] of [['Ashe', 3 * 0.45], ['Graves', 5 * 0.4]]) {
+    const S = board({ units: [{ champion, star: 1, row: 1, col: 4, items: ["Wit's End"] }] }, wall), [u, e] = S.units; e.base.hp = 1e6; S.refreshHp(e); e.s.mr = 0; e.ability = null; e.canAttack = false; u.s.crit = u.s.amp = 0; S.run();
+    const cast = S.log.filter(x => x.type === 'cast' && x.u === 0).map(x => x.t), hit = S.log.filter(x => x.type === 'damage' && x.by === "Wit's End" && x.t < 25), full = hit.find(x => x.t < cast[0]).amt, first = hit.find(x => x.t > cast[0] + 0.3).amt;
+    near(first / full, share, 0.02);
+  }
+});
+
+test("Olaf's revive is a heal, so Wound cuts it (4-6 and 5-5 of the fourth recording)", () => {
+  const go = wound => { const S = board({ units: [{ champion: 'Olaf', star: 1, row: 1, col: 4 }] }, wall), [u, e] = S.units; e.canAttack = false; e.ability = null; if (wound) S.applyDebuff(e, u, 'wound', 0.33, 99); S.after(1, () => S.damage(e, u, 1e6, 'true', 'item')); let top = 0; S.after(1.9, () => { top = u.hp / u.maxHp; }); S.run(); return top; };
+  assert.ok(go(false) > 0.95); const w = go(true); assert.ok(w > 0.6 && w < 0.72, `${w}`);
+});
+
+test('What a champion collected in earlier rounds counts if the fight gives it: Viego, Neeko, Illaoi', () => {
+  const go = (champion, n) => board({ units: [{ champion, star: 1, row: 1, col: 4 }], options: { stacks: { [champion]: n } } }, wall);
+  near(go('Neeko', 5).units[0].s.ap - go('Neeko', 0).units[0].s.ap, 0.05);
+  near(go('Illaoi', 1).units[0].duraMul / go('Illaoi', 0).units[0].duraMul, 0.85);
+  const swords = n => { const S = go('Viego', n), [u, e] = S.units; e.base.hp = 1e6; S.refreshHp(e); e.s.armor = 0; u.s.crit = 0; S.run(); return S.log.find(x => x.type === 'damage' && x.by === 'swords').amt; };
+  near(swords(2) / swords(0), 1.2, 0.01);
+});

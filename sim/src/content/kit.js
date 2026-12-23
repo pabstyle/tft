@@ -27,14 +27,18 @@ export function sidestep(S, u, t) {
   let best = -1, b = -1; for (const h of free) { const d = far(h) + S.rand() * 1e-3; if (d > b) { b = d; best = h; } }
   return best;
 }
-/** The next `n` attacks are replaced by hits(target), with bonus Attack Speed until they are used up. Casting again tops them up. */
-export function empower(S, u, n, as, hits, { noMana = false } = {}) {
+/** What a champion has collected in earlier rounds, which a fight can give as options.stacks, such as { Viego: 2 }. */
+export const stacks = (S, u) => S.teamOpt?.[u.team]?.stacks?.[u.name] ?? 0;
+/** Effects that work on hit, at a share of their strength. Items and allies' effects read `share` from the attack. */
+export function onHit(S, u, e, a, share = 1) { if (u.dead || !e || e.dead) return; const was = a.share; a.share = share; S.fire(u, 'hit', e, a); a.share = was; }
+/** The next `n` attacks are replaced by hits(target), which may give how many hits landed (`share` counts for each), with bonus Attack Speed until they are used up. Casting again tops them up. */
+export function empower(S, u, n, as, hits, { noMana = false, share = 1 } = {}) {
   if (!u.empowered) {
     u.empowered = { left: 0, as: 0, hits };
     S.on(u, 'attack', a => {
       const E = u.empowered; if (E.left <= 0) return; const fn = E.hits;
       if (--E.left <= 0) { S.mod(u, 'as', -E.as); E.as = 0; }
-      a.kind = 'ability'; if (noMana) a.noMana = true; a.hits = v => { fn(v); if (!u.dead) S.fire(u, 'hit', v, a); };
+      a.kind = 'ability'; if (noMana) a.noMana = true; a.hits = v => { const n = fn(v); onHit(S, u, v, a, share * (n ?? 1)); };
     });
   }
   const E = u.empowered; S.mod(u, 'as', as - E.as); E.as = as; E.left = n; E.hits = hits;

@@ -5,7 +5,7 @@ import { adjacent, live, volley, repeat, later, split, sidestep, empower, freshA
 
 export const MID = {
   DA_Amumu19: {
-    status: 'built', notes: ['The stun and the damage land together'], // December 23: heal at 0.1s, bandages at 0.2 to 0.3s, next attack at 1.2 to 1.5s
+    status: 'built', notes: [], // December 23: heal at 0.1s, bandages at 0.2 to 0.3s, next attack at 1.2 to 1.5s
     // Emo, his own trait: extra Armor and Magic Resist if no ally stands next to him when the fight starts.
     ownTrait: true,
     init(S, u, v) { S.on(u, 'start', () => { if (S.within(u.hex, 1, u.team).length > 1) return; S.mod(u, 'armor', v('BonusArmorMR')); S.mod(u, 'mr', v('BonusArmorMR')); }); },
@@ -15,14 +15,14 @@ export const MID = {
     } },
   },
   DA_Ashe19: {
-    status: 'built', notes: ['Items that work on hit trigger once per flurry at full strength, not three times at 45%'],
+    status: 'built', notes: [],
     cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { // no cast time (agrim)
-      empower(S, u, v('NumFlurryAttacks'), v('SpellASBase') + S.ap(u, v('SpellASAP')), e => { for (let k = 0; k < v('ArrowsPerFlurry'); k++) S.damage(u, e, S.ad(u, v('ArrowDamageAD')), 'physical'); }, { noMana: true }); // her casts come 7s apart in 3-6, 4-6 and 5-5 of the third recording, which only fits no Mana from flurries
+      empower(S, u, v('NumFlurryAttacks'), v('SpellASBase') + S.ap(u, v('SpellASAP')), e => { for (let k = 0; k < v('ArrowsPerFlurry'); k++) S.damage(u, e, S.ad(u, v('ArrowDamageAD')), 'physical'); return v('ArrowsPerFlurry'); }, { noMana: true, share: v('OnHitEffectivenessPerFlurryArrow') }); // her casts come 7s apart in 3-6, 4-6 and 5-5 of the third recording, which only fits no Mana from flurries
     } },
   },
   DA_Bard19: {
     // His Horn is an item: with it he pays 130 more Mana and gains some per attack (src/content/items.js).
-    status: 'built', notes: ['The meeps fly 2.5 hexes wide, all the way across the board (read 2.3 to 2.7 in the third recording)'],
+    status: 'built', notes: [], // the meeps fly 2.5 hexes wide, all the way across the board (read 2.3 to 2.7 in the third recording)
     cast: { time: 1, at: 0.27, run(S, u, t, v) { // third recording: Mana is back 0.87 to 1.17s after the bar empties, meeps appear at 0.27
       S.onLine(u, t, 99, 1.25).forEach((e, k) => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('Meeps Damage')) * Math.max(v('MinimumDamagePercent'), 1 - v('FalloffPerUnit') * k), 'magic')));
     } },
@@ -36,7 +36,7 @@ export const MID = {
   },
   DA_Draven19: {
     // Rounds 4-3 and 4-6 of December 23: the record and the vortex's first hit land together 0.90 to 0.97s after his Mana empties, then the vortex hits every 0.5s, six times in all.
-    status: 'built', notes: ['The vortex stays where the record landed'],
+    status: 'built', notes: [],
     cast: { time: 1.3, run(S, u, t, v) {
       volley(S, u, 1, 0.15, m => { const e = live(S, u, t); if (!e) return; S.projectile(u, e, k => {
         const at = k.hex; S.damage(u, k, m * S.ad(u, v('BladeDamage')), 'physical');
@@ -104,7 +104,7 @@ export const MID = {
       const allies = S.allies(u).filter(a => a !== u); if (!allies.length) allies.push(u);
       if (u.stats.casts % 2) {
         const a = allies.sort((x, y) => y.stats.damage - x.stats.damage)[0], until = S.time + v('WhimsyDuration'), dmg = S.ap(u, v('WhimsyMagicDamageBonus'));
-        S.decaying(a, 'as', v('WhimsyASFlat') + S.ap(u, v('WhimsyAS_AP')), v('WhimsyDuration')); S.on(a, 'hit', e => { if (S.time <= until) S.damage(a, e, dmg, 'magic', 'ability', { by: 'Whimsy' }); });
+        S.decaying(a, 'as', v('WhimsyASFlat') + S.ap(u, v('WhimsyAS_AP')), v('WhimsyDuration')); S.on(a, 'hit', (e, k) => { if (S.time <= until) S.damage(a, e, dmg * (k?.share ?? 1), 'magic', 'ability', { by: 'Whimsy' }); });
       } else {
         const a = allies.sort((x, y) => S.frac(x) - S.frac(y))[0], gap = v('WildGrowthTickInterval'); S.mod(a, 'flatHp', S.ap(u, v('WildGrowthHealth')), v('WildGrowthDuration'));
         S.every(a, gap, () => { for (const e of S.enemiesNear(a, 1)) S.damage(u, e, S.ap(u, v('WildGrowthPerTickDamage')), 'magic'); }, Math.round(v('WildGrowthDuration') / gap));
@@ -119,7 +119,7 @@ export const MID = {
     } },
   },
   DA_Malzahar19: {
-    status: 'built', notes: ['Composer (Ability Power from instruments) is not included'],
+    status: 'built', notes: [], // Composer, his own trait, is in traits.js
     cast: { time: 2.45, at: 0.05, run(S, u, t, v) {
       const gap = v('PrimaryTickRate'), sec = v('DamageOverSecondsDONTCHANGE'), n = Math.round(sec / gap);
       for (let k = 1; k <= n; k++) later(S, u, k * gap, () => {
@@ -137,7 +137,7 @@ export const MID = {
     } },
   },
   DA_Samira19: {
-    status: 'built', notes: ['Her bullets are physical damage, 0.1s apart'],
+    status: 'built', notes: ['Her bullets are 0.1s apart (guess)'],
     init(S, u, v) { S.on(u, 'dealt', i => { if (i.crit) S.captivate(u, i.tgt, v('CaptivateDuration')); }); },
     cast: { time: 1.1, at: 0.1, run(S, u, t, v) { volley(S, u, v('NumBullets'), 0.1, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => S.damage(u, k, m * (S.ad(u, v('DamageAD')) + S.ap(u, v('DamageAP'))), 'physical')); }); } },
   },
@@ -154,7 +154,7 @@ export const MID = {
   },
   DA_Tibbers19: {
     // agrim is checking whether becoming enraged drops aggro. Until then it doesn't.
-    status: 'built', notes: ['Annie counts as the strongest if she has the most stars'],
+    status: 'built', notes: ['Becoming enraged does not make enemies drop him (guess, agrim is checking)'],
     init(S, u, v) {
       const rage = () => { if (u.enraged || u.dead) return; u.enraged = true; S.mod(u, 'flatHp', v('EnrageHealth')); S.mod(u, 'ad', v('EnrageAD')); freshAttackSpeed(S, u, v('EnrageAS'), v('DecayOverSeconds')); S.ev('form', { v: u.i, name: 'Enraged' }); };
       S.on(u, 'taken', () => { if (u.hp > 0 && S.frac(u) <= v('EnrageThreshold')) rage(); });

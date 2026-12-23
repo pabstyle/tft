@@ -69,7 +69,7 @@ export const HIGH = {
     } },
   },
   DA_Alune19: {
-    status: 'built', notes: ['Damage past zero Health carries on to the 2 enemies nearest the one who died'],
+    status: 'built', notes: [],
     // Rounds 4-3 and 4-6 of December 23: everything lands 0.80 to 0.84s after her Mana empties, Mana comes back at 1.07s.
     cast: { time: 1.07, at: 0.766, run(S, u, t, v) {
       const hp = t.hp + S.shieldTotal(t), at = t.hex, x = S.ap(u, v('Damage')), dealt = S.damage(u, t, x, 'magic');
@@ -120,8 +120,9 @@ export const HIGH = {
         if (S.dist(u, t) > S.range(u)) jumpTo(S, u, t); const rest = S.cone(u, t, S.range(u) + 1, 30).filter(e => e !== t), n = v('NumMissiles'), main = rest.length ? 3 : n, was = u.stats.kills;
         for (let k = 0; k < n; k++) S.damage(u, k < main ? t : rest[(k - main) % rest.length], S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical');
         if (u.stats.kills > was) { const left = u.empowered.left; empower(S, u, left + v('ExtraAttackPerKill'), v('AttackSpeed'), fire, { noMana: true }); }
+        return main;
       };
-      empower(S, u, v('NumAttacks'), v('AttackSpeed'), fire, { noMana: true }); // his Mana comes back 1.25 to 1.6s after a cast, too late for these attacks to give any (December 22)
+      empower(S, u, v('NumAttacks'), v('AttackSpeed'), fire, { noMana: true, share: v('OnHitEffectivenessPerBullet') }); // his Mana comes back 1.25 to 1.6s after a cast, too late for these attacks to give any (December 22)
     } },
   },
   DA_Jhin19: {
@@ -203,7 +204,7 @@ export const HIGH = {
   },
   DA_Vayne19: {
     // Round 4-2 of December 23: both tumbles went 3 hexes sideways along her row in 0.25s, starting as her Mana empties. Her next attack counts 0.8s after that.
-    status: 'built', notes: ['Which way she tumbles is a coin flip if both ways are free', 'Her tumble gives 22% Durability, more with Ability Power'],
+    status: 'built', notes: ['Which way she tumbles is a coin flip if both ways are free (guess)'],
     init(S, u, v) {
       u.tumble = () => {
         if (u.dead || S.over || S.time < (u.tumbleAt ?? 0)) return; u.tumbleAt = S.time + v('TumbleCooldown');
@@ -216,7 +217,7 @@ export const HIGH = {
     cast: { noTarget: true, time: 0.43, at: 0, run(S, u, _t, v) { u.tumble(); empower(S, u, v('NumAttacks'), 0, e => { S.damage(u, e, S.ad(u, v('DamageAD')), 'physical'); S.damage(u, e, v('PercentMaxHealthDamage') * e.maxHp, 'true'); }); } },
   },
   DA_Wukong19: {
-    status: 'built', notes: ['Each enemy within 2 hexes is hit by one clone on the way out and one on the way back', 'The slower part of his heal takes 1s'],
+    status: 'built', notes: ['Each enemy within 2 hexes is hit by one clone on the way out and one on the way back (guess)'],
     cast: { noTarget: true, time: 0.6, at: 0, run(S, u, _t, v) { // sixth recording: the clones are out at once and back by 0.65s, and his Mana moves again at 0.57s at the earliest
       healOver(S, u, S.ap(u, v('HealAP')) + v('HealPercentHealth') * u.maxHp, v('HealPercentInitial'), 1); let took = 0;
       const pass = () => { for (const e of S.enemiesNear(u, 2)) { const k = v('ResistStealPerHit'); S.mod(e, 'armor', -k); S.mod(e, 'mr', -k); took += k; S.damage(u, e, S.ad(u, v('DamageAD')), 'physical'); } };
@@ -400,7 +401,7 @@ export const HIGH = {
         if (to.length) S.stepTo(u, to[(S.rand() * to.length) | 0]);
       };
       S.every(u, S.dt, () => { if (u.stunUntil > S.time) return; for (const e of S.enemies(u)) if (S.time - (u.crushed.get(e) ?? -9) >= v('DamageCooldown') - 1e-6 && Math.hypot(e.x - u.x, e.y - u.y) <= 1.1 * u.ball) { u.crushed.set(e, S.time); S.damage(u, e, S.ap(u, v('Damage')) * u.ball, 'magic', 'ability', { by: 'disco ball' }); } });
-      S.on(u, 'start', () => { for (const a of S.allies(u)) S.every(a, 1, () => S.heal(u, a, 0.008 * a.maxHp)); }); // Disco, his own trait. 0.8% a second and 125% are in its text
+      S.on(u, 'start', () => { for (const a of S.allies(u)) S.every(a, 1, () => S.heal(null, a, 0.008 * a.maxHp)); }); // the damage panel credits nobody with this heal (4-5 of the sixth recording, 5-1 of the fourth). Disco, his own trait. 0.8% a second and 125% are in its text
     },
     cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { u.ball += v('SizeDamageIncrease'); S.mod(u, 'moveSpeed', Math.min(v('MoveSpeed'), v('MaxMovementSpeed') - S.R.move_speed - u.s.moveSpeed)); if (u.stats.casts === 5) for (const a of S.allies(u)) S.mod(a, 'as', 1.25); } },
   },
@@ -450,7 +451,7 @@ export const HIGH = {
     cast: { run(S, u, t, v) { S.projectile(u, t, k => { const at = k.hex; for (const e of S.enemiesNear(u, 3, at)) { u.infect(e); S.damage(u, e, S.ap(u, v('CastDamage')) * (1 - v('PercentReductionFromCenter') * DIST[at][e.hex]), 'magic'); } }); } },
   },
   DA_TwistedFate19: {
-    status: 'built', notes: ['His partner is the ally nearest to him when the fight starts'], ownTrait: true,
+    status: 'built', notes: [], ownTrait: true,
     init(S, u, v) { // Tango, his own trait
       S.on(u, 'start', () => { const p = S.nearest(u, S.allies(u).filter(a => a !== u))[0]; for (const a of p ? [u, p] : [u]) { S.mod(a, 'as', v('TraitAttackSpeed')); S.on(a, 'dealt', i => { if (i.kind !== 'attack' && i.kind !== 'ability') return; S.applyDebuff(a, i.tgt, 'burn', v('BurnPercent') / 100, v('Duration')); S.applyDebuff(a, i.tgt, 'wound', v('WoundPercent') / 100, v('Duration')); }); } });
     },

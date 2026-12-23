@@ -12,7 +12,7 @@ An AI system with the game understanding of a 1k LP Challenger player: given wha
 |---|---|
 | Game data | Built for patch 19.2b |
 | Roll odds calculator | Built. An economy calculator isn't started. |
-| Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. Open problems in order: [sim/STATUS.md](sim/STATUS.md) |
+| Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. Open problems in order: [sim/STATUS.md](sim/STATUS.md). What is still guessed about each ability: [sim/ABILITIES.md](sim/ABILITIES.md) |
 | Fight reading | Works on agrim's recordings, partly by script and partly by eye |
 | The app | Built: simulator, recorded fights and roll odds |
 | Event logging and tracker, playbook, exam | Not started |
@@ -81,7 +81,7 @@ Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 
 | To change | Go to |
 |---|---|
-| A champion's ability | `sim/src/content/champions.js`, `champions_mid.js` or `champions_high.js` |
+| A champion's ability | `sim/src/content/champions.js`, `champions_mid.js` or `champions_high.js`, then `node sim/tools/abilities.mjs` to remake the list of gaps and `sim/tools/score_all.py` to check every recorded fight |
 | How all fights work | `sim/rules/set19.json`, and `sim/src/engine.js` if it needs new code |
 | A wrong game number | `game-data/corrections/`, then rebuild and freeze the patch again |
 | Add a recorded fight | `vod-fights/`, plus `RECORDINGS` in `app/build.mjs` for a new recording |
