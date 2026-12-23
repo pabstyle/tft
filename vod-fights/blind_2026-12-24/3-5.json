@@ -1,0 +1,124 @@
+{
+ "name": "agrim's sixth recording, December 24, round 3-5",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim. Champions and stars checked against the damage panel. Hype is read off the counter (229 of 350). Seraphine has her Rising Star portrait in the panel.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Shimmerscale Essence",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Mogul's Mail",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Sett",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   }
+  ],
+  "options": {
+   "gold": 70,
+   "mixer": {
+    "health": 10
+   }
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Hedge Fund",
+   "Prismatic Ticket"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Ziggs",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Tristana",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Kobuko",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate"
+    ]
+   }
+  ],
+  "options": {
+   "hypeLevel": 5,
+   "hype": 229,
+   "seraphineForm": "Rising Star"
+  }
+ }
+}

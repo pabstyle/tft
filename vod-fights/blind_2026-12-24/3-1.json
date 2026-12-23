@@ -1,0 +1,109 @@
+{
+ "name": "agrim's sixth recording, December 24, round 3-1",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. Champions and stars checked against the damage panel. b has 3 Heartsteel champions. A glowing heart-shaped grille lies under Sett, taken to mean the Bias is on him (inferred).",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Shimmerscale Essence"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   }
+  ],
+  "options": {
+   "gold": 45,
+   "mixer": {
+    "health": 10
+   }
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Cheat Code III"
+  ],
+  "units": [
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Renata Glasc",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Steadfast Heart"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ],
+  "options": {
+   "biases": [
+    "Sett"
+   ]
+  }
+ }
+}

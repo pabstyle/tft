@@ -1,0 +1,98 @@
+{
+ "name": "agrim's sixth recording, December 24, round 2-6",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. Champions and stars checked against the damage panel.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 5,
+  "augments": [
+   "Shimmerscale Essence"
+  ],
+  "units": [
+   {
+    "champion": "Amumu",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ],
+  "options": {
+   "gold": 26
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Slayer Crown"
+  ],
+  "units": [
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Negatron Cloak",
+     "Slayer Emblem"
+    ]
+   },
+   {
+    "champion": "Camille",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Last Whisper",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Kayn",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 1,
+    "col": 1
+   }
+  ]
+ }
+}

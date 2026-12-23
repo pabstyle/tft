@@ -1,0 +1,197 @@
+{
+ "name": "agrim's sixth recording, December 24, round 5-2",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim. Champions and stars rest on the models and badge colours, because the damage panel was not opened. agrim fields 10 at level 9 with a Tacticians Crown still on the item bench. Hype is read off the counter (1287 of 1300). Seraphine's Superstar form is inferred from her model and b's five 3-star champions.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Shimmerscale Essence",
+   "Invested+",
+   "Call To Chaos"
+  ],
+  "units": [
+   {
+    "champion": "Wukong",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Mogul's Mail",
+     "Radiant Sunfire Cape",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Lee Sin",
+    "star": 1,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Edge of Night",
+     "Scroll of The Beast",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Yone",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Yuumi",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Blue Buff",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Janna",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Radiant Adaptive Helm",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Xayah",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   }
+  ],
+  "options": {
+   "gold": 35,
+   "mixer": {
+    "health": 6,
+    "ap": 4
+   }
+  }
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Hedge Fund",
+   "Prismatic Ticket",
+   "Golden Gamble"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 3,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "B.F. Sword",
+     "Striker's Flail",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Tristana",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Thief's Gloves",
+     "Steadfast Heart",
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Zeri",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Lulu",
+    "star": 3,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Ziggs",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Radiant Giant Slayer",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Teemo",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Kobuko",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate"
+    ]
+   }
+  ],
+  "options": {
+   "hypeLevel": 11,
+   "hype": 1287,
+   "seraphineForm": "Superstar"
+  }
+ }
+}
