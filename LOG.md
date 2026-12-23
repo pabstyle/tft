@@ -34,6 +34,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).
 
 **Reading**
+- Read the [boards of the Gu Feng game](vod-fights/blind_2026-12-24/README.md) for the next blind test, after agrim gave the go-ahead: 17 fights, with 4 left out because an item goes on mid-fight. The Mixer, contract, spotlight, Hype and gold are in the fight files this time. Results are held back until the predictions are saved.
 - Added player 2's Beach Pop instrument to 3-2 of the Baron Nashor game. It had been left off the board, and that was the one fight there the sim got completely wrong. The saved predictions were made without it.
 - Wrote down [how to read a recording from start to finish](vod-fights/reader/GUIDE.md), with cleaned-up scripts, so a fresh thread can take over. The scripts were tried on the fifth recording: the fight starts and boards they gave matched the ones already read.
 - The third recording had no consumables either. The same check showed who held Dr. Mundo's contracts, which had been marked as not read: Zeri, then Vi and Sona.

@@ -17,7 +17,7 @@ Set up a working folder with a `game.json` (its format is at the top of `kit/cli
 | | Do | With |
 |---|---|---|
 | 1 | Find each fight's start (zero): the frame where the clock at the top flips to 30 | `kit/zeros.py`, about 900 s of video a call. Sort out planning phases by eye |
-| 2 | Read the boards: side, stars, hex, items, augments | `kit/board.py`, then check against the stills |
+| 2 | Read the boards: side, stars, hex, items, augments | `kit/board.py`, then check against the stills with the hexes drawn on (`kit/grid.py`) |
 | 3 | Name the champions | The models, shop cards, and the damage panel's portraits (`kit/panels.py`) |
 | 4 | Drop rounds where an item goes on a champion mid-fight, on either side (agrim's rule) | `kit/board.py` lists items at 3 and 7 s |
 | 5 | Read what isn't on the board (next section) | `kit/bench.py`, `kit/tooltips.py`, `kit/shop.py` |
@@ -38,7 +38,9 @@ These changed fights and were found late, so look for each one in every game.
 - **Mystical Instruments** never stand on the board. Count them from the shop and from Malzahar's trait tooltip.
 - **Beach Pop's instruments** (3 or more Beach Pop champions on either side). Look about 0.3 s before zero: the empty brown hex holds the instrument, and the hexes around it glow. Give it in `options.instruments`. It was left out once, in the fifth recording's 3-2.
 - **Augments**, on both sides. Tiers I and II of some share an icon and differ in colour.
-- **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it), Heartsteel Biases, Sona's band.
+- **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it; a small still every 2.5 s of planning shows its orange window), Heartsteel Biases, Sona's band.
+- **A unit hidden by agrim's name tag** (the enemy Illaoi in the sixth recording's 2-1). Compare the number of units with the level.
+- **Counters**: Hype and Bling on the enemy's side, and agrim's gold if anyone holds Gambler's Blade.
 - **Things with a bar that aren't champions**: the Infernal Idol and the Training Dummy. Give them to the reader as units "Idol" and "Dummy". Left out, a dead unit's name moves to their bar and its death and path are wrong. This has happened twice.
 
 ## Traps in reading a board
@@ -72,8 +74,10 @@ Make sheets of a small crop at 10 to 30 frames a second around one cast, and cou
 | 3 | `A:` "2026-12-23 19-06-14.mp4", Sona | Done, [blind_2026-12-23b](../blind_2026-12-23b/) |
 | 4 | `A:` "2026-12-23 21-57-06.mp4", Ionic Spark | Done, [blind_2026-12-23c](../blind_2026-12-23c/). The charms aren't in its boards |
 | 5 | `A:` "2026-12-23 23-05-50.mp4", Baron Nashor | Done, [blind_2026-12-23d](../blind_2026-12-23d/). Its zeros are below |
-| 6 | `A:` "2026-12-24 00-30-00.mp4", Gu Feng, no level 11 | **Not started. agrim asked to wait for their go-ahead** |
+| 6 | `A:` "2026-12-24 00-30-00.mp4", Gu Feng, no level 11 | Boards done, [blind_2026-12-24](../blind_2026-12-24/). Results wait for the sim's predictions |
 
 Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
 
 The fifth recording's zeros, as an example: 2-1 171.933, 2-2 248.9, 2-3 320.5, 2-5 434.933, 2-6 506.767, 3-1 634.1, 3-2 723.65, 3-3 792.583, 3-5 898.483, 3-6 980.967, 4-1 1087.633, 4-2 1175.83, 4-3 1242.0, 4-5 1342.947, 4-6 1407.617, 5-1 1520.817, 5-2 1591.08, 5-3 1661.653, 5-5 1764.497, 5-6 1826.703, 6-1 1925.57, 6-2 1988.35, 6-3 2045.18. It ends at 2080.5.
+
+The sixth's: 2-1 160.733, 2-2 229.367, 2-3 299.733, 2-5 408.033, 2-6 481.067, 3-1 601.767, 3-2 689.633, 3-3 760.433, 3-5 867.933, 3-6 936.6, 4-1 1045.467, 4-2 1139.833, 4-3 1204.533, 4-5 1304.1, 4-6 1374.267, 5-1 1479.267, 5-2 1555.233, 5-3 1619.433, 5-5 1720.7, 5-6 1790.4, 6-1 1896.433. It ends at 1933.8.

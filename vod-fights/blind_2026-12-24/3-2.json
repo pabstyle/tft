@@ -1,0 +1,123 @@
+{
+ "name": "agrim's sixth recording, December 24, round 3-2",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. Champions and stars checked against the damage panel. Hype is read off the counter (146 of 200). Seraphine has her Rising Star portrait in the panel.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Shimmerscale Essence",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Mogul's Mail",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   }
+  ],
+  "options": {
+   "gold": 74,
+   "mixer": {
+    "health": 10
+   }
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Prismatic Ticket",
+   "Pandora's Items III"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Ziggs",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Tristana",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Kobuko",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ],
+  "options": {
+   "hypeLevel": 4,
+   "hype": 146,
+   "seraphineForm": "Rising Star"
+  }
+ }
+}
