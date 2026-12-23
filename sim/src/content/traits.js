@@ -163,5 +163,5 @@ export const TRAIT_NOTES = {
   DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
   DA_Illbeats19: 'Decibels go to Health first unless the fight gives a mix (options.mixer)',
   DA_TrueDamage19: 'A-Side is assumed unless the fight says otherwise. Bonus is based on damage after defences (guess)', DA_Heartsteel19: 'A Bias upgrade only works if the fight names the Bias',
-  DA_Heavenscale19: 'Scrolls are not included',
+  DA_Heavenscale19: 'Scroll of The Beast works as an item. Scroll of Heavenly Prayer gives a random item each round, so the fight has to list that item',
 };

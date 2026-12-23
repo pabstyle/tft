@@ -605,3 +605,10 @@ test('five Prodigies heal the ally with the least Health for 10% of their abilit
   const five5 = healed(five); assert.ok(five5.length > 0 && five5.every(n => n !== 'Malzahar') && five5.includes('Ekko'), five5.join());
   assert.equal(healed(five.filter(u => u.champion !== 'Neeko')).length, 0);
 });
+
+test('Gu Feng gives 2% AD, AP and Health and 2 Armor and Magic Resist per level, and Scroll of The Beast adds its stats', () => {
+  const side = items => ({ level: 8, units: [{ champion: 'Xayah', star: 1, row: 4, col: 7, items }, { champion: 'Wukong', star: 1, row: 1, col: 4 }, { champion: 'Lee Sin', star: 1, row: 1, col: 3 }] });
+  const xayah = items => board(side(items), { units: [{ champion: 'Leona', star: 1, row: 1, col: 4 }] }).units[0].s, plain = xayah([]), beast = xayah(['Scroll of The Beast']);
+  near(plain.ad, 0.16); near(plain.pctHp, 0.16);
+  near(beast.ad - plain.ad, 0.2); near(beast.ap - plain.ap, 0.2); near(beast.omnivamp - plain.omnivamp, 0.15); near(beast.manaRegen - plain.manaRegen, 3);
+});
