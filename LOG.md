@@ -25,7 +25,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim saw 46% in the updated app. That was a changed board (stage 4, and something else): on the recorded one the app gives 1% too.
 
 **Baron Nashor game**
-- Scored the [blind predictions](sim/predictions/2026-12-23d_scores.md): the right winner in 18 of 20 fights. The two misses are fights agrim lost, so the sim doesn't always rate agrim's side too low. In 3-2 the board is probably missing the enemy's Beach Pop instruments.
+- Scored the [blind predictions](sim/predictions/2026-12-23d_scores.md): the right winner in 18 of 20 fights. The two misses are fights agrim lost, so the sim doesn't always rate agrim's side too low. 3-2 was a gap in the board: the enemy's Beach Pop instrument was missing. With it, the sim favours the right side there too.
 - The second movement rules did not put more units right in these unseen fights (81.0% after 1s, before and after). Letting a unit drop its first target when another enemy is fewer steps away did (83.3%), and helps in the other two recordings as well, so that is in.
 - Added the healing that five Prodigy champions give. Healing errors in this game fell from 42 to 18%, but 5-3 now leans agrim's way, and agrim lost it. The sim still makes the enemy too weak in the late fights.
 - The Record Contracts in the third recording were read (Zeri, Vi, Sona), which lifts agrim's odds in 6-5, a fight agrim won, from 22 to 35%.

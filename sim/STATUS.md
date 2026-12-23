@@ -5,7 +5,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 ## Next, in order
 
 1. **Late fights in the Baron Nashor game end too soon, and the enemy deals too little** (5-1, 5-2, 5-3, 6-3, [scores](predictions/2026-12-23d_scores.md)). The right side is favoured in all but two or three fights of each of the last three recordings, but only about half the real values fall in the 90% ranges.
-2. **3-2 of the fifth recording** lists no Beach Pop instruments, though the enemy has four Beach Pop champions. The reading thread has been asked. Put them in and run it again.
+2. **5-3 of the fifth recording** leans agrim's way (73%), and agrim lost it. The enemy is the Ionic Spark player, whose charms can't be seen.
 3. **Openings are still wrong for about a fifth of units** (below). No seed reproduces a whole recorded opening in most of the bigger fights.
 4. **3-6 of the third recording** (agrim's Sett and the enemy Taric). It is a movement problem. With every unit put where it really stood at 2.5s, and with the targets from before anyone moved, Taric dies at 13.2 (really 13.4), the Idol at 17.6 (16.8), Renekton at 23.8 (22.1) and Sett at 29.1 (32.5), and most units' Health follows the recording for 14s. agrim still loses all of those runs, late in the fight. The sim never opens that way: agrim gets 1 to 2%, against 11% with a random turn order. The app agrees with that on the recorded board. agrim once saw 46% there, on a board set to stage 4 with something else changed too, so its odds are very touchy.
    Clear healing errors remain too: Nunu, Galio and Olaf ([list](predictions/2026-12-23c_scores.md)).
