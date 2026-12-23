@@ -117,7 +117,7 @@ The end is between 18.9 and 19.4. Ezreal's death wasn't caught; he is gone by 19
 | b Gragas (1.6) | 13.3 | 7.0 |  |
 | b Lillia | 13.3 | 7.3 |  |
 | b Gragas (4.1) | 15.9 | 10.1 |  |
-| b Evelynn | 18.9 | 5.0, 10.6, 15.8 |  |
+| b Neeko | 18.9 | 5.0, 10.6, 15.8 |  |
 | b Ezreal | by 19.4 | 4.5, 9.7, 15.1 |  |
 
 ## 3-3, a wins, 26.5s
@@ -320,7 +320,7 @@ Stars corrected (Bard 2, enemy Jax 2).
 
 ## 6-1, a wins, 24.9s
 
-Star corrected (Bard 2). Evelynn was lost at 5.4 but dealt the most damage, so she lived much longer.
+Star corrected (Bard 2). Evelynn was read again from where she lands. Other enemies' casts can still be mixed with hers from about 8 seconds.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
@@ -340,7 +340,7 @@ Star corrected (Bard 2). Evelynn was lost at 5.4 but dealt the most damage, so s
 | b Gragas | 24.8 | 2.7, 5.3, 9.1, 14.6, 19.4 | 1570 |
 | b Ekko | 24.9 | 7.9, 14.6 | 3045 |
 | b Qiyana | 24.9 | 4.0, 10.3, 13.7, 17.8, 22.3 | 9340 |
-| b Evelynn | ? | ? | 13145 |
+| b Evelynn | ~24.9 | 2.7, 5.3, 8.0?, 10.3?, 14.6, 19.4 | 13145 |
 
 ## 6-2, a wins, 21.6s
 
@@ -391,4 +391,4 @@ Star corrected (Vi 2). Evelynn and Gragas are the last two and fall together to 
 | b Kai'Sa | 21.1 | 2.6, 5.6, 8.4, 10.7, 12.8, 15.0, 17.0, 20.0 | 982 |
 | b Qiyana | 22.9 | 3.7, 8.1, 11.7, 18.1 | 9741 |
 | b Gragas | 25.9 | 5.9, 16.0, 24.9 | 1235 |
-| b Evelynn | 25.9 | 21.2, 23.3, 25.3 (earlier ones missed) | 12964 |
+| b Evelynn | 25.9 | 2.0, 4.2, 6.6, 8.4, 11.6, 14.1 to 14.6, 15.8, 18.8, 21.2, 23.3, 25.3 | 12964 |

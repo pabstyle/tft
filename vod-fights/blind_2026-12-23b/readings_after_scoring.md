@@ -52,3 +52,17 @@ The game merges orb hits into one growing number, so the count comes from dividi
 
 - First orb 0.07 to 0.10s after the attack lands, then about 0.017s between orbs (0.016 to 0.020 fits).
 - If the target dies, orbs in the air turn to the next target, as agrim said. After Syndra dies at 32.067, a whole volley already in the air turns to Ashe and lands closer together: 1 at 32.467, all 6 by 32.500. The attack arrow of that volley shows no damage number.
+
+## Where the enemy Evelynn lands
+
+She turns into a red flower at 0.1 and is in her new place by 0.2, standing on it at 0.5 and 2.5. Hexes are agrim's own row and column.
+
+| Round | Lands | Next to | On the hexes behind that unit at the start |
+|---|---|---|---|
+| 2-6 | the enemy's own side, second row from the middle | the dummy's back and agrim's Olaf, who has just walked up. In front of Sett, not behind | nobody behind Sett |
+| 6-1 | 2.3 | behind Leona (1.3) | Galio stood on 2.3 and leaves at 0.1; she takes his hex |
+| 6-5 | 2.4 | behind Dr. Mundo (1.5), on the left | nobody on 2.4 or 2.5 (Smeech is further back on 3.5) |
+
+- 2-6 is the odd one, and it isn't a tracking error: her red hair and blades are clear on that hex. Why she lands there isn't known.
+- In 6-1 and 6-5 the old tracks followed the training dummy's bar under her name (tracks_half_second.csv still does).
+- The "Evelynn" in 3-2 is Neeko: pink hair and a tail, she shoots from the back row, never teleports, and calls up her fan club when she casts (5.0, 10.6, 15.8). The board is corrected.

@@ -1,6 +1,6 @@
 {
  "name": "agrim's third recording, December 23, round 3-2",
- "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim.",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. Corrected after the predictions were saved: b's Neeko was first read as Evelynn.",
  "patch": "19.2b",
  "stage": 3,
  "a": {
@@ -82,7 +82,7 @@
     ]
    },
    {
-    "champion": "Evelynn",
+    "champion": "Neeko",
     "star": 1,
     "row": 4,
     "col": 6
