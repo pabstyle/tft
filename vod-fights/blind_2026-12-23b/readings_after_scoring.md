@@ -1,0 +1,33 @@
+# Extra readings the simulator asked for, December 23
+
+Seconds from fight zero. "Read" means seen on screen, "worked out" means calculated from it.
+
+## Front line in 4-2, 4-3 and 3-6
+
+Braum's real deaths are 5.3 (4-2), 7.7 (4-3) and 7.7 (3-6), checked by eye. Share of max Health:
+
+| | 1s | 2s | 3s | 4s | 5s | 6s | 7s |
+|---|---|---|---|---|---|---|---|
+| Braum 4-2 | 84 | 68 to 71 | 53 | 44 to 48 | 32 | dead | |
+| Braum 4-3 | 94 | 88 | 68 to 76 | 67 | 35 + shield | 35 to 52 | 18 |
+| Braum 3-6 | 88 | 76 | 63 | 61 | 31 + shield | 31 + shield | 31 + shield |
+
+Sett keeps nearly all his Health for the first 5 to 6 seconds in all three, so the enemy starts on Braum. He falls to about 77% at 10s in 4-2, 87% in 4-3 and 95% in 3-6. Which enemy shoots whom isn't readable.
+
+## Infernal Idol
+
+He has a bar, moves and attacks. Dies at 7.1 (3-5), 16.8 (3-6), 19.4 (4-2), 23.7 (4-3), 17.0 (4-5), about 7.4 (4-6, unsure). Alive at the end of 3-1 (29%), 3-2 (90%) and 3-3 (100%). He casts in 3-3 at 4.3, 9.0, 13.8, 19.1, 24.2 and in 3-5 at 4.3. In 3-6 one hit at 8.05 takes him from 100% to 52%. Max Health wasn't read.
+
+## Bard
+
+The wave is a round crowd about 2.3 to 2.7 hexes wide that moves in a line and goes past the back row off the board. In 5-6 the cast at 15.8 leaves him at about 16.0, passes the front at 16.8 and hits the back row at 17.4. So it hits both rows: at least four enemies (Amumu and Swain in front, Seraphine and Ziggs behind; the names are from position). Numbers seen: 103, 103, then 56 and 38, each more than once. The cast at 21.9 in 6-1 shows 89, 89, 41, 25. The 56 to 38 step fits the 30% drop.
+
+## Dr. Mundo
+
+- Pumped Up, worked out: his cast at 5.9 in 5-6 heals 404 at once. That is 40% of 550 + 12% of max Health, which gives about 3,830 max Health at that moment (3,070 before the 25%). This assumes nothing else changes his healing.
+- He seems to keep attacking while healing: his briefcase swings at about 7.05, 8.3, 9.8 and 11.0 in stills every 0.25s. Not tied to his damage numbers, so take it as likely.
+
+## Smeech in 6-2
+
+- Two clear sweeps with his shield, at 4.1 and 11.2. Nothing at 8.0 to 8.5, when a cast every 4 seconds would be due, and 14 to 16 is too busy to tell. Why he skipped is not known.
+- After the first, Galio (1 star, next to him) goes 100% to 86% at 4.75, 71% at 5.1 and 35% at 5.55. Others hit Galio too, so that is the most Smeech can have done.

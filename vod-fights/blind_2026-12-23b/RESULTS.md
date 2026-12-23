@@ -6,6 +6,10 @@ Winners come from the round icons, lengths and survivors from stills at the end 
 
 Star corrections made after the predictions: agrim's Bard is 2 star in 5-5, 5-6 and 6-1, the enemy Jax in 5-6 is 2 star, and agrim's Vi in 6-5 is 2 star.
 
+Corrected later on December 23: rounds 3-1 to 4-6 were read again with the Infernal Idol included. The first reading didn't know about the Idol and gave his bar to Braum, Briar or Swain once they died, so those deaths were too late. Winners, lengths and damage didn't change. In 4-6 Swain, Qiyana and the Idol are still unsure.
+
+Health, Mana and shield of every unit each half second: tracks_half_second.csv (shield_px is the width of the white part of the bar; how = held means the bar wasn't visible).
+
 The guessed inputs:
 - True Damage side, inferred from the Bling counter and not read from a tooltip. 4-2's opponent has a pink turntable that gained when they won (about 59 to 76), which fits A-Side. The 6-1 and 6-5 opponent has a blue one that went from 26 to 56 around a loss in 6-1, which fits B-Side.
 - Who holds agrim's Record Contract from 5-5 on: not found.
@@ -86,11 +90,11 @@ The dummy wasn't followed.
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
 | a Sett | 12.5 | 5.9 | 822 |
-| a Camille | alive | 13.4 | 995 |
+| a Camille | alive | 15.5 | 995 |
 | a Olaf | alive | - | 655 |
 | a Swain | alive | 14.7 | 385 |
 | a Yunara | alive | 2.7, 9.6, 15.9 | 2362 |
-| a Idol | | | 449 |
+| a Idol | alive (29%) | - | 449 |
 | b Kobuko | 7.3 | 5.4 | 206 |
 | b Swain | 13.0 | 5.6 | 2006 |
 | b Ziggs | 18.0 | 5.1, 9.6, 13.4, 16.9 | 4641 |
@@ -106,8 +110,9 @@ The end is between 18.9 and 19.4. Ezreal's death wasn't caught; he is gone by 19
 | a Sett | alive | 12.3 |  |
 | a Olaf | alive | - |  |
 | a Swain | alive | - |  |
-| a Kayn | alive | - |  |
+| a Kayn | alive | 3.4, 6.8, 10.0, 13.0, 17.0 |  |
 | a Yunara | alive | 2.7, 9.6, 15.0 |  |
+| a Idol | alive (90%) | - |  |
 | b Taric | 4.8 | - |  |
 | b Gragas (1.6) | 13.3 | 7.0 |  |
 | b Lillia | 13.3 | 7.3 |  |
@@ -127,7 +132,7 @@ All of a survive.
 | a Olaf | alive | - | 759 |
 | a Camille | alive | - | 1503 |
 | a Yunara | alive | 2.7, 9.5, 15.0, 19.7, 24.7 | 4028 |
-| a Idol | | | 494 |
+| a Idol | alive (100%) | 4.3, 9.0, 13.8, 19.1, 24.2 | 494 |
 | b Galio | 14.6 | 10.5 | 306 |
 | b Illaoi | 17.8 | 9.6 | 485 |
 | b Annie | 20.1 | 16.1 | 724 |
@@ -146,7 +151,7 @@ All of a survive.
 | a Swain | alive | 15.0 | 378 |
 | a Zoe | alive | 10.6, 13.3, 24.8 | 941 |
 | a Yunara | alive | 2.7, 9.5, 15.0, 19.7, 23.8 | 3895 |
-| a Idol | | | 216 |
+| a Idol | 7.1 | 4.3 | 216 |
 | b Lillia | 9.7 | 6.0 | 576 |
 | b Jax | 18.8 | 3.4, 6.4, 9.1, 11.7, 13.7, 16.0, 18.2 | 4481 |
 | b Nasus | 21.2 | 8.0, 18.8, 20.7 | 935 |
@@ -159,14 +164,14 @@ Only Yunara is left. A long, close one.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
-| a Camille | 13.7 | 5.4, 11.5 | 1237 |
-| a Braum | 16.8 | 4.7 | 507 |
+| a Braum | 7.7 (by eye) | 4.7 | 507 |
+| a Idol | 16.8 | - | 408 |
 | a Zoe | 19.0 | 11.8 | 594 |
+| a Swain | 22.1 | 7.7 | 1073 |
 | a Olaf | 22.1 | - | 696 |
-| a Swain | 25.6 | 7.7, 24.2 | 1073 |
+| a Camille | 25.6 | 5.4, 11.5, 17.0, 22.6 | 1237 |
 | a Sett | 32.5 | 12.1, 27.2 | 3075 |
 | a Yunara | alive | 2.7, 11.0, 16.2, 22.3, 26.2, 30.2 | 7123 |
-| a Idol | | | 408 |
 | b Taric | 6.0 | - | 519 |
 | b Renekton | 22.1 | 4.2, 12.9, 21.2 | 2543 |
 | b Zac | 27.8 | 8.9, 23.7 | 1326 |
@@ -181,15 +186,15 @@ Five of b are up at 21.2. The reader mixed up Galio, Kennen and Ekko (two runs d
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
-| a Braum | 11.8 | 5.1 | 68 |
-| a Sett | 17.8 | 6.1, 15.1 | 1483 |
-| a Swain | 15.1? | - | 445 |
+| a Braum | 5.3 (by eye) | 5.1 | 68 |
 | a Olaf | 11.6 | - | 235 |
+| a Swain | 11.8 | 5.1 | 445 |
 | a Camille | 15.0 | 3.9, 7.8, 11.6 | 646 |
-| a Briar | 19.4 | - | 974 |
+| a Briar | 15.1 | 5.3, 10.2, 14.8 | 974 |
+| a Sett | 17.8 | 6.1, 15.1 | 1483 |
+| a Idol | 19.4 | - | 476 |
 | a Jinx | 20.7 | 4.3, 12.6 | 1353 |
 | a Yunara | 20.3 | 3.1, 9.8, 14.9, 19.9 | 2350 |
-| a Idol | | | 476 |
 | b Ezreal | alive | 3.9, 9.0, 13.9, 18.9 | 5330 |
 | b Jinx | alive | 4.3, 11.8, 18.1 | 5962 |
 | b Senna | alive | 7.0, 11.0, 15.0, 19.0 | 1647 |
@@ -203,15 +208,15 @@ Five of b are up at 21.2. The reader mixed up Galio, Kennen and Ekko (two runs d
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
-| a Braum | 10.6 | 4.9 | 111 |
+| a Braum | 7.7 (by eye) | 4.9 | 111 |
+| a Briar | 10.6 | 4.7 | 432 |
 | a Olaf | 15.5 | - | 382 |
 | a Camille | 16.3 | 3.9, 10.4, 15.6 | 1162 |
 | a Swain | 19.9 | 15.0 | 447 |
 | a Sett | 21.9 | 8.3, 20.3 | 2187 |
-| a Briar | 23.7 | - | 432 |
+| a Idol | 23.7 | - | 761 |
 | a Jinx | 26.9 | 4.4, 12.0, 17.5, 22.6 | 4051 |
 | a Yunara | 28.9 | 3.4, 15.3, 25.7 | 1661 |
-| a Idol | | | 761 |
 | b Jax | 13.5 | 3.5, 6.2, 8.7, 10.9, 13.1 | 743 |
 | b K'Sante | 23.8 | 15.0 | 651 |
 | b Amumu | 24.0 | 4.5, 12.5 | 3622 |
@@ -228,13 +233,13 @@ Blocked: b Kennen 3452, K'Sante 2675, Lillia 2447, Jax 741, Nasus 637, Seraphine
 |---|---|---|---|
 | a Olaf | 9.5 | - | 247 |
 | a Camille | 12.8 | 3.5, 7.5, 11.4 | 788 |
+| a Braum | 12.2 | 7.0 | 491 |
 | a Swain | 14.2 | 7.2, 12.6 | 261 |
-| a Braum | 16.0 | 7.0, 14.2 | 491 |
-| a Briar | 17.0 | - | 745 |
+| a Briar | 16.0 | 3.4, 8.4, 13.6 | 745 |
+| a Idol | 17.0 | - | 425 |
 | a Sett | 21.0 | 9.3, 19.0 | 2498 |
 | a Yunara | 23.2 | 3.4, 14.3 | 1284 |
 | a Jinx | 24.6 | 4.1, 10.0, 15.7, 21.0 | 3913 |
-| a Idol | | | 425 |
 | b K'Sante | 11.2 | 5.3 | 619 |
 | b Lillia | 19.2 | 10.8, 17.1 | 1029 |
 | b Jax | alive | 9.2, 15.8, 20.8, 23.9 | 9237 |
@@ -248,15 +253,15 @@ Seven enemy bars are on screen at 22.2 but only six units are read as alive, so 
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
-| a Qiyana | 7.4 | - | 425 |
-| a Swain | 7.5 | 5.0 | 125 |
+| a Swain | 4.6? | 3.4 | 125 |
+| a Idol | 7.4? | - | 321 |
+| a Qiyana | 7.5? | 5.0 | 425 |
 | a Yunara | 14.5 | 3.4 | 484 |
 | a Camille | 15.8 | 5.0, 10.4, 14.9 | 1350 |
 | a Sett | 15.9 | 7.0, 13.6 | 1743 |
 | a Braum | 17.3 | 10.3 | 579 |
 | a Xayah | 18.8 | 4.1, 10.9, 16.1 | 4184 |
 | a Olaf | 20.7 | - | 470 |
-| a Idol | | | 321 |
 | b Renekton | 15.4? | 4.1, 12.2, 14.9 | 896 |
 | b Taric | 17.3? | 5.6, 12.4 | 564 |
 | b Zac | alive | 5.1, 15.0 | 2054 |

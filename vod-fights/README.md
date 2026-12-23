@@ -637,3 +637,5 @@ Checked against hand readings:
 The blind test on the new game is in `blind_2026-12-23/`.
 
 The third recording's test is in `blind_2026-12-23b/`. For it, `scan.py` now scales every recording to 2560x1440 at 30 fps (it was 1080p 60 fps) and lets a bar move further in the first second, because units that dashed at the start were lost. A unit is only named when its stars on the board are right, so an unnamed unit usually means a wrong star. Bars are still lost in the crowded late rounds (Evelynn in 6-1, Zac in 5-5, Annie in 6-2).
+
+Give the reader every bar on the board, summons included (the Infernal Idol goes in as a 1-star unit called Idol). Without that, a dead unit's name can move to the summon's bar.

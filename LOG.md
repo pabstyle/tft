@@ -13,8 +13,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - The sim picked the right winner in 15 of 19 with the boards as first read, and 16 after misread star levels were corrected. All the misses were fights agrim won. Inside the sim's 90% range: length in 13 of 19, deaths 103 of 159, damage 130 of 201.
 - Four boards had wrong stars, so stars are now to be checked against the damage panel before predicting.
 - Fixed from it: Ashe gets no Mana from her flurries, and Sona's Heartsteel and K/DA effects.
-- Still open: the Infernal Idol, Bard and Dr. Mundo do too little damage, and Smeech does too much. agrim's front line seemed to die too early in the sim, but the real death times were misread (the Idol was mistaken for Braum), so rounds 3-1 to 4-6 are being read again.
+- Still open: the Infernal Idol, Bard and Dr. Mundo do too little damage, and Smeech does too much. agrim's front line seemed to die too early in the sim, but the real death times were misread (the Idol was mistaken for Braum), so rounds 3-1 to 4-6 were [read again](vod-fights/blind_2026-12-23b/RESULTS.md) with the Idol followed too. Braum really dies 3 to 9 seconds earlier than first read, and the deaths need scoring again.
 - agrim decided to drop rounds where items go on champions mid-fight. Five of the 24 fights were left out.
+- Read the Infernal Idol, Bard, Dr. Mundo and Smeech more closely for those fixes ([readings](vod-fights/blind_2026-12-23b/readings_after_scoring.md)), and saved every unit's Health and Mana each half second.
 
 **Second recording: 15 fights in two blind sets**
 - First six ([predictions](sim/predictions/2026-12-23_six_fights.md)): right winner in five. The miss had left out agrim's Illbeats bonus.
