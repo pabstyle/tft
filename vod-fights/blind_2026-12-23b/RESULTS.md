@@ -172,7 +172,7 @@ Only Yunara is left. A long, close one.
 | a Camille | 25.6 | 5.4, 11.5, 17.0, 22.6 | 1237 |
 | a Sett | 32.5 | 12.1, 27.2 | 3075 |
 | a Yunara | alive | 2.7, 11.0, 16.2, 22.3, 26.2, 30.2 | 7123 |
-| b Taric | 6.0 | - | 519 |
+| b Taric | 13.4 (by eye) | 6.3 | 519 |
 | b Renekton | 22.1 | 4.2, 12.9, 21.2 | 2543 |
 | b Zac | 27.8 | 8.9, 23.7 | 1326 |
 | b Swain | 28.3 | 12.2 | 1338 |

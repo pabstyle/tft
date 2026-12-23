@@ -31,3 +31,9 @@ The wave is a round crowd about 2.3 to 2.7 hexes wide that moves in a line and g
 
 - Two clear sweeps with his shield, at 4.1 and 11.2. Nothing at 8.0 to 8.5, when a cast every 4 seconds would be due, and 14 to 16 is too busy to tell. Why he skipped is not known.
 - After the first, Galio (1 star, next to him) goes 100% to 86% at 4.75, 71% at 5.1 and 35% at 5.55. Others hit Galio too, so that is the most Smeech can have done.
+
+## Taric and Renekton in 3-6
+
+- The enemy Taric dies at 13.3 to 13.5, not 6.0. His bar sat behind the Idol's and the reader lost it. He is stunned by Braum's slam at 5.03, has full Mana by 5.9, and casts once, between 6.2 and 6.4, shielding himself and the enemy Swain. The shields are gone by 11.0. His Mana is about two thirds full when he dies.
+- The enemy Renekton's Mana is full from 4.0 and empties at 4.2 (4.17 still full). His spin and Braum's slam land in the same frame, 5.03 (nothing at 5.00): Swain drops from 91% to about 70% and Braum's shield loses more than half. That is 0.83 to 0.87s after the bar empties and about 1.0s after it fills.
+- Renekton is then stunned, stars over his head until about 6.0. His Mana isn't given back: it is near empty at 6.1, 21% at 6.5 and 35% at 7.7, and his next cast is at 12.9. This doesn't show what happens when a stun comes before the spin lands.
