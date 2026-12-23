@@ -18,6 +18,9 @@ const drop = (S, { units, v }) => S.after(v('Delay'), () => {
   if (S.over || !units.length) return; for (const u of units) if (!u.dead) S.heal(null, u, v('HealPercent') * u.maxHp);
   for (const e of S.units.filter(k => k.team !== units[0].team)) if (!e.dead) S.damage(null, e, v('DamagePercent') * e.maxHp, 'true', 'augment', { by: 'The Drop' });
 });
+const holds = (u, item) => u.items.some(i => i.replace(/^Radiant /, '') === item);
+/** Which ally gets the orb is a guess: the nearest one to the body that is missing Health. */
+const healingOrbs = amount => (S, { units, v }) => S.onTeam(units[0].team, 'enemyDeath', e => { const a = S.nearest(e, S.within(e.hex, v('HexRange'), units[0].team).filter(k => k.hp < k.maxHp))[0]; if (a) S.heal(null, a, v(amount)); });
 /** Training Dummies. Source: game-data/data/other_units.json. They can't move or attack, and their team hasn't lost while one stands (guess). */
 export const DUMMY = { name: 'Training Dummy', role: 'Summon', hp: 650, ad: 50, attackSpeed: 0.4, armor: 30, mr: 30, range: 1, canAttack: false, summoned: true };
 export const AUGMENTS = {
@@ -42,4 +45,18 @@ export const AUGMENTS = {
   DA_CelestialBlessingI: omnivampShield('OmnivampI', 'ShieldMaxI'),
   DA_CelestialBlessingII: omnivampShield('OmnivampII', 'ShieldMaxII'),
   DA_CelestialBlessingIII: omnivampShield('OmnivampIII', 'ShieldMaxIII'),
+  DA_IonicSpark19_LightUpTheSky(S, { units, v }) {
+    const team = units[0].team, gap = v('IntervalSeconds'), n = v('TargetCount'), p = v('DamagePercentBase') + v('DamagePercentPerChampion') * new Set(units.filter(u => u.traits.has('Ionic Spark')).map(u => u.name)).size;
+    const go = () => { if (S.over) return; for (const e of S.units.filter(k => k.team !== team && !k.dead).sort((x, y) => y.hp - x.hp).slice(0, n)) S.damage(null, e, p * e.maxHp, 'magic', 'augment', { by: 'Light up the Sky' }); S.after(gap, go); }; S.after(gap, go);
+  },
+  DA_HealingOrbsI: healingOrbs('HealthFromHealingOrbSilver'),
+  DA_HealingOrbsII: healingOrbs('HealthFromHealingOrbGold'),
+  DA_JeweledLotus_II(S, { units, v }) { for (const u of units) { S.mod(u, 'crit', v('CritChance_II') / 100); S.mod(u, 'critDmg', v('CritDamage_II') / 100); S.mod(u, 'precision', 1); } },
+  DA_SoloPlate(S, { units, v }) { for (const u of units) if (holds(u, 'Gargoyle Stoneplate') && units.filter(k => rowOf(k) === rowOf(u)).length === 1) S.mod(u, 'pctHp', v('MaxHealthPercent') - 1); }, // counted once per holder (guess)
+  // The holder is healed too (guess).
+  DA_SpiritOfRedemption(S, { units, v }) { for (const u of units) if (holds(u, 'Spirit Visage')) S.every(u, v('TimeIntervalSeconds'), () => { for (const a of S.within(u.hex, v('HexRange'), u.team)) S.heal(u, a, v('PercentMissingHealth') * (a.maxHp - a.hp)); }); },
+  DA_TwinGuardians(S, { units, v }) { const l = units.filter(u => rowOf(u) === 1); if (l.length === v('NumMultiples')) for (const u of l) { S.mod(u, 'flatHp', v('BonusHealth')); S.mod(u, 'armor', v('ArmorInstant')); S.mod(u, 'mr', v('MagicResistInstant')); } },
+  DA_FindYourCenter(S, { units, v }) { const u = units.find(k => k.startHex === fromSeat(k.team, 1, 4)); if (u) { S.mod(u, 'amp', v('DamageAmpPercent')); S.mod(u, 'pctHp', v('MaxHealthMultiplier') - 1); } },
 };
+/** Augments that only give gold, items, champions or rerolls. What they gave is already on the board. */
+export const NO_FIGHT_EFFECT = new Set(['Booster Pack', 'Fighter Apprentice', 'Tank Apprentice', 'reroll.exe', 'Money Hungry', 'Gold Destiny', 'Late Game Specialist', "Pandora's Items", 'Max Build', 'Augmented Power', 'Exclusive Customization']);

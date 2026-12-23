@@ -6,6 +6,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **Fourth recording: agrim's Ionic Spark game** ([boards](vod-fights/blind_2026-12-23c/README.md))
 - Read the boards of 20 fights for the next blind test, checking stars against the damage panel first this time. 2-1 and 4-1 were left out because items went on mid-fight. The real results are held back until the predictions are saved.
+- Added the 12 artifacts, 8 augments and the R&B trait those boards use, and corrected Bard's Horn, which costs him 130 Mana more to cast ([list and guesses](sim/README.md)). On the third recording the sim now favours the real winner in 18 of 19 fights (not blind).
 
 **The app and the repo**
 - The fight viewer now shows all damage. It used to hide any hit under 60, so Yunara's orbs (about 24 each) and most early auto attacks never appeared, which agrim noticed. Hits that land together are added up, with auto attacks on the left of a unit and everything else on the right. At agrim's request, a checkbox hides numbers under 60.

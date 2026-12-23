@@ -6,6 +6,9 @@ const pct = x => (x > 1 ? x / 100 : x), over1 = x => x - 1;
 const below = (S, u, at, fn) => { let done = false; S.on(u, 'taken', () => { if (!done && !u.dead && u.hp > 0 && S.frac(u) <= at) { done = true; fn(); } }); };
 const direct = i => i.kind === 'attack' || i.kind === 'ability';
 
+// Wit's End's damage at stages 1 to 6, from its text (the patch file only lists the first).
+const WITS_END = [25, 25, 45, 65, 85, 100];
+
 export const ITEMS = {
   DA_AdaptiveHelm(S, u, v) {
     S.mod(u, 'manaMult', v('ManaMultiplierFromAllSources'));
@@ -92,6 +95,62 @@ export const ITEMS = {
   },
   DA_VoidStaff(S, u, v) { const p = pct(v('ShredPercent')), d = v('ShredDuration'); S.on(u, 'dealt', i => { if (direct(i)) S.applyDebuff(u, i.tgt, 'shred', p, d); }); },
   DA_WarmogsArmor(S, u, v) { S.mod(u, 'pctHp', over1(v('HealthMaxMultiplier'))); },
+
+  DA_Bard19_UniqueItem(S, u, v) { if (u.name !== 'Bard') return; u.base.maxMana += v('BonusMaxManaWhileEquiiped'); S.mod(u, 'manaPerAttack', u.make.v('ManaPerAttack')); }, // Bard's Horn. The XP it earns isn't part of a fight
+
+  // ---- Artifacts ----
+  // Reads StageScalingMultiplier as the share of Armor healed per stage (guess).
+  DA_Artifact_AegisOfDawn(S, u, v) {
+    const k = v('ArmorSteal'), h = v('StageScalingMultiplier') * S.stage;
+    S.every(u, v('AOEFrequency'), () => { for (const e of S.enemiesNear(u, 1)) { S.mod(e, 'armor', -k); S.mod(u, 'armor', k); } S.heal(u, u, h * u.s.armor); });
+  },
+  DA_Artifact_Dawncore(S, u, v) {
+    const min = v('MinimumMana'), k = 1 - v('ReductionOnSpellcastPercent') / 100, set = x => { u.base.maxMana = Math.max(Math.min(min, u.base.maxMana), x); };
+    if (!u.usesMana) return; set(u.base.maxMana - v('FlatMaxManaReduction')); S.on(u, 'cast', () => set(u.base.maxMana * k));
+  },
+  // Reads "200% of the holder's Ability Power" with 100 as the starting Ability Power, as the stats panel shows it.
+  DA_Artifact_EternalPact(S, u, v) {
+    const m = v('ManaOnAbilityUse'), r = v('ManaRegenOnDeath'), ap = v('APOnDeath'), size = 100 * v('ShieldPercentOfAP'), gap = v('Frequency');
+    S.on(u, 'start', () => {
+      const a = S.allies(u).filter(k => k !== u && !k.summoned).sort((x, y) => y.maxHp - x.maxHp)[0]; if (!a) return;
+      S.on(a, 'cast', () => S.gainMana(u, m)); S.on(a, 'death', () => { if (!u.dead) { S.mod(u, 'manaRegen', r); S.mod(u, 'ap', ap); } });
+      S.every(u, gap, () => S.shield(u, a, S.ap(u, size)));
+    });
+  },
+  DA_Artifact_NavoriFlickerblade(S, u, v) {
+    const as = over1(v('StackingAttackSpeed')), ad = v('StackingAttackDamage'), ap = v('StackingAbilityPower'), each = v('AttacksPerADAPBuff'); let n = 0;
+    S.on(u, 'attack', () => { S.mod(u, 'as', as); if (++n % each === 0) { S.mod(u, 'ad', ad); S.mod(u, 'ap', ap); } });
+  },
+  DA_Artifact_ForbiddenIdol(S, u, v) { u.shieldToHealth = v('ShieldConversionPercent'); },
+  // Counts as Mana regeneration, so what arrives during a cast is lost (guess).
+  DA_Artifact_Manazane(S, u, v) {
+    const gap = v('ManaGainPeriod'), n = Math.round(v('CastManaGainDuration') / gap), m = v('CastManaGain') / n; let done = false;
+    S.on(u, 'cast', () => { if (!done) { done = true; S.every(u, gap, () => S.gainMana(u, m), n); } });
+  },
+  DA_Artifact_RapidFireCannon(S, u, v) { const k = v('RangeIncreaseOnKill'); S.mod(u, 'range', v('BaseRangeIncrease')); S.on(u, 'kill', () => S.mod(u, 'range', k)); },
+  // A takedown is the death of any enemy the holder has damaged.
+  DA_Artifact_SeekersArmguard(S, u, v) {
+    const a = v('TakedownArmor'), m = v('TakedownMagicResist'), p = v('TakedownAbilityPower'), hurt = new Set(); S.on(u, 'dealt', i => hurt.add(i.tgt));
+    S.onTeam(u.team, 'enemyDeath', e => { if (!u.dead && hurt.has(e)) { S.mod(u, 'armor', a); S.mod(u, 'mr', m); S.mod(u, 'ap', p); } });
+  },
+  // Pulls each new target that is out of melee range (guess: the text doesn't say when, or how often).
+  DA_Artifact_TheIndomitable(S, u, v) {
+    S.mod(u, 'pctHp', over1(v('HealthMaxPercent'))); S.unstoppable(u, 999); S.mod(u, 'moveSpeed', (v('MovementSlow') - 1) * S.R.move_speed); let last = null;
+    S.on(u, 'start', () => S.every(u, 0.1, () => {
+      const e = u.target; if (!e || e.dead || e === last || !S.targetable(e)) return; last = e;
+      if (S.dist(u, e) > 1 && !S.ccImmune(e)) S.dash(e, S.freeHexBeside(e, u));
+    }));
+  },
+  // The stored Health grows to 90% of max Health at 24 seconds.
+  DA_Artifact_VoidGauntlet(S, u, v) {
+    const a = v('HealthStoreInitial'), k = v('HealthStoreTickAmount'), max = v('MaxTime');
+    S.on(u, 'death', () => { const l = S.enemiesNear(u, 4), d = (a + k * Math.min(max, Math.floor(S.time))) * u.maxHp / l.length; for (const e of l) S.damage(u, e, d, 'magic', 'item', { by: 'Void Gauntlet' }); });
+  },
+  DA_Artifact_WitsEnd(S, u, v) {
+    const d = WITS_END[Math.min(WITS_END.length, S.stage) - 1], h = v('MagicVampPercent') / 100;
+    S.on(u, 'hit', e => S.damage(u, e, d, 'magic', 'item', { by: "Wit's End" })); S.on(u, 'dealt', i => { if (i.type === 'magic') S.heal(u, u, h * i.lost); });
+  },
+  DA_Artifact_ZhonyasParadox(S, u, v) { const d = v('InvulnerableDuration'); below(S, u, v('HealthRatioThreshold'), () => { S.untargetable(u, d); S.unstoppable(u, d); u.invulnerableUntil = S.time + d; }); },
 
   // Emblems with something extra. The trait itself is added in setup.js.
   DA_Arcanist19_Emblem(S, u, v) { const m = v('ManaOnKill'); S.on(u, 'kill', () => S.gainMana(u, m)); },

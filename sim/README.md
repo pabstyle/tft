@@ -37,7 +37,7 @@ The run then says how much of the simulated spread looks like the VOD. Under 5% 
 | Targeting | `src/targeting.js` | Every version of targeting, by name. A rules file picks one. |
 | Champions | `src/content/champions.js`, `champions_mid.js`, `champions_high.js` | One entry each, for all 94: 79 built and 15 partly built. `notes` says what is guessed or left out. The first file holds the one-costs and those timed frame by frame, the second the other 2- and 3-costs, the third the 4-costs and up. `kit.js` has shared helpers. A trait only one champion has is built into that champion (`ownTrait`). No `time` on a cast means its length hasn't been read from a recording and the usual 1.1s applies. |
 | Stand-ins | `src/content/standin.js` | Not used by any 19.2b champion now. Kept for champions a new patch adds: it reads a simple ability from the tooltip until they get their own code. |
-| Items, traits | `src/content/` | All completed items and most traits. Artifacts give only their stats. |
+| Items, traits | `src/content/` | All completed items and most traits. Artifacts are added as fights need them; the run output names any that only give their stats. |
 | Engine | `src/engine.js` | Movement, targeting, attacks, mana, damage, status effects. Logs every event with its time. |
 | Batch and compare | `src/batch.js` | The spread of results, and where a VOD sits in it |
 | Editor and replay | `../app/` | The Simulator tab of the app. See its README. |
@@ -225,3 +225,17 @@ Evelynn's landings in this recording (`vod-fights/blind_2026-12-23b/readings_aft
 - 6-5 fits the rule: two hexes behind Dr. Mundo are equally in line, and she took the left one.
 - 6-1 is about who she targets. Leona and Dr. Mundo are a full tie, and she took Leona, who has more Health. The sim takes the one with less, a guess from two Gragas and Lillia ties. More ties are needed to replace it.
 - 2-6: her target Olaf steps in front of Sett, so the hex behind Olaf is taken, and she lands beside Olaf on her own side. On December 22 (2-5) she stayed put when it was taken. "The free hex next to the target that is nearest to her" was tried: it fits 2-5, but gives the hex next to the real one in 2-6, and the 19 fights score slightly worse. Dropped until there is another case.
+
+### Artifacts and augments of the fourth recording (December 23, before predicting it)
+
+Built from the item and augment texts: Aegis of Dawn, Dawncore, Eternal Pact, Flickerblades, Forbidden Idol, Manazane, Rapid Firecannon, Seeker's Armguard, The Indomitable, Void Gauntlet, Wit's End, Zhonya's Paradox; Light up the Sky, Healing Orbs I and II, Jeweled Lotus II, Solo Plate, Spirit of Redemption, Twin Guardians, Find Your Center; the R&B trait (6% less damage from Abilities, and Mel's link with Rell). Augments that only give gold, items or champions are no longer listed as ignored. Cheat Code II is, because its reward isn't known.
+
+Bard's Horn is now an item. Holding it costs him 130 more Mana, which the sim had left out, and gives him his extra Mana per attack. `options.bardHorn` is gone: list the Horn in his items or leave it out.
+
+Guesses the texts leave open:
+- The Indomitable pulls every new target that is out of melee range.
+- Aegis of Dawn heals 20% of Armor for each stage.
+- Manazane's Mana doesn't arrive during a cast.
+- The holder of Zhonya's Paradox keeps fighting while it is active.
+- A healing orb goes to the nearest ally who is missing Health.
+- Mel's 70% goes to Rell before their Armor and Magic Resist.

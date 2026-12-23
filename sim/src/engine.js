@@ -168,6 +168,9 @@ export class Fight {
   damage(src, tgt, amount, type = 'physical', kind = 'ability', opt = {}) {
     if (this.over || tgt.dead || !(amount > 0)) return 0;
     if (tgt.redirect && !tgt.redirect.dead) tgt = tgt.redirect; // Sacrificial Dummy
+    if (tgt.invulnerableUntil > this.time + EPS) return 0; // Zhonya's Paradox
+    const link = !opt.linked && tgt.soulLink; // Mel's damage goes to Rell, before their own resistances (guess)
+    if (link && !link.to.dead) { this.damage(src, link.to, amount * link.share, type, kind, { ...opt, linked: true }); amount *= 1 - link.share; if (this.over || tgt.dead) return 0; }
     if (src) amount *= src.dmgMult;
     if (!this.targetable(tgt) && (this.R.untargetable_blocks_damage || (kind === 'attack' && !this.R.attacks_in_flight_hit_untargetable))) return 0;
     const R = this.R, hit = kind === 'attack' || kind === 'ability';
@@ -229,7 +232,9 @@ export class Fight {
   }
   shield(src, tgt, amount, dur = Infinity, { decays = false } = {}) {
     if (this.over || tgt.dead || !(amount > 0)) return null;
-    const value = amount * (1 + tgt.s.healMult) * this._heal, s = { value, until: this.time + dur, own: src === tgt && this._running === tgt };
+    let value = amount * (1 + tgt.s.healMult) * this._heal;
+    if (tgt.shieldToHealth) { const k = value * tgt.shieldToHealth; value -= k; this.mod(tgt, 'flatHp', k / (1 + tgt.s.pctHp) / tgt.hpBonusMult / tgt.hpMult); } // Forbidden Idol
+    const s = { value, until: this.time + dur, own: src === tgt && this._running === tgt };
     tgt.shields.push(s); if (src) src.stats.shielded += value;
     this.fire(tgt, 'healed', value);
     this.ev('shield', { u: src ? src.i : -1, v: tgt.i, amt: +value.toFixed(1), dur: dur === Infinity ? null : dur });

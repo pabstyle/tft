@@ -5,7 +5,7 @@ import { CHAMPIONS } from './content/champions.js';
 import { standinCast } from './content/standin.js';
 import { ITEMS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
 import { TRAITS, TRAIT_NOTES, TRAIT_STEPS } from './content/traits.js';
-import { AUGMENTS, DUMMY } from './content/augments.js';
+import { AUGMENTS, DUMMY, NO_FIGHT_EFFECT } from './content/augments.js';
 import { HEROES, strongest } from './content/heroes.js';
 import { atStar, atTier, forPatch } from './content/util.js';
 
@@ -86,7 +86,7 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
     });
     const active = [];
     for (const { t, steps, tier, count } of teamTraits(units.map(u => ({ name: u.c.name, star: u.star, traits: u.traits })), patch)) {
-      if (t.type === 'unique') { if (!units.some(u => u.own?.ownTrait && u.traits.includes(t.name))) notes.traits.set(t.name, 'unique trait, not included'); continue; }
+      if (t.type === 'unique' && !TRAITS[t.id]) { if (!units.some(u => u.own?.ownTrait && u.traits.includes(t.name))) notes.traits.set(t.name, 'unique trait, not included'); continue; }
       if (!tier && steps.length) continue;
       const f = forPatch(TRAITS[t.id], patch.patch);
       active.push({ t, tier, count, f });
@@ -94,7 +94,7 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
     }
     const taken = new Set(); // an instrument fills its hex before the fight, then it is gone before anyone moves (agrim)
     for (const i of T.options?.instruments ?? []) { const h = fromSeat(team, i.row, i.col), on = units.find(u => u.hex === h); if (on || taken.has(h)) throw new Error(`An instrument and ${on ? on.c.name : 'another instrument'} are on the same hex`); taken.add(h); }
-    const augments = []; for (const n of T.augments ?? []) { const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f }); else if (!Object.values(HERO_NAMES).includes(n)) notes.augments.push(n); }
+    const augments = []; for (const n of T.augments ?? []) { const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f }); else if (!NO_FIGHT_EFFECT.has(n) && !Object.values(HERO_NAMES).includes(n)) notes.augments.push(n); }
     const idol = T.options?.idol, idolHex = idol && fromSeat(team, idol.row, idol.col);
     if (idol && units.some(u => u.hex === idolHex)) throw new Error('The Infernal Idol is on the same hex as a champion');
     const others = (T.others ?? []).map(o => { if (o.name !== DUMMY.name) throw new Error(`Unknown unit "${o.name}"`); return { star: o.star ?? 1, hex: fromSeat(team, o.row, o.col), items: (o.items ?? []).map(item) }; });

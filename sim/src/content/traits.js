@@ -63,6 +63,11 @@ export const TRAITS = {
   },
   DA_Jazz19: (S, { units, members, v, tier, activeTraits }) => each(units, u => { const m = activeTraits * (tier >= 3 && members.includes(u) ? 1 + v('JazzChampionBonus') : 1); S.mod(u, 'pctHp', m * v('JazzHealthPercent')); S.mod(u, 'amp', m * v('JazzDamageAmp')); }),
   DA_Juggernaut19: (S, { members, v }) => { const lo = v('MinFrontmanDurability'), hi = v('MaxFrontmanDurability'); each(members, u => S.on(u, 'reduce', () => lo + (hi - lo) * (1 - S.frac(u)))); },
+  DA_RnB19: (S, { units, members, tier, v }) => {
+    const p = v('AbilityDamageBlocked'); each(units, u => S.on(u, 'reduce', (src, kind) => kind === 'ability' ? p : 0)); if (tier < 2) return;
+    const best = n => members.filter(u => u.name === n).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0], mel = best('Mel'), rell = best('Rell'); if (!mel || !rell) return;
+    mel.soulLink = { to: rell, share: v('DamageRedirection') }; const h = v('MelGunblade'); S.on(mel, 'dealt', i => S.heal(mel, rell, h * i.lost));
+  },
   DA_Pentakill19: (S, { team, members, v }) => {
     each(members, u => both(S, u, v('ADAP'))); let left = Math.round(v('NumGhouls')); const at = v('ExecuteThreshold');
     S.onTeam(1 - team, 'taken', i => { if (left > 0 && !i.tgt.dead && i.tgt.hp > 0 && S.frac(i.tgt) < at) { left--; S.execute(members.find(m => !m.dead) ?? null, i.tgt); } });

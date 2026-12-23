@@ -533,3 +533,32 @@ test('Ionic Spark (5): one gift every 4s, most items first and never twice, and 
   assert.deepEqual(gifts(2.7), {}); assert.deepEqual(gifts(2.9), { Lux: 25 }); assert.deepEqual(gifts(6.9), { Yunara: 25, Lux: 25 }); assert.deepEqual(Object.values(gifts(30)), [25, 25, 25, 25, 25]);
   assert.deepEqual(letters(5.7), [0, 0, 0, 0, 0]); assert.deepEqual(letters(5.9), [7, 7, 7, 7, 7]);
 });
+
+const duel = (a, b, stage = 4) => { const S = build(prepare({ patch: '19.2b', stage, a: { units: a }, b: { units: b } }, patch, files, {}), 3); S._overtime(); return S; };
+const at = (champion, row, col, o = {}) => ({ champion, row, col, ...o });
+test('artifacts: Zhonya, Forbidden Idol, Void Gauntlet, Dawncore, Rapid Firecannon, Flickerblades', () => {
+  let S = duel([at('Sett', 1, 4, { items: ["Zhonya's Paradox"] })], [at('Illaoi', 1, 4)]), u = S.units[0], e = S.units[1];
+  S.damage(e, u, u.hp * 0.7, 'true', 'item'); assert.ok(!S.targetable(u)); let hp = u.hp; assert.equal(S.damage(e, u, 100, 'true', 'item'), 0); assert.equal(u.hp, hp);
+  S = duel([at('Sett', 1, 4, { items: ['Forbidden Idol'] })], [at('Illaoi', 1, 4)]); u = S.units[0]; hp = u.maxHp;
+  assert.equal(S.shield(u, u, 200).value, 100); assert.ok(Math.abs(u.maxHp - hp - 100) <= 1);
+  S = duel([at('Sett', 1, 4, { items: ['Void Gauntlet'] })], [at('Illaoi', 1, 4), at('Zoe', 4, 1)]); [u, e] = S.units; S.execute(e, u); assert.ok(e.stats.taken > 0); assert.equal(S.units[2].stats.taken, 0); // more than 4 hexes away
+  S = duel([at('Zoe', 4, 4, { items: ['Dawncore'] })], [at('Illaoi', 1, 4)]); u = S.units[0]; const max = u.base.maxMana; S.fire(u, 'cast', 0); assert.ok(Math.abs(u.base.maxMana - max * 0.95) < 1e-9);
+  S = duel([at('Ashe', 4, 4, { items: ['Rapid Firecannon', 'Flickerblades'] })], [at('Illaoi', 1, 4), at('Sett', 1, 5)]); [u, e] = S.units; const r = S.range(u), as = u.s.as; S.kill(e, u); assert.equal(S.range(u), r + 1);
+  for (let k = 0; k < 3; k++) S.fire(u, 'attack', {}); assert.ok(Math.abs(u.s.as - as - 0.12) < 1e-9);
+});
+test("Bard's Horn costs him 130 more Mana, only while he holds it", () => {
+  const m = items => { const S = duel([at('Bard', 4, 4, { items })], [at('Illaoi', 1, 4)]); return S.maxMana(S.units[0]); };
+  assert.equal(m(["Bard's Horn of the Traveler"]), m([]) + 130);
+});
+test('R&B: 6% less damage from Abilities, and Rell takes 70% for Mel', () => {
+  const S = duel([at('Mel', 4, 4), at('Rell', 1, 4)], [at('Illaoi', 1, 4)]), [mel, rell, e] = S.units;
+  S.damage(e, mel, 100, 'true', 'item'); assert.ok(Math.abs(mel.stats.taken - 30) < 1e-6); assert.ok(Math.abs(rell.stats.taken - 70) < 1e-6);
+});
+test('augments: Light up the Sky, Twin Guardians, Solo Plate, Jeweled Lotus, Find Your Center', () => {
+  const team = (augments, units) => { const S = build(prepare({ patch: '19.2b', stage: 4, a: { augments, units }, b: { units: [at('Illaoi', 1, 4)] } }, patch, files, {}), 3); return S; };
+  const two = [at('Sett', 1, 1, { items: ['Gargoyle Stoneplate'] }), at('Jax', 1, 4)], a = team([], two), b = team(['Twin Guardians', 'Find Your Center', 'Jeweled Lotus II'], two);
+  assert.equal(b.units[0].s.armor, a.units[0].s.armor + 35); assert.ok(b.units[1].maxHp > a.units[1].maxHp * 1.25); assert.equal(b.units[0].s.precision, 1);
+  const alone = [two[0]]; assert.ok(team(['Solo Plate'], alone).units[0].maxHp > team([], alone).units[0].maxHp * 1.15); assert.equal(team(['Solo Plate'], two).units[0].maxHp, a.units[0].maxHp);
+  const S = team(['Light up the Sky'], [at('Elise', 4, 1)]); S.record = true; S.run(); const hit = S.log.filter(e => e.by === 'Light up the Sky'); assert.equal(hit[0].t, 3);
+  const P = prepare({ patch: '19.2b', stage: 4, a: { augments: ['Booster Pack', 'Cheat Code II'], units: alone }, b: { units: alone } }, patch, files, {}); assert.deepEqual(P.notes.augments, ['Cheat Code II']);
+});

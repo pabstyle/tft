@@ -175,7 +175,7 @@ export const HIGH = {
     } },
   },
   DA_Mel19: {
-    status: 'partial', notes: ['70% of the missiles go to her target and the rest to the other two enemies', 'Her soul link with Rell (R&B) is not included'],
+    status: 'partial', notes: ['70% of the missiles go to her target and the rest to the other two enemies'],
     cast: { time: 1.85, at: 0, run(S, u, t, v) {
       const n = v('NumMissiles'), main = Math.round(n * v('PercentDamageOnCurrentTarget')), l = S.nearest(u, open(S, u).filter(e => e !== t), v('NumEnemies') - 1); u.blues ??= new Map();
       later(S, u, 0.3, () => repeat(S, u, n, 1.15 / n, k => { const pick = l[k % Math.max(1, l.length)], e = k * main % n >= main && pick && !pick.dead ? pick : live(S, u, t); if (!e) return; S.projectile(u, e, o => {
