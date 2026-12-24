@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Champions whose damage was off** (agrim said yes to fixing Graves, Rell, Nunu, Garen, Shyvana and Yuumi)
+- Compared by damage per second alive, new in `score_all.py --rate` and `--why`, since totals also depend on how long a unit lives. Graves and Vladimir were right all along. Then the live damage panel of 33 fights was read hit by hit.
+- Fixed: Garen's wave is 3 hexes wide and hits about 7 enemies, not 5 (0.91 of his real damage, now 1.04). Nunu's ball touches fewer enemies (1.22, now 1.04). Rell does nothing for the 1.5s she takes to mount. Every fifth missile of Jinx counts as an attack for Flickerblades, seen on her bar, and by the same number in the data so do Vi's slams and Zeri's lasers.
+- Shyvana's area hits match exactly, so what's left there, and for Jinx, Rell and Yuumi, is about whom they reach ([details](sim/STATUS.md), item 8). In the recorded normal games the real winner is favoured in 69 of 76, was 68. Not a blind test.
+- Durability multiplies (agrim: "this is easily cheeckable"): Amumu with two Spirit Visages shows 19% in agrim's own recording, not 20%.
+
 **Whom Rakan's feathers hit, by simulating his fights** (agrim: "why not sim the fight and make an educated guess")
 - Five ways to hand out the feathers, each with clones reaching 1 or 2 hexes, 400 runs of 6-2 and 6-5 of the third recording. With his real number of casts, sharing the 8 feathers between the enemies gives 3,900 to 4,200 damage in 6-5 (3,858 really) and 4,200 to 5,300 in 6-2 (3,746). 8 feathers for every enemy would give at least 7,500 and 15,400, so they are shared.
 - Who gets which feather (in turns, at random, nearest or lowest Health first) can't be told apart: all come within about 10% of each other. The enemies' deaths fit turns and random slightly better. Clones reaching 1 hex, as the text says, fit 6-2 a little better than 2. So the sim stays as it was, with those two marked as guesses.

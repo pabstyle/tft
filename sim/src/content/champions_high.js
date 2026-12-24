@@ -160,9 +160,12 @@ export const HIGH = {
     status: 'built', notes: [],
     cast: { time: 2.25, at: 0, run(S, u, t, v) {
       const n = v('BaseMissiles') + Math.floor(Math.max(0, u.s.as) / v('BonusASPerBonusMissile') + 1e-6), main = v('PercentMissilesOnCurrentTarget'), close = main + v('PercentMissilesOnNHexWithinTarget');
-      let strikes = 0; later(S, u, 0.55, () => repeat(S, u, n, 1.7 / n, () => { // missiles from 0.55 to about 2.25s (December 22)
+      // Two casts frame by frame, read December 24: 18 or 19 missiles and then about 20 leave from 0.35s on, one every 0.067s, and land from 0.9 to 2.6s.
+      // Every fifth one that leaves counts as an attack: the Flickerblades counter on her bar goes up by 3 to 4 during a cast.
+      const each5 = v('NumMissilesPerSimulatedAuto'); for (let k = 1; k * each5 <= n; k++) later(S, u, 0.35 + 0.067 * (k * each5 - 1), () => { const e = live(S, u, t); if (e) S.simulateAttack(u, e); });
+      later(S, u, 0.55, () => repeat(S, u, n, 1.7 / n, () => { // these times are the landings, less a normal shot's flight
         const e = live(S, u, t); if (!e) return; const r = S.rand(), l = r < main ? [] : (r < close ? S.enemiesNear(u, v('NHex'), e.hex) : S.enemies(u)).filter(k => k !== e && S.targetable(k)), k = l.length ? l[(S.rand() * l.length) | 0] : e;
-        S.projectile(u, k, o => { S.damage(u, o, S.ad(u, v('DamagePerMissileAD')) + S.ap(u, v('DamagePerMissileAP')), 'physical'); if (++strikes % v('NumMissilesPerSimulatedAuto') === 0) S.simulateAttack(u, o); });
+        S.projectile(u, k, o => S.damage(u, o, S.ad(u, v('DamagePerMissileAD')) + S.ap(u, v('DamagePerMissileAP')), 'physical'));
       }));
     } },
   },
