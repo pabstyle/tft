@@ -2,6 +2,12 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 25, 2026
+
+**Recorded fights that didn't open** (agrim noticed)
+- 5 of the 97 recorded fights couldn't be opened in the app, because the board editor was strict about capitals in item names ("Hand of Justice") and the engine isn't. All 97 open now, and a test checks each one against the engine.
+- Picking a fight while odds were still running did nothing either. It now stops that run and opens the fight. If a board ever can't be opened, the reason stays in view while scrolling.
+
 ## December 24, 2026
 
 **Champions whose damage was off** (agrim said yes to fixing Graves, Rell, Nunu, Garen, Shyvana and Yuumi)

@@ -2,8 +2,10 @@
 const view = document.getElementById('viewSim'), away = () => view.hidden; // keys and pastes meant for another tab are left alone
 const { X, Y, N, NEIGHBOURS } = m_hex, $ = i => document.getElementById(i), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const cv = $('c'), g = cv.getContext('2d'), COL = ['#86ccff', '#ff9b7d'], RH = Math.sqrt(3) / 2, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const patch = D.patch, champs = new Map(patch.champions.map(c => [c.name, c])), items = new Map(patch.items.map(i => [i.name, i]));
-const champOf = n => champs.get(n) ?? patch.champions.find(c => c.id === n), itemOf = n => items.get(n) ?? patch.items.find(c => c.id === n);
+const patch = D.patch, champs = new Map(patch.champions.map(c => [c.name, c]));
+/** Finds a champion or item by name or id. Capitals and punctuation don't matter, as in the engine (setup.js), so any fight file that runs there opens here. */
+const finder = list => { const plain = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, ''), by = new Map(list.map(x => [plain(x.name), x])); return n => by.get(plain(n)) ?? list.find(x => x.id === n); };
+const champOf = finder(patch.champions), itemOf = finder(patch.items);
 const STATUS = { built: 'Fully built', partial: 'Partly built', simple: 'Simple version of its ability', attacks: 'Only attacks for now' };
 
 // ---- icons ---------------------------------------------------------------------------------------
@@ -371,13 +373,14 @@ $('paste').onclick = () => { if (!pasteText($('text').value, waiting)) say('That
 // ---- running fights in the background ------------------------------------------------------------
 let job = null, P = null, sum = null;
 const workerMain = () => { onmessage = e => { const { spec, patch, rules, from, n } = e.data; try { const P = m_setup.prepare(spec, patch, rules); for (let k = 0; k < n; k += 25) postMessage({ res: m_batch.runMany(P, { seed: from + k, runs: Math.min(25, n - k) }) }); postMessage({ done: true }); } catch (x) { postMessage({ error: x.message }); } }; };
-function simulate(spec, runs, progress) {
+function simulate(spec, runs, progress, own) {
   const from = 1 + Math.floor(Math.random() * 1e6), Q = m_setup.prepare(spec, patch, D.rules), res = [];
   return new Promise((ok, no) => {
     const finish = () => { res.sort((a, b) => a.seed - b.seed); ok({ P: Q, sum: m_batch.summarise(Q, res) }); };
-    const here = () => { const step = () => { try { const n = Math.min(10, runs - res.length); res.push(...m_batch.runMany(Q, { seed: from + res.length, runs: n })); progress(res.length); if (res.length < runs) setTimeout(step, 0); else finish(); } catch (e) { no(e); } }; step(); };
+    const here = () => { const step = () => { if (own.stopped) return; try { const n = Math.min(10, runs - res.length); res.push(...m_batch.runMany(Q, { seed: from + res.length, runs: n })); progress(res.length); if (res.length < runs) setTimeout(step, 0); else finish(); } catch (e) { no(e); } }; step(); };
     let ws = []; const count = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), each = Math.ceil(runs / count); let left = 0, failed = false; const kill = () => { ws.forEach(w => w.terminate()); URL.revokeObjectURL(url); };
     const url = URL.createObjectURL(new Blob([$('engine').textContent, `\n(${workerMain})();`], { type: 'text/javascript' }));
+    own.stop = () => { own.stopped = failed = true; kill(); no(new Error('stopped')); };
     const fallback = () => { if (failed) return; failed = true; kill(); res.length = 0; here(); };
     try {
       for (let i = 0; i * each < runs; i++) { const w = new Worker(url); ws.push(w); left++; w.onerror = e => { e.preventDefault?.(); fallback(); }; w.onmessage = e => { if (failed) return; if (e.data.error) { failed = true; kill(); no(new Error(e.data.error)); } else if (e.data.done) { if (!--left) { kill(); finish(); } } else { res.push(...e.data.res); progress(res.length); } }; w.postMessage({ spec, patch, rules: D.rules, from: from + i * each, n: Math.min(each, runs - i * each) }); }
@@ -386,9 +389,9 @@ function simulate(spec, runs, progress) {
 }
 /** Runs the odds. From a fight being watched, the odds are added and that fight stays on. */
 async function runOdds() {
-  if (job) return; const watching = mode === 'fight', button = $(watching ? 'getOdds' : 'run'), label = button.textContent, note = t => { if (watching) $('oddsText').textContent = t; else say(t); }; const runs = +$('runs').value; job = true; armed = null; marks(); refresh(); button.textContent = 'Running'; button.disabled = true; note(`Running 0 of ${runs.toLocaleString()}`);
-  try { const r = await simulate(toSpec(), runs, n => note(`Running ${n.toLocaleString()} of ${runs.toLocaleString()}`)); if (!watching || mode === 'fight') { P = r.P; sum = r.sum; say(''); if (watching) { results(); draw(); } else openFight(); } }
-  catch (e) { note(`That fight couldn't run: ${e.message}`); }
+  if (job) return; const watching = mode === 'fight', button = $(watching ? 'getOdds' : 'run'), label = button.textContent, note = t => { if (watching) $('oddsText').textContent = t; else say(t); }; const runs = +$('runs').value, own = job = {}; armed = null; marks(); refresh(); button.textContent = 'Running'; button.disabled = true; note(`Running 0 of ${runs.toLocaleString()}`);
+  try { const r = await simulate(toSpec(), runs, n => note(`Running ${n.toLocaleString()} of ${runs.toLocaleString()}`), own); if (!watching || mode === 'fight') { P = r.P; sum = r.sum; say(''); if (watching) { results(); draw(); } else openFight(); } }
+  catch (e) { if (!own.stopped) note(`That fight couldn't run: ${e.message}`); }
   job = null; button.textContent = label; button.disabled = false; refresh();
 }
 const openFight = () => { show('fight'); if (matchMedia('(max-width:560px)').matches) $('stage').scrollIntoView(); };
@@ -499,6 +502,6 @@ function start(h) {
   drawSaved(); picker(); if (D.sum && !h?.spec) { P = m_setup.prepare({ ...D.spec, patch: patch.patch }, patch, D.rules); sum = D.sum; show('fight'); } refresh(); size(); requestAnimationFrame(n => { last = n; tick(n); });
 }
 const ro = new ResizeObserver(size); ro.observe(view); ro.observe($('editBar')); addEventListener('resize', size);
-/** Another tab hands over a board. Undo brings back what was here. */
-const open = (spec, note) => { if (job) return 'The simulator is still running. Try again when it finishes.'; if (!loadBoard(spec, note)) return $('msg').textContent; };
+/** Another tab hands over a board. Undo brings back what was here. Odds still running for the old board are stopped. */
+const open = (spec, note) => { job?.stop(); if (!loadBoard(spec, note)) return $('msg').textContent; };
 app.sim = { start, open, icon, champOf, keep: () => ({ spec: toSpec(), team: clip }) };
