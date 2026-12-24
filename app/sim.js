@@ -429,9 +429,31 @@ function results() {
   $('oddsText').textContent = one ? 'This is one random fight, so it says little about who usually wins.' : `Over ${q.runs.toLocaleString()} runs, team A won ${pc(q.win_share.a)} and team B won ${pc(q.win_share.b)}${q.win_share.draw ? `, with ${pc(q.win_share.draw)} draws` : ''}. Most fights lasted ${Math.round(q.seconds.low)} to ${Math.round(q.seconds.high)} seconds.`;
   for (const [n, v] of Object.entries(s.standin_champions)) L.push(`${n}: ${v}`); for (const [n, v] of Object.entries(s.partly_built_champions)) L.push(`${n}: ${v.join('. ')}`); for (const i of s.items_with_stats_only) L.push(`${i}: only its stats count`); for (const [n, v] of Object.entries(s.traits)) L.push(`${n} trait: ${v}`); for (const a of s.augments_ignored) L.push(`Augment ${a}: ignored`); for (const [n, v] of Object.entries(s.augments_partial ?? {})) L.push(`Augment ${n}: ${v}`);
   L.push(`${s.guessed_rules.length} timing and combat rules are guesses for now, such as cast time and projectile speed`); $('list').replaceChildren(...L.map(x => el('li', '', x)));
-  const head = el('div', 'u head'); head.append(el('span'), el('div'), el('div'), el('span', '', 'Damage'), el('span', '', one ? '' : 'Lives'));
-  rows = P.teams.flatMap((T, team) => T.units.map(p => ({ team, c: p.c }))).map((u, i) => { const d = el('div', 'u'), h = el('div'), b = el('i'), n = el('span'); b.style.background = u.team ? 'var(--b)' : 'var(--a)'; h.append(b); d.append(icon('champions', u.c), el('b', '', u.c.name), h, n, el('span', 'soft', one ? '' : pc(q.units[i].survives).replace('under 1', '<1').replace('over 99', '>99'))); return { d, b, n }; });
-  $('dmg').replaceChildren(head, ...rows.map(r => r.d));
+  table();
+}
+/** The three in-game panels. `parts` are the places in a frame's totals (engine.js, frame), each with its colour in the game. */
+const PANELS = {
+  damage: { name: 'Damage', parts: [[0]] },
+  blocked: { name: 'Blocked', parts: [[1, '#f5b014', 2], [2, '#b045c4']], key: 'Damage stopped by Armor, Magic Resist and damage reduction. Yellow is physical, purple is magic.' },
+  healing: { name: 'Shields and healing', parts: [[3, '#25b52b'], [4, '#9aa5a8']], key: 'Counted for whoever gave it. Green is healing, grey is shields.' },
+};
+let panel = PANELS[store.get('tftsim.panel')] ? store.get('tftsim.panel') : 'damage';
+$('panels').replaceChildren(...Object.entries(PANELS).map(([k, p]) => { const b = el('button', '', p.name); b.type = 'button'; b.onclick = () => { panel = k; store.set('tftsim.panel', k); if (S) { table(); draw(); } }; b.dataset.k = k; return b; }));
+const boardKey = s => { const { name: _n, ...o } = toSpec(fromSpec(s)); for (const t of ['a', 'b']) o[t].units.sort((x, y) => x.row - y.row || x.col - y.col); return JSON.stringify(o); };
+/** What the game's own panels said, if this is exactly the board of a recorded fight. */
+function realNumbers() { const key = boardKey(P.spec); for (const f of (app.recorded ?? []).flatMap(g => g.fights)) if (f.real) try { if (boardKey(f.spec) === key) return f.real; } catch { /* from an older patch */ } return null; }
+/** One row for every unit in the fight, so also the Infernal Idol and clones. "Usual" is the middle of all runs. */
+function table() {
+  const q = sum, one = q.runs === 1, p = PANELS[panel], real = realNumbers(), shown = real && ['a', 'b'].some(t => Object.values(real[t]).some(x => x[panel])), names = q.units.map(u => u.team + u.name);
+  for (const b of $('panels').children) b.setAttribute('aria-pressed', b.dataset.k === panel);
+  $('panelKey').textContent = [p.key, one ? '' : 'Usual is the middle of all runs.', shown ? 'Real is what the game showed in your recording.' : real ? 'This panel wasn\'t open in your recording, so there are no real numbers.' : ''].filter(Boolean).join(' ');
+  const cols = ['This run', ...(one ? [] : ['Usual']), ...(shown ? ['Real'] : []), ...(one ? [] : ['Lives'])], head = el('div', 'u head'); head.append(el('span'), el('div'), el('div'), ...cols.map(c => el('span', '', c))); $('dmg').style.setProperty('--cols', cols.length);
+  rows = q.units.map((u, i) => {
+    const t = +(u.team === 'b'), d = el('div', 'u' + (t && q.units[i - 1]?.team === 'a' ? ' sideB' : '')), h = el('div', 'bar2'), n = el('span'), bars = p.parts.map(([, c]) => { const b = el('i'); b.style.background = c ?? (t ? 'var(--b)' : 'var(--a)'); h.append(b); return b; });
+    const two = names.filter(x => x === names[i]).length > 1, cell = { 'This run': n, Usual: el('span', '', String(Math.round(u[panel].typical))), Real: el('span', '', (!two && real?.[u.team][u.name]?.[panel]) || '–'), Lives: el('span', 'soft', pc(u.survives).replace('under 1', '<1').replace('over 99', '>99')) };
+    const name = el('b', '', u.name); name.title = u.name; d.append(icon('champions', champOf(u.name) ?? { id: '', name: u.name }), name, h, ...cols.map(c => cell[c])); return { d, bars, n, t, i };
+  });
+  $('dmg').replaceChildren(head, ...rows.slice().sort((x, y) => x.t - y.t || x.i - y.i).map(r => r.d));
 }
 const at = (now, i) => { const F = S.frames; let a = Math.min(F.length - 1, Math.floor(now * 10)); while (a > 0 && F[a][0] > now) a--; while (a < F.length - 1 && F[a + 1][0] <= now) a++; const p = F[a][1][i], n = F[Math.min(a + 1, F.length - 1)], q = n[1][i];
   if (!p) return null; if (!q || n[0] <= F[a][0]) return p; const f = (now - F[a][0]) / (n[0] - F[a][0]), r = p.slice(); for (const j of [0, 1, 2, 4]) r[j] = p[j] + (q[j] - p[j]) * f; return r; };
@@ -457,7 +479,9 @@ function drawFight() {
     g.globalAlpha = 1 - (age / LABEL_TIME) ** 2; g.font = `700 ${px}px Outfit,sans-serif`; g.fillStyle = cast ? '#ffd76a' : e.dtype === 'magic' ? '#8fe3ff' : e.dtype === 'true' ? '#fff' : '#ffc2a8'; g.lineWidth = 3; g.strokeStyle = '#0a2429';
     const edge = cast ? 50 : 18, tx = Math.max(edge, Math.min(W - edge, sx(p[0]) + (cast ? 0 : e.lane === 'attack' ? -.25 : .25) * k)), ty = Math.max(10, sy(p[1]) - k * (cast ? .62 + age * .3 : e.slot * .22 + age * .2 - .08)); g.strokeText(text, tx, ty); g.fillText(text, tx, ty); g.globalAlpha = 1; }
   $('seek').value = t; $('clock').textContent = `${t.toFixed(1)} / ${S.over.time.toFixed(1)}s`; $('play').textContent = playing ? 'Pause' : t >= S.over.time ? 'Replay' : 'Play';
-  const tot = rows.map(() => 0); for (const e of S.log) { if (e.t > t) break; if (e.type === 'damage' && e.u >= 0 && e.u < tot.length) tot[e.u] += e.amt; } const m = Math.max(500, ...tot); rows.forEach((o, i) => { o.b.style.width = 100 * tot[i] / m + '%'; o.n.textContent = Math.round(tot[i]); o.d.classList.toggle('dead', !pos[i]); });
+  const F = S.frames; let f = Math.min(F.length - 1, Math.ceil(t * 10)); while (f > 0 && F[f][0] > t + 1e-6) f--;
+  const parts = PANELS[panel].parts.map(([k, , less]) => F[f][2].map(x => x[k] - (less ? x[less] : 0))), tot = F[f][2].map((_, i) => parts.reduce((n, l) => n + l[i], 0)), m = Math.max(500, ...tot);
+  rows.forEach((o, i) => { o.bars.forEach((b, j) => { b.style.width = 100 * parts[j][i] / m + '%'; }); o.n.textContent = tot[i]; o.d.classList.toggle('dead', !pos[i]); });
 }
 function tick(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing && S && mode === 'fight' && !away()) { t = Math.min(S.over.time, t + dt * $('speed').value); if (t >= S.over.time) playing = false; draw(); } requestAnimationFrame(tick); }
 $('play').onclick = () => { if (t >= S.over.time) t = 0; playing = !playing; draw(); }; $('seek').oninput = e => { playing = false; t = +e.target.value; draw(); };

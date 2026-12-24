@@ -36,7 +36,7 @@ export class Fight {
       stunUntil: -1, untargetableUntil: -1, unstoppableUntil: -1, taunt: null, captivatedUntil: -1,
       target: null, move: null, attack: null, cast: null, ready: 1, abilityBusyUntil: -1, castFrom: -1,
       dead: false, canAttack: o.canAttack ?? true, summoned: !!o.summoned, ability: o.ability ?? null, hooks: {},
-      stats: { damage: 0, overkill: 0, physical: 0, magic: 0, true: 0, taken: 0, blocked: 0, healed: 0, shielded: 0, casts: 0, attacks: 0, kills: 0, diedAt: null },
+      stats: { damage: 0, overkill: 0, physical: 0, magic: 0, true: 0, taken: 0, blocked: 0, blockedMagic: 0, healed: 0, shielded: 0, casts: 0, attacks: 0, kills: 0, diedAt: null },
     };
     u.s.armor = o.armor ?? 0; u.s.mr = o.mr ?? 0; u.s.crit = o.crit ?? 0.25; u.s.critDmg = o.critDmg ?? 1.4;
     u.s.flatHp = o.flatHp ?? 0;
@@ -207,8 +207,8 @@ export class Fight {
       tgt.shields = tgt.shields.filter(s => s.value > EPS);
     }
     const lost = Math.min(tgt.hp, left), over = left - lost;
-    tgt.hp -= lost; tgt.stats.taken += amt - over; tgt.stats.blocked += Math.max(0, pre - amt); // the panel's Blocked: what resistances and damage reduction stopped, without shields
-   
+    tgt.hp -= lost; tgt.stats.taken += amt - over; const stopped = Math.max(0, pre - amt); // the panel's Blocked: what resistances and damage reduction stopped, without shields
+    tgt.stats.blocked += stopped; if (type === 'magic') tgt.stats.blockedMagic += stopped;
     if (src) { src.stats.overkill += over; src.stats.damage += amt - over; src.stats[type] += amt - over; }
     this.ev('damage', { u: src ? src.i : -1, v: tgt.i, amt: +(amt - over).toFixed(1), dtype: type, kind, crit: crit || undefined, by: opt.by });
 
@@ -519,11 +519,14 @@ export class Fight {
     if (this.range(u) > 1) this.projectile(u, tgt, land, u.shotSpeed ? { speed: u.shotSpeed } : {}); else land(tgt);
   }
 
+  /** A unit's numbers as the in-game panels show them. `magic` is the purple part of Blocked. */
+  panel(u) { const s = u.stats; return { damage: s.damage + (this.R.panel_counts_overkill ? s.overkill : 0), blocked: s.blocked, magic: s.blockedMagic, healed: s.healed, shielded: s.shielded }; }
+
   // ---- run -----------------------------------------------------------------------------------
   frame() {
     this.frames.push([+this.time.toFixed(2), this.units.map(u => u.dead ? 0 : [+u.x.toFixed(2), +u.y.toFixed(2), Math.round(u.hp), u.maxHp,
       Math.round(this.shieldTotal(u)), u.usesMana ? Math.round(100 * Math.min(1, u.mana / this.maxMana(u))) : -1,
-      (this.time < u.stunUntil ? 1 : 0) | (this.targetable(u) ? 0 : 2), u.target ? u.target.i : -1])]);
+      (this.time < u.stunUntil ? 1 : 0) | (this.targetable(u) ? 0 : 2), u.target ? u.target.i : -1]), this.units.map(u => { const p = this.panel(u); return [p.damage, p.blocked, p.magic, p.healed, p.shielded].map(Math.round); })]);
   }
   /** Which unit acts before which within a tick. What the rule leaves open is part of fight randomness. */
   turnOrder() {

@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Blocked and healing in the app** (agrim: "these numbers need to be added in the sim too so we can compare")
+- The replay now has the game's three panels: Damage, Blocked (split into physical and magic) and Shields and healing, with the Infernal Idol and clones listed too. For a recorded fight the real numbers stand beside the sim's ([how it works](app/README.md#comparing-with-the-in-game-panels)). Damage now counts overkill, as the game does.
+- agrim's screenshots are the panels of 3-6 of the third recording, so [those numbers](vod-fights/blind_2026-12-23b/RESULTS.md) are saved. The sim is close for most units, but its Taric heals and shields about 1,740 and really did 865. The real Olaf blocked mostly magic damage, and the sim's blocks mostly physical.
+
 **Augments** (agrim: "get as many combat augments functional as possible")
 - Built 75 more augments and six hero augments (Olaf, Elise, Lillia, Kennen, Sett and Annie). With the 34 from before, 115 of the game's 373 augments now work in fights. The other 258 only give gold, XP, champions or items, and a test checks that none is forgotten ([the list, with every guess](sim/AUGMENTS.md)).
 - Almost all augments in agrim's recorded games were built already. Of the new ones only Heart of Steel and Deadlier Blades are in them, so the rest are checked against their texts, not against real fights.

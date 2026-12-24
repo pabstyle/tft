@@ -5,20 +5,18 @@ export function runMany(P, { runs = 1000, seed = 1 } = {}) {
   const res = [];
   for (let k = 0; k < runs; k++) {
     const S = build(P, seed + k), o = S.run();
-    res.push({ seed: seed + k, winner: o.winner, time: o.time, units: S.units.map(u => ({ dead: u.dead, hp: u.dead ? 0 : u.hp / u.maxHp, ...u.stats })) });
+    res.push({ seed: seed + k, winner: o.winner, time: o.time, units: S.units.map(u => ({ team: u.team, name: u.name, star: u.star, panel: S.panel(u), dead: u.dead, hp: u.dead ? 0 : u.hp / u.maxHp, ...u.stats })) });
   }
   return res;
 }
 export const quantile = (sorted, q) => { const i = (sorted.length - 1) * q, a = Math.floor(i); return sorted[a] + (sorted[Math.min(a + 1, sorted.length - 1)] - sorted[a]) * (i - a); };
-/** Damage as the in-game panel shows it. */
-const panel = (P, u) => u.damage + (P.rules.values.panel_counts_overkill ? u.overkill : 0);
 const spread = l => { const s = l.slice().sort((a, b) => a - b); return { low: quantile(s, .05), typical: quantile(s, .5), high: quantile(s, .95) }; };
 /** 95% range for a share (Wilson). */
 export function shareRange(k, n) { const z = 1.96, p = k / n, d = 1 + z * z / n, m = (p + z * z / (2 * n)) / d, w = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, m - w), Math.min(1, m + w)]; }
 
 export function summarise(P, res) {
   const n = res.length, wins = [0, 1].map(t => res.filter(r => r.winner === t).length), draws = n - wins[0] - wins[1];
-  const all = P.teams.flatMap((T, team) => T.units.map(p => ({ team, name: p.c.name, star: p.star })));
+  const all = P.teams.flatMap((T, team) => T.units.map(() => ({ team }))); // the champions placed on the board, for counting survivors
   const left = t => { const h = {}; for (const r of res) if (r.winner === t) { const k = r.units.filter((u, i) => all[i] && all[i].team === t && !u.dead).length; h[k] = (h[k] ?? 0) + 1; } return h; };
   // The most ordinary run: usual winner, with length and survivors nearest the middle.
   const usual = wins[0] >= wins[1] ? 0 : 1, pool = res.filter(r => r.winner === usual), src = pool.length ? pool : res;
@@ -27,7 +25,8 @@ export function summarise(P, res) {
   return {
     patch: P.patch.patch, rules: P.rules.id, runs: n, win_share: { a: wins[0] / n, b: wins[1] / n, draw: draws / n }, a_win_range_95: shareRange(wins[0], n),
     seconds: spread(res.map(r => r.time)), survivors_when_winning: { a: left(0), b: left(1) }, typical_run_seed: typical,
-    units: all.map((u, i) => ({ team: 'ab'[u.team], name: u.name, star: u.star, survives: res.filter(r => !r.units[i].dead).length / n, damage: spread(res.map(r => panel(P, r.units[i]))), casts: spread(res.map(r => r.units[i].casts)) })),
+    // Every unit that fought, so also the Infernal Idol, clones and dummies, which come after the champions.
+    units: res[0].units.map((u, i) => ({ team: 'ab'[u.team], name: u.name, star: u.star, survives: res.filter(r => !r.units[i].dead).length / n, damage: spread(res.map(r => r.units[i].panel.damage)), blocked: spread(res.map(r => r.units[i].panel.blocked)), healing: spread(res.map(r => r.units[i].panel.healed + r.units[i].panel.shielded)), casts: spread(res.map(r => r.units[i].casts)) })),
     simplified: simplified(P),
   };
 }
@@ -56,7 +55,7 @@ export function compare(P, res, seen) {
   }
   for (const [key, stat] of [['damage', 'damage'], ['casts', 'casts']]) for (const side of ['a', 'b']) for (const [name, x] of Object.entries(seen[key]?.[side] ?? {})) {
     const i = all.findIndex(u => u.team === 'ab'.indexOf(side) && u.name === name); if (i < 0) throw new Error(`${name} is not on team ${side}`);
-    const l = res.map(r => (stat === 'damage' ? panel(P, r.units[i]) : r.units[i][stat])); add(`${side}: ${name} ${key}`, x, tail(l, x), spread(l).typical);
+    const l = res.map(r => (stat === 'damage' ? r.units[i].panel.damage : r.units[i][stat])); add(`${side}: ${name} ${key}`, x, tail(l, x), spread(l).typical);
   }
   return out;
 }
