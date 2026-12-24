@@ -1,0 +1,171 @@
+{
+ "name": "agrim's fourth Tocker's Trials run, December 24, round 3-6",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "tockers",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Iron Assets",
+   "Band of Thieves"
+  ],
+  "options": {
+   "hype": 0
+  },
+  "units": [
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Yone",
+    "star": 2,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Crownguard",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Swiftstriker Emblem",
+     "Bloodthirster",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Hyperpop Emblem"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "K/DA Emblem",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Jhin",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Quicksilver",
+     "Bloodthirster",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Archangel's Staff",
+     "Hextech Gunblade"
+    ]
+   }
+  ]
+ }
+}

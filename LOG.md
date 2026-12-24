@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**How K/DA Akali, Vladimir, Lulu, Thresh, Smeech and Jhin cast** (agrim recorded three Tocker's runs for them)
+- Read for the first time: the paint does burn off after K/DA Akali's 3rd cast, Vladimir's chandelier falls on the middle of the board 1.5s after his 5th cast, Lulu's Whimsy comes first, Wild Growth doesn't go to the ally with the lowest share of Health, and Smeech's four strikes are 0.5s apart ([readings](vod-fights/own_casts_2026-12-24.md)). Whom Rakan's feathers hit can't be seen.
+- agrim: these runs are only footage of their own units. The winners, lengths and enemy readings already taken were removed again, and the sim isn't scored on them.
+
 **Two of agrim's Tocker's runs predicted before their results** (agrim: "new vod is in. got a bunch of kda, rakan, vlad")
 - 18 fights, 2-2 to 3-9, with where units walk and where Evelynn lands. Saved with the code that made them ([predictions](sim/predictions/2026-12-24b_tockers_18_fights.md)). 3-10 is left out, because agrim adds items during the fight.
 - Then 9 fights of a second run, 1-6 to 2-5, with what Lulu casts and on whom ([predictions](sim/predictions/2026-12-24c_tockers_9_fights.md)).

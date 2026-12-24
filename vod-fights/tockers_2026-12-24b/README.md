@@ -2,7 +2,11 @@
 
 A K/DA board, recorded from the end of round 2-1 to early in 3-10. It was recorded for the abilities no other recording shows well: K/DA Akali, Rakan and Vladimir.
 
-`ROUND.json` holds both boards of each round at the moment the fight starts. **They are boards only**: paths, results and casts are held back until the sim's predictions are saved.
+`ROUND.json` holds both boards of each round at the moment the fight starts. **Use this run only for agrim's own units** (agrim, December 24): the enemies are fixed teams of another mode, so winners, lengths and enemy paths were taken out again.
+
+- How the champions cast: [own_casts_2026-12-24.md](../own_casts_2026-12-24.md).
+- `casts.csv`: when agrim's units cast, 2-2 to 3-9. `paths_first_5s.csv` and `routes_first_5s.csv`: where they walked. `evelynn_landing.csv`: where Evelynn appears.
+- `damage_dealt.csv`: agrim's damage panel at the end of each fight. It depends on the enemies. From 2-10 on the list is longer than the screen, so the lowest rows are missing. "K/DA trait" is the row with the K/DA icon.
 
 - The K/DA star count on screen matches agrim's units in every round.
 - The enemy teams are the ones from [the first run](../tockers_2026-12-24/README.md), copied from there and checked by eye against this recording. The hexes marked "less sure" there are still less sure.
