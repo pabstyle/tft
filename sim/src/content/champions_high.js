@@ -3,7 +3,7 @@
 // "Read December 24" points to vod-fights/ability_readings_2026-12-24.md.
 // ownTrait: the trait only this champion has is built in here too.
 import { N, X, Y, DIST, NEIGHBOURS, fromSeat } from '../hex.js';
-import { adjacent, live, volley, repeat, later, split, jumpTo, empower, healOver } from './kit.js';
+import { adjacent, live, volley, repeat, later, split, jumpTo, dashInRange, empower, healOver } from './kit.js';
 
 const away = (h, u) => Math.hypot(X[h] - u.x, Y[h] - u.y);
 const open = (S, u) => S.enemies(u).filter(e => S.targetable(e));
@@ -304,9 +304,16 @@ export const HIGH = {
     status: 'built', notes: ['The 3 rows her snip covers are by eye', 'Her cone is 60 degrees either side', 'Allies count as inside the Mist while they stand next to her'], ownTrait: true,
     init(S, u, v) {
       S.on(u, 'start', () => S.untargetable(u, v('UniqueTraitSeconds')));
+      // "Dash to new targets" counts for her first one too: in the recordings she never walks to it. She aims at where it stands as the fight starts,
+      // lands on a hex the first steps have left free (often a teammate's), and stays put when an enemy is in range from the start.
+      S.on(u, 'start', () => {
+        u.canMove = u.canAttack = false; let t, from;
+        S.after(S.dt, () => { if (u.target && !S.inRange(u, u.target)) { t = u.target; from = t.hex; } }); // her pick from before anyone moved
+        S.after(2 * S.dt, () => { u.canMove = u.canAttack = true; if (t && !u.dead) dashInRange(S, u, t, from); });
+      });
       S.on(u, 'hit', t => { S.damage(u, t, S.ap(u, v('BonusAutoDamageAP')), 'magic', 'ability', { by: 'passive' }); for (const e of S.cone(u, t, S.range(u), 60)) if (e !== t) S.damage(u, e, S.ap(u, v('BonusConeDamageAP')), 'magic', 'ability', { by: 'passive' }); });
       S.on(u, 'start', () => { for (const a of S.allies(u)) if (a !== u) S.on(a, 'reduce', () => (!u.dead && S.time < v('UniqueTraitSeconds') && S.dist(a, u) <= v('UniqueTraitHexRange') ? v('UniqueTraitDR') : 0)); });
-      S.onTeam(u.team, 'enemyDeath', e => { if (u.target === e) later(S, u, 0.1, () => { const n = S.nearest(u, open(S, u))[0]; if (n && S.dist(u, n) > S.range(u)) jumpTo(S, u, n); }); });
+      S.onTeam(u.team, 'enemyDeath', e => { if (u.target === e) later(S, u, 0.1, () => { const n = S.nearest(u, open(S, u))[0]; if (n && S.dist(u, n) > S.range(u)) dashInRange(S, u, n); }); });
     },
     cast: { time: 2.07, at: 1.1 / 2.07, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, over the whole width of the board and 3 rows (four casts, read December 24), Mana is back at 2.07
       later(S, u, 0.2, () => {

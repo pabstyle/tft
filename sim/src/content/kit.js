@@ -1,5 +1,5 @@
 // Small helpers that champion code shares.
-import { NEIGHBOURS, X, Y } from '../hex.js';
+import { NEIGHBOURS, X, Y, inReach } from '../hex.js';
 export const adjacent = (S, u, r = 1) => S.enemiesNear(u, r);
 /** Hit `t`, or if it has died, whoever the unit is on now. */
 export const live = (S, u, t) => (S.targetable(t) ? t : u.target && S.targetable(u.target) ? u.target : S.nearest(u, S.enemies(u).filter(e => S.targetable(e)))[0]);
@@ -20,6 +20,12 @@ export function split(S, u, list, total, type, opt) { for (const e of list) S.da
 export function jumpTo(S, u, e, dur = 0.3) {
   if (S.dist(u, e) > 1) { const h = S.freeHexBeside(u, e); if (h >= 0) S.dash(u, h, dur); }
   if (S.dist(u, e) <= 1) u.target = u.prevTarget = e;
+}
+/** Dash to the nearest free hex from which the unit reaches an enemy, and make that enemy the target. Of two equally near, the one nearer the enemy. `at`: the enemy's hex, if not where it is now. */
+export function dashInRange(S, u, e, at = e.hex, dur = 0.3) {
+  const off = (h, x, y) => Math.round(1e4 * Math.hypot(X[h] - x, Y[h] - y)), list = inReach(at, S.reach(u)).filter(h => S.grid[h] === -1);
+  const best = list.sort((a, b) => off(a, u.x, u.y) - off(b, u.x, u.y) || off(a, X[at], Y[at]) - off(b, X[at], Y[at]))[0];
+  if (best >= 0 && S.dash(u, best, dur)) u.target = u.prevTarget = e;
 }
 /** A free hex next to the unit from which it still reaches its target, as far from the nearest enemy as it can get, or -1. */
 export function sidestep(S, u, t) {

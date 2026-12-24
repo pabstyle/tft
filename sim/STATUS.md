@@ -78,6 +78,26 @@ All rows use the corrected places. The rows in bold are 30 runs a fight with the
 | Teammates don't avoid each other's end spot (`reserve_end_hex` off) | Slightly more units right without it | Weak |
 | "Closest" is measured between the hexes units hold (`targeting.js`) | Karthus's full tie in 2-5, and Zeri staying on Ekko in 6-5 | Fair |
 
+**What still goes wrong at 1.0s** (December 24, one run a fight, five normal recordings: 984 of 1,125 units right, 989 since Gwen's fix). The 141 wrong ones before the fix, by first cause:
+
+| Cause | Units |
+|---|---|
+| Right first step, wrong later | 56 |
+| Took the other of two equally short ways | 28 |
+| First step the rules can't explain. At least 8 went to a hex a teammate had just left | 19 |
+| Gwen (8), Evelynn (5) and Nunu (3), who open with their own moves | 16 |
+| Stood still for real but not in the sim, or the reverse | 11 |
+| The other unit won a contested hex | 7 |
+| Start not readable | 4 |
+
+With the real first steps forced, 1,058 are right (94%). 18 of the 56 come right as well, so 38 have a problem of their own.
+
+- **Gwen, fixed.** She dashes to her first target at once: aimed at the enemy's starting hex, landing on the nearest hex in range that the first steps have left free. Of her 13 openings that need a move (three recordings, used to find this), 9 land right. Not explained: 5-1 and 5-5 of the fourth, 6-3 of the fifth, and 3-5 of the Tocker's run. Over all fights (200 runs) the right winner is 67 of 76 instead of 68 (5-5 of the fourth, 70 to 45%), deaths in range 285 instead of 283.
+- **Evelynn, open.** When the hex behind her target is taken she landed on three different sides of it (2-6 of the third, 5-6 and 6-1 of the sixth) and once stayed put. Picking her target after the first steps fixes 6-1 of the third and breaks 3-1 of the fifth.
+- **Nunu, open.** His heading in eight fights fits neither the nearest nor the farthest enemy, so the sim still picks one at random.
+- **Equal ways, tried and dropped.** On 559 first steps: breadth-first and A* searches from the unit, two distance measures, all 720 orders of directions and 12 ways to pick the target. None beats today's rule by more than one step. For the visiting player's units the choice between DL and DR looked tied to the back row and the two left columns (32 of 35), but on 26 later steps that was right 13 times, so it was chance.
+- **Blocked units, tried and dropped.** Waiting one tick when a teammate blocks a shorter way fixes about as many units as it breaks. Limited to units whose own way isn't forward, it puts 6 more of 1,363 units right, none of them in the Tocker's run, which wasn't used to find it.
+
 **A player's claims, checked December 24** ([Reddit post](https://www.reddit.com/r/CompetitiveTFT/comments/1w6lliu/do_you_understand_tft_positioning_and_targeting/) agrim sent, from Set 18 videos and about 100 in-game tests; its author says the patterns hold about 80% of the time).
 - *Fighters and Assassins move before everyone else, then higher Attack Speed goes first.* Not seen in agrim's fights. `node tools/contested.mjs` finds the 44 times one unit took a hex another needed. Where they were teammates in the same row, as in the post's test, the claim is right in 8, wrong in 6 and silent in 5. Being further right on agrim's screen is right in 16 and wrong in 3. The unit in the row nearer the middle won all 25 of the others. Attack Speeds are the sim's at the start of the fight. Used as the sim's order, the claim puts fewer units right at 1.0s on all four recordings (73.5, 75.6, 82.5 and 76.3%, against 80.5, 76.7, 83.2 and 82.5%, 15 runs a fight).
 - *Fighters and Assassins first, then rows and right to left*, a mix nobody claims, is level with today's rule: 80.4, 78.9, 84.8 and 82.4%, against 80.4, 77.6, 83.4 and 82.6% (40 runs). Not adopted, but worth testing on the next recording.
