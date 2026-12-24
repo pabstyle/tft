@@ -764,3 +764,14 @@ test('the summary covers the Infernal Idol too, with Blocked and healing for eve
   assert.ok(s.units.some(u => u.team === 'a' && u.name === 'Infernal Idol')); assert.ok(s.units.every(u => u.blocked.low <= u.blocked.typical && u.healing.typical <= u.healing.high));
   assert.ok(Object.keys(s.survivors_when_winning.a).every(k => +k <= 7), 'the Idol is no survivor');
 });
+
+// Read from all six of his casts in the fifth recording.
+test("Baron Nashor's musicians: the 4 enemies nearest to him, and they play on after he dies", () => {
+  const enemies = [1, 2, 3, 4].map(col => one('Leona', { row: 1, col, star: 3 })).concat([one('Jinx', { row: 4, col: 1 }), one('Aurora', { row: 4, col: 7 })]);
+  const S = build(prepare(spec([one('Baron Nashor', { row: 1, col: 4 }), one('Taric', { row: 4, col: 7, star: 3 })], enemies), patch, files), 1, true), u = S.units[0], hit = new Map(); let died = 0;
+  for (const e of S.units.slice(1)) e.canAttack = e.canMove = false; u.canMove = u.canAttack = false; u.mana = S.maxMana(u);
+  S.after(3, () => { S.damage(S.units[1], u, 1e6, 'true'); died = u.dead ? S.time : 0; }); const o = S._overtime.bind(S); S._overtime = () => { o(); if (S.time > 7) S.over ??= { winner: -1, time: 7 }; };
+  S.run();
+  const hits = S.log.filter(e => e.type === 'damage' && e.by === 'orchestra'); for (const e of hits) hit.set(e.v, (hit.get(e.v) ?? 0) + 1);
+  assert.deepEqual([...hit.keys()].map(i => S.units[i].name), Array(4).fill('Leona')); assert.ok(died && hits.some(e => e.t > died + 0.5)); assert.deepEqual([...hit.values()].sort((a, b) => b - a), [12, 8, 8, 8]);
+});

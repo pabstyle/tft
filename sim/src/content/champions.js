@@ -67,7 +67,7 @@ export const CHAMPIONS = {
   },
   DA_Evelynn19: {
     // Her cast times in agrim's round 2-5 (4.9, 9.5, 12.9, 16.6, 21.3) need a late first attack and a Mana lock of about 0.5s.
-    status: 'built', notes: ['Untargetable for 15s, but the 50% Durability needs 3 other allies alive. The text could also mean both need them'],
+    status: 'partial', notes: ['Where she lands at the start is only right when her target stands still: 5 of 10 openings read are wrong. In most of those the target had just set off, or a hex behind it had just been left', 'Untargetable for 15s, but the 50% Durability needs 3 other allies alive. The text could also mean both need them'],
     init(S, u, v) {
       S.on(u, 'start', () => {
         S.untargetable(u, v('PassiveDuration')); u.canMove = u.canAttack = false; // she doesn't walk or attack until she reappears
