@@ -1,0 +1,138 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 3-1",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Ionic Spark Prismatic Tour",
+   "Booster Pack"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow",
+     "Steadfast Heart",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Gwen",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Briar",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Nashor's Tooth",
+     "Jeweled Gauntlet",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 1,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Adaptive Helm",
+     "Infinity Edge",
+     "Spear of Shojin"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Bramble Vest",
+     "Dragon's Claw",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Bramble Vest",
+     "Dragon's Claw",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Ahri",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Hand Of Justice",
+     "Blue Buff",
+     "Dawncore"
+    ]
+   },
+   {
+    "champion": "Vladimir",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Hand Of Justice",
+     "Fishbones",
+     "Blue Buff"
+    ]
+   }
+  ]
+ }
+}

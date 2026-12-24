@@ -1,0 +1,127 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 2-10",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Ionic Spark Prismatic Tour",
+   "Booster Pack"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow",
+     "Steadfast Heart",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Gwen",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Jeweled Gauntlet",
+     "Morellonomicon",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Rakan",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Titan's Resolve",
+     "Crownguard",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Rakan",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Titan's Resolve",
+     "Crownguard",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Rakan",
+    "star": 1,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Titan's Resolve",
+     "Crownguard",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Xayah",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Spear of Shojin",
+     "Hextech Gunblade",
+     "Deathblade"
+    ]
+   }
+  ]
+ }
+}

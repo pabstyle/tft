@@ -1,0 +1,59 @@
+case,recording,round,time,unit,unit_hex,dead_target,candidate,candidate_hex,unit_moving,steps_to_reach,hexes_apart,straight_line,exact_tie,role,star,items,health_pct,health_points,already_hitting_unit,sure
+1,4 (Ionic Spark),3-2,3.8,Ezreal (b),-3.7,Elise (a),Briar (a),-1.7,standing,0,2,1.73,no,Assassin,1,,100,1075,no,yes
+1,4 (Ionic Spark),3-2,3.8,Ezreal (b),-3.7,Elise (a),Annie (a),1.5,standing,0,4,4.0,no,Tank,1,Giant's Belt; Gargoyle Stoneplate,93,1275,no,yes
+2,4 (Ionic Spark),3-2,9.57,Galio (b),0.4,Briar (a),Annie (a),1.5,standing,0,1,1.0,yes,Tank,1,Giant's Belt; Gargoyle Stoneplate,81,1113,unknown,yes
+2,4 (Ionic Spark),3-2,9.57,Galio (b),0.4,Briar (a),Taric (a),1.4,standing,0,1,1.0,yes,Tank,1,,58,405,unknown,yes
+3,4 (Ionic Spark),3-2,20.37,Lux (a),4.5,Elise (b),Galio (b),1.5,standing,0,3,2.65,yes,Tank,1,Gargoyle Stoneplate,63,1026,no,yes
+3,4 (Ionic Spark),3-2,20.37,Lux (a),4.5,Elise (b),Swain (b),1.6,standing,0,3,2.65,yes,Tank,1,,34,512,no,yes
+4,4 (Ionic Spark),3-6,5.07,Viego (b),1.2,Taric (a),Briar (a),-1.2,standing,1,2,1.73,no,Assassin,1,,100,1075,no,yes
+4,4 (Ionic Spark),3-6,5.07,Viego (b),1.2,Taric (a),Annie (a),1.4,standing,1,2,2.0,no,Tank,1,,83,933,no,yes
+5,4 (Ionic Spark),3-6,9.37,Viego (b),0.1,Briar (a),Annie (a),1.4,standing,2,3,2.65,no,Tank,1,,83,933,no,yes
+5,4 (Ionic Spark),3-6,9.37,Viego (b),0.1,Briar (a),Rell (a),0.4,standing,2,3,3.0,no,Tank,1,Giant's Belt; Gargoyle Stoneplate,85,1407,no,yes
+6,4 (Ionic Spark),3-6,9.37,Elise (b),0.2,Briar (a),Annie (a),1.4,walking,1,2,1.73,no,Tank,1,,83,933,no,yes
+6,4 (Ionic Spark),3-6,9.37,Elise (b),0.2,Briar (a),Rell (a),0.4,walking,1,2,2.0,no,Tank,1,Giant's Belt; Gargoyle Stoneplate,85,1407,no,yes
+7,4 (Ionic Spark),4-2,11.3,Galio (b),0.4,Briar (a),Annie (a),0.3,standing,0,1,1.0,yes,Tank,2,,100,2120,unknown,yes
+7,4 (Ionic Spark),4-2,11.3,Galio (b),0.4,Briar (a),Rell (a),1.5,standing,0,1,1.0,yes,Tank,1,Steadfast Heart; Warmog's Armor; Gargoyle Stoneplate,100,2891,unknown,yes
+7,4 (Ionic Spark),4-2,11.3,Galio (b),0.4,Briar (a),Shyvana (a),1.4,standing,0,1,1.0,yes,Tank,1,,88,1515,unknown,yes
+8,4 (Ionic Spark),4-2,11.3,Lucian (b),-3.2,Briar (a),Annie (a),0.3,standing,0,3,3.0,no,Tank,2,,100,2120,no,no
+8,4 (Ionic Spark),4-2,11.3,Lucian (b),-3.2,Briar (a),Shyvana (a),1.4,standing,0,4,4.0,no,Tank,1,,88,1515,no,no
+9,4 (Ionic Spark),4-2,13.77,Rell (a),1.5,Yorick (b),Galio (b),0.4,standing,0,1,1.0,yes,Tank,1,Aegis of Dawn; The Indomitable; Gargoyle Stoneplate,66,1975,unknown,yes
+9,4 (Ionic Spark),4-2,13.77,Rell (a),1.5,Yorick (b),Swain (b),0.5,standing,0,1,1.0,yes,Tank,2,,75,1888,unknown,yes
+10,4 (Ionic Spark),5-1,9.93,Annie (a),1.3,Dr. Mundo (b),Galio (b),0.2,standing,0,1,1.0,yes,Tank,2,Aegis of Dawn; The Indomitable; Gargoyle Stoneplate,96,4039,unknown,no
+10,4 (Ionic Spark),5-1,9.93,Annie (a),1.3,Dr. Mundo (b),Nunu & Willump (b),1.2,standing,0,1,1.0,yes,Specialist,1,Morellonomicon; Titan's Resolve; Titan's Resolve,76,1337,no,no
+11,4 (Ionic Spark),5-3,12.53,Yorick (b),-1.5,K'Sante (a),Gwen (a),-2.5,walking,0,1,1.0,yes,Fighter,1,Hextech Gunblade; Crownguard; Ionic Spark,78,1683,unknown,yes
+11,4 (Ionic Spark),5-3,12.53,Yorick (b),-1.5,K'Sante (a),Shyvana (a),0.5,walking,0,1,1.0,yes,Tank,2,Steadfast Heart; Warmog's Armor; Gargoyle Stoneplate,37,1586,likely,yes
+12,4 (Ionic Spark),5-3,12.53,Mel (b),-3.6,K'Sante (a),Gwen (a),-2.5,standing,0,1,1.0,no,Fighter,1,Hextech Gunblade; Crownguard; Ionic Spark,78,1683,unknown,yes
+12,4 (Ionic Spark),5-3,12.53,Mel (b),-3.6,K'Sante (a),Shyvana (a),0.5,standing,0,3,2.65,no,Tank,2,Steadfast Heart; Warmog's Armor; Gargoyle Stoneplate,37,1586,no,yes
+12,4 (Ionic Spark),5-3,12.53,Mel (b),-3.6,K'Sante (a),Tibbers (a),1.7,standing,0,4,3.61,no,Tank,1,,64,961,no,yes
+13,4 (Ionic Spark),5-3,11.83,Miss Fortune (a),4.6,Swain (b),Locke (b),2.6,standing,0,2,1.73,no,Assassin,1,Thief's Gloves,73,843,no,yes
+13,4 (Ionic Spark),5-3,11.83,Miss Fortune (a),4.6,Swain (b),Rell (b),0.5,standing,0,4,3.61,no,Tank,1,Morellonomicon; Dragon's Claw; Adaptive Helm,58,977,no,yes
+14,4 (Ionic Spark),6-1,19.07,Ashe (b),-3.7,K'Sante (a),Elise (a),-1.5,standing,0,3,2.65,no,Tank,2,,,,no,yes
+14,4 (Ionic Spark),6-1,19.07,Ashe (b),-3.7,K'Sante (a),Shyvana (a),0.5,standing,0,3,3.0,no,Tank,2,Steadfast Heart; Warmog's Armor; Gargoyle Stoneplate,53,2308,no,yes
+14,4 (Ionic Spark),6-1,19.07,Ashe (b),-3.7,K'Sante (a),Gwen (a),2.4,standing,0,5,5.0,no,Fighter,2,Hextech Gunblade; Crownguard; Ionic Spark,100,3110,unknown,yes
+15,4 (Ionic Spark),6-1,15.6,Bard (b),-3.6,Tibbers (a),K'Sante (a),0.4,standing,0,3,3.0,no,Tank,2,Thief's Gloves,47,1048,no,yes
+15,4 (Ionic Spark),6-1,15.6,Bard (b),-3.6,Tibbers (a),Shyvana (a),1.5,standing,0,4,3.61,no,Tank,2,Steadfast Heart; Warmog's Armor; Gargoyle Stoneplate,69,2985,no,yes
+15,4 (Ionic Spark),6-1,15.6,Bard (b),-3.6,Tibbers (a),Elise (a),1.4,standing,0,4,4.0,no,Tank,2,,63,1269,no,yes
+16,6 (Gu Feng),3-1,9.33,Leona (a),1.5,Kennen (b),K'Sante (b),0.5,standing,0,1,1.0,yes,Tank,1,,51,596,unknown,no
+16,6 (Gu Feng),3-1,9.33,Leona (a),1.5,Kennen (b),Sett (b),0.4,standing,0,1,1.0,yes,Tank,2,Giant's Belt; Steadfast Heart,98,1897,unknown,no
+17,6 (Gu Feng),3-2,18.0,Seraphine (b),-3.5,Jax (a),Illaoi (a),0.5,standing,0,3,2.65,no,Tank,1,,58,799,no,yes
+17,6 (Gu Feng),3-2,18.0,Seraphine (b),-3.5,Jax (a),Elise (a),1.4,standing,0,4,3.61,no,Tank,2,,72,1206,no,yes
+18,6 (Gu Feng),3-2,18.0,Lulu (b),-3.6,Jax (a),Illaoi (a),0.5,standing,0,3,2.65,no,Tank,1,,58,799,no,yes
+18,6 (Gu Feng),3-2,18.0,Lulu (b),-3.6,Jax (a),Elise (a),1.4,standing,0,4,4.0,no,Tank,2,,72,1206,no,yes
+19,6 (Gu Feng),3-2,18.0,Tristana (b),-3.3,Jax (a),Elise (a),1.4,standing,0,4,3.61,yes,Tank,2,,72,1206,no,yes
+19,6 (Gu Feng),3-2,18.0,Tristana (b),-3.3,Jax (a),Illaoi (a),0.5,standing,0,4,3.61,yes,Tank,1,,58,799,no,yes
+20,6 (Gu Feng),3-3,7.73,Qiyana (b),0.5,Leona (a),Illaoi (a),2.5,standing,1,2,1.73,no,Tank,1,,52,718,no,yes
+20,6 (Gu Feng),3-3,7.73,Qiyana (b),0.5,Leona (a),Elise (a),2.4,standing,1,2,2.0,no,Tank,2,,70,1169,no,yes
+20,6 (Gu Feng),3-3,7.73,Qiyana (b),0.5,Leona (a),Jax (a),2.6,standing,1,2,2.0,no,Fighter,1,,58,533,no,yes
+21,6 (Gu Feng),3-3,12.07,Evelynn (b),2.6,Illaoi (a),Draven (a),4.6,standing,1,2,1.73,no,Caster,1,,100,870,unknown,yes
+21,6 (Gu Feng),3-3,12.07,Evelynn (b),2.6,Illaoi (a),Elise (a),2.4,standing,1,2,2.0,no,Tank,2,,41,691,no,yes
+21,6 (Gu Feng),3-3,12.07,Evelynn (b),2.6,Illaoi (a),Kai'Sa (a),4.7,standing,1,2,2.0,no,Marksman,1,B.F. Sword; Striker's Flail; Gambler's Blade,100,972,unknown,yes
+22,6 (Gu Feng),3-5,21.0,Lulu (b),-3.5,Jax (a),Sett (a),-2.5,standing,0,1,1.0,no,Tank,1,,83,985,no,yes
+22,6 (Gu Feng),3-5,21.0,Lulu (b),-3.5,Jax (a),Elise (a),-1.4,standing,0,2,2.0,no,Tank,2,,71,1255,no,yes
+23,6 (Gu Feng),3-6,9.37,K'Sante (a),2.6,Nasus (b),Briar (b),3.6,standing,0,1,1.0,yes,Assassin,2,Last Whisper; Titan's Resolve,100,1530,unknown,yes
+23,6 (Gu Feng),3-6,9.37,K'Sante (a),2.6,Nasus (b),Kayn (b),3.7,standing,0,1,1.0,yes,Fighter,1,,58,379,unknown,yes
+24,6 (Gu Feng),4-5,10.5,K'Sante (b),1.4,Galio (a),Wukong (a),2.4,standing,0,1,1.0,yes,Tank,2,Adaptive Helm; Mogul's Mail; Crownguard,91,2994,unknown,yes
+24,6 (Gu Feng),4-5,10.5,K'Sante (b),1.4,Galio (a),Yone (a),1.5,standing,0,1,1.0,yes,Fighter,1,B.F. Sword; Infinity Edge,100,1400,unknown,yes
+25,6 (Gu Feng),4-5,10.5,Sett (b),1.3,Galio (a),Wukong (a),2.4,walking,1,2,1.73,no,Tank,2,Adaptive Helm; Mogul's Mail; Crownguard,91,2994,no,no
+25,6 (Gu Feng),4-5,10.5,Sett (b),1.3,Galio (a),Yone (a),1.5,walking,1,2,2.0,no,Fighter,1,B.F. Sword; Infinity Edge,100,1400,no,no
+26,6 (Gu Feng),5-6,7.07,Wukong (a),0.5,Gragas (b),Evelynn (b),-1.6,standing,0,1,1.0,yes,Fighter,2,Edge of Night; Hand Of Justice; Jeweled Gauntlet,86,1322,unknown,yes
+26,6 (Gu Feng),5-6,7.07,Wukong (a),0.5,Gragas (b),Graves (b),-1.5,standing,0,1,1.0,yes,Fighter,1,Red Buff,69,760,unknown,yes

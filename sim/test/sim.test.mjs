@@ -544,6 +544,14 @@ test('Ionic Spark (5): one gift every 4s, most items first and never twice, and 
   assert.deepEqual(gifts(2.7), {}); assert.deepEqual(gifts(2.9), { Lux: 25 }); assert.deepEqual(gifts(6.9), { Yunara: 25, Lux: 25 }); assert.deepEqual(Object.values(gifts(30)), [25, 25, 25, 25, 25]);
   assert.deepEqual(letters(5.7), [0, 0, 0, 0, 0]); assert.deepEqual(letters(5.9), [7, 7, 7, 7, 7]);
 });
+test("Ionic Spark (10): the fans hurt every enemy from about 1.6s, for 23,333 / (75 + Magic Resist) a hit (read from a Tocker's Trials run)", () => {
+  const units = ['Elise', 'Yunara', 'Annie', 'Lux', 'Briar', 'Tibbers', 'Aurora', 'Jinx', 'Shyvana', 'Gwen'].map((champion, i) => ({ champion, star: 1, row: i < 5 ? 4 : 3, col: (i % 5) + 1 }));
+  const run = team => { const S = board({ units: team }, wall), hits = []; for (const u of S.units) { u.base.hp = u.hp = u.maxHp = 90000; u.stunUntil = 999; } for (const t of [0, 1]) S.onTeam(t, 'taken', i => { if (i.opt?.by === 'Fans') hits.push({ t: S.time, u: i.tgt, dealt: i.dealt }); }); S.after(8, () => { S.over = { winner: -1, time: 8 }; }); S.run(); return { S, hits }; };
+  const { S, hits } = run(units), foes = S.units.filter(u => u.team === 1);
+  assert.ok(hits.every(h => h.u.team === 1 && h.t >= 1.59)); assert.equal(new Set(hits.map(h => h.u)).size, foes.length);
+  for (const h of hits.slice(0, 20)) if (!h.u.hooks.reduce) assert.ok(Math.abs(h.dealt - 23330 / (75 + h.u.s.mr)) < 1);
+  assert.equal(run(units.slice(0, 9)).hits.length, 0);
+});
 
 const duel = (a, b, stage = 4) => { const S = build(prepare({ patch: '19.2b', stage, a: { units: a }, b: { units: b } }, patch, files, {}), 3); S._overtime(); return S; };
 const at = (champion, row, col, o = {}) => ({ champion, row, col, ...o });

@@ -5,6 +5,15 @@ const each = (l, f) => l.forEach(f);
 const both = (S, u, x) => { S.mod(u, 'ad', x); S.mod(u, 'ap', x); };
 const frontRows = u => { const r = (u.startHex / 7) | 0; return u.team === 0 ? r >= 2 : r <= 5; };
 
+/** Ionic Spark (10), "Fans rush the stage!": groups of fans run over the board from about 1.6s and hurt every enemy they pass, three hits 0.1s
+ *  apart per pass. Read from rounds 3-6 to 3-9 of agrim's Tocker's Trials run. Each hit is 23,333 / (75 + Magic Resist), so 233 with 25 of the
+ *  Magic Resist ignored. Their paths aren't read, so every enemy gets passes of its own at random moments, about one a second (guess). */
+const FANS = { damage: 233.3, ignored: 25, from: 1.6, spread: 2, gap: 0.6, hits: 3, every: 0.1 };
+function rushTheStage(S, team) {
+  const pass = u => { if (u.dead) return; for (let k = 0; k < FANS.hits; k++) S.after(k * FANS.every, () => S.damage(null, u, FANS.damage, 'magic', 'item', { by: 'Fans', ignoreFlat: FANS.ignored })); S.after(FANS.gap * (0.5 + S.rand()), () => pass(u)); };
+  for (const u of S.units) if (u.team !== team) S.after(FANS.from + FANS.spread * S.rand(), () => pass(u));
+}
+
 export const TRAITS = {
   DA_Arcanist19: (S, { units, members, v }) => each(units, u => S.mod(u, 'ap', v(members.includes(u) ? 'ArcanistAP' : 'NonArcanistAP'))),
   DA_Bodyguard19: (S, { team, units, members, v }) => {
@@ -59,6 +68,7 @@ export const TRAITS = {
     const gap = v('LetterFrequency'), repeat = (at, f) => S.after(at, () => { f(); repeat(gap, f); });
     each(members, u => S.mod(u, 'flatHp', v('BonusHealth')));
     repeat(5.8, () => each(members, u => { if (!u.dead) { S.heal(u, u, v('LetterHealPercent') * u.maxHp); S.mod(u, 'as', v('LetterASGain')); } }));
+    if (tier >= 4) rushTheStage(S, members[0].team);
     if (tier < 2) return;
     const waiting = members.map(u => ({ u, rank: 10 * u.itemCount + (u.role === 'Tank' ? 0 : 1) + S.rand() / 2 })).sort((a, b) => b.rank - a.rank).map(x => x.u);
     repeat(2.8, () => { const k = waiting.findIndex(u => !u.dead); if (k < 0) return; const [u] = waiting.splice(k, 1); S.mod(u, u.magic ? 'ap' : 'ad', v(u.magic ? 'PersonalGiftAP' : 'PersonalGiftAD')); });
@@ -157,7 +167,7 @@ const MIXER = {
 export const TRAIT_STEPS = { DA_OceanSong19: [3, 5, 7] };
 export const TRAIT_NOTES = {
   DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'Only works if the fight says where the instruments stand.',
-  DA_IonicSpark19: 'Personal gifts (5): AP for Magic champions, and the order among members with equally many items, are guesses. The fans at tier 10 are not included', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
+  DA_IonicSpark19: 'Personal gifts (5): AP for Magic champions, and the order among members with equally many items, are guesses. At 10, which enemies the fans run over and when is a guess: each gets about one pass a second', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
   DA_Virtuosos19: 'Bench rewards are ignored',
   DA_Malzahar19_UniqueTrait: 'Only works if the fight says how many Mystical Instruments the player holds (options.mysticalInstruments)',
   DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',

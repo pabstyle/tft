@@ -1,0 +1,143 @@
+round,fight_start_in_video,unit,stars,hex,hex_own_view,items,sure,note
+1-1,7.083,Melee Minion,1,-1.3,2.5,,yes,
+1-1,7.083,Melee Minion,1,-1.5,2.3,,yes,
+1-2,43.383,Melee Minion,1,-1.3,2.5,,yes,
+1-2,43.383,Melee Minion,1,-1.5,2.3,,yes,
+1-2,43.383,Caster Minion,1,-2.2,3.6,,yes,
+1-2,43.383,Caster Minion,1,-2.5,3.3,,yes,
+1-3,83.833,Seraphine,2,-1.4,2.4,,yes,much larger model than usual
+1-4,148.383,Lillia,1,0.2,1.6,,yes,
+1-4,148.383,Kennen,1,0.5,1.3,,yes,
+1-4,148.383,Neeko,1,-3.2,4.6,,yes,
+1-4,148.383,Gnar,1,-3.6,4.2,,yes,
+1-5,226.4,Olaf,3,-1.4,2.4,Deathblade; Quicksilver,yes,much larger model than usual
+1-6,265.05,Elise,2,0.4,1.4,Gargoyle Stoneplate,yes,
+1-6,265.05,Katarina,2,-2.4,3.4,Hand Of Justice,yes,
+1-7,290.533,Kobuko,2,0.4,1.4,Warmog's Armor,yes,
+1-7,290.533,Lulu,1,-3.3,4.5,,yes,
+1-7,290.533,Ziggs,2,-3.4,4.4,Rabadon's Deathcap,yes,
+1-7,290.533,Tristana,1,-3.5,4.3,,yes,
+1-8,329.75,Pentakill Ghoul,1,0.1,1.7,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,0.4,1.4,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,0.7,1.1,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,-1.3,2.5,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,-1.6,2.2,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,-2.4,3.4,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,-2.7,3.1,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,-3.1,4.7,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,-3.3,4.5,,yes,the unit Pentakill normally summons; no Mana bar
+1-8,329.75,Pentakill Ghoul,1,-3.6,4.2,,yes,the unit Pentakill normally summons; no Mana bar
+1-9,369.583,Taric,2,-1.4,2.4,Spirit Visage,yes,Beach Pop instruments stand on own-view 3.5 and 3.3 (bongos on 3.3)
+1-9,369.583,Renekton,1,-1.5,2.3,Spirit Visage,yes,Beach Pop instruments stand on own-view 3.5 and 3.3 (bongos on 3.3)
+1-9,369.583,Syndra,1,-2.4,3.4,,yes,Beach Pop instruments stand on own-view 3.5 and 3.3 (bongos on 3.3)
+1-9,369.583,Zoe,2,-3.4,4.4,Rabadon's Deathcap,yes,Beach Pop instruments stand on own-view 3.5 and 3.3 (bongos on 3.3)
+1-9,369.583,Ashe,1,-3.5,4.3,Deathblade,yes,Beach Pop instruments stand on own-view 3.5 and 3.3 (bongos on 3.3)
+1-10,391.333,Briar,3,-1.4,2.4,Titan's Resolve,yes,much larger model than usual
+2-1,450.1,Nasus,2,0.3,1.5,Warmog's Armor; Crownguard,yes,
+2-1,450.1,Nasus,2,0.5,1.3,Warmog's Armor; Crownguard,yes,
+2-1,450.1,Yuumi,1,-2.4,3.4,Rabadon's Deathcap; Blue Buff,yes,
+2-2,487.25,Kennen,1,0.3,1.5,Warmog's Armor,yes,
+2-2,487.25,Kennen,1,0.5,1.3,Warmog's Armor,yes,
+2-2,487.25,Lux,1,-3.1,4.7,Tear Of The Goddess,yes,
+2-2,487.25,Lux,1,-3.2,4.6,Blue Buff,yes,
+2-2,487.25,Lux,1,-3.3,4.5,Blue Buff; Blue Buff,yes,
+2-2,487.25,Lux,1,-3.4,4.4,Blue Buff; Blue Buff; Blue Buff,yes,
+2-2,487.25,Lux,1,-3.5,4.3,Blue Buff; Blue Buff,yes,
+2-2,487.25,Lux,1,-3.6,4.2,Blue Buff,yes,
+2-2,487.25,Lux,1,-3.7,4.1,Tear Of The Goddess,yes,
+2-3,544.067,Ekko,2,0.1,1.7,Crownguard; Crownguard; Crownguard,yes,
+2-3,544.067,Kennen,2,-1.1,2.7,,yes,
+2-3,544.067,Qiyana,2,-2.1,3.7,,yes,
+2-3,544.067,Senna,2,-3.1,4.7,Deathblade; Deathblade; Deathblade,yes,
+2-3,544.067,Amumu,2,0.7,1.1,Gargoyle Stoneplate,yes,
+2-4,634.867,Yone,2,-2.2,3.6,Jeweled Gauntlet; Hand Of Justice; Edge of Night,yes,the dummies deal no damage
+2-4,634.867,Yasuo,2,-2.6,3.2,Infinity Edge; Hand Of Justice; Edge of Night,yes,the dummies deal no damage
+2-4,634.867,Training Dummy,1,0.4,1.4,,yes,the dummies deal no damage
+2-4,634.867,Training Dummy,1,-1.4,2.4,,yes,the dummies deal no damage
+2-4,634.867,Training Dummy,1,-2.4,3.4,,yes,the dummies deal no damage
+2-4,634.867,Training Dummy,1,-3.4,4.4,,yes,the dummies deal no damage
+2-5,744.167,Locke,2,-1.4,2.4,Quicksilver; Bloodthirster; Archangel's Staff,yes,much larger model than usual
+2-6,838.733,Galio,2,0.2,1.6,Warmog's Armor; Gargoyle Stoneplate,yes,
+2-6,838.733,Galio,2,0.4,1.4,Warmog's Armor; Gargoyle Stoneplate,yes,
+2-6,838.733,Galio,2,0.6,1.2,Warmog's Armor; Gargoyle Stoneplate,yes,
+2-6,838.733,Bard,1,-3.1,4.7,Spear of Shojin; Spear of Shojin,yes,
+2-6,838.733,Bard,1,-3.2,4.6,Spear of Shojin; Spear of Shojin,yes,
+2-6,838.733,Bard,1,-3.3,4.5,Spear of Shojin; Spear of Shojin,yes,
+2-6,838.733,Bard,1,-3.4,4.4,Spear of Shojin; Spear of Shojin,yes,
+2-6,838.733,Bard,1,-3.5,4.3,Spear of Shojin; Spear of Shojin,yes,
+2-6,838.733,Bard,1,-3.6,4.2,Spear of Shojin; Spear of Shojin,yes,
+2-6,838.733,Bard,1,-3.7,4.1,Spear of Shojin; Spear of Shojin,yes,
+2-7,869.95,Gragas,2,0.3,1.5,Spirit Visage; Spirit Visage; Spirit Visage,yes,
+2-7,869.95,Braum,2,0.5,1.3,Warmog's Armor; Warmog's Armor; Warmog's Armor,yes,
+2-7,869.95,Kai'Sa,2,-3.1,4.7,Guinsoo's Rageblade; Guinsoo's Rageblade; Guinsoo's Rageblade,yes,
+2-7,869.95,Evelynn,2,-3.2,4.6,Archangel's Staff; Archangel's Staff; Archangel's Staff,yes,
+2-7,869.95,Draven,2,-3.7,4.1,Spear of Shojin; Spear of Shojin; Spear of Shojin,yes,
+2-8,941.733,Garen,2,0.3,1.5,Warmog's Armor; Spirit Visage,yes,
+2-8,941.733,Garen,2,0.5,1.3,Warmog's Armor; Spirit Visage,yes,
+2-8,941.733,Taliyah,2,-3.1,4.7,Spear of Shojin; Adaptive Helm; Blue Buff,yes,
+2-8,941.733,Ezreal,2,-3.4,4.4,,yes,
+2-8,941.733,Taliyah,2,-3.7,4.1,Spear of Shojin; Adaptive Helm; Blue Buff,yes,
+2-9,988.333,Ekko,2,0.4,1.4,Gargoyle Stoneplate; Crownguard; Spirit Visage,yes,
+2-9,988.333,Vi,2,-2.4,3.4,Bloodthirster; Sterak's Gage,yes,
+2-9,988.333,Mel,2,-3.4,4.4,Blue Buff; Archangel's Staff,yes,
+2-9,988.333,Jinx,2,-3.5,4.3,Guinsoo's Rageblade; Hextech Gunblade,yes,
+2-10,1035.8,Rakan,2,0.4,1.4,Titan's Resolve; Crownguard; Bloodthirster,yes,the real one
+2-10,1035.8,Rakan,1,0.2,1.6,Titan's Resolve; Crownguard; Bloodthirster,yes,his clone (0 damage on the panel)
+2-10,1035.8,Rakan,1,0.6,1.2,Titan's Resolve; Crownguard; Bloodthirster,yes,his clone (0 damage on the panel)
+2-10,1035.8,Xayah,2,-3.4,4.4,Spear of Shojin; Hextech Gunblade; Deathblade,yes,
+3-1,1121.017,Leona,2,0.3,1.5,Bramble Vest; Dragon's Claw; Protector's Vow,yes,
+3-1,1121.017,Thresh,2,0.5,1.3,Bramble Vest; Dragon's Claw; Warmog's Armor,yes,
+3-1,1121.017,Ahri,2,-3.1,4.7,Hand Of Justice; Blue Buff; Dawncore,yes,
+3-1,1121.017,Vladimir,2,-3.7,4.1,Hand Of Justice; Fishbones; Blue Buff,yes,
+3-2,1202.483,Tibbers,2,0.3,1.5,Swiftstriker Emblem; Ionic Spark; Ionic Spark,yes,
+3-2,1202.483,Gwen,2,0.4,1.4,Swiftstriker Emblem; Ionic Spark; Ionic Spark,yes,
+3-2,1202.483,Jax,3,0.5,1.3,Warmog's Armor; Warmog's Armor; Warmog's Armor,yes,
+3-2,1202.483,Kai'Sa,3,-3.1,4.7,Guinsoo's Rageblade; Guinsoo's Rageblade,yes,
+3-2,1202.483,Zeri,2,-3.4,4.4,Spear of Shojin; Spear of Shojin,yes,
+3-2,1202.483,Kayle,2,-3.7,4.1,Guinsoo's Rageblade; Guinsoo's Rageblade,yes,
+3-3,1255.283,K'Sante,3,0.4,1.4,Bramble Vest; Dragon's Claw; Gargoyle Stoneplate,yes,
+3-3,1255.283,Alune,2,-3.1,4.7,Blue Buff; Hextech Gunblade; Zhonya's Paradox,yes,
+3-3,1255.283,Aphelios,2,-3.7,4.1,Guinsoo's Rageblade; Edge of Night; Hextech Gunblade,yes,
+3-4,1327.583,Thresh,2,0.1,1.7,Warmog's Armor; Warmog's Armor,yes,
+3-4,1327.583,Thresh,2,0.3,1.5,Warmog's Armor; Warmog's Armor,yes,
+3-4,1327.583,Thresh,2,0.5,1.3,Warmog's Armor; Warmog's Armor,yes,
+3-4,1327.583,Thresh,2,0.7,1.1,Warmog's Armor; Warmog's Armor,yes,
+3-4,1327.583,Jhin,2,-3.1,4.7,Deathblade; Deathblade,yes,"purple lower bar, so he may not use normal Mana"
+3-4,1327.583,Jhin,2,-3.3,4.5,Deathblade; Deathblade,yes,"purple lower bar, so he may not use normal Mana"
+3-4,1327.583,Jhin,2,-3.5,4.3,Deathblade; Deathblade,yes,"purple lower bar, so he may not use normal Mana"
+3-4,1327.583,Jhin,2,-3.7,4.1,Deathblade; Deathblade,yes,"purple lower bar, so he may not use normal Mana"
+3-4,1327.583,Twisted Fate,1,-3.4,4.4,Red Buff; Morellonomicon,yes,
+3-5,1413.65,Akali (K/DA),2,-1.3,2.5,Deathblade; Bloodthirster; Edge of Night,yes,much larger model than usual
+3-5,1413.65,Akali (True Damage),2,-1.5,2.3,Rabadon's Deathcap; Bloodthirster; Edge of Night,no,"much larger model than usual; her feet are partly hidden, so the hex is less sure"
+3-6,1455.017,Olaf,3,0.3,1.5,Warmog's Armor; Warmog's Armor; Warmog's Armor,yes,
+3-6,1455.017,Mordekaiser,2,0.4,1.4,Quicksilver; Bloodthirster; Jeweled Gauntlet,yes,
+3-6,1455.017,Yorick,2,0.5,1.3,Warmog's Armor; Warmog's Armor; Warmog's Armor,yes,
+3-6,1455.017,Gnar,2,-3.1,4.7,,yes,
+3-6,1455.017,Viego,2,-3.3,4.5,,yes,
+3-6,1455.017,Karthus,2,-3.5,4.3,,yes,
+3-6,1455.017,Kayle,2,-3.7,4.1,Guinsoo's Rageblade; Archangel's Staff; Hextech Gunblade,yes,
+3-7,1474.917,Nunu & Willump,2,0.3,1.5,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-7,1474.917,Nunu & Willump,2,0.5,1.3,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-7,1474.917,Miss Fortune,2,-3.1,4.7,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-7,1474.917,Miss Fortune,2,-3.2,4.6,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-7,1474.917,Miss Fortune,2,-3.3,4.5,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-7,1474.917,Miss Fortune,2,-3.5,4.3,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-7,1474.917,Miss Fortune,2,-3.6,4.2,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-7,1474.917,Miss Fortune,2,-3.7,4.1,Adaptive Helm; Adaptive Helm; Adaptive Helm,yes,
+3-8,1487.55,Olaf,3,0.2,1.6,Warmog's Armor; Warmog's Armor,yes,
+3-8,1487.55,Pyke,2,0.3,1.5,Edge of Night; Infinity Edge; Hand Of Justice,yes,
+3-8,1487.55,Locke,2,0.5,1.3,Edge of Night; Jeweled Gauntlet; Hand Of Justice,yes,
+3-8,1487.55,Swain,2,0.6,1.2,Warmog's Armor; Warmog's Armor,yes,
+3-8,1487.55,Vayne,2,-3.1,4.7,Guinsoo's Rageblade; Hand Of Justice; Infinity Edge,yes,
+3-8,1487.55,Varus,3,-3.7,4.1,,yes,
+3-8,1487.55,Camille,3,-2.7,3.1,,no,hex less sure
+3-8,1487.55,Infernal Idol,4,0.4,1.4,,no,"from 7 Rock; giant model, so the hex is less sure"
+3-9,1505.4,Dr. Mundo,2,0.4,1.4,Warmog's Armor; Warmog's Armor; Warmog's Armor,yes,
+3-9,1505.4,Aurora,2,-3.1,4.7,Archangel's Staff; Adaptive Helm; Adaptive Helm,yes,
+3-9,1505.4,Gwen,2,-3.2,4.6,,yes,
+3-9,1505.4,Ahri,2,-3.4,4.4,,yes,
+3-9,1505.4,Karthus,2,-3.7,4.1,,yes,
+3-9,1505.4,Sett,2,-2.3,3.5,,yes,
+3-9,1505.4,Akali (True Damage),2,-2.4,3.4,,no,"partly hidden, hex less sure"
+3-10,1682.533,Baron Nashor,2,0.4,1.4,Radiant Titan's Resolve; Death's Defiance; Giant Slayer,no,"giant model, hex is a guess from his middle"
+3-10,1682.533,Malzahar,3,-3.1,4.7,Spear of Shojin; Zhonya's Paradox; Morellonomicon,no,champion named from his look only

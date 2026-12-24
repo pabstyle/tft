@@ -191,7 +191,7 @@ export class Fight {
     if (type !== 'true') {
       const res = type === 'physical'
         ? tgt.s.armor * (1 - this.debuff(tgt, 'sunder')) * (1 - (opt.ignoreResist ?? 0))
-        : tgt.s.mr * (1 - this.debuff(tgt, 'shred')) * (1 - (opt.ignoreResist ?? 0));
+        : tgt.s.mr * (1 - this.debuff(tgt, 'shred')) * (1 - (opt.ignoreResist ?? 0)) - (opt.ignoreFlat ?? 0);
       amt *= res >= 0 ? 100 / (100 + res) : 2 - 100 / (100 - res);
       let dr = tgt.duraMul * (1 - this._sum(tgt, 'reduce', src, kind));
       if (kind === 'attack') dr *= 1 - tgt.s.attackReduction;
