@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**Blind test on a normal game** (agrim: "vod is ready")
+- 23 fights of agrim's Kayle game, 2-1 to 7-1, predicted before any result was known ([predictions](sim/predictions/2026-12-24d_normal_23_fights.md)). It is the first unused normal game since the movement rules and the ability readings went in. 5-1, 5-5 and 5-6 are left out, because items go on during the fight.
+
 **Boards of a new game for a fair test of the sim** (agrim: "vod is ready")
 - 23 fights of the Kayle game, 2-1 to 7-1, with 3 left out because items go on mid-fight ([boards](vod-fights/blind_2026-12-24b/README.md)). Results are held back until the predictions are saved.
 

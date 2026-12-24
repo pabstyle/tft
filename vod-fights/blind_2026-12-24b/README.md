@@ -18,7 +18,7 @@
 | Heartsteel Bias | `options.biases` | A heart-shaped grille under the champion: Ezreal in 2-3 and 3-3, Ezreal and Sett in 4-3 |
 | Spotlight | `options.spotlight`, b | The blue hex, under Ezreal in 4-3 and Aphelios in 5-2 |
 | True Damage | `options.trueDamageSide`, `bling` | Pink record player, taken as A-Side as before. `bling` is the number showing. It goes back to about 0 when it is cashed in (79 in 3-1, 27 in 4-1), so for Pain into Passion (player 6) the total collected is higher and not known |
-| Thief's Gloves | Items | Written as one item, the two it shows are in `about` |
+| Thief's Gloves | Items | The two items they show are listed after them, as in the earlier games |
 | Collab | not in the files | Gnar, Gragas, Renekton, K'Sante and Mel this game. Nobody has 3 of them on a board |
 
 agrim used no stat boosters, charms or contracts, and has no Rakan, Kai'Sa, Seraphine or Malzahar.
