@@ -6,14 +6,16 @@ import { CHAMPIONS } from '../src/content/champions.js';
 import { loadPatch } from '../src/load.js';
 
 const here = p => new URL(`../${p}`, import.meta.url), patch = loadPatch('19.2b');
-const RECORDINGS = [['1st', 'fights/real'], ['2nd', '../vod-fights/blind_2026-12-23'], ['Sona', '../vod-fights/blind_2026-12-23b'], ['Ionic Spark', '../vod-fights/blind_2026-12-23c'], ['Baron Nashor', '../vod-fights/blind_2026-12-23d'], ['Gu Feng', '../vod-fights/blind_2026-12-24']];
+const RECORDINGS = [['1st', 'fights/real'], ['2nd', '../vod-fights/blind_2026-12-23'], ['Sona', '../vod-fights/blind_2026-12-23b'], ['Ionic Spark', '../vod-fights/blind_2026-12-23c'], ['Baron Nashor', '../vod-fights/blind_2026-12-23d'], ['Gu Feng', '../vod-fights/blind_2026-12-24'],
+  // agrim's Tocker's runs are footage of agrim's own units only.
+  ...['b', 'c', 'd'].map(x => ['Tocker\'s', `../vod-fights/tockers_2026-12-24${x}`, ['a']])];
 // Seen in the first two recordings outside agrim's saved boards (vod-fights/cast_sweep_2026-12-23.md).
 const SWEEP = { '1st': ['Ahri', 'Yuumi', 'Lucian', 'Garen', 'Galio', 'Graves', 'Smeech', 'Thresh', 'Vladimir', 'Jinx', 'Mel'], '2nd': ['Ziggs'] };
 const seen = {};
-for (const [name, dir] of RECORDINGS) for (const sub of ['', 'dropped/']) {
+for (const [name, dir, sides = ['a', 'b']] of RECORDINGS) for (const sub of ['', 'dropped/']) {
   const at = here(`${dir}/${sub}`); if (!existsSync(at)) continue;
-  for (const f of readdirSync(at)) { const round = /(\d-\d)\.json$/.exec(f)?.[1]; if (!round) continue; const j = JSON.parse(readFileSync(new URL(f, at)));
-    for (const s of ['a', 'b']) for (const u of j[s].units) (((seen[u.champion] ??= {})[name] ??= { a: new Set(), b: new Set() })[s]).add(round); }
+  for (const f of readdirSync(at)) { const round = /(\d-\d+)\.json$/.exec(f)?.[1]; if (!round) continue; const j = JSON.parse(readFileSync(new URL(f, at)));
+    for (const s of sides) for (const u of j[s].units) (((seen[u.champion] ??= {})[name] ??= { a: new Set(), b: new Set() })[s]).add(round); }
 }
 for (const [name, l] of Object.entries(SWEEP)) for (const c of l) (seen[c] ??= {})[name] ??= { a: new Set(), b: new Set() };
 const where = c => Object.entries(seen[c] ?? {}).map(([name, s]) => `${name}${s.a.size + s.b.size ? `: ${[['agrim', s.a], ['enemy', s.b]].filter(([, x]) => x.size).map(([w, x]) => `${w} ${[...x].sort().slice(0, 4).join(', ')}${x.size > 4 ? ` and ${x.size - 4} more` : ''}`).join('; ')}` : ' (another player\'s board)'}`).join('<br>');

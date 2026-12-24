@@ -104,14 +104,14 @@ export const MID = {
     } },
   },
   DA_Lulu19: {
-    status: 'built', notes: ['Whimsy goes to the ally who has dealt the most damage and Wild Growth to the ally with the lowest share of Health. Both are guesses', 'Whimsy comes first (guess)'],
+    status: 'built', notes: ['Whimsy goes to the ally who has dealt the most damage. It fits all 10 casts read, but so does the damage dealer with the most items', 'Wild Growth goes to the Tank with the most items. It fits all 6 casts read, but other rules might too. It is not the ally with the lowest share of Health'], // own casts, vod-fights/own_casts_2026-12-24.md
     cast: { noTarget: true, time: 0.77, at: 0.45 / 0.77, run(S, u, _t, v) { // fourth recording: it lands at 0.45, Mana is back at 0.77
       const allies = S.allies(u).filter(a => a !== u); if (!allies.length) allies.push(u);
       if (u.stats.casts % 2) {
         const a = allies.sort((x, y) => y.stats.damage - x.stats.damage)[0], until = S.time + v('WhimsyDuration'), dmg = S.ap(u, v('WhimsyMagicDamageBonus'));
         S.decaying(a, 'as', v('WhimsyASFlat') + S.ap(u, v('WhimsyAS_AP')), v('WhimsyDuration')); S.on(a, 'hit', (e, k) => { if (S.time <= until) S.damage(a, e, dmg * (k?.share ?? 1), 'magic', 'ability', { by: 'Whimsy' }); });
       } else {
-        const a = allies.sort((x, y) => S.frac(x) - S.frac(y))[0], gap = v('WildGrowthTickInterval'); S.mod(a, 'flatHp', S.ap(u, v('WildGrowthHealth')), v('WildGrowthDuration'));
+        const tank = k => k.role.includes('Tank'), a = allies.sort((x, y) => tank(y) - tank(x) || y.itemCount - x.itemCount || y.maxHp - x.maxHp)[0], gap = v('WildGrowthTickInterval'); S.mod(a, 'flatHp', S.ap(u, v('WildGrowthHealth')), v('WildGrowthDuration'));
         S.every(a, gap, () => { for (const e of S.enemiesNear(a, 1)) S.damage(u, e, S.ap(u, v('WildGrowthPerTickDamage')), 'magic'); }, Math.round(v('WildGrowthDuration') / gap));
       }
     } },

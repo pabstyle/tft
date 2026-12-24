@@ -781,3 +781,20 @@ test("Baron Nashor's musicians: the 4 enemies nearest to him, and they play on a
   const hits = S.log.filter(e => e.type === 'damage' && e.by === 'orchestra'); for (const e of hits) hit.set(e.v, (hit.get(e.v) ?? 0) + 1);
   assert.deepEqual([...hit.keys()].map(i => S.units[i].name), Array(4).fill('Leona')); assert.ok(died && hits.some(e => e.t > died + 0.5)); assert.deepEqual([...hit.values()].sort((a, b) => b - a), [12, 8, 8, 8]);
 });
+
+test("agrim's own casts in the Tocker's runs: Vladimir, Thresh, Smeech, K/DA Akali and Lulu (vod-fights/own_casts_2026-12-24.md)", () => {
+  // One champion against a wall that can't die or act. Returns the damage it deals, timed from its nth cast.
+  const after = (name, nth, more = {}) => {
+    const S = board({ units: [{ champion: name, star: 2, row: 1, col: 4, ...more }] }, wall), u = S.units[0]; for (const k of S.units) { k.base.hp = k.hp = k.maxHp = 90000; if (k !== u) k.stunUntil = 999; } S.run();
+    const t = S.log.filter(e => e.type === 'cast' && e.u === 0)[nth - 1].t; return S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.t > t - 1e-6).map(e => ({ ...e, t: e.t - t }));
+  };
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 0.07, `${a} is not ${b}`);
+  near(after('Vladimir', 5).filter(e => e.t > 0.5)[0].t, 1.54);
+  const drain = after('Thresh', 1).filter(e => e.v === after('Thresh', 1)[0].v && e.t < 3.2); near(drain[0].t, 0.25); assert.equal(drain.length, 12); near(drain.at(-1).t, 3);
+  const strikes = after('Smeech', 1).filter(e => e.t > 1 && e.t < 3); assert.deepEqual(strikes.length, 4); [1.42, 1.92, 2.42, 2.92].forEach((t, k) => near(strikes[k].t, t));
+  const burn = after('Akali (K/DA)', 3).filter(e => e.t > 1.2 && e.t < 2.2); assert.ok(burn.length && burn[0].t > 1.25 && burn.at(-1).t < 2.1);
+  // Lulu: Whimsy to the damage dealer, then Wild Growth to the Tank who holds items, though Annie has less Health left.
+  const S = build(prepare(JSON.parse(readFileSync(new URL('../../vod-fights/tockers_2026-12-24c/2-3.json', import.meta.url))), patch, files), 1, true), got = [], decaying = S.decaying.bind(S), mod = S.mod.bind(S);
+  S.decaying = (u, k, x, d) => { if (S._running?.name === 'Lulu' && S._running.team === 0) got.push(u.name); return decaying(u, k, x, d); }; S.mod = (u, k, ...a) => { if (k === 'flatHp' && S._running?.name === 'Lulu' && S._running.team === 0) got.push(u.name); return mod(u, k, ...a); }; S.run();
+  assert.deepEqual(got.slice(0, 2), ['Ziggs', 'Ekko']);
+});

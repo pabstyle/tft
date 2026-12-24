@@ -1,6 +1,6 @@
 // The 4-, 5- and 7-costs, with the same layout as champions.js. Built from the ability text and data on December 23.
 // No `time` on a cast means its length hasn't been read from a recording, so the usual 1.1s applies.
-// "Read December 24" points to vod-fights/ability_readings_2026-12-24.md.
+// "Read December 24" points to vod-fights/ability_readings_2026-12-24.md, and "own casts" to vod-fights/own_casts_2026-12-24.md.
 // ownTrait: the trait only this champion has is built in here too.
 import { N, X, Y, DIST, NEIGHBOURS, fromSeat } from '../hex.js';
 import { adjacent, live, volley, repeat, later, split, jumpTo, dashInRange, empower, healOver } from './kit.js';
@@ -33,18 +33,25 @@ export const HIGH = {
     } },
   },
   DA_AkaliKDA19: {
-    status: 'partial', notes: ['She ends her ride beside the last enemy she hit', 'Paint is assumed to burn off after every 3rd cast', 'The line can start only from where she stands'],
+    status: 'partial', notes: ['The line can start only from where she stands', 'The burning paint goes from hex to hex in the order she painted them (guess)'],
     init(S, u, v) { // enemies standing in paint take more damage
       u.paint = new Set(); u.painted = new Set();
       S.every(u, 0.25, () => { for (const e of S.enemies(u)) if (u.painted.has(e) || u.paint.has(e.hex)) S.applyDebuff(u, e, 'vulnerable', v('VunerablePercent') / 100, 0.35); });
     },
-    cast: { run(S, u, _t, v) {
+    // Own casts: she sets off 0.1s after her Mana empties, rides 0.7s through everyone on the line and stops past the last of them. Mana is back at about 1.25s.
+    // The paint of the 3rd cast burns from 1.3s on, one hex after another over 0.7s.
+    cast: { time: 1.25, at: 0.1 / 1.25, run(S, u, _t, v) {
       const x = () => S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), b = bestLine(S, u, [u.hex], 9, e => (u.painted.has(e) ? 0.1 : 1)); if (!b) return;
       const last = b.hit.at(-1), dx = last.x - u.x, dy = last.y - u.y, L = Math.hypot(dx, dy) || 1;
       for (let h = 0; h < N; h++) { const ex = X[h] - u.x, ey = Y[h] - u.y, along = (ex * dx + ey * dy) / L; if (along >= -0.1 && along <= L + 1.1 && Math.abs(ex * dy - ey * dx) / L <= 0.5) u.paint.add(h); }
-      for (const e of b.hit) { u.painted.add(e); S.applyDebuff(u, e, 'vulnerable', v('VunerablePercent') / 100, 0.35); S.damage(u, e, x(), 'physical'); }
-      jumpTo(S, u, last, 0.4);
-      if (u.stats.casts % v('NumCastsForMegaCast') === 0) later(S, u, 0.5, () => { for (const e of S.enemies(u)) if (u.painted.has(e) || u.paint.has(e.hex)) S.damage(u, e, x() * v('MegaCastPercentDamage'), 'physical'); u.paint.clear(); u.painted.clear(); });
+      const from = { x: u.x, y: u.y }, ride = 0.7, along = p => ((p.x - from.x) * dx + (p.y - from.y) * dy) / L, end = along(last);
+      for (const e of b.hit) later(S, u, ride * along(e) / (end + 1), () => { if (e.dead) return; u.painted.add(e); S.applyDebuff(u, e, 'vulnerable', v('VunerablePercent') / 100, 0.35); S.damage(u, e, x(), 'physical'); });
+      const past = NEIGHBOURS[last.hex].filter(h => S.grid[h] === -1).map(h => ({ h, k: along({ x: X[h], y: Y[h] }) })).filter(o => o.k > end + 0.1).sort((p, q) => q.k - p.k)[0];
+      if (past) { S.dash(u, past.h, ride); u.target = u.prevTarget = last; } else jumpTo(S, u, last, ride);
+      if (u.stats.casts % v('NumCastsForMegaCast') === 0) later(S, u, 1.2, () => {
+        const order = [...u.paint], painted = new Set(u.painted); u.paint.clear(); u.painted.clear();
+        for (const e of S.enemies(u)) { const k = order.indexOf(e.hex); if (k >= 0 || painted.has(e)) later(S, u, 0.7 * Math.max(k, 0) / Math.max(order.length - 1, 1), () => { if (!e.dead) S.damage(u, e, x() * v('MegaCastPercentDamage'), 'physical'); }); }
+      });
     } },
   },
   DA_Akali_TrueDamage19: {
@@ -132,7 +139,7 @@ export const HIGH = {
     } },
   },
   DA_Jhin19: {
-    status: 'built', notes: ['From the 4th sequence, all 4 violins play along (not seen yet)'], // his first four attacks come with 1, 2, 3 and 4 violins, which fire with him, then it starts again from 1 (read December 24)
+    status: 'built', notes: ['Whether Encore makes his violins fire again (own casts: they flash twice per attack with Encore active, so perhaps)'], // from the 4th sequence all 4 violins stay out and fire (own casts); his first four attacks come with 1, 2, 3 and 4 violins, which fire with him, then it starts again from 1 (read December 24)
     init(S, u, v) {
       u.asToAd = v('ASToADRatio'); let shot = 0, ends = 0;
       S.on(u, 'attack', a => {
@@ -201,11 +208,13 @@ export const HIGH = {
     cast: { noTarget: true, time: 1.25, at: 0, run(S, u, _t, v) { S.shield(u, u, S.ap(u, v('ShieldAP')) + v('ShieldHPPercent') * u.maxHp, v('ShieldDuration')); } }, // next attack at 1.6 to 1.8s (December 23). Her shield broke at 1.3s, the moment her Mana came back
   },
   DA_Thresh19: {
-    status: 'built', notes: ['He stands still and drains for the whole cast (guess: his Mana comes back only after about 3.5s)'],
+    status: 'built', notes: [],
     init(S, u, v) { S.every(u, v('CaptivateTimer'), () => { const l = open(S, u).filter(e => !(e.captivatedUntil > S.time)); if (l.length) S.captivate(u, S.farthest(u, l), v('CaptivateDuration')); }); },
-    cast: { noTarget: true, time: 3.5, at: 0, run(S, u, _t, v) {
-      S.heal(u, u, S.ap(u, v('APHeal'))); const d = v('DrainDuration'), gap = v('TickRate'), n = Math.round(d / gap), l = S.nearest(u, S.enemiesNear(u, 3), v('NumEnemiesToDrain')); S.durability(u, v('Durability'), d + 0.5);
-      later(S, u, 0.5, () => S.every(u, gap, () => { const x = S.ap(u, v('APHealthToSteal')) / n; for (const e of l) if (!e.dead) { S.damage(u, e, x, 'true', 'ability', { noCrit: true }); S.mod(e, 'flatHp', -x); S.mod(u, 'flatHp', x); } }, n));
+    // Own casts: he stands still, heals as his Mana empties, drains every 0.25s from 0.25 to 3.0s, and Mana is back at 3.3 to 3.5s.
+    // A tick shows 20 true damage at 2 stars, so the 75 in his text is per second and not in all.
+    cast: { noTarget: true, time: 3.4, at: 0, run(S, u, _t, v) {
+      S.heal(u, u, S.ap(u, v('APHeal'))); const d = v('DrainDuration'), gap = v('TickRate'), n = Math.round(d / gap), l = S.nearest(u, S.enemiesNear(u, 3), v('NumEnemiesToDrain')); S.durability(u, v('Durability'), d);
+      for (let k = 1; k <= n; k++) later(S, u, k * gap, () => { const x = S.ap(u, v('APHealthToSteal')) * gap; for (const e of l) if (!e.dead) { S.damage(u, e, x, 'true', 'ability', { noCrit: true }); S.mod(e, 'flatHp', -x); S.mod(u, 'flatHp', x); } });
     } },
   },
   DA_Vayne19: {
@@ -512,14 +521,16 @@ export const HIGH = {
     } },
   },
   DA_Vladimir19: {
-    status: 'built', notes: ['The chandelier falls on his target', 'It comes on top of the normal cast'],
+    status: 'built', notes: ['The chandelier falls on the middle of the board. Which hex counts as the middle is read to within one'],
     init(S, u, v) {
       S.mod(u, 'omnivamp', v('PassiveOmnivamp')); const bad = ['burn', 'wound', 'shred', 'sunder', 'weaken', 'slow', 'vulnerable'];
       S.every(u, 0.25, () => { for (const e of S.enemies(u)) if (!(e.captivatedUntil > S.time + 0.3) && bad.some(k => S.debuff(e, k) > 0)) S.captivate(u, e, v('CaptivateDuration')); });
     },
     cast: { time: 0.75, at: 0.33, run(S, u, t, v) { // hits three enemies at 0.2 to 0.3 (two casts, read December 24)
-      const at = t.hex; for (const e of S.nearest(u, open(S, u), v('NumEnemiesMainCast'))) { S.captivate(u, e, v('CaptivateSpellDuration')); S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }
-      if (u.stats.casts % v('NumCastsForChandelier') === 0) later(S, u, 0.5, () => { for (const e of S.enemies(u)) S.damage(u, e, S.ap(u, v('ChandelierDamage')) * Math.max(v('DamageMinimumPercent'), 1 - v('DamageReductionPerHexFromCenter') * DIST[at][e.hex]), 'magic'); });
+      for (const e of S.nearest(u, open(S, u), v('NumEnemiesMainCast'))) { S.captivate(u, e, v('CaptivateSpellDuration')); S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }
+      if (u.stats.casts % v('NumCastsForChandelier') === 0) later(S, u, 1.29, () => { // own casts: 1.51 to 1.57s after his Mana empties, always on the middle of the board
+        const middle = [fromSeat(0, 1, 4), fromSeat(1, 1, 4)]; for (const e of S.enemies(u)) S.damage(u, e, S.ap(u, v('ChandelierDamage')) * Math.max(v('DamageMinimumPercent'), 1 - v('DamageReductionPerHexFromCenter') * Math.min(...middle.map(h => DIST[h][e.hex]))), 'magic');
+      });
     } },
   },
   DA_Zeri19: {
@@ -560,15 +571,17 @@ export const HIGH = {
     } },
   },
   DA_Smeech19: {
-    status: 'built', notes: ['A cast uses up his Beats', 'The area hit comes 0.5s after his Shield, and the strikes from 1.1s on, 0.55s apart: read from one cast, and only the first two strikes were visible'],
+    status: 'built', notes: ['A cast uses up his Beats'],
     init(S, u, v) {
       u.beats = 0; const lo = v('BeatGainMin'), hi = v('BeatGainMax'); S.on(u, 'attack', () => { u.beats += lo + ((S.rand() * (hi - lo + 1)) | 0); });
       // The 4 seconds don't count down while the shield from his own cast is up (rule shield_blocks_mana): third recording, 6-2, casts at 4.1 and 11.2.
       let ready = 0, own = null; S.every(u, 0.1, () => {
         if (!(S.R.shield_blocks_mana && u.shields.includes(own))) ready += 0.1;
         if (ready < v('PassiveDuration') - 1e-6 || u.stunUntil > S.time) return; const t = u.target && S.targetable(u.target) ? u.target : S.nearest(u, open(S, u))[0]; if (!t) return; ready = 0; u.stats.casts++; S.ev('cast', { u: u.i, v: t.i, name: 'Upswing' });
-        const b = u.beats; u.beats = 0; own = S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); S.keepCasting(u, 1.1 + 0.55 * (v('MaxStrikes') - 1) + 0.1); later(S, u, 0.5, () => { for (const e of S.enemiesNear(u, 2)) S.damage(u, e, S.ad(u, v('AoEDamageAD')), 'physical'); });
-        later(S, u, 1.1, () => repeat(S, u, v('MaxStrikes'), 0.55, () => { const e = live(S, u, t); if (e) S.damage(u, e, S.ad(u, v('BaseDamagePerStrike') + b * v('DamagePerBeat')), 'physical'); }));
+        const b = u.beats; u.beats = 0; own = S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); S.keepCasting(u, 3); later(S, u, 0.55, () => { for (const e of S.enemiesNear(u, 2)) S.damage(u, e, S.ad(u, v('AoEDamageAD')), 'physical'); });
+        // Own casts (3-3): he jumps to a target out of reach at 1.0 to 1.2s and strikes at 1.42, 1.92, 2.42 and 2.92s, all for the same damage.
+        later(S, u, 1.1, () => { const e = live(S, u, t); if (e && u.stunUntil <= S.time) jumpTo(S, u, e, 0.2); });
+        later(S, u, 1.42, () => repeat(S, u, v('MaxStrikes'), 0.5, () => { const e = live(S, u, t); if (e) S.damage(u, e, S.ad(u, v('BaseDamagePerStrike') + b * v('DamagePerBeat')), 'physical'); }));
       });
     },
   },
