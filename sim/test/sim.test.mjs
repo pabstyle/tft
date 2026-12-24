@@ -463,11 +463,11 @@ test("Yunara has no cast time: her attacks keep their rhythm through a cast (agr
   assert.ok(casts.length >= 1); assert.ok(Math.max(...gaps) - Math.min(...gaps) < 0.12, gaps.join(' '));
 });
 
-test("Kayle has a cast time after her 4.5s, then attacks while her swords still fall (agrim)", () => {
+test("Kayle stops attacking 4.25s after her Mana empties and starts again at about 5.5s, while her swords still fall (agrim)", () => {
   const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Kayle', star: 2, row: 3, col: 4, items: ["Guinsoo's Rageblade", "Guinsoo's Rageblade"] }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true), u = S.units[0]; S.units[1].hp = S.units[1].maxHp = 60000;
   S.units[1].canAttack = S.units[1].usesMana = false; S.units[1].base.hp = 60000; // so that she lives through the whole ability
   const casts = [], attacks = []; S.on(u, 'cast', () => casts.push(S.time)); S.on(u, 'attack', () => attacks.push(S.time)); S.run();
-  assert.ok(casts.length >= 1); for (const c of casts) assert.ok(!attacks.some(t => t > c + 4.52 && t < c + 5.23), `cast ${c}`);
+  assert.ok(casts.length >= 1); for (const c of casts) assert.ok(!attacks.some(t => t > c + 4.27 && t < c + 5.2), `cast ${c}`);
   const c = casts[0], swords = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.by !== 'passive' && e.t > c && e.t < c + 8).map(e => e.t); assert.ok(attacks.some(t => t > c + 5.2 && t < swords.at(-1)));
 });
 
@@ -772,7 +772,7 @@ test('Kayn lands on the far side of his target; Lucian dashes 2 to 4 hexes along
   const k = dashes('Kayn')[0]; near(Math.hypot(X[k.to] - X[k.from], Y[k.to] - Y[k.from]), 2, 0.01);
   for (const d of dashes('Lucian', { row: 2 }).slice(0, 1)) { const n = Math.abs(d.to - d.from); assert.equal((d.to / 7) | 0, (d.from / 7) | 0); assert.ok(n >= 2 && n <= 4, `${n}`); }
 });
-test("Gwen's snip covers three rows; Kayle's swords hit 0.5s after her 4.5s; Jhin starts with one violin", () => {
+test("Gwen's snip covers three rows; Kayle's area hit lands 5s after her Mana empties; Jhin starts with one violin", () => {
   const g = timed('Gwen', {}, [['Sett', 1, 4], ['Zoe', 2, 1], ['Lux', 4, 7]]), h = g.run().hits(0).filter(e => Math.abs(e.t - 1.3) < 0.06); assert.deepEqual([...new Set(h.map(e => e.v))].sort(), [1, 2]);
   assert.ok(timed('Kayle', { row: 3 }).run().hits(0).some(e => Math.abs(e.t - 5) < 0.06));
   const j = timed('Jhin', { row: 4 }); j.S.run(); const shots = j.S.log.filter(e => e.type === 'damage' && e.u === 0), n = []; for (const e of shots) if (e.by === 'violin') n[Math.round(e.t * 10)] = (n[Math.round(e.t * 10)] ?? 0) + 1;
