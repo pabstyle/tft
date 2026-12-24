@@ -1,7 +1,7 @@
 // Builds the app: the simulator, the recorded fights and the roll odds, all in one file.
 //   node app/build.mjs [out.html] [--patch 19.2b] [--fight sim/fights/example.json]   writes app/tft.html unless told otherwise
 // sim.mjs --replay uses replayPage() to make the same page, opened on a finished fight.
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { ROOT as SIM, loadPatch, loadRules } from '../sim/src/load.js'; import { version } from './version.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { ROOT as SIM, loadPatch, loadRules } from '../sim/src/load.js'; import { TRUE_DAMAGE, addExtras } from '../sim/predictions/extras.mjs'; import { version } from './version.mjs';
 
 const APP = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(APP, '..');
 const ORDER = ['src/hex.js', 'src/rng.js', 'src/targeting.js', 'src/engine.js', 'src/content/util.js', 'src/content/kit.js', 'src/content/champions_mid.js', 'src/content/champions_high.js', 'src/content/champions.js', 'src/content/standin.js', 'src/content/items.js', 'src/content/traits.js', 'src/content/augments_more.js', 'src/content/augments_none.js', 'src/content/augments.js', 'src/content/heroes.js', 'src/setup.js', 'src/batch.js'];
@@ -57,6 +57,7 @@ export function fights() {
     const fromVod = d => d && Object.fromEntries(['a', 'b'].map(t => [t, Object.fromEntries(Object.entries(d[t] ?? {}).map(([n, v]) => [n, { damage: String(v) }]))]));
     return { title, fights: fs.readdirSync(path.join(REPO, dir)).filter(f => only.test(f) && f.endsWith('.json')).map(f => {
       const { vod, about: _about, deaths_seen: _seen, ...spec } = json(dir, f), round = /round (\d-\d)/.exec(spec.name)[1], watched = /^(\S+) against (\S+),/.exec(spec.name);
+      addExtras(spec, path.basename(dir), round); const side = TRUE_DAMAGE[path.basename(dir)]?.[round]; if (side) spec.b.options = { ...spec.b.options, trueDamageSide: side };
       return { round, a: watched ? watched[1] : 'You', b: watched ? watched[2] : / against (\S+)$/.exec(spec.name)?.[1] ?? 'Opponent', result: vod?.winner ? { winner: vod.winner, seconds: vod.seconds } : known[round] ?? null, real: seen[round] ?? fromVod(vod?.damage) ?? null, spec };
     }).sort((x, y) => x.round.localeCompare(y.round)) };
   });

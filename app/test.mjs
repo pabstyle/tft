@@ -5,6 +5,16 @@ import { build } from '../sim/src/setup.js'; import { bundle, editorPage, fights
 test('every recorded fight loads in the simulator', () => {
   for (const g of fights()) { assert.ok(g.fights.length, g.title); for (const f of g.fights) assert.doesNotThrow(() => loadFight(f.spec), `${g.title}, ${f.round}`); }
 });
+test('the board editor opens every recorded fight and leaves nothing out', () => { // what a click on the Recorded fights tab does. Whose board it was isn't known for two fights, and the editor takes yours
+  const src = fs.readFileSync(new URL('./sim.js', import.meta.url), 'utf8'), cut = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return src.slice(i, j); };
+  const { fromSpec, toSpec } = new Function('D', bundle() + '\nconst { N } = m_hex;' + cut('const patch = D.patch', 'const STATUS') + cut('const seat =', 'const KEY =') + 'return { fromSpec, toSpec };')({ patch: loadPatch('19.2b') });
+  for (const g of fights()) for (const f of g.fights) { const spec = { arena: 'home', ...f.spec }, [x, y] = [spec, toSpec(fromSpec(spec))].map(s => { const S = build(loadFight(s), 7, true); S.run(); return [S.over, S.log.length]; }); assert.deepEqual(y, x, `${g.title}, ${f.round}`); }
+});
+test('recorded fights include what was read after the board was saved', () => { // sim/predictions/extras.mjs
+  const of = (title, r) => fights().find(g => g.title.includes(title)).fights.find(f => f.round === r).spec, used = r => of('fourth', r).a.units.flatMap(u => (u.consumables ?? []).map(c => `${u.champion}: ${c}`));
+  assert.deepEqual(used('4-5'), []); assert.deepEqual(used('4-6'), ['Jinx: Fearless Charm']); assert.equal(used('6-2').length, 5);
+  assert.deepEqual(of('third', '6-2').a.options.contracts, ['Zeri', 'Vi']); assert.equal(of('third', '6-5').b.options.trueDamageSide, 'B'); assert.equal(of('fifth', '6-3').a.options.mysticalInstruments, 5);
+});
 test('real results are picked up from both places they are kept', () => {
   const [second, first] = fights().slice(-2), of = (g, r) => g.fights.find(f => f.round === r).result;
   assert.deepEqual(of(second, '3-6'), { winner: 'a', seconds: 17.5 }); assert.deepEqual(of(first, '2-5'), { winner: 'a', seconds: 24.5 });
