@@ -613,10 +613,21 @@ test('walking: of two equally short ways a unit takes the one further left at ho
   assert.equal(step('home'), fromSeat(0, 2, 3)); assert.equal(step('visitor'), fromSeat(0, 2, 4));
 });
 
+// Test run 7, round 1-6 (Taric for Lillia): both hexes ahead of the unit on 4.5 are taken, by teammates who set off at once.
+test('walking: a unit behind its teammates waits a tick and takes a hex one of them left, instead of stepping aside', () => {
+  const enemy = [one('Kobuko', { row: 1, col: 4 })], S = build(prepare({ ...spec([one('Sett', { row: 4, col: 5 }), one('Olaf', { row: 3, col: 5 }), one('Kayn', { row: 3, col: 6 }), one('Taric', { row: 4, col: 4 })], enemy), arena: 'tockers' }, patch, files), 1, true); S.run();
+  const first = i => S.log.find(e => e.type === 'move' && e.u === i), left = [1, 2, 3].map(i => first(i));
+  assert.ok(left.every(e => Math.round(e.t * 30) === 1)); assert.equal(Math.round(first(0).t * 30), 2); assert.ok(left.some(e => e.from === first(0).to));
+});
+test('walking: the enemies in Tocker\'s Trials take the other one of two equally short ways', () => {
+  const step = arena => { const S = build(prepare({ ...spec([one('Lux', { row: 4, col: 4 })], [one('Leona', { row: 3, col: 4 })]), arena }, patch, files), 1, true); S.run(); return S.log.find(e => e.type === 'move' && e.u === 1).to; };
+  assert.notEqual(step('home'), step('tockers'));
+});
+
 test('walking: the front row takes a contested hex before the row behind it, and equal paths follow the set order', () => {
   const P = prepare(spec([one('Leona', { row: 1, col: 3 }), one('Sett', { row: 2, col: 3 })], [one('Yunara', { row: 4, col: 4 })]), patch, files);
   for (let seed = 1; seed <= 20; seed++) { const S = build(P, seed, true); S.run(); const first = S.log.filter(e => e.type === 'move' && e.t < 0.1).map(e => S.units[e.u].name); assert.ok(first.indexOf('Leona') < first.indexOf('Sett') || !first.includes('Sett'), first.join()); }
-  const S = build(P, 1), u = S.units[0], from = u.hex, order = S.hexesNextTo()[from].map(n => direction(from, n));
+  const S = build(P, 1), u = S.units[0], from = u.hex, order = S.hexesNextTo(u)[from].map(n => direction(from, n));
   assert.deepEqual(order, S.R.path_direction_order.filter(d => order.includes(d)));
   assert.equal(S.route(u, []), null);
 });
