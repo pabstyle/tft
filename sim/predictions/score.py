@@ -1,8 +1,8 @@
-"""Compares saved predictions for the third, fourth, fifth or sixth recording with its real results.
-   python3 score.py [--fourth | --fifth | --sixth] [predictions.md ...]   later files replace the rounds they hold. Add -v for every miss."""
+"""Compares saved predictions for the third, fourth, fifth, sixth or seventh recording with its real results.
+   python3 score.py [--fourth | --fifth | --sixth | --seventh] [predictions.md ...]   later files replace the rounds they hold. Add -v for every miss."""
 import pathlib, re, sys
 HERE = pathlib.Path(__file__).parent
-FOLDER, SAVED = next((v for k, v in {'--fourth': ('23c', ['2026-12-23c_20_fights.md']), '--fifth': ('23d', ['2026-12-23d_20_fights.md']), '--sixth': ('24', ['2026-12-24_17_fights.md'])}.items() if k in sys.argv),
+FOLDER, SAVED = next((v for k, v in {'--fourth': ('23c', ['2026-12-23c_20_fights.md']), '--fifth': ('23d', ['2026-12-23d_20_fights.md']), '--sixth': ('24', ['2026-12-24_17_fights.md']), '--seventh': ('24b', ['2026-12-24d_normal_23_fights.md'])}.items() if k in sys.argv),
                      ('23b', ['2026-12-23b_19_fights.md', '2026-12-23b_corrected_stars.md']))
 RESULTS = (HERE / f"../../vod-fights/blind_2026-12-{FOLDER}/RESULTS.md").read_text()
 SIDE = {'4-2': 'A', '6-1': 'B', '6-5': 'B'}  # inferred from the opponent's Bling counter
@@ -75,5 +75,5 @@ def main(files, verbose):
                 if not ok: print('    ', k, u, x, 'sim', q)
     print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in total.items()), *(f'median {k} error {100 * sorted(v)[len(v) // 2]:.0f}%,' for k, v in errors.items() if v), ', '.join(f'median {k} time off by {sorted(v)[len(v) // 2]:.2f}s' for k, v in off.items()))
 
-args = [a for a in sys.argv[1:] if a not in ('-v', '--fourth', '--fifth', '--sixth')]
+args = [a for a in sys.argv[1:] if a not in ('-v', '--fourth', '--fifth', '--sixth', '--seventh')]
 main(args or [HERE / f for f in SAVED], '-v' in sys.argv)

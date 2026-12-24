@@ -1,4 +1,4 @@
-"""Runs every recorded fight of the third to sixth recording with the current code and scores it.
+"""Runs every recorded fight of the third to seventh recording with the current code and scores it.
    python3 tools/score_all.py OUT_FOLDER [--runs 200] [--champions] [--of CHAMPION]
 Writes one predictions file per recording into OUT_FOLDER, prints score.py's totals, and with --champions how far off
 each champion is over all fights: damage, healing, and seconds between casts (sim compared with real). --of lists one
@@ -8,7 +8,7 @@ It needs no earlier run. --why CHAMPION lists one champion's fights that way, wi
 These fights have all been used for tuning, so a better score here is not a blind result."""
 import concurrent.futures, json, os, pathlib, re, statistics, subprocess, sys
 SIM = pathlib.Path(__file__).resolve().parent.parent
-RECORDINGS = [('third', '23b', []), ('fourth', '23c', ['--fourth']), ('fifth', '23d', ['--fifth']), ('sixth', '24', ['--sixth'])]
+RECORDINGS = [('third', '23b', []), ('fourth', '23c', ['--fourth']), ('fifth', '23d', ['--fifth']), ('sixth', '24', ['--sixth']), ('seventh', '24b', ['--seventh'])]
 SIDES = {('23b', '4-2'): 'A', ('23b', '6-1'): 'B', ('23b', '6-5'): 'B'}  # as in predictions/score.py
 
 def one(job):
