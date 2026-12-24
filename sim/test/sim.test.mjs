@@ -121,6 +121,14 @@ test('untargetable: loses aggro but still takes area damage', () => {
   assert.deepEqual(S.enemiesNear(a, 1), [b]); near(S.damage(a, b, 100, 'magic', 'ability'), 100); near(b.hp, 900);
 });
 
+test("Olaf's taunt gets every enemy who can hit him, and none who would have to walk (3-6 of the third recording)", () => {
+  const S = build(prepare(spec([one('Olaf'), one('Leona', { row: 1, col: 1 })], [one('Syndra', { row: 1 }), one('Renekton', { row: 1, col: 2 }), one('Swain', { row: 1, col: 3 })]), patch, files), 1, true), o = S.units[0], [far, melee, beside] = S.units.slice(2);
+  const at = (u, hex) => { S.grid[u.hex] = -1; u.hex = hex; S.grid[hex] = u.i; }; at(o, 38); at(far, 17); at(melee, 40); at(beside, 39); // 3, 2 and 1 hexes away
+  const caught = []; S.taunt = (s, e) => caught.push(e); for (const u of S.units) u.canMove = u.canAttack = false; const act = S.act.bind(S); let hit = false;
+  S.act = u => { if (!hit) { hit = true; S.damage(null, o, 1e6, 'true', 'item'); } act(u); }; S.run();
+  assert.deepEqual(caught.map(e => e.name), ['Syndra', 'Swain']); assert.ok(!melee.dead);
+});
+
 test('Olaf: drops aggro and survives while reviving, then taunts', () => {
   const S = build(prepare(spec([one('Olaf')], [one('Leona', { row: 1 }), one('Neeko', { row: 4 })]), patch, files), 1, true), o = S.units[0]; let sawDrop = false, hits = 0;
   const act = S.act.bind(S), taunts = []; const t0 = S.taunt.bind(S); S.taunt = (s, e, d) => { taunts.push([S.time, o.reviving]); t0(s, e, d); };

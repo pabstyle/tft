@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Olaf's taunt and the enemy Zac in 3-6** (agrim: "the unexplained behaviour is why zac paths left instead of right", "also check olafs taunt")
+- Olaf's taunt after his revive now takes every enemy who can hit him from where they stand, instead of everyone within 2 hexes. agrim saw it take Zoe, Syndra and Ashe but not Renekton, Swain or Zac, and in the same game 8 melee enemies two steps away stayed where they were. The 76 recorded fights score about the same (69 right winners before and after, 442 of 795 damage totals close against 447, 333 of 594 death times against 337).
+- Zac goes left in the sim only because agrim's Sett steps left first. Sett's step is a tie between two enemies that the sim breaks the wrong way. Seven other tie rules were tried and none was clearly better, so it stays open.
+- agrim spotted that Lightshield Crest saves Yunara from a Syndra ability at the end. With the real opening the sim shows the same save, within 0.1s of Syndra's real cast. agrim also asked if winning a "fair share" would show the sim is right when the margins are this small. It wouldn't, so this fight is now judged by its events ([STATUS.md](sim/STATUS.md)).
+
 **Blocked and healing in the app** (agrim: "these numbers need to be added in the sim too so we can compare")
 - The replay now has the game's three panels: Damage, Blocked (split into physical and magic) and Shields and healing, with the Infernal Idol and clones listed too. For a recorded fight the real numbers stand beside the sim's ([how it works](app/README.md#comparing-with-the-in-game-panels)). Damage now counts overkill, as the game does.
 - agrim's screenshots are the panels of 3-6 of the third recording, so [those numbers](vod-fights/blind_2026-12-23b/RESULTS.md) are saved. The sim is close for most units, but its Taric heals and shields about 1,740 and really did 865. The real Olaf blocked mostly magic damage, and the sim's blocks mostly physical.
