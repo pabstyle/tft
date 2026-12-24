@@ -138,9 +138,9 @@ The reader moved Briar's name to K'Sante's bar when K'Sante died, which is corre
 | Unit | Dies | Casts | Damage | Blocked | Shields and healing |
 |---|---|---|---|---|---|
 | a Leona | 15.9 | 3.3, 11.9 | 594 |  |  |
-| a Sett | 20.8? | 16.9 | 286 |  |  |
+| a Sett | 24.7? | 16.9, 20.8? | 286 |  |  |
 | a Jax | 21.0 | 3.6, 6.7, 9.6, 12.3, 14.8, 17.2, 19.4 | 486 |  |  |
-| a Illaoi | 24.7 | 16.4, 20.8 | 218 |  |  |
+| a Illaoi | 18.7 | 16.4 | 218 |  |  |
 | a Elise | alive | 14.4 | 570 |  |  |
 | a Draven | alive | 8.5, 17.2, 27.1 | 1212 |  |  |
 | a Kai'Sa | alive | 1.8, 13.1 | 6477 |  |  |
@@ -149,6 +149,8 @@ The reader moved Briar's name to K'Sante's bar when K'Sante died, which is corre
 | b Seraphine | 27.4 | 7.2, 15.6, 24.5 | 1997 |  |  |
 | b Ziggs | 27.4 | 4.8, 9.1, 12.8, 16.1, 18.7, 21.7, 24.4, 27.1 | 4650 |  |  |
 | b Lulu | 27.5 | 5.0, 9.8, 15.6, 20.5, 26.5 | 1181 |  |  |
+
+Sett and Illaoi corrected later on December 24, from stills: when Illaoi died the reader moved her name to Sett's bar.
 
 ## 3-6, b wins, 25.4s
 

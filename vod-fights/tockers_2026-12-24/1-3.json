@@ -1,0 +1,41 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 1-3",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 1,
+ "a": {
+  "level": 3,
+  "augments": [],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   }
+  ]
+ }
+}

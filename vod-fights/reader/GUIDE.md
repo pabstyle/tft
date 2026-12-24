@@ -60,6 +60,8 @@ These changed fights and were found late, so look for each one in every game.
 - "Blocked" is damage stopped by Armor, Magic Resist and damage reduction.
 - Only agrim's own damage numbers pop up on the board. Enemy damage has to come from Health bars or the panel.
 - Gnar's lower bar is red with three segments. It isn't Mana.
+- **A dead unit's bar can stay as "held" at full Health**, and its name can move to a neighbour's bar (Illaoi's to Sett in the sixth recording's 3-5).
+- **A unit that grows has a higher bar**, which puts its hex a row too far up: Renekton after his ability, and Shyvana at 2 stars. Go by the feet.
 - Lost bars are commonest from 5-5 on. Mark a doubtful time with "?", and leave a value out rather than guess.
 
 ## Reading how an ability works
@@ -68,11 +70,17 @@ Make sheets of a small crop at 10 to 30 frames a second around one cast, and cou
 
 **Taunts.** A taunted unit gets a glowing red-orange ring near the ground, wide for about 0.2s and then faint around its body until the taunt ends (from agrim). `ring.py` lists moments to look at, and [taunts_2026-12-24.md](../taunts_2026-12-24.md) has what was found.
 
-**Enemy hits and crits** (agrim's method). When the damage panel is open during a fight it counts up live for both sides, so the jump in a unit's total is the damage of one hit, even for enemies. `panel.py` reads every jump of every unit from a clip of the panel, about 400 in one fight ([3-6 of the third recording](../blind_2026-12-23b/panel_3-6.csv)). To call a crit, compare hits of the same ability on the same target: a crit is 1.4 times a plain one. Attacks also show whom a unit is hitting, because the same attack does less to more Armor. Watch for:
+**Enemy hits and crits** (agrim's method). When the damage panel is open during a fight it counts up live for both sides, so the jump in a unit's total is the damage of one hit, even for enemies. `panel.py` reads every jump of every unit from a clip of the panel, about 400 in one fight ([3-6 of the third recording](../blind_2026-12-23b/panel_3-6.csv)). [panel_all.py](panel_all.py) does the same for a whole fight without pointing out the portraits first, and was used on 32 fights for [who a unit attacks next](../target_ties/). To call a crit, compare hits of the same ability on the same target: a crit is 1.4 times a plain one. Attacks also show whom a unit is hitting, because the same attack does less to more Armor. Watch for:
 - an attack landing in the same jump, or a cast that hits several units at once
 - a target's Durability or resists changing between two hits
 - damage past zero Health, which the panel counts
 - the panel must show Damage Dealt. Blocked and healing are other tabs
+
+## The moment a unit sets off
+
+Give `scan.py` `"fps": 60, "from_still": true` and an end 5.2 s after zero, then run [set_off.py](set_off.py). Three rounds fit in one 180 s call. It is good to about 0.003 s within a fight.
+
+**Tocker's Trials** has its clock further right (x 1170 to 1240, y 0 to 40) and no planning timer, so `zeros.py` finds nothing. The Fight button (x 1500 to 1700, y 950 to 1010) is blue while planning. The fight starts about 2 s after it is pressed, on the first frame the clock shows 30.
 
 ## The recordings so far
 
@@ -84,6 +92,7 @@ Make sheets of a small crop at 10 to 30 frames a second around one cast, and cou
 | 4 | `A:` "2026-12-23 21-57-06.mp4", Ionic Spark | Done, [blind_2026-12-23c](../blind_2026-12-23c/). The charms aren't in its boards |
 | 5 | `A:` "2026-12-23 23-05-50.mp4", Baron Nashor | Done, [blind_2026-12-23d](../blind_2026-12-23d/). Its zeros are below |
 | 6 | `A:` "2026-12-24 00-30-00.mp4", Gu Feng, no level 11 | Done, [blind_2026-12-24](../blind_2026-12-24/). Its zeros are below |
+| 7 | `A:` "2026-12-24 16-24-30.mp4", Tocker's Trials | Boards and first 5s read, [tockers_2026-12-24](../tockers_2026-12-24/). Its zeros are in `enemy_boards.csv` |
 
 Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
 

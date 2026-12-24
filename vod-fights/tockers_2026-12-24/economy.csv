@@ -1,0 +1,31 @@
+round,level_at_fight,xp_at_fight,gold_early_in_planning,gold_at_fight,free_rerolls_left_at_fight,first_shop,bought_from_first_shop,bench_at_fight
+1-1,1,0/2,3,0,0,"Katarina, Taric, Katarina, Taric, Zoe","Taric, Taric, Zoe","Taric, Zoe, Kennen"
+1-2,2,0/2,2,0,1,"Olaf, Olaf, Zoe, Elise, Kennen","Olaf, Olaf","Zoe, Taric, Senna, Taric, Kennen"
+1-3,3,0/6,1,0,4,"Sett, Kayn, Neeko, Kennen, Katarina","Kennen, Sett, Kayn","Zoe, Zoe, Taric, Sett, Elise, Kayn, K'Sante, Kennen"
+1-4,4,0/10,5,7,6,"Zoe, Lillia, Kennen, Elise, Lillia",Zoe,"K'Sante, Elise"
+1-5,5,0/20,12,14,8,"Renata Glasc, Karthus, Lux, Varus, Karthus",Lux,"K'Sante, Elise, Yunara"
+1-6,5,2/20,15,25,9,"Lucian, Graves, Zoe, Taric, Varus",,"K'Sante, Elise, Yunara"
+1-7,5,4/20,27,33,10,"Neeko, Gnar, Illaoi, Yunara, Gragas",Yunara,"K'Sante, Elise, Yunara, Yunara"
+1-8,5,6/20,36,38,11,"Olaf, Annie, Qiyana, K'Sante, Karthus","Annie, K'Sante","Elise, Yunara, Yunara"
+1-9,6,0/36,41,36,12,"Ziggs, Kennen, Ziggs, Ziggs, Tibbers",Tibbers,"Elise, Yunara"
+1-10,6,2/36,39,46,13,"Jax, Renata Glasc, Gnar, Karthus, Ziggs",,"Elise, Yunara"
+2-1,6,4/36,50,63,15,"Qiyana, Gragas, Viego, Karthus, Ekko",,"Elise, Yunara"
+2-2,6,6/36,77,77,16,"Gragas, Lucian, Lillia, Draven, Bard",,"Elise, Yunara"
+2-3,7,0/60,90,59,17,"Kennen, Lillia, Annie, Lucian, Camille","Lucian, Camille",Yunara
+2-4,7,2/60,60,63,16,"Qiyana, Galio, Lux, Illaoi, Briar",,
+2-5,8,,72,15,0,"Zoe, Kai'Sa, Galio, Lucian, K'Sante",,
+2-6,8,2/68,26,16,,"Ezreal, Malzahar, Ahri, Qiyana, Lucian",,
+2-7,8,4/68,28,28,,"Amumu, Sett, Swain, Yone, Ahri",,
+2-8,8,6/68,34,41,,,,
+2-9,8,8/68,50,50,1,,,
+2-10,8,10/68,51,65,2,,,
+3-1,9,0/68,90,31,0,"Xayah, Yorick, Mel, Karthus, Yorick",,
+3-2,9,2/68,44,8,0,"Taric, Syndra, Jax, Mel, Rakan",,
+3-3,9,4/68,24,30,1,,,
+3-4,9,6/68,41,42,0,,,
+3-5,10,,70,19,1,,,
+3-6,10,,34,39,5,,,
+3-7,10,,42,42,5,,,
+3-8,10,,46,46,5,,,
+3-9,10,,126,126,15,,,
+3-10,10,,161,0,0,,,

@@ -1,0 +1,121 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 2-4",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Ionic Spark Prismatic Tour"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow",
+     "Steadfast Heart",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Jeweled Gauntlet",
+     "Morellonomicon",
+     "Spear of Shojin"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Yone",
+    "star": 2,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Jeweled Gauntlet",
+     "Hand Of Justice",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Yasuo",
+    "star": 2,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Infinity Edge",
+     "Hand Of Justice",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Training Dummy",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Training Dummy",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Training Dummy",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Training Dummy",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   }
+  ]
+ }
+}

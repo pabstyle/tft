@@ -1,0 +1,175 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 3-8",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 10,
+  "augments": [
+   "Ionic Spark Prismatic Tour",
+   "Booster Pack",
+   "Golden Gamble"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Protector's Vow",
+     "Steadfast Heart",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Gwen",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Jeweled Gauntlet",
+     "Nashor's Tooth",
+     "Radiant Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Adaptive Helm",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Briar",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Pyke",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Edge of Night",
+     "Infinity Edge",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Edge of Night",
+     "Jeweled Gauntlet",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Vayne",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Hand Of Justice",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 3,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Camille",
+    "star": 3,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Infernal Idol",
+    "star": 4,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ }
+}

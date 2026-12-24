@@ -1,0 +1,166 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 3-6",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 10,
+  "augments": [
+   "Ionic Spark Prismatic Tour",
+   "Booster Pack",
+   "Golden Gamble"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow",
+     "Steadfast Heart",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Gwen",
+    "star": 2,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Jeweled Gauntlet",
+     "Nashor's Tooth",
+     "Radiant Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Briar",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Adaptive Helm",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Quicksilver",
+     "Bloodthirster",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Archangel's Staff",
+     "Hextech Gunblade"
+    ]
+   }
+  ]
+ }
+}
