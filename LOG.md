@@ -40,7 +40,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **3-6 of the third recording**
 - Found why the enemy Taric lives too long and Sett dies early, which agrim asked about: the sim sends units to the wrong places at the start. Put where they really stood, Taric, Renekton and the Idol die within 2 seconds of their real times ([details](sim/STATUS.md)).
 - agrim found wins easily in the app. The app's older code gives 11% and the newest gives 1%, because the new turn order makes most runs open the same wrong way. The turn order was then tested on the Baron Nashor paths and kept.
-- agrim saw 46% in the updated app. That was a changed board (stage 4, and something else): on the recorded one the app gives 1% too.
+- agrim saw 46% in the updated app and sent the board: it is the recorded one with the augment The Drop II added. Without it the app gives under 1% too.
+- Checked how far off the sim is there. With the real opening, 10% less enemy damage makes it a coin flip, so the odds look far surer than the sim's own errors allow ([details](sim/STATUS.md)).
 
 **Baron Nashor game**
 - Scored the [blind predictions](sim/predictions/2026-12-23d_scores.md): the right winner in 18 of 20 fights. The two misses are fights agrim lost, so the sim doesn't always rate agrim's side too low. 3-2 was a gap in the board: the enemy's Beach Pop instrument was missing. With it, the sim favours the right side there too.
