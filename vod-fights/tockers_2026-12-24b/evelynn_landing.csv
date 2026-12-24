@@ -1,0 +1,18 @@
+round,lands_on,enemy_hexes_at_start_next_to_landing,nearest_enemy_at_start,that_enemy_hex,that_enemy_walking_first_0.2s,note
+2-3,-1.2,0.1;-1.1;-2.1,Ekko,0.1,no,Ekko is the only enemy 3 hexes from her
+2-4,-1.5,0.4;-1.4;-2.4,Training Dummy,0.4,no,Yone and the dummy on -1.4 are as near (5 hexes)
+2-5,-2.4,-1.4,Locke,-1.4,no,Locke is the only enemy
+2-6,-1.3,0.2,Galio,0.2,no,
+2-7,-1.4,0.3,Gragas,0.3,no,
+2-8,-1.4,0.3,Garen,0.3,no,
+2-9,-1.5,0.4;-2.4,Ekko,0.4,no,Vi (-2.4) walks
+2-10,-1.3,0.2,Rakan (clone),0.2,no,
+3-1,-1.4,0.3,Leona,0.3,no,
+3-2,-1.4,0.3;0.4,Tibbers,0.3,no,
+3-3,-1.5,0.4,K'Sante,0.4,no,
+3-4,0.1,0.1,Thresh,0.1,yes to 1.1,she lands on the hex he just left
+3-5,1.3,,Akali (K/DA),-1.3,yes to 0.3,next to the hex Akali walks to
+3-6,-1.4,0.3;0.4,Olaf,0.3,barely (0.17 hex in 0.2s),
+3-7,1.3,,not clear,,,the two Nunus (0.3 and 0.5) were not followed
+3-8,2.3,,Olaf,0.2,yes to 1.3,next to the hex Olaf walks to
+3-9,-1.5,-2.4,not clear,,,Dr. Mundo (0.4) was not followed and is probably her target
