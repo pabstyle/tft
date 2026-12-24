@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**App: Home board or Away board** (agrim: "make it a home board or away board thing rather than \"fight on\"")
+- Two buttons under team A replace the "Fight on" list. A board that doesn't say which counts as a home board, so nothing is picked by chance any more.
+
 **How long a unit waits when its target dies** (agrim noticed that units don't update their path instantly)
 - Read 91 cases, 30 of them checked by eye ([readings](vod-fights/walk_after_kill/README.md)). There is no fixed wait: it runs from 0 to about 0.6s, and seems shorter the longer ago the unit's own last attack landed. That last part still needs a test on other cases.
 - Also read whose arena each of 105 fights was on ([list](vod-fights/home_or_visitor.csv)): 61 at home, 44 as the visitor.
