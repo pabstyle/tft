@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Test runs 4 to 7 and the Tocker's loot table** (agrim played all four, and asked for "an accurate tockers loot table")
+- In runs 6 and 7 every unit whose hexes in front were full of teammates (8 of 8) waited one or two steps of 1/30s until a teammate set off, then took the hex that teammate left. None stepped aside at once ([readings](vod-fights/tockers_2026-12-24/tests/README.md)).
+- The gold, free rerolls, XP and items of each round are read ([loot table](vod-fights/tockers_2026-12-24/loot_table.md)). Gold and kinds of item were the same in every run checked. Stages 2 and 3 were seen once, and agrim's Ionic Spark gold is mixed into some of them.
+
 **Four more Tocker's test runs planned** (agrim: "i can pump out the runs fairly quickly, so dont hesitate")
 - They test which of two equal ways a unit takes and what a unit does behind a teammate, each board played as it is and flipped left to right. Any five melee units will do. The predictions and how to judge them were saved before playing ([plan](vod-fights/tockers_2026-12-24/plan2/PLAN.md)).
 

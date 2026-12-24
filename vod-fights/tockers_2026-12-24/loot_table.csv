@@ -1,0 +1,30 @@
+round_finished,gold_seen,gold_note,gold_wiki_set17,free_rerolls_seen,free_xp_seen,items_and_champions_seen,items_wiki_set17,seen_in
+1-1,2,,2,1,2,"Golden Item Remover, 1 component, 1 champion (Senna, 3-cost)","components, a random 2-cost champion",first run
+1-2,1,,1,3,2,"Lesser Champion Duplicator, 2 components, component anvil, champions (one in a blue orb)","components, a random 3-cost champion, Tiny Champion Duplicator",first run
+1-3,5,,6,2,2,"2 components, 1 champion (blue orb)","components, a random 3-cost champion, Reforger",first run
+1-4,5,Runs 5 and 6 are mixed with augment gold or sales,5,2,2,"Tiny Champion Duplicator, 1 component, 1 champion (blue orb)",Tiny Champion Duplicator,"gold: first run, test runs 1, 3, 4, 7; rerolls: first run, test runs 1, 3, 4, 5, 7; items: all runs that show it"
+1-5,10,,11,1,2,"3 components (a Spatula or Frying Pan among them in runs 2, 3, 4 and 7), Reforger",Rare Mystery Orb,"gold and items: first run, test runs 1, 2, 3, 4, 5, 6, 7; rerolls: first run, test runs 5, 6, 7 (run 4 got 2, perhaps from its augment)"
+1-6,7,In run 4 part of it lay in a blue orb until agrim fetched it 17s later,7,1,2,none,,"first run, test runs 4, 5, 6, 7"
+1-7,7,,7,1,2,none,,first run
+1-8,7,,7,1,2,none,,first run
+1-9,7,,7,1,2,none,,first run
+1-10,13,,11,2,2,"1 component, completed item anvil, component anvil","completed item anvil, component anvil",first run
+2-1,9,,9,1,2,none,,first run
+2-2,9,,9,1,2,none,,first run
+2-3,9,agrim lost this round and still got it,9,1,2,none,,first run
+2-4,,Not separable: agrim sold champions while it arrived. At most 26. agrim lost this round,9,1,2,none seen,,first run
+2-5,20,Part of it is Ionic Spark gold (see README),16,1,2,"2 components, Reforger, component anvil","component orbs or anvils, Reforger",first run
+2-6,9,,9,1,2,1 component,,first run
+2-7,20,Part of it is Ionic Spark gold,9,1,2,none,,first run
+2-8,9,,9,1,2,none,,first run
+2-9,14,9 plus 5 that came separately with the Ionic Spark charm,9,1,2,none,,first run
+2-10,20,,20,3,2,"completed item anvil (at least one, the bench was full), 1 champion (blue orb)","Reforger, 2 completed item anvils",first run
+3-1,19,Part of it is Ionic Spark gold,10,1,2,none,,first run
+3-2,14,"4 more than the wiki, cause not known",10,1,2,none sure: a Lesser Champion Duplicator came from a blue orb,,first run
+3-3,14,Part of it is Ionic Spark gold,10,1,2,none,,first run
+3-4,18,"8 more than the wiki, cause not known",10,1,2,none sure: several blue orbs with champions and a Lesser Champion Duplicator,,first run
+3-5,15,Part of it is Ionic Spark gold (10 if the charm brought 5 again),10,4,2,"2 Lesser Champion Duplicators, Reforger, completed item anvil","2 Lesser Champion Duplicators, Reforger, completed item anvil",first run
+3-6,,"75 for 3-6, 3-7 and 3-8 together, Ionic Spark gold included. The rounds follow each other without a pause, so the gold ran together",12,3,2,Thief's Gloves,Thief's Gloves,first run
+3-7,,See 3-6,28,3,2,"Champion Duplicator, completed item anvil","Champion Duplicator, completed item anvil",first run
+3-8,,See 3-6. About 40 of the 75 came at the end of this round,40,4,2,1 Radiant item (Radiant Morellonomicon),1 random Radiant item,first run
+3-9,30,5 more came later with the Ionic Spark charm,30,3,2,1 Radiant item,"1 random Radiant item, Reforger",first run
