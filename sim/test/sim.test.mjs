@@ -149,7 +149,7 @@ test('casting: waits for the attack animation to finish', () => {
 test('Viego lands his swords as one hit, Nasus heals himself for the whole field', () => {
   const S = build(prepare(spec([one('Viego')], [one('Leona', { star: 3 })]), patch, files), 1, true); S.run();
   const casts = S.log.filter(e => e.type === 'cast' && e.u === 0).length, swords = S.log.filter(e => e.by === 'swords').length; assert.ok(casts >= 1); assert.equal(swords, casts);
-  const T = ready(build(prepare(spec([one('Nasus')], [one('Leona')]), patch, files), 1, true)), n = T.units[0]; n.mana = 75; T.on(n, 'cast', () => { n.hp = 100; }); T.units[1].canAttack = false; T.units[1].usesMana = false; T.run();
+  const T = ready(build(prepare(spec([one('Nasus')], [one('Leona')]), patch, files), 1, true)), n = T.units[0]; n.mana = 75; T.on(n, 'castStart', () => { n.hp = 100; }); T.units[1].canAttack = false; T.units[1].usesMana = false; T.run();
   assert.equal(T.log.filter(e => e.type === 'heal' && e.v === 0 && e.t < 7).length, 10);
 });
 

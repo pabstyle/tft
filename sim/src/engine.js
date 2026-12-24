@@ -234,7 +234,7 @@ export class Fight {
       for (const d of l) { by.set(d.src, (by.get(d.src) ?? 0) + d.one); d.left--; }
       for (const [from, sum] of by) {
         const x = Math.min(sum, tgt.hp - 1); if (!(x > 0)) continue;
-        tgt.hp -= x; tgt.stats.taken += x; if (from) { from.stats.damage += x; from.stats.true += x; }
+        tgt.hp -= x; tgt.stats.taken += x; this.credit(from, x, "Death's Defiance");
         this.ev('damage', { u: from ? from.i : -1, v: tgt.i, amt: +x.toFixed(1), dtype: 'true', kind: 'item', by: "Death's Defiance" });
       }
       l.splice(0, l.length, ...l.filter(d => d.left > 0)); if (l.length) this.after((next += 0.25) - this.time, tick);
@@ -267,7 +267,9 @@ export class Fight {
     }
     return s;
   }
-  execute(src, tgt) { if (!tgt.dead) { if (src) src.stats.damage += tgt.hp; this.ev('execute', { u: src?.i ?? -1, v: tgt.i }); tgt.hp = 0; this.kill(tgt, src); } }
+  /** Health taken outside damage(): it counts as true damage for `src`, and only the tools listen for it. */
+  credit(src, amount, by) { if (src) { src.stats.damage += amount; src.stats.true += amount; this.fireTeam(src.team, 'credit', { src, amount, by }); } }
+  execute(src, tgt) { if (!tgt.dead) { this.credit(src, tgt.hp, 'execute'); this.ev('execute', { u: src?.i ?? -1, v: tgt.i }); tgt.hp = 0; this.kill(tgt, src); } }
   kill(u, src) {
     let saved = false; const h = u.hooks.beforeDeath; if (h) for (const fn of h) if (fn(src)) { saved = true; break; }
     if (saved) return;
