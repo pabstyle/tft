@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**Why player 5 was too weak in the sim: four artifacts did nothing but give stats**
+- Gold Collector (their Jhin), Blighting Jewel (their Mel), Silvermere Dawn (their Smeech) and Death's Defiance (agrim's Smeech) are built now. A test fails if an item on a recorded board has no effect again.
+- Encore repeats every projectile, not one per cast: Jhin's violins and both of Lucian's ability shots, at a quarter of the damage (6-1, read hit by hit). Once Jhin's violins stay out they pierce too, and everyone behind the first enemy takes 40%, which is the lowest the game data allows.
+- In the Kayle game 239 of 265 units now live or die as they really did (232 before), and 103 of 236 damage numbers are in range (92 before). The real winner is favoured in 22 of 23, as before, and in 91 of all 99. These fights were used to build this, so it isn't a blind result. Jhin still deals about 0.73 of his real damage per second, nearly all of it missing after his violins stay out.
+
 **The Kayle game scored: 21 of 23 winners, blind**
 - The best blind result so far. After 1 second 91% of units stand in the right place (82% in the last blind test), and of those that really walk 78%. Waiting for a teammate, the rule from agrim's Tocker's test runs, is worth 8 units here. Lengths and damage are not better than before ([scores](sim/predictions/2026-12-24d_scores.md)).
 - Thresh dealt 2 to 5 times too much, because a reading from the day before was understood wrongly. His three drains go to the same enemy when only one is near. Fixed.

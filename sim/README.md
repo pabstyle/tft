@@ -234,6 +234,8 @@ Evelynn's landings in this recording (`vod-fights/blind_2026-12-23b/readings_aft
 
 Built from the item and augment texts: Aegis of Dawn, Dawncore, Eternal Pact, Flickerblades, Forbidden Idol, Manazane, Rapid Firecannon, Seeker's Armguard, The Indomitable, Void Gauntlet, Wit's End, Zhonya's Paradox; Light up the Sky, Healing Orbs I and II, Jeweled Lotus II, Solo Plate, Spirit of Redemption, Twin Guardians, Find Your Center; the R&B trait (6% less damage from Abilities, and Mel's link with Rell). Augments that only give gold, items or champions are no longer listed as ignored. Cheat Code II is, because its reward isn't known.
 
+Added December 25 for the Kayle game: Blighting Jewel, Death's Defiance (half of each hit, after resistances and before shields, comes as true damage four times a second for 4 seconds), Gold Collector and Silvermere Dawn.
+
 Bard's Horn is now an item. Holding it costs him 130 more Mana, which the sim had left out, and gives him his extra Mana per attack. `options.bardHorn` is gone: list the Horn in his items or leave it out.
 
 Guesses the texts leave open:

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { Fight } from '../src/engine.js';
 import { fromSeat, DIST, X, Y, N, direction } from '../src/hex.js';
 import { loadFight, loadPatch, loadRules } from '../src/load.js';
@@ -819,4 +819,22 @@ test("agrim's own casts in the Tocker's runs: Vladimir, Thresh, Smeech, K/DA Aka
   const S = build(prepare(JSON.parse(readFileSync(new URL('../../vod-fights/tockers_2026-12-24c/2-3.json', import.meta.url))), patch, files), 1, true), got = [], decaying = S.decaying.bind(S), mod = S.mod.bind(S);
   S.decaying = (u, k, x, d) => { if (S._running?.name === 'Lulu' && S._running.team === 0) got.push(u.name); return decaying(u, k, x, d); }; S.mod = (u, k, ...a) => { if (k === 'flatHp' && S._running?.name === 'Lulu' && S._running.team === 0) got.push(u.name); return mod(u, k, ...a); }; S.run();
   assert.deepEqual(got.slice(0, 2), ['Ziggs', 'Ekko']);
+});
+
+test('no item on a recorded board only gives its stats', () => { // four artifacts of the Kayle game did, and that hid why player 5 was too weak
+  for (const d of ['23', '23b', '23c', '23d', '24', '24b']) { const dir = new URL(`../../vod-fights/blind_2026-12-${d}/`, import.meta.url);
+    for (const f of readdirSync(dir).filter(f => /^\d-\d\.json$/.test(f))) assert.deepEqual([...loadFight(new URL(f, dir).pathname).notes.items], [], `${d} ${f}`); }
+});
+test("Gold Collector executes under 12%, and Blighting Jewel takes 2 Magic Resist, then gives 2 Mana", () => {
+  const g = timed('Lucian', { items: ['Gold Collector'] }); g.S.after(1, () => { const e = g.S.units[1]; e.hp = 0.13 * e.maxHp; g.S.damage(g.u, e, 1, 'physical', 'ability'); assert.ok(!e.dead); e.hp = 0.119 * e.maxHp; g.S.damage(g.u, e, 1, 'physical', 'ability'); assert.ok(e.dead); }); g.S.run();
+  const m = timed('Mel', { items: ['Blighting Jewel'] }), e = m.S.units[1]; e.s.mr = 3; const hit = () => m.S.damage(m.u, e, 1, 'magic', 'ability'); m.u.mana = 0; hit(); assert.equal(e.s.mr, 1); hit(); assert.equal(e.s.mr, 0); assert.equal(m.u.mana, 0); hit(); assert.ok(m.u.mana > 1.9);
+});
+test("Death's Defiance puts half of a hit off over 4 seconds and can't kill; Silvermere Dawn stuns with attacks twice every 4 seconds and can't be stunned", () => {
+  const d = timed('Sett', { items: ["Death's Defiance"] }), foe = d.S.units[1]; d.u.canAttack = d.u.usesMana = false; d.u.ability = null; d.u.s.armor = d.u.s.mr = 0; d.S.after(0.5, () => { d.u.hp = 5000; d.S.damage(foe, d.u, 1000, 'magic', 'item'); assert.equal(Math.round(d.u.hp), 4500); });
+  d.S.after(4.6, () => { assert.equal(Math.round(d.u.hp), 4000); assert.equal(Math.round(foe.stats.damage), 1000); d.S.damage(foe, d.u, 1000, 'magic', 'item'); d.u.hp = 100; d.S.after(4.1, () => assert.ok(!d.u.dead && d.u.hp >= 1 && d.u.hp < 2)); }); d.S.run();
+  const w = timed('Sett', { items: ['Silvermere Dawn'] }); assert.equal(w.S.attackSpeed(w.u), 0.5); assert.equal(w.S.stun(w.S.units[1], w.u, 1), false); let n = 0; w.S.on(w.u, 'stunned', () => n++); w.S.after(9, () => assert.ok(n >= 4 && n <= 5, n)); w.S.run();
+});
+test("Encore repeats each of Lucian's shots, and Jhin's violins but not his own shot, at its strength", () => { // 6-1 of the Kayle game: 53, 53, 13, 13
+  const l = timed('Lucian'); l.u.encore = 0.25; const h = l.run().hits(0).slice(0, 4).map(e => e.amt); assert.equal(h.length, 4); near(h[0], h[1], 0.2); near(h[2], h[0] / 4, 0.2); near(h[3], h[0] / 4, 0.2);
+  const j = timed('Jhin'); j.u.encore = 0.25; j.S.run(); const e = j.S.log.filter(e => e.type === 'damage' && e.u === 0), v = e.filter(x => x.by === 'violin'); near(v[1].amt, v[0].amt / 4, 0.2); near(v[1].t - v[0].t, 0.45, 0.07); assert.equal(e.filter(x => x.by !== 'violin' && x.t < v[1].t + 0.3).length, 1);
 });
