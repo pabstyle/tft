@@ -14,7 +14,7 @@ An AI system with the game understanding of a 1k LP Challenger player: given wha
 | Roll odds calculator | Built. An economy calculator isn't started. |
 | Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. Open problems in order: [sim/STATUS.md](sim/STATUS.md). What is still guessed about each ability: [sim/ABILITIES.md](sim/ABILITIES.md) |
 | Fight reading | Works on agrim's recordings, partly by script and partly by eye |
-| The app | Built: simulator, recorded fights and roll odds |
+| The app | Built: simulator, recorded fights and roll odds. A replay shows the game's three panels (Damage, Blocked, Shields and healing), beside the real numbers for a recorded fight |
 | Event logging and tracker, playbook, exam | Not started |
 
 ## How the parts connect
@@ -63,7 +63,8 @@ The app packs this same engine into the page, so the page and the command line f
 1. Boards are read from a recording, on both sides, including augments.
 2. The sim's predictions are saved and committed.
 3. Only then are the results read and scored.
-4. The misses lead to fixes. From then on those fights count as used, and a fair test needs a new recording.
+4. Fights are judged by their events first (targets, cast times, damage, deaths), because crits and other luck can decide the winner of a close one (agrim).
+5. The misses lead to fixes. From then on those fights count as used, and a fair test needs a new recording.
 
 Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 
@@ -75,6 +76,7 @@ Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 | The app for everyday use | [TFT tools](https://claude.ai/artifact/KL7eWcvx4iP1W7PGs8P8v4), private to agrim. It is updated by hand after a build. |
 | Boards saved in the app | agrim's browser only |
 | Recordings | agrim's computer only |
+| Decisions and why | [LOG.md](LOG.md), under the day they were made. The evidence for each sim rule, and ideas that were tried and dropped, are in [sim/STATUS.md](sim/STATUS.md) |
 | Goals, roadmap, open questions | The [project plan](https://claude.ai/artifact/8cVs3YuvzTo7WXa3SKjWEa) |
 
 ## Which file to change
