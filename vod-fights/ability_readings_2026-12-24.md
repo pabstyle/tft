@@ -88,7 +88,7 @@ Places are (column, height) as in Nunu's table.
 
 Zeri's lasers, Nunu's path, Smeech and Vladimir's main cast are in batch 1b.
 
-**Not readable from what I looked at:** which effect Lulu casts first and on whom, Seraphine's note times, and Vladimir's chandelier (he never reached a fifth cast in the fights tracked: four at most, R5 5-5).
+**Not readable from what I looked at:** which effect Lulu casts first and on whom, and Vladimir's chandelier (he never reached a fifth cast in the fights tracked: four at most, R5 5-5).
 
 **Illaoi** looks the same in every fight of R6 from 3-1 to 6-1 (nine compared), so there's no sign she went Platinum. No one opened her tooltip, so this is by look only.
 
@@ -98,7 +98,7 @@ Zeri's lasers, Nunu's path, Smeech and Vladimir's main cast are in batch 1b.
 
 ## From the Kayle game (R7, read December 25)
 
-Seraphine isn't on any board of this game, so she is still unread.
+Seraphine isn't on any board of this game. She is read from older recordings, in the last section.
 
 **Kayle**, 24 casts of agrim's in 4-1 to 7-1, two or three a fight. Both her Flickerblades count her attacks, so an attack shows as the number going up. Last and next attack are from all 24 casts, the rest from stills of six.
 
@@ -116,3 +116,21 @@ Seraphine isn't on any board of this game, so she is still unread.
 - Where nobody is in range after the cast, she walks from about 5.0 (4-1, 4-3, 5-3 and 6-2).
 
 **Alistar**, 1 star, one cast (6-2, the enemy's, in a crowd). His Health goes up at about -0.3, before the bar empties. He slams at about 0.4 to 0.45, and agrim's units next to him are in the air from then. Stars show over them for about 1.5. First Mana back at 1.33. So from heal to slam is about 0.7. His next attack wasn't clear. Fair.
+
+## Seraphine (read December 25)
+
+From two fights where the damage panel was open: the Sona game's 3-1 (1 star, first form, no items) and the second recording's 5-1 (3 star, Superstar, Void Staff and Morellonomicon). Five casts. The panel was read on every frame, 30 a second.
+
+| Seconds after the Mana bar empties | |
+|---|---|
+| The high notes are in the air (Superstar) | about 0.3 to 0.4 |
+| All seven high notes have hit | by about 0.75 |
+| First stream note hits | about 0.7 (3-1, first cast) |
+| Last stream note hits | about 2.95 (3-1, first cast) |
+| First Mana back | about 2.5 |
+| Next attack leaves | about 2.75 to 2.85, once 3.25 |
+
+- **The stream is 30 notes, not 10.** Both casts in 3-1 add up to 30 small hits of 12 to 15, about 0.077s apart, 2.24s from first to last. A few hits land together and were split by size, so allow one either way. The totals are 447 and 401. Good.
+- **High notes:** one for each enemy, all thrown together, once a cast, near the start. In 5-1 all seven of agrim's units get one, and there is no second volley. Good.
+- **Bonus notes:** 6 a cast in total fits, not 6 for each enemy. In 5-1 a cast deals about 2,000 to 2,400 magic damage (from the colours of her panel bar, within about 100). The second cast's stream notes hit for 36, so 30 of them and 7 high notes make about 1,740 of its 2,000, which leaves room for about 6 bonus notes of 42. Whom they hit and when wasn't read, because a bonus note is nearly the same size as a stream note there. Fair for the count.
+- In 5-1 the white part of her bar is Morellonomicon's burn, so don't count it as notes.
