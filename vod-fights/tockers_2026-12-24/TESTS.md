@@ -26,3 +26,11 @@ Still open until runs 2 and 3: whether a repeated round plays out the same, and 
 Same boards as run 1, but agrim had a different augment. **Every unit on both sides walked the same hexes in the same order as in run 1**, each step within 0.1s, over the first 5s of 1-5, 1-6 and 1-7 (4.7s in 1-7). The races had the same winners and the losers were again one tick late. The predicted sign of luck (at least one difference) didn't appear, so on an identical board the opening is fixed as far as three rounds can show.
 
 1-4 wasn't recorded, so run 3 gives the only reading of it.
+
+## Run 3 (read December 24, 2026)
+
+The pairs changed places, and **the hex decides, not the champion**. Kayn got 2.5 and Taric 3.7, as "further right first" predicted. In 1-4 Kayn (3.7) got 2.6 over Olaf (3.6). The Reddit post's order can't explain Taric, Kayn, Olaf and Sett each winning only from the right-hand hex. Each swapped unit walked the route its partner had walked from the same hex. The loser on 4.6 was again one tick late; for Olaf on 3.5 the reading is between 0 and one tick.
+
+1-5 was walked identically a third time.
+
+**Equal ways, all three runs:** agrim's units took the way further left except Sett on 2.7 in 1-5 (three times the same) and in 1-4 Taric (1.6), Elise (1.5) and Sett (2.1) all went left.
