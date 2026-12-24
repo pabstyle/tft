@@ -415,3 +415,12 @@ His passive Mana (2 px of 84 about every 0.5s) keeps ticking while stunned: 76, 
 Hexes at about 7.0 (bars, heights calibrated on the starting board): Swain agrim's 2.4, Braum 1.5, Illaoi 1.6, Olaf in the enemy front row, touching agrim's 1.6 and 1.7, Draven 4.6, Kai'Sa 4.7. From Swain that is Braum 1 hex, Illaoi 2, Olaf 3, Draven 3, Kai'Sa 4.
 She appears on a different side of Swain between slashes (star flashes at 6.2, 6.47, 6.67, 7.0).
 At 7.0, just after Swain's fourth slash, her flash is on the side of him facing Draven. In a straight line, to within about half a hex, she is then 2 hexes from both Braum and Draven, 2.4 from Illaoi and 3 or more from Olaf and Kai'Sa. So the choice of Draven over Braum isn't explained by distance from Swain's hex.
+
+## Walking paths
+
+Added December 24, 2026: `paths_first_5s.csv` and `routes_first_5s.csv` hold every unit's place in the first seconds of 15 fights, made as for the later recordings. 2-1 and 2-6 are left out, because agrim was watching another board when they began.
+
+175 of the 189 units lie on the hex grid. The rest have a `fit` over 0.12:
+- Gnar in 2-2 to 3-3, who hops.
+- Olaf in 4-2, 4-3, 4-5, 5-1 and 5-2, and Yorick in 3-6. Where looked at, they read about 0.15 hexes to one side but their hexes are right.
+- Varus and the enemy Olaf in 4-2. Varus is read off the board from 0.4s, so leave him out.

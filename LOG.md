@@ -4,12 +4,24 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**What is known about movement, and which kind of system fits** (agrim: "you need to structure what you know for sure to have a foundation of what to go off for movement, and then look at possible overarching logic styles that movement could use")
+- Separated what the recordings show from what the sim assumes, and compared six kinds of movement system ([write-up](https://claude.ai/artifact/DzYxB3fNoDJ7zr9VAR58WX)). The sim's kind, units deciding one after another, is probably wrong. The recordings fit everyone planning at once and the losers of a clash trying again about 0.05s later. The sim isn't changed yet ([STATUS.md](sim/STATUS.md#how-units-move)).
+- agrim asked whether the rules assume movement is deterministic. They did. Who gets a contested hex on later steps could be a coin flip, and agrim offered Tocker's Trials runs, where the same enemy board can be fought again, to test it. agrim's plan: one recorded run to see every round's enemies, then small test boards to repeat over several runs, since a lost round isn't replayed.
+- Tried and dropped: when two enemies are equally close, going for the lowest percent of Health. It missed its pass mark on cases held back for the test ([result](sim/predictions/2026-12-24_target_ties.md)).
+
+**Paths of the second recording**
+- Read how every unit walks at the start of 15 fights ([paths](vod-fights/blind_2026-12-23/RESULTS.md#walking-paths)), as a blind test of the sim's new rule for two units that want the same hex.
+
 **Olaf's taunt and the enemy Zac in 3-6** (agrim: "the unexplained behaviour is why zac paths left instead of right", "also check olafs taunt")
 - Olaf's taunt after his revive now takes every enemy who can hit him from where they stand, instead of everyone within 2 hexes. agrim saw it take Zoe, Syndra and Ashe but not Renekton, Swain or Zac, and in the same game 8 melee enemies two steps away stayed where they were. The 76 recorded fights score about the same (69 right winners before and after, 442 of 795 damage totals close against 447, 333 of 594 death times against 337).
 - Zac goes left in the sim only because agrim's Sett steps left first. Sett's step is a tie between two enemies that the sim breaks the wrong way. Seven other tie rules were tried and none was clearly better, so it stays open.
 - agrim spotted that Lightshield Crest saves Yunara from a Syndra ability at the end. With the real opening the sim shows the same save, within 0.1s of Syndra's real cast. agrim also asked if winning a "fair share" would show the sim is right when the margins are this small. It wouldn't, so this fight is now judged by its events ([STATUS.md](sim/STATUS.md)).
 - agrim pointed out how much crits decide there. Forcing eight of the enemy Syndra's ability hits to crit or not moves agrim's odds in 3-6 from 0% to 71%, with everything else the same. The real ones, read from the Health bars, were about average. Because of luck like this, agrim decided that the winner of one fight is a weak measure, so every fight is judged by its events first.
 - The live app was updated to v107, which has the taunt fix.
+
+**Blind test of the movement rules on the second recording**
+- The rule found from Olaf's race with the Infernal Idol (after the first step, the unit further left gets the hex) didn't pass: only two such cases, one each way, and no better paths. It is taken out, as decided before the paths were read. What decides that race in 3-6 is open again.
+- The rules already in the sim held up on these unseen paths: 81% of units are in the right place after 1s, against 71% with a random turn order ([STATUS.md](sim/STATUS.md)).
 
 **Taunts and Syndra's crits, read from the recordings**
 - agrim's description of the taunt ring made it possible to read 12 of Olaf's taunts and three of K'Sante's. All of them get enemies who can already hit the taunter, so K'Sante's taunt is changed too (it used 2 hexes).
