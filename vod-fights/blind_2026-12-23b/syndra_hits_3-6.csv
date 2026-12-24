@@ -1,0 +1,17 @@
+ball,lands,target,jump,crit,why
+1 first hit,4.57,Braum,389,no,"His next one was 531, and 531 / 389 is close to 1.4"
+1 bounce,4.90,Zoe,229,yes,"164 x 1.4 = 229.6"
+2 first hit,7.63,Braum,531,yes,"Kills him. 1.37 times ball 1"
+2 bounce,8.10,Zoe (Health fits; the Infernal Idol fell in the same instant),164,no,"The plain bounce"
+3 first hit,10.73,Olaf,603,yes,"Olaf at 81% of his bar takes a bit more than when hurt, as his Durability grows. No attack was in the air"
+3 bounce,11.30,Zoe,164,no,"The plain bounce"
+4 first hit,14.57,Olaf,415,no,
+4 bounce,15.13,Zoe,229,yes,
+5 first hit,18.43,Olaf,402,no,"The hit that sets off his revive"
+5 bounce,19.00,Zoe,230,yes,"Kills her. More than she had left, so the panel counts damage past zero Health"
+6 first hit,22.07,Olaf,570,yes,"The one after the taunt. He dies for good. 570 / 402 = 1.42"
+6 bounce,22.17,Camille,197,yes,"The ball is seen on her. With 45 Magic Resist a plain bounce should be about 141 and a crit about 198"
+7 first hit,25.63,Camille,450,no,"Kills her. With 45 Magic Resist a plain hit should be about 450"
+7 bounce,26.20,Yunara,230,yes,
+8 first hit,28.83,Sett,557,yes,"With 85 Magic Resist a plain hit should be about 395 and a crit about 553"
+8 bounce,29.07,Yunara,230,yes,

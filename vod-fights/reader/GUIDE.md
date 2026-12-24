@@ -66,6 +66,14 @@ These changed fights and were found late, so look for each one in every game.
 
 Make sheets of a small crop at 10 to 30 frames a second around one cast, and count from when the Mana bar empties. Mana starting to rise again marks the end of the cast. Numbers that repeat at a fixed gap on one enemy show how often something hits ([Baron Nashor's musicians](../blind_2026-12-23d/README.md) were read this way). Keep attacks (auto attacks) and abilities (casts) apart in everything you write.
 
+**Taunts.** A taunted unit gets a glowing red-orange ring near the ground, wide for about 0.2s and then faint around its body until the taunt ends (from agrim). `ring.py` lists moments to look at, and [taunts_2026-12-24.md](../taunts_2026-12-24.md) has what was found.
+
+**Enemy hits and crits** (agrim's method). When the damage panel is open during a fight it counts up live for both sides, so the jump in a unit's total is the damage of one hit, even for enemies. `panel.py` reads every jump of every unit from a clip of the panel, about 400 in one fight ([3-6 of the third recording](../blind_2026-12-23b/panel_3-6.csv)). To call a crit, compare hits of the same ability on the same target: a crit is 1.4 times a plain one. Attacks also show whom a unit is hitting, because the same attack does less to more Armor. Watch for:
+- an attack landing in the same jump, or a cast that hits several units at once
+- a target's Durability or resists changing between two hits
+- damage past zero Health, which the panel counts
+- the panel must show Damage Dealt. Blocked and healing are other tabs
+
 ## The recordings so far
 
 | | File | State |
