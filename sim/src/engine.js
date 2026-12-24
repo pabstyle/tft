@@ -27,7 +27,6 @@ export class Fight {
       traits: new Set(o.traits ?? []), items: o.items ?? [], itemCount: o.itemCount ?? (o.items ?? []).length,
       hex: o.hex, startHex: o.hex, x: X[o.hex], y: Y[o.hex],
       base: { hp: o.hp, ad: o.ad, as: o.attackSpeed, range: o.range, maxMana: o.maxMana },
-      dealtMult: 1, takenMult: 1, // see varyStrength in setup.js
       hpBonusMult: 1, hpMult: 1, dmgMult: 1, // hpMult and dmgMult: a copy weaker than the original, like Rakan's clones
       adMult: 1, apMult: 1, maxManaMult: 1,
       s: Object.fromEntries(STATS.map(k => [k, 0])),
@@ -173,8 +172,7 @@ export class Fight {
     if (tgt.invulnerableUntil > this.time + EPS) return 0; // Zhonya's Paradox
     const link = !opt.linked && tgt.soulLink; // Mel's damage goes to Rell, before their own resistances (guess)
     if (link && !link.to.dead) { this.damage(src, link.to, amount * link.share, type, kind, { ...opt, linked: true }); amount *= 1 - link.share; if (this.over || tgt.dead) return 0; }
-    if (src) amount *= src.dmgMult * src.dealtMult;
-    if (!opt.linked) amount *= tgt.takenMult;
+    if (src) amount *= src.dmgMult;
     if (!this.targetable(tgt) && (this.R.untargetable_blocks_damage || (kind === 'attack' && !this.R.attacks_in_flight_hit_untargetable))) return 0;
     const R = this.R, hit = kind === 'attack' || kind === 'ability';
     let crit = false, amt = amount;

@@ -1,7 +1,6 @@
 // Turns a fight file and a patch file into a ready Fight, and lists everything that was simplified.
 import { Fight } from './engine.js';
 import { fromSeat } from './hex.js';
-import { rng } from './rng.js';
 import { CHAMPIONS } from './content/champions.js';
 import { standinCast } from './content/standin.js';
 import { ITEMS, BOOSTS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
@@ -132,16 +131,7 @@ function dryRun(f, iv) {
   f({ mod() {}, on() {}, onTeam() {}, every() {}, unstoppable() {}, after() {} }, { adMult: 1, apMult: 1, usesMana: true, mana: 0, role: 'Caster' }, iv);
 }
 
-/** Real units come out stronger or weaker than the sim's, so odds can allow for that: each run then multiplies what every unit deals, and what it
- *  takes, by its own random factor. `spread.unit` is how much one unit varies and `spread.team` how much its whole team does (0.2 is about 20%).
- *  It has its own random numbers, so without a spread every seed still plays the same fight. */
-function varyStrength(S, spread, seed) {
-  const rand = rng(seed ^ 0x5ca1ab1e), factor = sd => (sd ? Math.exp(sd * Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand())) : 1);
-  const team = [0, 1].map(() => factor(spread.team ?? 0));
-  for (const u of S.units) { u.dealtMult = team[u.team] * factor(spread.unit ?? 0); u.takenMult = factor(spread.unit ?? 0); }
-}
-
-export function build(P, seed = 1, record = false, luck = null, spread = null) {
+export function build(P, seed = 1, record = false, luck = null) {
   const S = new Fight({ rules: P.rules.values, seed, stage: P.stage, record }); S.luck = luck; // luck: see src/lineup.js
   S.teamOpt = P.teams.map(T => T.opt);
   P.teams.forEach((T, team) => {
@@ -175,7 +165,6 @@ export function build(P, seed = 1, record = false, luck = null, spread = null) {
     for (const a of T.active) a.f?.(S, { team, units, members: units.filter(u => u.traits.has(a.t.name)), tier: a.tier, count: a.count, opt: T.opt, spotlit: T.spotlit, activeTraits: T.active.length,
       v: k => { const p = a.t.values[k]; if (!p) throw new Error(`${a.t.name} has no value "${k}"`); return atTier(p, a.tier); } });
   });
-  if (spread) varyStrength(S, spread, seed);
   return S;
 }
 

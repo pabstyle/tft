@@ -14,7 +14,6 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     npm test                                               # all tests, about 20 seconds
     node tools/sensitivity.mjs                             # which guessed rules matter most
     node tools/contested.mjs                               # who wins a hex two units both need, in the recordings
-    node tools/spread.mjs                                  # how sure the odds should be, against 76 real results
 
 ## A fight file
 
