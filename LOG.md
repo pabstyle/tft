@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**The fights the sim still gets wrong** (agrim: "did we ever get to the bottom of that lightshield crest sett round?")
+- Stunned units gain Mana. A website said they don't, but the casts in 99 recorded fights fit better when they do. That was the shared cause of three missed Baron Nashor fights (5-3, 5-5, 5-6), which now go to the right winner.
+- The Infernal Idol's hits ignore Armor, and Bard's wave goes through the most enemies and weakens by 30% each time. Both dealt too little in nearly every fight they were in.
+- 3-6 of the Sona game: agrim saw that the enemy Taric should take the hex Zac lands on. Units now turn to an enemy who has just stepped closer, so Taric, Sett and Braum open as they really did. Zac still goes the wrong way, and agrim's odds there are only 5%.
+- Right winner favoured in 92 of 99 fights, was 90. Not blind. What is left, fight by fight: [sim/STATUS.md](sim/STATUS.md).
+
 **The Kayle game scored: 21 of 23 winners, blind**
 - The best blind result so far. After 1 second 91% of units stand in the right place (82% in the last blind test), and of those that really walk 78%. Waiting for a teammate, the rule from agrim's Tocker's test runs, is worth 8 units here. Lengths and damage are not better than before ([scores](sim/predictions/2026-12-24d_scores.md)).
 - Thresh dealt 2 to 5 times too much, because a reading from the day before was understood wrongly. His three drains go to the same enemy when only one is near. Fixed.

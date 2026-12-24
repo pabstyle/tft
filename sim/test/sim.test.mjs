@@ -72,11 +72,11 @@ test('mana: a cast waits 0.25s after filling, and trait grants arrive during a c
   u.castFrom = S.time; assert.equal(S.tryCast(u), true);
 });
 
-test('mana: role amounts, tank mana from damage, lock and stun', () => {
+test('mana: role amounts, tank mana from damage, lock, and a stunned unit gains Mana', () => {
   const S = ready(fight()), t = unit(S, 0, 1, 4, { role: 'Tank', maxMana: 100, armor: 100 }), e = unit(S, 1, 1, 4);
   S.damage(e, t, 200, 'physical', 'item'); near(t.mana, 200 * 0.01 + 100 * 0.03);
-  t.mana = 0; S.stun(e, t, 1); S.gainMana(t, 10); near(t.mana, 0);
-  t.stunUntil = -1; t.manaLockUntil = 1; S.gainMana(t, 10); near(t.mana, 0);
+  t.mana = 0; S.stun(e, t, 1); S.gainMana(t, 10); near(t.mana, 10);
+  t.mana = 0; t.stunUntil = -1; t.manaLockUntil = 1; S.gainMana(t, 10); near(t.mana, 0);
   const T = fight(), a = unit(T, 0, 1, 4, { maxMana: 1000 }); unit(T, 1, 1, 4, { hp: 1e7, canAttack: false }); T.R.overtime_start = 5; T.R.overtime_length = 0; T.run(); near(a.mana, a.stats.attacks * 10);
 });
 
@@ -819,4 +819,23 @@ test("agrim's own casts in the Tocker's runs: Vladimir, Thresh, Smeech, K/DA Aka
   const S = build(prepare(JSON.parse(readFileSync(new URL('../../vod-fights/tockers_2026-12-24c/2-3.json', import.meta.url))), patch, files), 1, true), got = [], decaying = S.decaying.bind(S), mod = S.mod.bind(S);
   S.decaying = (u, k, x, d) => { if (S._running?.name === 'Lulu' && S._running.team === 0) got.push(u.name); return decaying(u, k, x, d); }; S.mod = (u, k, ...a) => { if (k === 'flatHp' && S._running?.name === 'Lulu' && S._running.team === 0) got.push(u.name); return mod(u, k, ...a); }; S.run();
   assert.deepEqual(got.slice(0, 2), ['Ziggs', 'Ekko']);
+});
+
+test("walking: the enemy Taric turns to Braum, who has just stepped up (agrim's 3-6, third recording)", () => {
+  const run = on => { const S = build(prepare(JSON.parse(readFileSync(new URL('../../vod-fights/blind_2026-12-23b/3-6.json', import.meta.url))), patch, files, { first_step_switches: on }), 1, true); S.run(); const i = S.units.findIndex(u => u.name === 'Taric'); return S.log.find(e => e.type === 'move' && e.u === i).to; };
+  assert.equal(run(true), fromSeat(1, 2, 3)); assert.notEqual(run(false), run(true));
+});
+
+test("the Infernal Idol's hits ignore Armor (32, 33 and 40 in the damage panel of 3-6, third recording)", () => {
+  const S = board({ options: { idol: { row: 1, col: 4 } }, units: [{ champion: 'Swain', star: 1, row: 4, col: 7 }, { champion: 'Olaf', star: 1, row: 4, col: 6 }, { champion: 'Camille', star: 1, row: 4, col: 5 }] }, { units: [{ champion: 'Sett', star: 3, row: 1, col: 4, items: ['Bramble Vest'] }] });
+  const idol = S.units.find(u => u.name === 'Infernal Idol'), sett = S.units.find(u => u.name === 'Sett'); assert.ok(sett.s.armor > 50);
+  ready(S); const by = src => S.damage(src, sett, 40, 'physical', 'item'), camille = S.units.find(u => u.name === 'Camille'); near(by(idol) / by(camille), (100 + sett.s.armor) / 100, 0.01);
+});
+
+test("Bard's wave: three hits an enemy, 0.1s apart, 30% less of what is left for each one it passes, and through the most enemies", () => {
+  const S = board({ units: [{ champion: 'Bard', star: 1, row: 4, col: 4 }] }, { units: [[1, 2], [2, 2], [3, 2], [4, 2]].map(([row, col]) => ({ champion: 'Lux', star: 3, row, col })) }), bard = S.units[0], lux = S.units.slice(1);
+  for (const u of S.units) { u.canMove = false; u.canAttack = false; u.usesMana = false; } const hits = new Map(), hit = S.damage.bind(S);
+  S.damage = (a, b, x, ...o) => { if (a === bard) hits.set(b, [...(hits.get(b) ?? []), [S.time, x]]); return hit(a, b, x, ...o); };
+  S.after(0.1, () => bard.ability.run(S, bard, lux[0])); S.run();
+  const by = [...hits.values()]; assert.equal(by.length, 4); by.forEach((l, k) => { assert.equal(l.length, 3); near(l[2][0] - l[0][0], 0.2, 0.04); near(l[0][1] / by[0][0][1], 0.7 ** k, 1e-6); });
 });
