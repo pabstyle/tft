@@ -1,0 +1,126 @@
+{
+ "name": "agrim's third Tocker's Trials run, December 24, round 2-4",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "tockers",
+ "a": {
+  "level": 7,
+  "augments": [
+   "Crit Rune"
+  ],
+  "options": {
+   "hype": 304
+  },
+  "units": [
+   {
+    "champion": "Kobuko",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Renata Glasc",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Striker's Flail",
+     "Guinsoo's Rageblade",
+     "Morellonomicon"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Yone",
+    "star": 2,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Jeweled Gauntlet",
+     "Hand Of Justice",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Yasuo",
+    "star": 2,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Infinity Edge",
+     "Hand Of Justice",
+     "Edge of Night"
+    ]
+   }
+  ],
+  "others": [
+   {
+    "name": "Training Dummy",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "name": "Training Dummy",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "name": "Training Dummy",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "name": "Training Dummy",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   }
+  ]
+ }
+}

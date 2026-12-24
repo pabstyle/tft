@@ -1,0 +1,133 @@
+{
+ "name": "agrim's second full Tocker's Trials run, December 24, round 2-9",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "tockers",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Pandora's Bench",
+   "Blind Box II",
+   "Sword Overflow"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Ionic Spark",
+     "Warmog's Armor",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Evelynn",
+    "star": 2,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "B.F. Sword"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Spear of Shojin",
+     "Jeweled Gauntlet",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ahri",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Hextech Gunblade",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Infinity Edge",
+     "Red Buff"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Crownguard",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Vi",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Bloodthirster",
+     "Sterak's Gage"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Blue Buff",
+     "Archangel's Staff"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Hextech Gunblade"
+    ]
+   }
+  ]
+ }
+}

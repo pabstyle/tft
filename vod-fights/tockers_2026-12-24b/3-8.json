@@ -1,0 +1,168 @@
+{
+ "name": "agrim's second full Tocker's Trials run, December 24, round 3-8",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "tockers",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Pandora's Bench",
+   "Blind Box II",
+   "Sword Overflow",
+   "U.R.F"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Ionic Spark",
+     "Warmog's Armor",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Evelynn",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Vladimir",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Rabadon's Deathcap",
+     "Spear of Shojin",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Akali (K/DA)",
+    "star": 2,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Red Buff",
+     "Infinity Edge",
+     "Deathblade"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Ahri",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Jeweled Gauntlet",
+     "Hextech Gunblade",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Pyke",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Edge of Night",
+     "Infinity Edge",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Edge of Night",
+     "Jeweled Gauntlet",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Vayne",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Hand Of Justice",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 3,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Camille",
+    "star": 3,
+    "row": 3,
+    "col": 1
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 1,
+    "col": 4
+   }
+  }
+ }
+}

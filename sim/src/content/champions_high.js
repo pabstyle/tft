@@ -531,15 +531,16 @@ export const HIGH = {
 
   // ---- 7-costs -------------------------------------------------------------------------------
   DA_BaronNashor19: {
-    status: 'partial', notes: ['His 9 musicians pick their enemies at random (guess), and a new one when theirs dies (guess). They are not on the board, so nobody can hit them'], ownTrait: true,
+    status: 'built', notes: ['His 9 musicians are shared out evenly over the 4 nearest enemies (inferred: every enemy whose hits could be counted had 2)', 'A musician counts as standing where its first enemy stood, which only matters for whom it takes next'], ownTrait: true,
     init(S, u) { S.on(u, 'start', () => S.unstoppable(u, 999)); },
-    // Read from round 6-3 of the fifth recording: the damage lands 1.2s into a 1.7s cast. Each musician stays on one enemy, and hits at 1.9s or 2.2s and then every 1.25s.
+    // Read from round 6-3 of the fifth recording: the damage lands 1.2s into a 1.7s cast. Each musician hits at 1.9s or 2.2s and then every 1.25s.
+    // From all six casts of that recording: they go for the 4 enemies nearest to him, take the one nearest to themselves when theirs dies, and play on after he dies. Nobody can target them.
     cast: { time: 1.7, at: 1.2 / 1.7, run(S, u, _t, v) {
-      const l = S.enemies(u); if (!l.length) return; for (const e of l) knock(S, u, e, v('KnockupDuration')); split(S, u, l, S.ad(u, v('ADDamage')), 'physical'); split(S, u, S.enemies(u), S.ap(u, v('APDamage')), 'magic');
+      const l = S.enemies(u); if (!l.length) return; const first = S.nearest(u, l, v('NumEnemiesToTarget')); for (const e of l) knock(S, u, e, v('KnockupDuration')); split(S, u, l, S.ad(u, v('ADDamage')), 'physical'); split(S, u, S.enemies(u), S.ap(u, v('APDamage')), 'magic');
       if (!u.sang) { u.sang = true; const k = v('UniqueTrait_StatSteal'); for (const e of S.enemies(u)) for (const s of ['ad', 'ap', 'as', 'crit']) { S.mod(e, s, -k); S.mod(u, s, k); } }
       for (let j = 0; j < 9; j++) {
-        let e = null; const pick = () => { const o = S.enemies(u); e = o.length ? o[(S.rand() * o.length) | 0] : null; };
-        for (let n = 0; n < v('NumAttacksPerSummon'); n++) S.after((j % 2 ? 1 : 0.7) + 1.25 * n, () => { if (S.over) return; if (!e || e.dead) pick(); if (e) S.damage(u, e, S.ad(u, v('ADDamagePerSummonAttack')), 'physical', 'ability', { by: 'orchestra' }); });
+        let e = first[j % first.length]; const spot = { hex: e.hex, x: e.x, y: e.y };
+        for (let n = 0; n < v('NumAttacksPerSummon'); n++) S.after((j % 2 ? 1 : 0.7) + 1.25 * n, () => { if (S.over) return; if (e?.dead) e = S.nearest(spot, S.enemies(u))[0]; if (e) S.damage(u, e, S.ad(u, v('ADDamagePerSummonAttack')), 'physical', 'ability', { by: 'orchestra' }); });
       }
     } },
   },
