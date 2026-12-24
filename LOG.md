@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**agrim's K/DA Tocker's run predicted before its results** (agrim: "new vod is in. got a bunch of kda, rakan, vlad")
+- 18 fights, 2-2 to 3-9, with where units walk and where Evelynn lands. Saved with the code that made them ([predictions](sim/predictions/2026-12-24b_tockers_18_fights.md)). 3-10 is left out, because agrim adds items during the fight.
+
 **Whom Baron Nashor's musicians attack** (agrim: "why is baron nashor still guessed? dont we have footage")
 - Read from all six of his casts: they go for the 4 enemies nearest to him, seem to be shared out evenly, and take the enemy nearest to themselves when theirs dies. Nothing can target them, and they keep playing after he dies ([readings](vod-fights/blind_2026-12-23d/README.md)). The sim does the same now; it used to pick at random. In 6-3 he now deals 12,600 (13,300 before, 12,943 really) in a 15.3s fight (15.0 before, 17.2 really). The rest of the recorded fights are level: right winner in 67 of 76, as before.
 - Evelynn's opening: agrim remembered a fight where she teleported in place because her hexes were taken. That fits 3-3 of the Gu Feng game, but not every opening, so where she lands behind a walking target stays open ([STATUS.md](sim/STATUS.md)).

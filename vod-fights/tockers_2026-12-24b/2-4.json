@@ -91,27 +91,29 @@
      "Hand Of Justice",
      "Edge of Night"
     ]
-   },
+   }
+  ],
+  "others": [
    {
-    "champion": "Training Dummy",
+    "name": "Training Dummy",
     "star": 1,
     "row": 1,
     "col": 4
    },
    {
-    "champion": "Training Dummy",
+    "name": "Training Dummy",
     "star": 1,
     "row": 2,
     "col": 4
    },
    {
-    "champion": "Training Dummy",
+    "name": "Training Dummy",
     "star": 1,
     "row": 3,
     "col": 4
    },
    {
-    "champion": "Training Dummy",
+    "name": "Training Dummy",
     "star": 1,
     "row": 4,
     "col": 4

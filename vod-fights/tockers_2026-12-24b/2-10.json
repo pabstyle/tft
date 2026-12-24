@@ -97,28 +97,6 @@
     ]
    },
    {
-    "champion": "Rakan",
-    "star": 1,
-    "row": 1,
-    "col": 6,
-    "items": [
-     "Titan's Resolve",
-     "Crownguard",
-     "Bloodthirster"
-    ]
-   },
-   {
-    "champion": "Rakan",
-    "star": 1,
-    "row": 1,
-    "col": 2,
-    "items": [
-     "Titan's Resolve",
-     "Crownguard",
-     "Bloodthirster"
-    ]
-   },
-   {
     "champion": "Xayah",
     "star": 2,
     "row": 4,
@@ -129,6 +107,18 @@
      "Deathblade"
     ]
    }
-  ]
+  ],
+  "options": {
+   "clones": [
+    {
+     "row": 1,
+     "col": 6
+    },
+    {
+     "row": 1,
+     "col": 2
+    }
+   ]
+  }
  }
 }

@@ -156,13 +156,13 @@
     "star": 3,
     "row": 3,
     "col": 1
-   },
-   {
-    "champion": "Infernal Idol",
-    "star": 4,
+   }
+  ],
+  "options": {
+   "idol": {
     "row": 1,
     "col": 4
    }
-  ]
+  }
  }
 }
