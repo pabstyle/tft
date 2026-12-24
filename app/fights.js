@@ -10,5 +10,6 @@ function row(f) {
   b.onclick = () => { const problem = app.sim.open(f.spec, `Round ${f.round} loaded. ${won ? `In the real fight, ${won === 'You won' ? 'you won' : won} after ${f.result.seconds} seconds.` : 'The real result isn\'t in yet.'} Undo brings your last board back.`); $msg.textContent = problem ?? ''; if (!problem) location.hash = 'sim'; };
   li.append(b); return li;
 }
+app.recorded = FIGHTS; // the simulator looks up the real numbers of a board here
 const $msg = document.getElementById('fightMsg');
 document.getElementById('fightList').replaceChildren(...FIGHTS.flatMap(g => { const ul = el('ul'); ul.append(...g.fights.map(row)); return [el('h2', '', g.title), el('p', 'soft', `${g.fights.length} fights`), ul]; }));

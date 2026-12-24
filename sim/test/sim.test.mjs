@@ -704,3 +704,16 @@ test("Gwen's snip covers three rows; Kayle's swords hit 0.5s after her 4.5s; Jhi
   const j = timed('Jhin', { row: 4 }); j.S.run(); const shots = j.S.log.filter(e => e.type === 'damage' && e.u === 0), n = []; for (const e of shots) if (e.by === 'violin') n[Math.round(e.t * 10)] = (n[Math.round(e.t * 10)] ?? 0) + 1;
   assert.deepEqual(n.filter(Boolean).slice(0, 5), [1, 2, 3, 4, 1]);
 });
+
+test("the replay's running panel totals end at the fight's own, and only the magic part of Blocked is purple", () => {
+  const S = build(loadFight(new URL('../../vod-fights/blind_2026-12-23b/3-6.json', import.meta.url).pathname), 3, true); S.run();
+  const last = S.frames.at(-1)[2]; S.units.forEach((u, i) => { const p = S.panel(u); assert.deepEqual(last[i], [p.damage, p.blocked, p.magic, p.healed, p.shielded].map(Math.round), u.name); assert.ok(p.magic <= p.blocked + 1e-6); });
+  assert.ok(S.units.some(u => S.panel(u).magic > 0) && S.units.some(u => S.panel(u).blocked > S.panel(u).magic + 1));
+  for (let k = 1; k < S.frames.length; k++) S.frames[k][2].forEach((x, i) => x.forEach((v, j) => assert.ok(v >= S.frames[k - 1][2][i][j], 'totals only grow')));
+});
+
+test('the summary covers the Infernal Idol too, with Blocked and healing for every unit', () => {
+  const P = loadFight(new URL('../../vod-fights/blind_2026-12-23b/3-6.json', import.meta.url).pathname), s = summarise(P, runMany(P, { runs: 10 }));
+  assert.ok(s.units.some(u => u.team === 'a' && u.name === 'Infernal Idol')); assert.ok(s.units.every(u => u.blocked.low <= u.blocked.typical && u.healing.typical <= u.healing.high));
+  assert.ok(Object.keys(s.survivors_when_winning.a).every(k => +k <= 7), 'the Idol is no survivor');
+});
