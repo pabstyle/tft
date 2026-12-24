@@ -11,6 +11,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim pointed out how much crits decide there. Forcing eight of the enemy Syndra's ability hits to crit or not moves agrim's odds in 3-6 from 0% to 71%, with everything else the same. The real ones, read from the Health bars, were about average. Because of luck like this, agrim decided that the winner of one fight is a weak measure, so every fight is judged by its events first.
 - The live app was updated to v107, which has the taunt fix.
 
+**Olaf's way to the backline in 3-6** (agrim: "in the real game, olaf walks towards the backline, not the infernal idol")
+- He goes round because the Infernal Idol takes the last free hex in front of him. In the sim he turns right instead, mostly because of Sett's wrong first step, and otherwise because he beats the Idol to that hex.
+- That gave a new idea: once units are walking, the one further left seems to get a hex two of them want (13 of 18 cases), the opposite of the first step. It is in the sim as a rule that is switched off. It was found on fights already used, so it will be tested on the second recording's paths, which nobody has read yet, with the pass mark written down first ([STATUS.md](sim/STATUS.md)).
+
 **Blocked and healing in the app** (agrim: "these numbers need to be added in the sim too so we can compare")
 - The replay now has the game's three panels: Damage, Blocked (split into physical and magic) and Shields and healing, with the Infernal Idol and clones listed too. For a recorded fight the real numbers stand beside the sim's ([how it works](app/README.md#comparing-with-the-in-game-panels)). Damage now counts overkill, as the game does.
 - agrim's screenshots are the panels of 3-6 of the third recording, so [those numbers](vod-fights/blind_2026-12-23b/RESULTS.md) are saved. The sim is close for most units, but its Taric heals and shields about 1,740 and really did 865. The real Olaf blocked mostly magic damage, and the sim's blocks mostly physical.

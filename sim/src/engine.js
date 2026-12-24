@@ -552,6 +552,7 @@ export class Fight {
       this.tick++; this.time = this.tick * this.dt; this._overtime();
       const q = this.queue.get(this.tick);
       if (q) { this.queue.delete(this.tick); for (const fn of q) { fn(); if (this.over) break; } }
+      if (this.R.later_move_order === 'left_first' && this.tick > 2) { const row = u => u.team ? ROW(u.hex) : 7 - ROW(u.hex); order.sort((a, b) => row(a) - row(b) || X[a.hex] - X[b.hex]); }
       for (let k = 0; k < this.units.length && !this.over; k++) { const u = order[k] ?? this.units[k]; if (!u.dead) this.act(u); }
       if (this.record && (this.tick % every === 0 || this.over)) this.frame();
     }
