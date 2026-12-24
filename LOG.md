@@ -7,6 +7,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **agrim's first Tocker's Trials run** (agrim: "the best way to go is for me to just play a tockers game, send it to you, and then you can gauge what each level looks like")
 - Read both boards of all 30 rounds, agrim's gold and levels, and the first 5 seconds of every fight ([tockers_2026-12-24](vod-fights/tockers_2026-12-24/README.md)), so the test boards only ask for what agrim can get.
 - The moment each unit sets off can now be read to a few thousandths of a second. Units go in steps of 1/30 s, most together and a few one step later.
+- agrim's prismatic Ionic Spark is read too: fans run over the board from about 1.6s and hit every enemy in their way, 14,000 to 20,000 damage a fight ([how it works](vod-fights/tockers_2026-12-24/ionic_spark_prismatic.md)). The sim doesn't have it yet.
 
 **Who a unit attacks next**
 - Read [56 cases](vod-fights/target_ties/README.md) from five recordings, 26 of them held back as a blind test of the sim's rule, which it didn't pass. The hits come from the open damage panel, now read by script for a whole fight.
