@@ -4,8 +4,8 @@ Made by `node tools/abilities.mjs` from the notes in the code, so change those a
 
 Every champion's ability runs in the sim with the numbers of the patch. This lists what the ability text and the recordings don't settle yet, or what is left out. "Built" doesn't mean checked against many fights: `tools/score_all.py --champions` shows how far off each one still is.
 
-- **20 of 94 have nothing open.**
-- 61 are built, with at least one guess left.
+- **21 of 94 have nothing open.**
+- 60 are built, with at least one guess left.
 - 12 are partly built.
 - 1 with something open are in no recording.
 
@@ -67,7 +67,6 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Viego | 3 | His permanent swords only count if the fight gives them (options.stacks: { Viego: 2 }). An enemy's can't be seen | 1st: agrim 2-1, 2-2, 2-3<br>Ionic Spark: agrim 3-5; enemy 2-3, 3-5, 3-6, 4-5 and 1 more<br>Baron Nashor: enemy 2-6, 3-6 |
 | Ahri | 4 | Her flow state starts once she has 14 fox-fires.<br>How much faster she moves in it is not included | Ionic Spark: enemy 4-5, 5-2<br>Tocker's: agrim 2-10, 2-6, 2-7, 2-8 and 10 more<br>1st (another player's board) |
 | Aurora | 4 | Her best line is the one that hits the most enemies from any free hex within 4.<br>Enemies still go for the hex she blinks back to | Ionic Spark: agrim 4-2, 4-3, 4-5, 4-6 and 7 more<br>Baron Nashor: enemy 5-3, 5-6, 6-3<br>Gu Feng: enemy 5-6, 6-1 |
-| Garen | 4 | The width of his wave, 2.7 hexes, is by eye | Ionic Spark: enemy 4-3, 4-5, 5-2<br>Gu Feng: enemy 4-5, 5-2, 5-3<br>1st (another player's board) |
 | Graves | 4 | All 5 bullets hit his target when it is alone in the cone. Otherwise 3 hit it and the other 2 hit someone else in the cone (guess) | Sona: enemy 4-1, 5-2, 6-1, 6-5<br>Baron Nashor: enemy 4-6<br>Gu Feng: enemy 5-6, 6-1<br>1st (another player's board) |
 | Jhin | 4 | Whether Encore makes his violins fire again (own casts: they flash twice per attack with Encore active, so perhaps) | Gu Feng: enemy 5-1, 5-5<br>Tocker's: agrim 2-10, 2-4, 2-5, 2-6 and 13 more |
 | Leona | 4 | The beams take turns between enemies within 2 hexes, or the 3 nearest if nobody is | 2nd: enemy 5-1<br>Sona: agrim 5-3, 5-5, 5-6, 6-1 and 3 more<br>Ionic Spark: enemy 4-5, 5-1, 5-2<br>Baron Nashor: enemy 5-1, 5-3, 5-5, 5-6 and 2 more<br>Gu Feng: agrim 3-1, 3-2, 3-3, 3-5 and 7 more; enemy 4-5<br>Tocker's: agrim 2-10, 2-9, 3-1, 3-2 and 7 more |
@@ -100,4 +99,4 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 
 ## Nothing open
 
-Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Bard, Draven, Galio, Malzahar, Senna, Swain, Alune, Jinx, Kayle, Thresh, Xayah, Twisted Fate.
+Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Bard, Draven, Galio, Malzahar, Senna, Swain, Alune, Garen, Jinx, Kayle, Thresh, Xayah, Twisted Fate.

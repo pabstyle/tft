@@ -115,14 +115,20 @@ export const HIGH = {
     } },
   },
   DA_Garen19: {
-    status: 'built', notes: ['The width of his wave, 2.7 hexes, is by eye'], ownTrait: true,
+    status: 'built', notes: [], ownTrait: true,
     init(S, u, v) { // Synthwave, his own trait
       S.on(u, 'taken', () => { if (u.waved || !(u.hp > 0) || S.frac(u) > v('UniqueTrait_HealthThreshold')) return; u.waved = true; S.shield(u, u, v('UniqueTrait_PercentHealShieldRepeat') * (u.gotHealing ?? 0), v('UniqueTrait_ShieldDuration')); });
       S.on(u, 'healed', x => { u.gotHealing = (u.gotHealing ?? 0) + x; });
     },
     cast: { time: 1.5, at: 0, run(S, u, t, v) {
       healOver(S, u, S.ap(u, v('HealAP')) + v('HealPercentHealth') * u.maxHp, v('PercentHealUpFront'), v('HealOverSeconds'), 0.3);
-      later(S, u, 0.87, () => { const at = live(S, u, t); if (at) for (const e of S.onLine(u, at, 99, 1.35)) later(S, u, Math.hypot(e.x - u.x, e.y - u.y) / 6, () => { if (e.dead) return; S.applyDebuff(u, e, 'weaken', v('WeakenPercent') / 100, v('WeakenDuration')); S.damage(u, e, S.ad(u, v('Damage')), 'physical'); }); }); // the wave leaves at 0.87s, is 2.5 to 3 hexes wide and runs to the edge of the board: front row hit at about 1.0s, back row at 1.5s (two casts, read December 24)
+      // The wave leaves at 0.87s, is 3 hexes wide all the way, flies 8.3 hexes a second off the board and also hits units right beside him.
+      // Three casts, read December 24: 7 of 10, 6 of 10 and all 9 enemies hit, everyone up to 1.3 hexes to the side and nobody from 2.2 on.
+      // The 0.25 on top of half its width is the size of the unit it touches, the same as for Kayn.
+      later(S, u, 0.87, () => {
+        const at = live(S, u, t); if (!at) return; const d = Math.hypot(at.x - u.x, at.y - u.y) || 1, back = 0.25 / d, from = { team: u.team, x: u.x - back * (at.x - u.x), y: u.y - back * (at.y - u.y) };
+        for (const e of S.onLine(from, at, 99, 1.5 + 0.25)) later(S, u, Math.hypot(e.x - u.x, e.y - u.y) / 8.3, () => { if (e.dead) return; S.applyDebuff(u, e, 'weaken', v('WeakenPercent') / 100, v('WeakenDuration')); S.damage(u, e, S.ad(u, v('Damage')), 'physical'); });
+      });
     } },
   },
   DA_Graves19: {

@@ -740,6 +740,10 @@ test("Garen's wave is almost 3 hexes wide and reaches the back row; Qiyana's is 
   assert.ok(back.length >= 2); assert.ok(back.every(e => e.t > front.t + 0.3)); near(front.t, 1.03, 0.05);
   const q = timed('Qiyana', {}, [...foes, ['Jax', 2, 3], ['Kayn', 2, 4], ['Vi', 2, 5]]).run().hits(0); near(q[0].t, 0.2, 0.05); assert.ok(q.length >= 2); assert.ok(q.every(e => e.v === 1 || e.v > 6));
 });
+test("Garen's wave hits units up to 1.5 hexes to the side and right beside him, not from 2 on", () => {
+  const foes = [['Sett', 1, 4], ['Jax', 1, 5], ['Kayn', 1, 2], ['Vi', 1, 7]], { S, u, run } = timed('Garen', {}, foes); const g = run().hits(0).map(e => S.units[e.v].name).sort();
+  assert.ok(g.includes('Sett') && g.includes('Jax') && !g.includes('Vi'), g.join());
+});
 test("Each of Zeri's 6 lasers crosses the whole board through her target, from 2.1s to 2.55s", () => {
   const l = timed('Zeri', { row: 4 }).run().hits(0); assert.equal(l.length, 6); near(l[0].t, 2.1, 0.06); near(l[5].t, 2.55, 0.08);
 });
