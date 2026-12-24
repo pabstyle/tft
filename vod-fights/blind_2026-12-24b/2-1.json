@@ -1,0 +1,73 @@
+{
+ "name": "agrim's Kayle game, December 24, round 2-1",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. The enemy's gold (Gambler's Blade) is not read.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "visitor",
+ "a": {
+  "level": 3,
+  "augments": [
+   "Living Forge"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 3,
+  "augments": [
+   "Shimmerscale Essence"
+  ],
+  "units": [
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Gambler's Blade"
+    ]
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt"
+    ]
+   }
+  ]
+ }
+}

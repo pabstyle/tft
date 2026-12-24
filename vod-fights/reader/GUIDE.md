@@ -48,6 +48,8 @@ These changed fights and were found late, so look for each one in every game.
 - **Stars.** "◁" is 1, "◇" is 2, gold is 3. A wrong star makes the reader leave a unit unnamed. The panel's portraits show stars too, so check there before sending the boards: four were wrong in the third recording.
 - **Hexes.** A bar with items sits higher, up to 28 pixels at 1080p with three. That can put a unit one row off.
 - **Radiant items** match their normal version. A gold frame gives them away.
+- **A bar over the enemy's bench** can belong to a benched unit (Gnar in 4-5 of the Kayle game). Compare the count with the level on the name tag.
+- **The Infernal Idol floats**, with his feet about half a hex above his own hex and his bar far higher.
 - Two copies of a champion: the reader calls the second one `Malzahar (a)'`.
 
 ## Traps in reading a result
@@ -89,7 +91,7 @@ Give `scan.py` `"fps": 60, "from_still": true` and an end 5.2 s after zero, then
 
 ## Home or visitor
 
-Each fight is on the arena of one of the two players. On a trip the picture fades out about 3.5s before the clock starts, and a portal opens on the half of the player who travels, about 0.6s before the fight. Compare the arena with the one agrim plans on to be sure; two arenas can look alike (5-2 of the Ionic Spark game). All 105 fights are in `../home_or_visitor.csv`.
+Each fight is on the arena of one of the two players. On a trip the picture fades out about 3.5s before the clock starts, and a portal opens on the half of the player who travels, about 0.6s before the fight. Compare the arena with the one agrim plans on to be sure; two arenas can look alike (5-2 of the Ionic Spark game). All fights are in `../home_or_visitor.csv`.
 
 ## The recordings so far
 
@@ -104,9 +106,12 @@ Each fight is on the arena of one of the two players. On a trip the picture fade
 | 7 | `A:` "2026-12-24 16-24-30.mp4", Tocker's Trials | Boards and first 5s read, [tockers_2026-12-24](../tockers_2026-12-24/). Its zeros are in `enemy_boards.csv` |
 | 8 to 10 | `A:` "2026-12-24 18-00-31.mp4", "18-09-41" and "18-13-58", movement tests | First 5s read, [tests](../tockers_2026-12-24/tests/), with their zeros. `compare_runs.py` compares two runs |
 | 11 to 13 | `A:` "2026-12-24 20-31-26.mp4" (K/DA), "20-52-04" (Lulu) and "21-07-51" (Thresh, Smeech), Tocker's Trials | Only for agrim's own units: [own_casts_2026-12-24.md](../own_casts_2026-12-24.md) |
+| 14 | `A:` "2026-12-24 23-50-26.mp4", Kayle, normal game | Boards read, results held back until the predictions are saved, [blind_2026-12-24b](../blind_2026-12-24b/). Its zeros are below |
 
 Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
 
 The fifth recording's zeros, as an example: 2-1 171.933, 2-2 248.9, 2-3 320.5, 2-5 434.933, 2-6 506.767, 3-1 634.1, 3-2 723.65, 3-3 792.583, 3-5 898.483, 3-6 980.967, 4-1 1087.633, 4-2 1175.83, 4-3 1242.0, 4-5 1342.947, 4-6 1407.617, 5-1 1520.817, 5-2 1591.08, 5-3 1661.653, 5-5 1764.497, 5-6 1826.703, 6-1 1925.57, 6-2 1988.35, 6-3 2045.18. It ends at 2080.5.
 
 The sixth's: 2-1 160.733, 2-2 229.367, 2-3 299.733, 2-5 408.033, 2-6 481.067, 3-1 601.767, 3-2 689.633, 3-3 760.433, 3-5 867.933, 3-6 936.6, 4-1 1045.467, 4-2 1139.833, 4-3 1204.533, 4-5 1304.1, 4-6 1374.267, 5-1 1479.267, 5-2 1555.233, 5-3 1619.433, 5-5 1720.7, 5-6 1790.4, 6-1 1896.433. It ends at 1933.8.
+
+The Kayle game's: 2-1 186.1, 2-2 247.233, 2-3 314.133, 2-5 416.867, 2-6 482.233, 3-1 601.8, 3-2 692.167, 3-3 757.867, 3-5 866.333, 3-6 935.733, 4-1 1046.567, 4-2 1138.6, 4-3 1206.9, 4-5 1315.933, 4-6 1384.133, 5-1 1492.567, 5-2 1561.633, 5-3 1629.167, 5-5 1735.633, 5-6 1802.133, 6-1 1908.167, 6-2 1974.5, 6-3 2042.4, 6-5 2133.733, 6-6 2197.9, 7-1 2296.633.

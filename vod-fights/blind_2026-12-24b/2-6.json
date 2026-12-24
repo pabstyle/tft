@@ -1,0 +1,85 @@
+{
+ "name": "agrim's Kayle game, December 24, round 2-6",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "visitor",
+ "a": {
+  "level": 4,
+  "augments": [
+   "Living Forge"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   },
+   {
+    "champion": "Samira",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Living Forge"
+  ],
+  "units": [
+   {
+    "champion": "Samira",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "B.F. Sword",
+     "Gold Collector"
+    ]
+   },
+   {
+    "champion": "Nasus",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ }
+}

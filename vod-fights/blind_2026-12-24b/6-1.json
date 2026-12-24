@@ -1,0 +1,197 @@
+{
+ "name": "agrim's Kayle game, December 24, round 6-1",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 6,
+ "arena": "visitor",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Living Forge",
+   "Augmented Power",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Steadfast Heart",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Smeech",
+    "star": 1,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Titan's Resolve",
+     "Death's Defiance",
+     "Hextech Gunblade"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Red Buff",
+     "Void Staff",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Flickerblades",
+     "Flickerblades"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 4,
+    "col": 1
+   }
+  }
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Living Forge",
+   "Blind Box",
+   "Piñata",
+   "Knowledge Download II"
+  ],
+  "units": [
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Vladimir",
+    "star": 1,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 1,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Hand Of Justice",
+     "Silvermere Dawn"
+    ]
+   },
+   {
+    "champion": "Nasus",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Jhin",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     "Gold Collector"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Striker's Flail",
+     "Morellonomicon",
+     "Blighting Jewel"
+    ]
+   },
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Crownguard"
+    ]
+   }
+  ],
+  "others": [
+   {
+    "name": "Training Dummy",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Giant's Belt",
+     "Giant's Belt"
+    ]
+   }
+  ]
+ }
+}

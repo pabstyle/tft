@@ -1,0 +1,76 @@
+{
+ "name": "agrim's Kayle game, December 24, round 2-2",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. The enemy count of Rabadon's Deathcap takedowns (Deadlier Caps) is not read.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "home",
+ "a": {
+  "level": 3,
+  "augments": [
+   "Living Forge"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Deadlier Caps"
+  ],
+  "units": [
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Tear Of The Goddess",
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   }
+  ]
+ }
+}

@@ -11,7 +11,9 @@
 - Late items were checked on both sides at 3 and 7 seconds. One added later could be missed.
 - How Ionic Spark's gifts and letters work was read from this recording before the predictions, at agrim's suggestion. Nothing else about the fights was shared.
 
-## Charms agrim used (not in the boards)
+## Charms agrim used
+
+Not in the board files. The app and `predict.mjs` add them from `sim/predictions/extras.mjs`.
 
 Read afterwards from the item bench and the tooltips, when agrim asked whether consumables were counted. They weren't, so the saved predictions made agrim's side slightly too weak from 4-6 on. The champion is from the tooltip while the charm was dropped, except Jinx's two, which agrim told us.
 

@@ -1,0 +1,99 @@
+{
+ "name": "agrim's Kayle game, December 24, round 3-1",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. Senna's Thief's Gloves show Sparring Gloves and Archangel's Staff.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "home",
+ "a": {
+  "level": 5,
+  "augments": [
+   "Living Forge"
+  ],
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Pain into Passion"
+  ],
+  "units": [
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Thief's Gloves",
+     "Sparring Gloves",
+     "Archangel's Staff"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Amumu",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 79
+  }
+ }
+}

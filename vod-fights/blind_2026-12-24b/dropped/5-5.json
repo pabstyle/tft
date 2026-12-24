@@ -1,0 +1,186 @@
+{
+ "name": "agrim's Kayle game, December 24, round 5-5",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim. Dropped: the enemy put Jeweled Gauntlet on Xayah and Gargoyle Stoneplate on Kennen before 3 seconds.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "visitor",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Living Forge",
+   "Augmented Power",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Steadfast Heart",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Locke",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Smeech",
+    "star": 1,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Hextech Gunblade"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Red Buff",
+     "Void Staff",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Flickerblades",
+     "Flickerblades"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 4,
+    "col": 1
+   }
+  }
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Golden Gamble",
+   "Late Game Specialist",
+   "Aim High"
+  ],
+  "units": [
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Xayah",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Scroll of The Beast"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 2,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Janna",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Lee Sin",
+    "star": 2,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Sterak's Gage",
+     "Edge of Night",
+     "Quicksilver"
+    ]
+   },
+   {
+    "champion": "Wukong",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Evenshroud",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Crownguard",
+     "Gargoyle Stoneplate",
+     "Spirit Visage"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 0
+  }
+ }
+}

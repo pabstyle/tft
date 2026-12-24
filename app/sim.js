@@ -2,8 +2,10 @@
 const view = document.getElementById('viewSim'), away = () => view.hidden; // keys and pastes meant for another tab are left alone
 const { X, Y, N, NEIGHBOURS } = m_hex, $ = i => document.getElementById(i), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const cv = $('c'), g = cv.getContext('2d'), COL = ['#86ccff', '#ff9b7d'], RH = Math.sqrt(3) / 2, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const patch = D.patch, champs = new Map(patch.champions.map(c => [c.name, c])), items = new Map(patch.items.map(i => [i.name, i]));
-const champOf = n => champs.get(n) ?? patch.champions.find(c => c.id === n), itemOf = n => items.get(n) ?? patch.items.find(c => c.id === n);
+const patch = D.patch, champs = new Map(patch.champions.map(c => [c.name, c]));
+/** Finds a champion or item by name or id. Capitals and punctuation don't matter, as in the engine (setup.js), so any fight file that runs there opens here. */
+const finder = list => { const plain = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, ''), by = new Map(list.map(x => [plain(x.name), x])); return n => by.get(plain(n)) ?? list.find(x => x.id === n); };
+const champOf = finder(patch.champions), itemOf = finder(patch.items);
 const STATUS = { built: 'Fully built', partial: 'Partly built', simple: 'Simple version of its ability', attacks: 'Only attacks for now' };
 
 // ---- icons ---------------------------------------------------------------------------------------
@@ -24,7 +26,7 @@ const AUGS = [...(patch.augments ?? []).map(a => a.name), ...Object.values(m_set
 const teamOf = u => (u.hex < N / 2 ? 0 : 1);
 function toSpec(b = board) {
   const o = { ...(b.name ? { name: b.name } : {}), patch: patch.patch, stage: b.stage, arena: b.arena };
-  for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), ...(b[k].others?.length ? { others: b[k].others } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, row: s.row, col: s.col, items: u.items }; }) };
+  for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), ...(b[k].others?.length ? { others: b[k].others } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, ...(u.consumables?.length ? { consumables: u.consumables } : {}), row: s.row, col: s.col, items: u.items }; }) };
   return o;
 }
 function fromSpec(s) {
@@ -38,7 +40,7 @@ function fromSpec(s) {
     const counts = (x, ok) => Object.fromEntries(Object.entries(x && typeof x === 'object' ? x : {}).filter(([n, v]) => ok(n) && +v > 0).map(([n, v]) => [n, Math.min(9999, Math.round(+v))]));
     for (const [q, ok] of [['stored', n => AUGS.includes(n)], ['stacks', n => champs.has(n)]]) { const l = counts(op[q], ok); if (Object.keys(l).length) b[k].options[q] = l; }
     if (patch.traits.some(t => t.name === op.stickTogether)) b[k].options.stickTogether = op.stickTogether; if (champs.has(op.fourcing)) b[k].options.fourcing = op.fourcing; if (Array.isArray(op.huge)) b[k].options.huge = op.huge.filter(n => champs.has(n)); if (Array.isArray(op.moreSpotlights)) { const l = op.moreSpotlights.map(spot).filter(Boolean).slice(0, 2); if (l.length) b[k].options.moreSpotlights = l; }
-    if (Array.isArray(op.contracts)) b[k].options.contracts = op.contracts.filter(n => champs.has(n)); if (+op.contractKills > 0) b[k].options.contractKills = Math.min(999, Math.round(+op.contractKills)); if (op.bardHorn === false) b[k].options.bardHorn = false; if (+op.gold > 0) b[k].options.gold = Math.min(999, Math.round(+op.gold)); if (+op.hype > 0) b[k].options.hype = Math.min(9999, +op.hype);
+    if (Array.isArray(op.contracts)) b[k].options.contracts = op.contracts.filter(n => champs.has(n)); if (+op.contractKills > 0) b[k].options.contractKills = Math.min(999, Math.round(+op.contractKills)); if (op.bardHorn === false) b[k].options.bardHorn = false; if (+op.gold > 0) b[k].options.gold = Math.min(999, Math.round(+op.gold)); if (+op.hype > 0) b[k].options.hype = Math.min(9999, +op.hype); for (const q of ['mysticalInstruments', 'fanGifts']) if (+op[q] > 0) b[k].options[q] = Math.min(9999, Math.round(+op[q]));
     if (Array.isArray(T.others)) { const l = T.others.filter(x => ['Training Dummy', 'The Tower'].includes(x?.name) && spot(x)).slice(0, 4).map(x => ({ name: x.name, star: [1, 2, 3].includes(+x.star) ? +x.star : 1, ...spot(x), ...(+x.health > 0 ? { health: Math.min(99999, Math.round(+x.health)) } : {}), items: (Array.isArray(x.items) ? x.items : []).slice(0, 3).filter(n => itemOf(n)) })); if (l.length) b[k].others = l; }
     const ten = x => Math.min(10, Math.max(0, Math.round(+x) || 0));
     if (BANDS.includes(op.sonaBand)) b[k].options.sonaBand = op.sonaBand; if (op.mixer && typeof op.mixer === 'object') b[k].options.mixer = { health: ten(op.mixer.health), ad: ten(op.mixer.ad), ap: ten(op.mixer.ap) };
@@ -47,6 +49,7 @@ function fromSpec(s) {
       const c = champOf(u.champion); if (!c) throw new Error(`No champion called "${u.champion}" in patch ${patch.patch}`);
       const hex = m_hex.fromSeat(i, +u.row, +u.col); if (used.has(hex)) throw new Error(`Two units share a hex on team ${k.toUpperCase()}`); used.add(hex);
       b.units.push({ champion: c.name, star: [1, 2, 3].includes(+u.star) ? +u.star : 1, hex, items: (u.items ?? []).slice(0, 3).map(n => { const x = itemOf(n); if (!x) throw new Error(`No item called "${n}" in patch ${patch.patch}`); return x.name; }) });
+      const boosts = (Array.isArray(u.consumables) ? u.consumables : []).map(itemOf).filter(x => x && m_items.BOOSTS[x.id]).map(x => x.name).slice(0, 20); if (boosts.length) b.units.at(-1).consumables = boosts; // charms and stat boosters used on it in earlier rounds
     }
   }
   for (const [t, k] of ['a', 'b'].entries()) for (const i of b[k].options.instruments ?? []) { const h = m_hex.fromSeat(t, i.row, i.col); if (used.has(h)) throw new Error('Something shares a hex with an instrument'); used.add(h); }
@@ -270,7 +273,7 @@ const setStar = n => { change(d => { d.units[sel].star = n; }); };
 function refresh() {
   const u = board.units[sel]; $('unit').hidden = !u; $('intro').hidden = !!u; if (JSON.stringify(drumsLeft()) !== drumKey) grid();
   if (u) {
-    const c = champOf(u.champion); $('uIcon').replaceChildren(icon('champions', c)); $('uName').textContent = c.name; $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. ${STATUS[m_setup.buildStatus(c, patch)]}`;
+    const c = champOf(u.champion); $('uIcon').replaceChildren(icon('champions', c)); $('uName').textContent = c.name; $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. ${STATUS[m_setup.buildStatus(c, patch)]}`; if (u.consumables) $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. With ${u.consumables.join(', ')}`; $('uInfo').title = $('uInfo').textContent;
     $('uStars').replaceChildren(...[1, 2, 3].map(n => { const b = el('button', '', n + '★'); b.setAttribute('aria-pressed', n === u.star); b.setAttribute('aria-label', n + ' star'); b.onclick = () => setStar(n); return b; }));
     $('held').replaceChildren(...u.items.map((n, j) => { const b = el('button'); b.title = `Remove ${n}`; b.setAttribute('aria-label', b.title); b.append(icon('items', itemOf(n))); b.onclick = () => takeItem(sel, j); b.oncontextmenu = e => { e.preventDefault(); if (lastPointer !== 'touch') takeItem(sel, j); }; return b; }), ...(u.items.length ? [] : [el('span', 'soft', 'No items yet')]));
     const T = 'ab'[teamOf(u)], can = ['Kayn', 'Sett', 'Ezreal', "K'Sante", 'Alune', 'Yone', 'Aphelios'].includes(c.name) || (c.name === 'Sona' && board[T].options.sonaBand === 'Heartsteel'); $('biasBox').hidden = !can; $('bias').checked = (board[T].options.biases ?? []).includes(c.name);
@@ -371,13 +374,14 @@ $('paste').onclick = () => { if (!pasteText($('text').value, waiting)) say('That
 // ---- running fights in the background ------------------------------------------------------------
 let job = null, P = null, sum = null;
 const workerMain = () => { onmessage = e => { const { spec, patch, rules, from, n } = e.data; try { const P = m_setup.prepare(spec, patch, rules); for (let k = 0; k < n; k += 25) postMessage({ res: m_batch.runMany(P, { seed: from + k, runs: Math.min(25, n - k) }) }); postMessage({ done: true }); } catch (x) { postMessage({ error: x.message }); } }; };
-function simulate(spec, runs, progress) {
+function simulate(spec, runs, progress, own) {
   const from = 1 + Math.floor(Math.random() * 1e6), Q = m_setup.prepare(spec, patch, D.rules), res = [];
   return new Promise((ok, no) => {
     const finish = () => { res.sort((a, b) => a.seed - b.seed); ok({ P: Q, sum: m_batch.summarise(Q, res) }); };
-    const here = () => { const step = () => { try { const n = Math.min(10, runs - res.length); res.push(...m_batch.runMany(Q, { seed: from + res.length, runs: n })); progress(res.length); if (res.length < runs) setTimeout(step, 0); else finish(); } catch (e) { no(e); } }; step(); };
+    const here = () => { const step = () => { if (own.stopped) return; try { const n = Math.min(10, runs - res.length); res.push(...m_batch.runMany(Q, { seed: from + res.length, runs: n })); progress(res.length); if (res.length < runs) setTimeout(step, 0); else finish(); } catch (e) { no(e); } }; step(); };
     let ws = []; const count = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), each = Math.ceil(runs / count); let left = 0, failed = false; const kill = () => { ws.forEach(w => w.terminate()); URL.revokeObjectURL(url); };
     const url = URL.createObjectURL(new Blob([$('engine').textContent, `\n(${workerMain})();`], { type: 'text/javascript' }));
+    own.stop = () => { own.stopped = failed = true; kill(); no(new Error('stopped')); };
     const fallback = () => { if (failed) return; failed = true; kill(); res.length = 0; here(); };
     try {
       for (let i = 0; i * each < runs; i++) { const w = new Worker(url); ws.push(w); left++; w.onerror = e => { e.preventDefault?.(); fallback(); }; w.onmessage = e => { if (failed) return; if (e.data.error) { failed = true; kill(); no(new Error(e.data.error)); } else if (e.data.done) { if (!--left) { kill(); finish(); } } else { res.push(...e.data.res); progress(res.length); } }; w.postMessage({ spec, patch, rules: D.rules, from: from + i * each, n: Math.min(each, runs - i * each) }); }
@@ -386,9 +390,9 @@ function simulate(spec, runs, progress) {
 }
 /** Runs the odds. From a fight being watched, the odds are added and that fight stays on. */
 async function runOdds() {
-  if (job) return; const watching = mode === 'fight', button = $(watching ? 'getOdds' : 'run'), label = button.textContent, note = t => { if (watching) $('oddsText').textContent = t; else say(t); }; const runs = +$('runs').value; job = true; armed = null; marks(); refresh(); button.textContent = 'Running'; button.disabled = true; note(`Running 0 of ${runs.toLocaleString()}`);
-  try { const r = await simulate(toSpec(), runs, n => note(`Running ${n.toLocaleString()} of ${runs.toLocaleString()}`)); if (!watching || mode === 'fight') { P = r.P; sum = r.sum; say(''); if (watching) { results(); draw(); } else openFight(); } }
-  catch (e) { note(`That fight couldn't run: ${e.message}`); }
+  if (job) return; const watching = mode === 'fight', button = $(watching ? 'getOdds' : 'run'), label = button.textContent, note = t => { if (watching) $('oddsText').textContent = t; else say(t); }; const runs = +$('runs').value, own = job = {}; armed = null; marks(); refresh(); button.textContent = 'Running'; button.disabled = true; note(`Running 0 of ${runs.toLocaleString()}`);
+  try { const r = await simulate(toSpec(), runs, n => note(`Running ${n.toLocaleString()} of ${runs.toLocaleString()}`), own); if (!watching || mode === 'fight') { P = r.P; sum = r.sum; say(''); if (watching) { results(); draw(); } else openFight(); } }
+  catch (e) { if (!own.stopped) note(`That fight couldn't run: ${e.message}`); }
   job = null; button.textContent = label; button.disabled = false; refresh();
 }
 const openFight = () => { show('fight'); if (matchMedia('(max-width:560px)').matches) $('stage').scrollIntoView(); };
@@ -499,6 +503,6 @@ function start(h) {
   drawSaved(); picker(); if (D.sum && !h?.spec) { P = m_setup.prepare({ ...D.spec, patch: patch.patch }, patch, D.rules); sum = D.sum; show('fight'); } refresh(); size(); requestAnimationFrame(n => { last = n; tick(n); });
 }
 const ro = new ResizeObserver(size); ro.observe(view); ro.observe($('editBar')); addEventListener('resize', size);
-/** Another tab hands over a board. Undo brings back what was here. */
-const open = (spec, note) => { if (job) return 'The simulator is still running. Try again when it finishes.'; if (!loadBoard(spec, note)) return $('msg').textContent; };
+/** Another tab hands over a board. Undo brings back what was here. Odds still running for the old board are stopped. */
+const open = (spec, note) => { job?.stop(); if (!loadBoard(spec, note)) return $('msg').textContent; };
 app.sim = { start, open, icon, champOf, keep: () => ({ spec: toSpec(), team: clip }) };
