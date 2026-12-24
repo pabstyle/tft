@@ -11,7 +11,7 @@ Default: if the ability text doesn't mention dropping aggro, assume it doesn't. 
 | Elise | Doesn't drop aggro when she becomes a spider | Yes |
 | Gnar | His rocks are ordinary projectiles | Yes |
 | Kayn | Drops aggro on his Heartsteel form change, as his text says | Yes. The 0.5s length is a guess |
-| Olaf | Drops aggro while reviving, then taunts when it finishes | Yes. The taunt gets every enemy who can hit him from where they stand, and nobody walks to him: in 3-6 of the third recording agrim saw it take Zoe, Syndra and Ashe, but not Renekton, Swain or Zac. Its length (1s) is a guess |
+| Olaf | Drops aggro while reviving, then taunts when it finishes | Yes. The taunt gets every enemy who can hit him from where they stand, and nobody walks to him: in 3-6 of the third recording agrim saw it take Zoe, Syndra and Ashe, but not Renekton, Swain or Zac. Twelve of his taunts look like that. It lasts 1s, from 0.5s after he falls |
 | Swain | Doesn't drop aggro when he transforms | Yes |
 | Evelynn | Untargetable to attacks while enshrouded, as her text says, but not invincible. Teleports only to the hex straight behind her target, and stays put if it is taken (from agrim's recording) | Built |
 | Akali (True Damage) | As her text says: untargetable by attacks while casting, with 30% Durability | Yes, for 2s (read from three fights). **Unknown:** whom she slashes next when her target dies partway. agrim is unsure too (December 23), so look for it in later recordings. In 4-5 she went from Swain to Draven in the back row, though Braum was closer to Swain. The sim uses the nearest enemy |
@@ -29,6 +29,6 @@ Beach Pop: agrim has never seen separate effects for each instrument in game (th
 
 ## Still guessed (December 23)
 
-Asked agrim: which side Vayne tumbles to (now a coin flip), whether Yorick attacks during his solo (now he doesn't), K'Sante's taunt (now 2 hexes for 1.5s), Lulu's picks (now Whimsy on the ally with the most damage, Wild Growth on the ally with the lowest share of Health), Jhin's violins (now 0, 1, 2, then 3), Akali (K/DA)'s paint after the 3rd cast (now it burns off), Qiyana's dash (now she stays on her hex).
+Asked agrim: which side Vayne tumbles to (now a coin flip), whether Yorick attacks during his solo (now he doesn't), how long K'Sante's taunt lasts (now 1.5s), Lulu's picks (now Whimsy on the ally with the most damage, Wild Growth on the ally with the lowest share of Health), Jhin's violins (now 0, 1, 2, then 3), Akali (K/DA)'s paint after the 3rd cast (now it burns off), Qiyana's dash (now she stays on her hex).
 
 Everything else guessed is in each champion's `notes`.

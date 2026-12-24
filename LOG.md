@@ -11,6 +11,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim pointed out how much crits decide there. Forcing eight of the enemy Syndra's ability hits to crit or not moves agrim's odds in 3-6 from 0% to 71%, with everything else the same. The real ones, read from the Health bars, were about average. Because of luck like this, agrim decided that the winner of one fight is a weak measure, so every fight is judged by its events first.
 - The live app was updated to v107, which has the taunt fix.
 
+**Taunts and Syndra's crits, read from the recordings**
+- agrim's description of the taunt ring made it possible to read 12 of Olaf's taunts and three of K'Sante's. All of them get enemies who can already hit the taunter, so K'Sante's taunt is changed too (it used 2 hexes).
+- That fixes 3-6 of the Gu Feng game, a clear miss until now: the real winner gets 85%, up from 0%. Two close fights of the Ionic Spark game move the wrong way. Over the 76 fights it is 68 right winners against 69, and 449 of 795 damage totals close against 442. It stays in because it is what the recordings show.
+- Every ability hit of Syndra's first eight casts in 3-6 is read. With those crits and the real opening agrim wins 36%, against 11% with free luck.
+- The enemy Renekton really picks Sett over Swain after Braum dies, which was only a guess before.
+
 **Olaf's way to the backline in 3-6** (agrim: "in the real game, olaf walks towards the backline, not the infernal idol")
 - He goes round because the Infernal Idol takes the last free hex in front of him. In the sim he turns right instead, mostly because of Sett's wrong first step, and otherwise because he beats the Idol to that hex.
 - agrim explained why it decides the fight: with Olaf at the back the enemy Swain doesn't step back, so Zoe's ability doesn't kill agrim's Zoe and splash onto Yunara, who can then survive a full one later. Every link shows up in the sim when only Olaf and the Idol trade places (agrim 10% against 0%, Yunara at 100% against 51% Health at 22s).

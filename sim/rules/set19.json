@@ -55,7 +55,7 @@
     "mana_grants_ignore_lock": { "value": true, "status": "measured", "source": "Same 7 casts: they only fit if Beach Pop's 5 Mana every 3s arrives during a cast, while regeneration waits for the cast to end" },
     "cast_time": { "value": 1.1, "status": "guess", "note": "Used unless a champion has its own. The middle of the cast times read so far. The old 0.5 was too short for every champion it was used for in agrim's game of December 23" },
     "stun_interrupts_cast": { "value": true, "status": "guess", "note": "The mana is kept and the cast starts again after the stun" },
-    "ability_crit_roll": { "value": "per_hit", "status": "guess", "note": "per_hit or per_cast" },
+    "ability_crit_roll": { "value": "per_hit", "status": "measured", "source": "3-6 of the third recording: the first hit and the bounce of one Syndra cast don't always crit together", "note": "per_hit or per_cast" },
 
     "crit_overflow": { "value": 0.5, "status": "reported", "source": "tftips.app/en/specs/stats" },
     "extra_precision_crit_damage": { "value": 0.1, "status": "riot", "source": "Set 19 keyword text" },

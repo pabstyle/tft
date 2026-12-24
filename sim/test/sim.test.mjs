@@ -694,6 +694,12 @@ test("Garen's wave is almost 3 hexes wide and reaches the back row; Qiyana's is 
 test("Each of Zeri's 6 lasers crosses the whole board through her target, from 2.1s to 2.55s", () => {
   const l = timed('Zeri', { row: 4 }).run().hits(0); assert.equal(l.length, 6); near(l[0].t, 2.1, 0.06); near(l[5].t, 2.55, 0.08);
 });
+test("K'Sante's taunt gets who can already hit him, not everyone near him", () => {
+  const S = build(prepare(spec([one("K'Sante", { row: 1, col: 4 })], [one('Leona', { row: 1, col: 4, star: 3 }), one('Neeko', { row: 3, col: 4 }), one('Sett', { row: 2, col: 1 })]), patch, files), 1, true), caught = [];
+  const taunt = S.taunt.bind(S); S.taunt = (s, e, d) => { caught.push([e.name, S.inRange(e, s)]); taunt(s, e, d); }; S.run();
+  assert.ok(caught.length > 0); assert.ok(caught.every(([, reach]) => reach)); assert.ok(caught.some(([n]) => n === 'Neeko'));
+});
+
 test("K'Sante's slam only hurts his target", () => {
   const { run } = timed("K'Sante", {}, [['Sett', 1, 4], ['Zoe', 1, 3], ['Neeko', 1, 5]]), r = run(); assert.equal(r.hits(0).length, 1);
 });

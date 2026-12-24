@@ -198,7 +198,7 @@ export const CHAMPIONS = {
     } },
   },
   DA_Olaf19: {
-    status: 'partial', notes: ['Taunts when he finishes reviving (agrim). Read as: every enemy who can hit him from where they stand. Its length (1s) is a guess', 'Assumed unable to die during the revive itself'],
+    status: 'partial', notes: ['Taunts every enemy who can hit him from where they stand. Only those who were already on him would fit the recordings as well', 'Assumed unable to die during the revive itself'],
     init(S, u, v) {
       S.on(u, 'attack', () => S.heal(u, u, S.ap(u, v('HealPerAutoAP')) + v('HealPerAutoHP') * u.maxHp));
       S.on(u, 'beforeDeath', () => {
@@ -206,7 +206,7 @@ export const CHAMPIONS = {
         u.revived = u.reviving = true; u.hp = 1; S.untargetable(u, v('ReviveHealOverTimeDuration')); S.ev('revive', { v: u.i });
         const n = 8; for (let k = 1; k <= n; k++) S.after(v('ReviveHealOverTimeDuration') * k / n, () => { if (!u.dead) S.heal(u, u, u.maxHp / n); }); // a heal like any other: the panel counts it, and it falls short of his full Health when he is Wounded (4-6 and 5-5 of the fourth recording, 5-2 of the fifth)
         S.mod(u, 'as', v('BonusAS')); S.keepCasting(u, v('ReviveHealOverTimeDuration') + 1.1 - S.R.attack_windup / S.attackSpeed(u)); // his next attack lands 1.1s after he is full (2-5 and 3-6 of the third recording, read December 24)
-        S.after(v('ReviveHealOverTimeDuration'), () => { u.reviving = false; for (const e of S.enemies(u)) if (S.inRange(e, u)) S.taunt(u, e, 1); }); // 3-6 of the third recording: Ashe, Syndra and Zoe turn to him, Swain (2 hexes away), Renekton and Zac don't (agrim). None of the 8 melee enemies two steps away in that game walked to him
+        S.after(v('ReviveHealOverTimeDuration'), () => { u.reviving = false; for (const e of S.enemies(u)) if (S.inRange(e, u)) S.taunt(u, e, 0.67); }); // read in 12 revives (vod-fights/taunts_2026-12-24.md): the rings show from 0.5 to 1.5s after he falls, on enemies who can hit him. 3-6 of the third recording: Ashe, Syndra and Zoe turn to him, Swain (2 hexes away), Renekton and Zac don't (agrim). None of the 8 melee enemies two steps away in that game walked to him
         S.after(v('ReviveHealOverTimeDuration'), () => S.every(u, v('HealthDrainTickRate'), () => S.damage(null, u, u.maxHp * v('HealthDrainPercent') * v('HealthDrainTickRate'), 'true', 'item')));
         return true;
       });

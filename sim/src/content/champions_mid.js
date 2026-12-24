@@ -80,7 +80,7 @@ export const MID = {
     // Eight casts from December 22 and 23: he reaches his target 0.38s after his Mana empties, slams between 0.75 and 1.2s and gets no Mana while his shield is up. In five of them he
     // pushed the target one hex straight back and took its hex. In three nobody changed hex, once with the hex behind clearly taken.
     // The slam only hurts his target: one large number each time (three casts, read December 24).
-    status: 'partial', notes: ['If the hex behind his target is taken, nobody moves (guess)', 'Enemies within 0.9 hexes of his charge line are Stunned too (guess)', 'His taunt after the charge reaches 2 hexes for 1.5s: both are guesses'],
+    status: 'partial', notes: ['If the hex behind his target is taken, nobody moves (guess)', 'Enemies within 0.9 hexes of his charge line are Stunned too (guess)', 'How long his taunt after the charge lasts (1.5s) is a guess'],
     init(S, u, v) { if (u.bias) { S.mod(u, 'armor', v('HeartsteelStan_ArmorMR')); S.mod(u, 'mr', v('HeartsteelStan_ArmorMR')); S.on(u, 'hit', e => S.damage(u, e, v('HeartsteelStan_ArmorMRPercentDamageOnAttack') * (u.s.armor + u.s.mr), 'physical', 'ability', { by: 'Heartsteel' })); } },
     cast: { at: 0, run(S, u, t, v) {
       S.shield(u, u, S.ap(u, v('APShield')), v('ShieldDuration'));
@@ -89,7 +89,7 @@ export const MID = {
         for (const k of hit) S.stun(u, k, v('StunDuration'));
         const dx = X[e.hex] - X[u.hex], dy = Y[e.hex] - Y[u.hex], back = NEIGHBOURS[e.hex].find(h => Math.hypot(X[h] - X[e.hex] - dx, Y[h] - Y[e.hex] - dy) < 0.1), was = e.hex;
         if (back !== undefined && S.grid[back] === -1 && !S.ccImmune(e) && S.dash(e, back, 0.5)) S.dash(u, was, 0.1);
-        later(S, u, 0.5, () => { const k = live(S, u, e); if (k) S.damage(u, k, S.ad(u, v('ADDamage')), 'physical'); for (const k of S.enemiesNear(u, 2)) S.taunt(u, k, 1.5); });
+        later(S, u, 0.5, () => { const k = live(S, u, e); if (k) S.damage(u, k, S.ad(u, v('ADDamage')), 'physical'); for (const k of S.enemies(u)) if (S.inRange(k, u)) S.taunt(u, k, 1.5); }); // three of his taunts read: like Olaf's, it gets who can already hit him
       });
     } },
   },
