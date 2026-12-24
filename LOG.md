@@ -8,7 +8,14 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Stunned units gain Mana. A website said they don't, but the casts in 99 recorded fights fit better when they do. That was the shared cause of three missed Baron Nashor fights (5-3, 5-5, 5-6), which now go to the right winner.
 - The Infernal Idol's hits ignore Armor, and Bard's wave goes through the most enemies and weakens by 30% each time. Both dealt too little in nearly every fight they were in.
 - 3-6 of the Sona game: agrim saw that the enemy Taric should take the hex Zac lands on. Units now turn to an enemy who has just stepped closer, so Taric, Sett and Braum open as they really did. Zac still goes the wrong way, and agrim's odds there are only 5%.
-- Right winner favoured in 92 of 99 fights, was 90. Not blind. What is left, fight by fight: [sim/STATUS.md](sim/STATUS.md).
+- Right winner favoured in 91 of 99 fights together with the artifacts below. It was 90 before either, and each alone gives 91 or 92. Not blind. What is left, fight by fight: [sim/STATUS.md](sim/STATUS.md).
+
+**Why player 5 was too weak in the sim: four artifacts did nothing but give stats**
+- Gold Collector (their Jhin), Blighting Jewel (their Mel), Silvermere Dawn (their Smeech) and Death's Defiance (agrim's Smeech) are built now. A test fails if an item on a recorded board has no effect again.
+- Encore repeats every projectile, not one per cast: Jhin's violins and both of Lucian's ability shots, at a quarter of the damage (6-1, read hit by hit). Once Jhin's violins stay out they pierce too, and everyone behind the first enemy takes 40%, which is the lowest the game data allows.
+- In the Kayle game 239 of 265 units now live or die as they really did (232 before), and 105 of 236 damage numbers are in range (92 before). The real winner is favoured in 22 of 23, as before, and in 91 of all 99. These fights were used to build this, so it isn't a blind result. Jhin deals about 0.98 of his real damage per second over 5 fights.
+- A first check said 0.73 for him, but `score_all.py --rate` and `--why` left out the Health an execute takes and Death's Defiance's damage. They count both now.
+- Nasus's field starts 0.73s after his Mana empties, not 1.2s (6-1). Player 5's still deals about half in 6-3 and 6-5, because agrim's units hit him later in the sim, so he casts 3 to 5s late.
 
 **The Kayle game scored: 21 of 23 winners, blind**
 - The best blind result so far. After 1 second 91% of units stand in the right place (82% in the last blind test), and of those that really walk 78%. Waiting for a teammate, the rule from agrim's Tocker's test runs, is worth 8 units here. Lengths and damage are not better than before ([scores](sim/predictions/2026-12-24d_scores.md)).

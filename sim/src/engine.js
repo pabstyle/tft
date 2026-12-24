@@ -92,6 +92,7 @@ export class Fight {
   ap(u, v) { return v * (1 + this.apBonus(u)); }
   attackDamage(u) { return u.base.ad * (1 + this.adBonus(u)); }
   attackSpeed(u) {
+    if (u.lockedAs) return u.lockedAs; // Silvermere Dawn
     const raw = u.base.as * Math.max(0.1, 1 + (u.asToAd ? 0 : u.s.as)) * (1 - this.debuff(u, 'slow')) * this.otGrowth;
     return Math.min(this.R.attack_speed_cap, raw);
   }
@@ -203,6 +204,8 @@ export class Fight {
       amt = Math.max(0, amt * Math.max(0, dr + this.debuff(tgt, 'vulnerable')) - this._sum(tgt, 'flatReduce', src, kind));
     } else amt *= 1 + this.debuff(tgt, 'vulnerable');
 
+    const stopped = Math.max(0, pre - amt); // the panel's Blocked: what resistances and damage reduction stopped, without shields
+    if (tgt.defers) { const d = amt * tgt.defers.share; amt -= d; this.defer(src, tgt, d, tgt.defers.time); }
     let left = amt;
     if (tgt.shields.length) {
       tgt.shields.sort((a, b) => a.until - b.until);
@@ -210,7 +213,7 @@ export class Fight {
       tgt.shields = tgt.shields.filter(s => s.value > EPS);
     }
     const lost = Math.min(tgt.hp, left), over = left - lost;
-    tgt.hp -= lost; tgt.stats.taken += amt - over; const stopped = Math.max(0, pre - amt); // the panel's Blocked: what resistances and damage reduction stopped, without shields
+    tgt.hp -= lost; tgt.stats.taken += amt - over;
     tgt.stats.blocked += stopped; if (type === 'magic') tgt.stats.blockedMagic += stopped;
     if (src) { src.stats.overkill += over; src.stats.damage += amt - over; src.stats[type] += amt - over; }
     this.ev('damage', { u: src ? src.i : -1, v: tgt.i, amt: +(amt - over).toFixed(1), dtype: type, kind, crit: crit || undefined, by: opt.by });
@@ -222,6 +225,21 @@ export class Fight {
     this.fire(tgt, 'taken', info); this.fireTeam(tgt.team, 'taken', info);
     if (tgt.hp <= EPS && !tgt.dead) this.kill(tgt, src);
     return amt;
+  }
+  /** Death's Defiance: this damage comes over time instead, four times a second, and can't kill. It sets nothing off, and counts for whoever dealt it. */
+  defer(src, tgt, amount, time) {
+    const n = Math.round(time * 4), l = tgt.deferred ??= []; l.push({ src, one: amount / n, left: n }); if (l.length > 1) return; let next = this.time;
+    const tick = () => {
+      if (this.over || tgt.dead) return; const by = new Map();
+      for (const d of l) { by.set(d.src, (by.get(d.src) ?? 0) + d.one); d.left--; }
+      for (const [from, sum] of by) {
+        const x = Math.min(sum, tgt.hp - 1); if (!(x > 0)) continue;
+        tgt.hp -= x; tgt.stats.taken += x; this.credit(from, x, "Death's Defiance");
+        this.ev('damage', { u: from ? from.i : -1, v: tgt.i, amt: +x.toFixed(1), dtype: 'true', kind: 'item', by: "Death's Defiance" });
+      }
+      l.splice(0, l.length, ...l.filter(d => d.left > 0)); if (l.length) this.after((next += 0.25) - this.time, tick);
+    };
+    this.after((next += 0.25) - this.time, tick);
   }
   _sum(u, name, a, b) { const h = u.hooks[name]; let t = 0; if (h) for (const fn of h) t += fn(a, b); return t; }
   critDamage(u) {
@@ -249,7 +267,9 @@ export class Fight {
     }
     return s;
   }
-  execute(src, tgt) { if (!tgt.dead) { if (src) src.stats.damage += tgt.hp; this.ev('execute', { u: src?.i ?? -1, v: tgt.i }); tgt.hp = 0; this.kill(tgt, src); } }
+  /** Health taken outside damage(): it counts as true damage for `src`, and only the tools listen for it. */
+  credit(src, amount, by) { if (src) { src.stats.damage += amount; src.stats.true += amount; this.fireTeam(src.team, 'credit', { src, amount, by }); } }
+  execute(src, tgt) { if (!tgt.dead) { this.credit(src, tgt.hp, 'execute'); this.ev('execute', { u: src?.i ?? -1, v: tgt.i }); tgt.hp = 0; this.kill(tgt, src); } }
   kill(u, src) {
     let saved = false; const h = u.hooks.beforeDeath; if (h) for (const fn of h) if (fn(src)) { saved = true; break; }
     if (saved) return;
@@ -289,7 +309,7 @@ export class Fight {
   }
   ccImmune(u) { return this._ccImmune || u.unstoppableUntil > this.time; }
   stun(src, tgt, dur, label = 'stun') {
-    if (tgt.dead || this.over || this.ccImmune(tgt)) return false;
+    if (tgt.dead || this.over || tgt.stunImmune || this.ccImmune(tgt)) return false;
     dur *= this._heal; const until = this.time + dur;
     if (until > tgt.stunUntil) tgt.stunUntil = until;
     tgt.attack = null; tgt.wasStunned = true;

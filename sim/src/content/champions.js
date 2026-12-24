@@ -7,7 +7,7 @@
 // If a patch changes how an ability works, turn its entry into a list of { since: '19.3', ... }.
 
 import { NEIGHBOURS, X, Y } from '../hex.js';
-import { adjacent, later, live, stacks, volley } from './kit.js';
+import { adjacent, later, live, repeat, stacks, volley } from './kit.js';
 import { MID } from './champions_mid.js';
 import { HIGH } from './champions_high.js';
 /** Of the two hexes behind t, on t's own back-row side, the one most in line with u, or -1 if it is taken.
@@ -183,11 +183,12 @@ export const CHAMPIONS = {
     status: 'built', notes: ['The field stays where he cast it. His heals showed 45 in a real fight, not the 50 the data gives'],
     cast: { noTarget: true, time: 0.7, at: 1, lock: 5.7, run(S, u, _t, v) {
       const at = u.hex, r = v('FieldHexRange'), gap = v('FieldTickRate');
-      S.every(u, gap, () => {
+      const tick = () => {
         S.heal(u, u, S.ap(u, v('SelfHPSAP')) * gap);
         for (const a of S.within(at, r, u.team)) if (a !== u) S.heal(u, a, S.ap(u, v('HealPerSecondAP')) * gap);
         for (const e of S.enemiesNear(u, r, at)) { if (e.maxHp < u.maxHp) S.captivate(u, e, v('CaptivateDuration')); S.damage(u, e, S.ap(u, v('DamagePerSecondAP')) * gap, 'magic'); }
-      }, Math.round(v('FieldDuration') / gap));
+      };
+      repeat(S, u, Math.round(v('FieldDuration') / gap), gap, tick); // the first at 0.73s, then every 0.5s (6-1 of the Kayle game)
     } },
   },
   DA_Neeko19: {

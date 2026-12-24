@@ -146,13 +146,16 @@ export const HIGH = {
     } },
   },
   DA_Jhin19: {
-    status: 'built', notes: ['Whether Encore makes his violins fire again (own casts: they flash twice per attack with Encore active, so perhaps)'], // from the 4th sequence all 4 violins stay out and fire (own casts); his first four attacks come with 1, 2, 3 and 4 violins, which fire with him, then it starts again from 1 (read December 24)
+    status: 'built', notes: ['That his violins pierce too, once they stay out, is read from the size of their repeats (Kayle game, 6-1)'], // from the 4th sequence all 4 violins stay out and fire (own casts); his first four attacks come with 1, 2, 3 and 4 violins, which fire with him, then it starts again from 1 (read December 24)
     init(S, u, v) {
       u.asToAd = v('ASToADRatio'); let shot = 0, ends = 0;
       S.on(u, 'attack', a => {
         const free = ends >= v('Num4thShotsToAscend'), fourth = shot === 3, violins = free ? 4 : shot + 1; if (fourth) { a.amount = S.ad(u, v('4thShotDamageAD')) + S.ap(u, v('4thShotDamageAP')); a.kind = 'ability'; }
-        for (let k = 0; k < violins; k++) S.projectile(u, a.tgt, e => { S.captivate(u, e, v('CaptivateDuration')); S.damage(u, e, S.ad(u, v('ViolinDamageAD')), 'physical', 'ability', { by: 'violin' }); }, { look: 'small' });
-        if (free) { const amount = a.amount, kind = a.kind; a.hits = t => { const l = S.onLine(u, t, 99); if (!l.includes(t)) l.unshift(t); l.forEach((e, k) => S.damage(u, e, amount * (1 - v('DamageReductionPerHit')) ** k, 'physical', kind)); if (!u.dead) S.fire(u, 'hit', t, a); }; }
+        const less = k => Math.max(v('MinDamagePercent'), (1 - v('DamageReductionPerHit')) ** k); // never under 40%, so everyone behind the first takes 40%
+        const through = t => { if (!free) return [t]; const l = S.onLine(u, t, 99); if (!l.includes(t)) l.unshift(t); return l; };
+        const play = mult => { const to = live(S, u, a.tgt); if (to) for (let k = 0; k < violins; k++) S.projectile(u, to, t => through(t).forEach((e, j) => { S.captivate(u, e, v('CaptivateDuration')); S.damage(u, e, mult * S.ad(u, v('ViolinDamageAD')) * less(j), 'physical', 'ability', { by: 'violin' }); }), { look: 'small' }); };
+        play(1); if (u.encore) later(S, u, 0.45, () => play(u.encore)); // Encore repeats the violins at a quarter, 0.4 to 0.55s later, but not his own shot
+        if (free) { const amount = a.amount, kind = a.kind; a.hits = t => { through(t).forEach((e, k) => S.damage(u, e, amount * less(k), 'physical', kind)); if (!u.dead) S.fire(u, 'hit', t, a); }; }
         shot = fourth ? 0 : shot + 1; if (fourth && ++ends === v('Num4thShotsToAscend')) S.mod(u, 'range', 99);
       });
     },
