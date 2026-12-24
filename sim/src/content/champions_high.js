@@ -154,9 +154,9 @@ export const HIGH = {
     status: 'built', notes: [],
     cast: { time: 2.25, at: 0, run(S, u, t, v) {
       const n = v('BaseMissiles') + Math.floor(Math.max(0, u.s.as) / v('BonusASPerBonusMissile') + 1e-6), main = v('PercentMissilesOnCurrentTarget'), close = main + v('PercentMissilesOnNHexWithinTarget');
-      later(S, u, 0.55, () => repeat(S, u, n, 1.7 / n, () => { // missiles from 0.55 to about 2.25s (December 22)
+      let strikes = 0; later(S, u, 0.55, () => repeat(S, u, n, 1.7 / n, () => { // missiles from 0.55 to about 2.25s (December 22)
         const e = live(S, u, t); if (!e) return; const r = S.rand(), l = r < main ? [] : (r < close ? S.enemiesNear(u, v('NHex'), e.hex) : S.enemies(u)).filter(k => k !== e && S.targetable(k)), k = l.length ? l[(S.rand() * l.length) | 0] : e;
-        S.projectile(u, k, o => S.damage(u, o, S.ad(u, v('DamagePerMissileAD')) + S.ap(u, v('DamagePerMissileAP')), 'physical'));
+        S.projectile(u, k, o => { S.damage(u, o, S.ad(u, v('DamagePerMissileAD')) + S.ap(u, v('DamagePerMissileAP')), 'physical'); if (++strikes % v('NumMissilesPerSimulatedAuto') === 0) S.simulateAttack(u, o); });
       }));
     } },
   },
@@ -459,10 +459,10 @@ export const HIGH = {
   },
   DA_Rell19: {
     // Round 4-2 of December 23: Rhythm Blaster comes first, on her own hex, with no Mana for 4.3s (her shield lasts 4s).
-    status: 'built', notes: ['How long she pauses her attacks when she casts unmounted (1.1s), and whether she can act while she mounts, are guesses'], ownTrait: true,
-    init(S, u, v) { // Beat Master, her own trait: she mounts up at half Health
+    status: 'built', notes: ['How long she pauses her attacks when she casts unmounted (1.1s) is a guess'], ownTrait: true,
+    init(S, u, v) { // Beat Master, her own trait: she mounts up at half Health. No attacks or Mana for those 1.5s: with them, her casts came 1.4s closer together than in three recorded gaps, without them 0.4s further apart
       u.resist = () => u.s.armor + u.s.mr;
-      S.on(u, 'taken', () => { if (u.mounted || !(u.hp > 0) || S.frac(u) > v('Trait_PercentHealthTransform')) return; u.mounted = true; u.rides = 0; u.base.maxMana -= v('Trait_MaxManaReduction'); healOver(S, u, u.maxHp - u.hp, 0, v('Trait_ReviveTime')); S.ev('form', { v: u.i, name: 'Mounted' }); });
+      S.on(u, 'taken', () => { if (u.mounted || !(u.hp > 0) || S.frac(u) > v('Trait_PercentHealthTransform')) return; u.mounted = true; u.rides = 0; u.base.maxMana -= v('Trait_MaxManaReduction'); healOver(S, u, u.maxHp - u.hp, 0, v('Trait_ReviveTime')); S.keepCasting(u, v('Trait_ReviveTime')); S.ev('form', { v: u.i, name: 'Mounted' }); });
       S.on(u, 'hit', t => { if (!u.mounted || ++u.rides % 3) return; const l = S.onLine(u, t, 3); if (!l.includes(t)) l.push(t); for (const e of l) S.damage(u, e, v(`Trait_LineDamagePercentArmorMR_Level${Math.min(3, u.star)}`) * u.resist(), 'magic', 'ability', { by: 'Beat Master' }); });
     },
     cast: { time: 1.1, at: 0, run(S, u, t, v) {
@@ -516,8 +516,8 @@ export const HIGH = {
     // December 23: slams at about 0.7s after her Mana empties and every 0.45s after that. Her next attack comes at 3.5s.
     cast: { time: 3.1, at: 0, run(S, u, t, v) {
       S.shield(u, u, S.ap(u, v('ShieldAmountAP')), v('ShieldDuration')); for (const a of S.nearest(u, S.allies(u).filter(a => a !== u), v('NumBonusAlliesForShield'))) S.shield(u, a, S.ap(u, v('AllyShieldPercentAP')), v('ShieldDuration'));
-      const n = v('BoardSlamsTotal') + (u.edm ? v('EDMExtraSlams') : 0), gap = Math.min(0.45, 2.3 / (n - 1));
-      later(S, u, 0.7, () => repeat(S, u, n, gap, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; let d = 0; for (const k of S.enemiesNear(u, 2, e.hex)) d += S.damage(u, k, S.ad(u, v(k === e ? 'ADDamageOnTarget' : 'ADDamageOnOtherUnits')), 'physical'); if (u.edm) S.heal(u, u, d * v('EDMUpgradeHealPercent')); }));
+      const n = v('BoardSlamsTotal') + (u.edm ? v('EDMExtraSlams') : 0), gap = Math.min(0.45, 2.3 / (n - 1)); let strikes = 0;
+      later(S, u, 0.7, () => repeat(S, u, n, gap, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; let d = 0; for (const k of S.enemiesNear(u, 2, e.hex)) d += S.damage(u, k, S.ad(u, v(k === e ? 'ADDamageOnTarget' : 'ADDamageOnOtherUnits')), 'physical'); if (++strikes % v('NumStrikesForSimulatedAuto') === 0) S.simulateAttack(u, e); if (u.edm) S.heal(u, u, d * v('EDMUpgradeHealPercent')); }));
     } },
   },
   DA_Vladimir19: {
@@ -537,7 +537,7 @@ export const HIGH = {
     status: 'built', notes: ['Each laser comes from a random side of the arena (guess)'], ownTrait: true,
     init(S, u, v) { S.on(u, 'dealt', i => { if (!u.bitten) u.bitten = new Set(); if (i.kind !== 'attack' && i.kind !== 'ability' || u.bitten.has(i.tgt)) return; u.bitten.add(i.tgt); const k = v('UniqueTraitADSteal'); S.mod(i.tgt, 'ad', -k); S.mod(u, 'ad', k); }); },
     // Two casts, read December 24: she leaves at 0.8 and is back by 1.35, the lasers fire from 2.1 to 2.55 from points around the arena, each across the whole board through her target, and her next attack comes at 2.76.
-    cast: { time: 2.6, at: 2.1 / 2.6, run(S, u, t, v) { repeat(S, u, v('NumLasers'), 0.09, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const a = S.rand() * 2 * Math.PI, l = S.onLine({ team: u.team, x: e.x + 20 * Math.cos(a), y: e.y + 20 * Math.sin(a) }, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); }); } },
+    cast: { time: 2.6, at: 2.1 / 2.6, run(S, u, t, v) { let strikes = 0; repeat(S, u, v('NumLasers'), 0.09, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const a = S.rand() * 2 * Math.PI, l = S.onLine({ team: u.team, x: e.x + 20 * Math.cos(a), y: e.y + 20 * Math.sin(a) }, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); if (++strikes % v('SimulateAutoEveryXLasers') === 0) S.simulateAttack(u, e); }); } },
   },
 
   // ---- 7-costs -------------------------------------------------------------------------------

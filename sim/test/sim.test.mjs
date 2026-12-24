@@ -722,6 +722,16 @@ test('Nidalee pounces four times, never twice running on one enemy', () => {
 test("Rell's speakers blast four times, but only at enemies next to her", () => {
   const h = timed('Rell', {}, [['Sett', 1, 4], ['Zoe', 3, 4]]).run().hits(0); assert.equal(h.length, 4); assert.ok(h.every(x => x.v === 1)); near(h[0].t, 0.3, 0.05); near(h[3].t, 3.4, 0.08);
 });
+test('Rell neither attacks nor gains Mana for 1.5s while she mounts', () => {
+  const { S, u } = timed('Rell'); let then; S.after(6, () => { S.damage(S.units[1], u, 0.6 * u.hp, 'true'); then = u.mana; }); S.after(7.4, () => assert.equal(u.mana, then)); S.run();
+  const at = S.log.find(e => e.type === 'form' && e.name === 'Mounted').t, next = S.log.find(e => e.u === 0 && (e.type === 'cast' || e.type === 'damage' && e.kind === 'attack') && e.t > at).t - at; assert.ok(next > 1.49 && next < 2.6, `${next}`);
+});
+test('Every fifth missile of Jinx, second slam of Vi and second laser of Zeri counts as an attack for items, without damage of its own', () => {
+  for (const [champion, count] of [['Jinx', 3], ['Vi', 2], ['Zeri', 3]]) {
+    const { S, u } = timed(champion, { items: ['Flickerblades'] }); let casts = 0, seen = 0; S.on(u, 'cast', () => casts++); S.on(u, 'attack', a => { if (a.simulated && casts === 1) seen++; }); S.run();
+    assert.equal(seen, count, champion); const hits = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'attack').length; assert.ok(hits <= u.stats.attacks, champion);
+  }
+});
 test('Dr. Mundo and Taric have no cast time', () => {
   for (const c of ['Dr. Mundo', 'Taric']) { const { S, u } = timed(c); let seen = 0; S.on(u, 'cast', () => { seen++; assert.ok(u.cast.end <= S.time + 1e-6); }); S.run(); assert.ok(seen > 0, c); }
 });

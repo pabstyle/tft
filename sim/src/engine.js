@@ -524,6 +524,13 @@ export class Fight {
     if (this.range(u) > 1) this.projectile(u, tgt, land, u.shotSpeed ? { speed: u.shotSpeed } : {}); else land(tgt);
   }
 
+  /** Some abilities count every few hits as one attack for effects that go off on attacks (Flickerblades, Kraken's Fury). It deals no damage of its own (Vi's slams in 5-6 of the third recording: 80 each, every one alike) and gives no Mana. */
+  simulateAttack(u, tgt) {
+    const atk = { tgt, amount: this.attackDamage(u), type: 'physical', kind: 'attack', hits: null, skip: false, simulated: true };
+    this.fire(u, 'attack', atk);
+    if (!u.dead && !tgt.dead) this.fire(u, 'hit', tgt, atk);
+  }
+
   /** A unit's numbers as the in-game panels show them. `magic` is the purple part of Blocked. */
   panel(u) { const s = u.stats; return { damage: s.damage + (this.R.panel_counts_overkill ? s.overkill : 0), blocked: s.blocked, magic: s.blockedMagic, healed: s.healed, shielded: s.shielded }; }
 

@@ -58,7 +58,7 @@
 
     "crit_overflow": { "value": 0.5, "status": "reported", "source": "tftips.app/en/specs/stats" },
     "extra_precision_crit_damage": { "value": 0.1, "status": "riot", "source": "Set 19 keyword text" },
-    "durability_stacking": { "value": "multiply", "status": "guess", "note": "multiply or add" },
+    "durability_stacking": { "value": "multiply", "status": "measured", "note": "multiply or add", "source": "agrim's Baron Nashor game, December 23, planning before 4-3: Amumu with two Spirit Visages (10% each) shows 19% in his info panel, not 20%" },
     "fighter_attack_speed_by_stage": { "value": [0.05, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30], "status": "guess", "note": "Riot gives only the 5-30% range. Index 0 is stage 1" },
     "assassin_reduction": { "value": 0.15, "status": "riot", "source": "Set 19 role text" },
     "flat_health_3_star": { "value": { "4": 1000, "5": 5000 }, "status": "reported", "source": "tftips.app/en/specs/stats" },

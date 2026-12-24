@@ -3,8 +3,10 @@
 Writes one predictions file per recording into OUT_FOLDER, prints score.py's totals, and with --champions how far off
 each champion is over all fights: damage, healing, and seconds between casts (sim compared with real). --of lists one
 champion fight by fight, from the files already in OUT_FOLDER (several --of are fine).
+--rate compares damage per second alive, only up to the moment each unit really died, which tells a wrong ability from a unit that lives too long or dies too soon.
+It needs no earlier run. --why CHAMPION lists one champion's fights that way, with where the damage comes from.
 These fights have all been used for tuning, so a better score here is not a blind result."""
-import concurrent.futures, os, pathlib, re, statistics, subprocess, sys
+import concurrent.futures, json, os, pathlib, re, statistics, subprocess, sys
 SIM = pathlib.Path(__file__).resolve().parent.parent
 RECORDINGS = [('third', '23b', []), ('fourth', '23c', ['--fourth']), ('fifth', '23d', ['--fifth']), ('sixth', '24', ['--sixth'])]
 SIDES = {('23b', '4-2'): 'A', ('23b', '6-1'): 'B', ('23b', '6-5'): 'B'}  # as in predictions/score.py
@@ -17,6 +19,7 @@ def one(job):
 
 def main():
     a = sys.argv[1:]
+    if '--rate' in a or '--why' in a: return rate([a[k + 1] for k, x in enumerate(a) if x == '--why'])
     if '--of' in a: return champions(pathlib.Path(a[0]).resolve(), [a[k + 1] for k, x in enumerate(a) if x == '--of'])
     runs = int(a[a.index('--runs') + 1]) if '--runs' in a else 200; out = pathlib.Path(a[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
     jobs = {t: sorted(p.stem for p in (SIM / f'../vod-fights/blind_2026-12-{t}').glob('?-?.json')) for _, t, _ in RECORDINGS}
@@ -29,10 +32,42 @@ def main():
         print(f'{name}: {text.strip().splitlines()[-1][6:]}\n    real winner given: ' + ', '.join(f'{r} {float(p):.0f}%' for r, p in won))
     if '--champions' in a: champions(out)
 
-def champions(out, of=()):
+def load_score():
     sys.path.insert(0, str(SIM / 'predictions')); sys.argv = ['score.py']; argv0 = sys.stdout; sys.stdout = open(os.devnull, 'w')
     try: import score
     finally: sys.stdout = argv0
+    return score
+
+def rate(names):
+    score = load_score(); todo = []
+    for _, t, _ in RECORDINGS:
+        for title, part in score.sections((SIM / f'../vod-fights/blind_2026-12-{t}/RESULTS.md').read_text()).items():
+            m = re.match(r'(\d-\d), [ab] wins, ~?([\d.]+)s', title); units = {}
+            for u, rc in (score.rows(part).items() if m else ()):
+                if len(rc) > 1 or not re.match(r'\d+$', rc[0][3]) or names and u[2:] not in names: continue
+                d = re.match(r'~?([\d.]+)\??$', rc[0][1])
+                if d or 'alive' in rc[0][1]: units[u] = (float(d[1]) + score.ZERO if d else float(m[2]) + score.ZERO, rc[0])
+            if units: todo.append((t, m[1], units))
+    def run(job):
+        t, r, units = job; env = {**os.environ, 'RUNS': '60', 'WHY': json.dumps({u: e for u, (e, _) in units.items()})}
+        p = subprocess.run(['node', 'predictions/predict.mjs', r, SIDES.get((t, r), ''), f'blind_2026-12-{t}'], cwd=SIM, env=env, capture_output=True, text=True, check=True); return job, json.loads(p.stdout)
+    got = {}
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as ex:
+        for (t, r, units), sim in ex.map(run, todo):
+            for u, o in sim.items(): got.setdefault(u[2:], []).append((f'{t}/{r}{u[0]}', *units[u], o))
+    if not names: print('champion: damage per second up to the real death, sim/real | seconds lived, sim - real | fights')
+    for c, l in sorted(got.items()):
+        if not names:
+            big = [o['until'] / max(o['time'], 0.1) * e / float(row[3]) for _, e, row, o in l if float(row[3]) >= 100]
+            if big: print(f"{c}: {statistics.median(big):.2f} | {statistics.median(o['alive'] - e for _, e, _, o in l):+.1f} | {len(big)}")
+            continue
+        print(f'\n{c}: real | sim: up to the real death, in all, seconds lived, casts, attacks | sim damage by source')
+        for where, end, row, o in l:
+            by = ', '.join(f'{k} {x:.0f} ({n:.1f}x{x / n:.0f})' for k, (x, n) in sorted(o['by'].items(), key=lambda q: -q[1][0]))
+            print(f"{where}: {row[3]} in {end:.1f}s, casts {row[2] or '-'} | {o['until']:.0f}, {o['total']:.0f}, {o['alive']:.1f}s, {o['casts']:.1f}, {o['attacks']:.1f} | {by}")
+
+def champions(out, of=()):
+    score = load_score()
     got = {}
     for _, t, _ in RECORDINGS:
         real = score.sections((SIM / f'../vod-fights/blind_2026-12-{t}/RESULTS.md').read_text()); sim = {k[:3]: v.split('\nWhere units stand')[0] for k, v in score.sections((out / f'{t}.md').read_text()).items()}
