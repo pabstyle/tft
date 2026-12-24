@@ -26,11 +26,32 @@ Each one held gives the team 3% Ability Power, and Malzahar 6%. They never stand
 
 How many gifts player 4's Ionic Spark fans have given isn't visible.
 
-## Baron Nashor's cast (6-3, 2 star, one cast)
+## Baron Nashor's cast (times from the first cast of 6-3, 2 star)
 
 Seconds from when his Mana empties.
 
-- 0.4: instruments rise around the board. 0.9: the musicians stand around its edge, with no Health bars, and nobody attacks them. One that could be followed leaves at about 5.4.
+- 0.4: instruments rise around the board. 0.9: the musicians have landed, close to their targets or a few hexes off, with no Health bars, and nobody attacks them. One that could be followed leaves at about 5.4.
 - 1.2: the damage lands on every enemy at once, as a physical and a magic number each.
 - 1.7: his Mana moves again. His next attack is at 2.2, then every 1.03.
-- Each musician attacks 4 times, 1.25 apart. On both enemies read frame by frame, hits land at 1.90, 3.16, 4.36, 5.63 and at 2.23, 3.43, 4.70, 5.96, so two musicians were on each, and stayed on them. A third enemy standing apart was not attacked by any. How they choose isn't known, nor what they do when their enemy dies.
+- Each musician attacks 4 times, 1.25 apart. On both enemies read frame by frame, hits land at 1.90, 3.16, 4.36, 5.63 and at 2.23, 3.43, 4.70, 5.96, so two musicians were on each, and stayed on them. A third enemy standing apart was not attacked by any. How they choose is below.
+
+### Whom the musicians attack (read December 24)
+
+All six casts in the recording: two each in 6-1 (1 star), 6-2 (2 star, no board file) and 6-3 (2 star). Distances are in hexes from Baron Nashor at the cast.
+A musician's hit shows as an orange number, about 56 to 74 at 1 star and 98 to 137 at 2 star, or more on a crit.
+
+| Cast | Enemies alive | Hit by musicians | Never hit while the others lived |
+|---|---|---|---|
+| 6-1, first | 8 or 9 | Only the front group, the left two of them by 2 musicians each | The 3 in the back row |
+| 6-1, second | 4 | All that lived long enough | |
+| 6-2, first | 9 | Only the front group | The 3 in the back row |
+| 6-2, second | 5 | The enemy on the left, Gwen, Miss Fortune and Jinx (5 or nearer) | Aurora (6) |
+| 6-3, first | 9 | The enemies at 1, 2 and 3, two of them by 2 musicians each | Elise (4), Miss Fortune and Jinx (5), Aurora (7) |
+| 6-3, second | 6 | Gwen (2), Elise (4), Miss Fortune (5). One more at 2 died before they began | Jinx (5), Aurora (7) |
+
+- **They go for the 4 enemies nearest to Baron Nashor.** Nothing in the six casts goes against it, and the game data has a value `NumEnemiesToTarget` = 4 for him that his text doesn't mention. The two casts of 6-3 are the clear ones. In the first casts of 6-1 and 6-2 the front group stands too close together to count exactly four. Ties can't be settled: in 6-3 Miss Fortune and Jinx are both 5 away and she was picked.
+- **It isn't the enemy nearest to the musician.** In 6-3 a violin in the left corner shoots past Elise at the enemy behind her. In 6-1 a trumpet beside a back row enemy shoots at the front.
+- **They seem to be shared out evenly.** Every enemy whose hits could be counted had 2. With 9 musicians one enemy should then have 3, which wasn't seen because the hits in the middle overlap.
+- **When their enemy dies they take the enemy nearest to themselves.** Clearest in 6-3, second cast, with only Aurora and Jinx left: the trumpets that had been on Elise turned to Aurora beside them (7 from Baron Nashor), and the violin that had been on Miss Fortune turned to Jinx (5 from him). In 6-1 and 6-2 every change fits too, but there often only one enemy was left.
+- **Nothing targets or hits them.** They have no Health bar and no number ever shows on them. At the end of 6-1 the last enemy shoots past a drum standing next to it at agrim's back row.
+- **They keep attacking after Baron Nashor dies** (6-1 and 6-2).

@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Whom Baron Nashor's musicians attack** (agrim: "why is baron nashor still guessed? dont we have footage")
+- Read from all six of his casts: they go for the 4 enemies nearest to him, seem to be shared out evenly, and take the enemy nearest to themselves when theirs dies. Nothing can target them, and they keep playing after he dies ([readings](vod-fights/blind_2026-12-23d/README.md)). The sim still picks at random.
+
 **Units wait for a teammate to get out of the way** (agrim played Tocker's runs 4 to 7)
 - The saved predictions settled one of two questions. All 8 units stuck behind teammates waited one or two ticks and took a hex a teammate had left, so the sim now does that. First steps in the test runs went from 71 to 83 of 95 for agrim's units. Normal recordings are level: 990 of 1,125 units right, 67 of 76 winners.
 - Which of two equally short ways a unit takes is still unknown: "further left" got 9 of 19 and "nearest the target" 10, so nothing was changed there. The teammates' places matter. Tocker's own enemies go right instead of left, in that mode only ([results](vod-fights/tockers_2026-12-24/plan2/RESULTS.md)).
