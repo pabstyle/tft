@@ -30,6 +30,9 @@ const RECORDINGS = {
 /** Which side True Damage was on, team b, worked out from the Bling. The rest are A-Side, the engine's default. predict.mjs takes the side as an argument instead. */
 export const TRUE_DAMAGE = { 'blind_2026-12-23b': { '6-1': 'B', '6-5': 'B' } };
 
+/** Rounds kept in the app although an item went on during the fight. agrim's rule leaves them out of scores and tuning, so the app labels them. */
+export const LATE_ITEMS = { 'blind_2026-12-23': { '5-1': "K'Sante's Bramble Vest" } };
+
 /** Adds it to a fight file's spec, in place. gloves: what Thief's Gloves held. charms: what agrim used, and the first round each counts in. */
 export function addExtras(spec, folder, round, { charms = true } = {}) {
   const R = RECORDINGS[folder]; if (!R) return spec;

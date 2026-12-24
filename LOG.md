@@ -25,7 +25,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **5-1 of the second recording: an item was missing** (agrim: "sim seems very wrong on this one")
 - The enemy K'Sante gets a Bramble Vest during the fight, and the board left it out. With it the real winner goes from 0 to 85%, and at 24s the four biggest damage dealers whose panel was read (Draven, Jax, Kai'Sa, K'Sante) are within 17% of the damage panel. The fight still lasts 29.6s instead of 24.1, so Draven ends too high. No champion was changed for it.
-- agrim's rule already keeps this round out of tests and tuning. The rest of that game has no such item, and the sim favours the real winner in 14 of its 15 fights (3-1 is the miss, 41%).
+- agrim's rule keeps rounds with a mid-fight item out of scores and tuning, so 5-1 counts for neither. The app still shows it, now labelled. The sim favours the real winner in 13 of that game's other 14 fights (3-1 is the miss, 41%).
 
 **Janna's opening tornado is about 3 hexes wide, not 1** (agrim asked whether it knocked up Teemo in 5-3 of the Gu Feng game)
 - It did, along with Swain and Ziggs, each as the tornado reached them. The sim now knocks up exactly those three, in all 40 runs. Whether it is as wide on both sides is from this one fight. The recorded games score the same on winners.
