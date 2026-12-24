@@ -722,6 +722,16 @@ test('Nidalee pounces four times, never twice running on one enemy', () => {
 test("Rell's speakers blast four times, but only at enemies next to her", () => {
   const h = timed('Rell', {}, [['Sett', 1, 4], ['Zoe', 3, 4]]).run().hits(0); assert.equal(h.length, 4); assert.ok(h.every(x => x.v === 1)); near(h[0].t, 0.3, 0.05); near(h[3].t, 3.4, 0.08);
 });
+test('Rell neither attacks nor gains Mana for 1.5s while she mounts', () => {
+  const { S, u } = timed('Rell'); let then; S.after(6, () => { S.damage(S.units[1], u, 0.6 * u.hp, 'true'); then = u.mana; }); S.after(7.4, () => assert.equal(u.mana, then)); S.run();
+  const at = S.log.find(e => e.type === 'form' && e.name === 'Mounted').t, next = S.log.find(e => e.u === 0 && (e.type === 'cast' || e.type === 'damage' && e.kind === 'attack') && e.t > at).t - at; assert.ok(next > 1.49 && next < 2.6, `${next}`);
+});
+test('Every fifth missile of Jinx, second slam of Vi and second laser of Zeri counts as an attack for items, without damage of its own', () => {
+  for (const [champion, count] of [['Jinx', 3], ['Vi', 2], ['Zeri', 3]]) {
+    const { S, u } = timed(champion, { items: ['Flickerblades'] }); let casts = 0, seen = 0; S.on(u, 'cast', () => casts++); S.on(u, 'attack', a => { if (a.simulated && casts === 1) seen++; }); S.run();
+    assert.equal(seen, count, champion); const hits = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'attack').length; assert.ok(hits <= u.stats.attacks, champion);
+  }
+});
 test('Dr. Mundo and Taric have no cast time', () => {
   for (const c of ['Dr. Mundo', 'Taric']) { const { S, u } = timed(c); let seen = 0; S.on(u, 'cast', () => { seen++; assert.ok(u.cast.end <= S.time + 1e-6); }); S.run(); assert.ok(seen > 0, c); }
 });
@@ -729,6 +739,10 @@ test("Garen's wave is almost 3 hexes wide and reaches the back row; Qiyana's is 
   const foes = [['Sett', 1, 4], ['Zoe', 4, 2], ['Ziggs', 4, 3], ['Lux', 4, 4], ['Syndra', 4, 5], ['Ashe', 4, 6]], g = timed('Garen', {}, foes).run().hits(0), front = g.find(e => e.v === 1), back = g.filter(e => e.v > 1);
   assert.ok(back.length >= 2); assert.ok(back.every(e => e.t > front.t + 0.3)); near(front.t, 1.03, 0.05);
   const q = timed('Qiyana', {}, [...foes, ['Jax', 2, 3], ['Kayn', 2, 4], ['Vi', 2, 5]]).run().hits(0); near(q[0].t, 0.2, 0.05); assert.ok(q.length >= 2); assert.ok(q.every(e => e.v === 1 || e.v > 6));
+});
+test("Garen's wave hits units up to 1.5 hexes to the side and right beside him, not from 2 on", () => {
+  const foes = [['Sett', 1, 4], ['Jax', 1, 5], ['Kayn', 1, 2], ['Vi', 1, 7]], { S, u, run } = timed('Garen', {}, foes); const g = run().hits(0).map(e => S.units[e.v].name).sort();
+  assert.ok(g.includes('Sett') && g.includes('Jax') && !g.includes('Vi'), g.join());
 });
 test("Each of Zeri's 6 lasers crosses the whole board through her target, from 2.1s to 2.55s", () => {
   const l = timed('Zeri', { row: 4 }).run().hits(0); assert.equal(l.length, 6); near(l[0].t, 2.1, 0.06); near(l[5].t, 2.55, 0.08);

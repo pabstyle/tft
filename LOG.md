@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Champions whose damage was off** (agrim said yes to fixing Graves, Rell, Nunu, Garen, Shyvana and Yuumi)
+- Compared by damage per second alive, new in `score_all.py --rate` and `--why`, since totals also depend on how long a unit lives. Graves and Vladimir were right all along. Then the live damage panel of 33 fights was read hit by hit.
+- Fixed: Garen's wave is 3 hexes wide and hits about 7 enemies, not 5 (0.91 of his real damage, now 1.04). Nunu's ball touches fewer enemies (1.22, now 1.04). Rell does nothing for the 1.5s she takes to mount. Every fifth missile of Jinx counts as an attack for Flickerblades, seen on her bar, and by the same number in the data so do Vi's slams and Zeri's lasers.
+- Shyvana's area hits match exactly, so what's left there, and for Jinx, Rell and Yuumi, is about whom they reach ([details](sim/STATUS.md), item 8). In the recorded normal games the real winner is favoured in 69 of 76, was 68. Not a blind test.
+- Durability multiplies (agrim: "this is easily cheeckable"): Amumu with two Spirit Visages shows 19% in agrim's own recording, not 20%.
+
 **Damage read hit by hit for the champions the sim gets wrong** (agrim: "yes there should be footage on them")
 - Durability from two sources multiplies: Amumu's own panel shows 19% with two 10% items. Shyvana's area hit is 1 hex around her target, Garen's wave is 3 hexes wide to the edge of the board, five of Jinx's missiles count as one attack, and Yuumi throws two discs per cast ([readings](vod-fights/damage_readings_2026-12-24.md)).
 - Every hit in 33 fights where agrim had the damage panel open is now in the repo ([panels](vod-fights/panels/README.md)). The first version was wrong: it mixed in the Healing and Blocked tabs, so the reader now checks which tab is open.

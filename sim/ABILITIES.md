@@ -4,8 +4,8 @@ Made by `node tools/abilities.mjs` from the notes in the code, so change those a
 
 Every champion's ability runs in the sim with the numbers of the patch. This lists what the ability text and the recordings don't settle yet, or what is left out. "Built" doesn't mean checked against many fights: `tools/score_all.py --champions` shows how far off each one still is.
 
-- **20 of 94 have nothing open.**
-- 61 are built, with at least one guess left.
+- **21 of 94 have nothing open.**
+- 60 are built, with at least one guess left.
 - 12 are partly built.
 - 1 with something open are in no recording.
 
@@ -28,7 +28,7 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Mel | 4 | 70% of the missiles go to her target and the rest to the other two enemies | Sona: enemy 6-2<br>Ionic Spark: enemy 3-5, 4-6, 5-3, 5-5 and 1 more<br>Gu Feng: enemy 4-5, 5-1, 5-5<br>1st (another player's board) |
 | Akali (K/DA) | 5 | The line can start only from where she stands.<br>The burning paint goes from hex to hex in the order she painted them (guess) | Tocker's: agrim 2-10, 3-1, 3-2, 3-3 and 6 more |
 | Dr. Mundo | 5 | The permanent Health from his contracts only counts if the fight gives the number of kills (options.contractKills).<br>He stays Pumped Up once he gets there | Sona: agrim 5-2, 5-3, 5-5, 5-6 and 4 more<br>Ionic Spark: enemy 5-1<br>Baron Nashor: enemy 5-5, 6-1<br>Gu Feng: agrim 5-5, 5-6, 6-1; enemy 4-5 |
-| Nunu & Willump | 5 | He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths).<br>The ball touches an enemy whose middle is within 0.3 hexes of its edge (guess) | Sona: agrim 5-1, 5-2, 5-3, 5-5 and 5 more<br>Ionic Spark: enemy 5-1<br>Gu Feng: agrim 4-1, 4-3, 4-5 |
+| Nunu & Willump | 5 | He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths).<br>The ball touches an enemy whose middle is within 0.1 hexes of its edge (guess that gives his number of hits in two recorded fights).<br>He sometimes lands a tiny attack of 7 to 16 damage, which is left out | Sona: agrim 5-1, 5-2, 5-3, 5-5 and 5 more<br>Ionic Spark: enemy 5-1<br>Gu Feng: agrim 4-1, 4-3, 4-5 |
 | Rakan | 7 | His clones stand on the nearest free hexes unless the fight places them (options.clones).<br>The 8 feathers are shared out between the enemies in reach, one after another. That they are shared fits the damage in 6-2 and 6-5 of the third recording (8 for every enemy would be two to four times too much). Who gets which is a guess.<br>A clone hits within 1 hex and knocks nobody up, as the text says. The recordings can't confirm it | Sona: agrim 6-2, 6-3, 6-5<br>Tocker's: agrim 3-2, 3-3 |
 | Sona | 7 | She gains the trait of the band she features if the fight names one (options.sonaBand). Only K/DA and Heartsteel change her own ability.<br>The allies she shields are the ones with the lowest share of Health (guess) | Sona: agrim 6-2, 6-3, 6-5 |
 
@@ -67,7 +67,6 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Viego | 3 | His permanent swords only count if the fight gives them (options.stacks: { Viego: 2 }). An enemy's can't be seen | 1st: agrim 2-1, 2-2, 2-3<br>Ionic Spark: agrim 3-5; enemy 2-3, 3-5, 3-6, 4-5 and 1 more<br>Baron Nashor: enemy 2-6, 3-6 |
 | Ahri | 4 | Her flow state starts once she has 14 fox-fires.<br>How much faster she moves in it is not included | Ionic Spark: enemy 4-5, 5-2<br>Tocker's: agrim 2-10, 2-6, 2-7, 2-8 and 10 more<br>1st (another player's board) |
 | Aurora | 4 | Her best line is the one that hits the most enemies from any free hex within 4.<br>Enemies still go for the hex she blinks back to | Ionic Spark: agrim 4-2, 4-3, 4-5, 4-6 and 7 more<br>Baron Nashor: enemy 5-3, 5-6, 6-3<br>Gu Feng: enemy 5-6, 6-1 |
-| Garen | 4 | The width of his wave, 2.7 hexes, is by eye | Ionic Spark: enemy 4-3, 4-5, 5-2<br>Gu Feng: enemy 4-5, 5-2, 5-3<br>1st (another player's board) |
 | Graves | 4 | All 5 bullets hit his target when it is alone in the cone. Otherwise 3 hit it and the other 2 hit someone else in the cone (guess) | Sona: enemy 4-1, 5-2, 6-1, 6-5<br>Baron Nashor: enemy 4-6<br>Gu Feng: enemy 5-6, 6-1<br>1st (another player's board) |
 | Jhin | 4 | Whether Encore makes his violins fire again (own casts: they flash twice per attack with Encore active, so perhaps) | Gu Feng: enemy 5-1, 5-5<br>Tocker's: agrim 2-10, 2-4, 2-5, 2-6 and 13 more |
 | Leona | 4 | The beams take turns between enemies within 2 hexes, or the 3 nearest if nobody is | 2nd: enemy 5-1<br>Sona: agrim 5-3, 5-5, 5-6, 6-1 and 3 more<br>Ionic Spark: enemy 4-5, 5-1, 5-2<br>Baron Nashor: enemy 5-1, 5-3, 5-5, 5-6 and 2 more<br>Gu Feng: agrim 3-1, 3-2, 3-3, 3-5 and 7 more; enemy 4-5<br>Tocker's: agrim 2-10, 2-9, 3-1, 3-2 and 7 more |
@@ -89,7 +88,7 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 | Mordekaiser | 5 | He casts once, since his new attacks last for the rest of the fight.<br>The claw line is 5 hexes wide (read as at least 5).<br>The 40% Durability lasts 1.5s (guess) | Ionic Spark: enemy 4-6, 5-5, 6-2<br>Gu Feng: enemy 4-3 |
 | Nidalee | 5 | Which enemy within 2 hexes she pounces on next is random (guess).<br>All 3 flowers hit everyone within 1 hex of her target (guess) | Sona: enemy 4-6, 5-5 |
 | Pyke | 5 | An execute is a whole extra cast that waits for the one before it (inferred from one).<br>He ends up back where he was after an execute | Baron Nashor: agrim 5-2<br>Tocker's: agrim 2-5 |
-| Rell | 5 | How long she pauses her attacks when she casts unmounted (1.1s), and whether she can act while she mounts, are guesses | 2nd: enemy 4-2<br>Sona: agrim 6-1<br>Ionic Spark: agrim 3-6, 4-1, 4-2, 4-3; enemy 5-3<br>Baron Nashor: agrim 6-3<br>Gu Feng: agrim 5-5, 5-6, 6-1 |
+| Rell | 5 | How long she pauses her attacks when she casts unmounted (1.1s) is a guess | 2nd: enemy 4-2<br>Sona: agrim 6-1<br>Ionic Spark: agrim 3-6, 4-1, 4-2, 4-3; enemy 5-3<br>Baron Nashor: agrim 6-3<br>Gu Feng: agrim 5-5, 5-6, 6-1 |
 | Taliyah | 5 | Her wave is 3 hexes wide (by eye) and takes the line that hits the most enemies (guess).<br>She can still be attacked where she stood while she is away with the wave (guess).<br>She comes back to the free hex of her back row nearest to where the wave leaves the board (guess) | Sona: enemy 4-6, 5-5 |
 | Teemo | 5 | His mushroom lands where it deals the most in all (guess: it was seen to land between two lines of enemies, not on one).<br>Viral starts afresh when applied again and does not stack.<br>Zombies run 2 hexes a second (guess), and can not be stopped or killed | Gu Feng: enemy 5-2, 5-3 |
 | Vi | 5 | The allies she shields are the 2 nearest | 2nd: enemy 4-5, 5-2<br>Sona: agrim 5-2, 5-3, 5-5, 5-6 and 4 more<br>Ionic Spark: enemy 5-1 |
@@ -100,4 +99,4 @@ Every champion's ability runs in the sim with the numbers of the patch. This lis
 
 ## Nothing open
 
-Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Bard, Draven, Galio, Malzahar, Senna, Swain, Alune, Jinx, Kayle, Thresh, Xayah, Twisted Fate.
+Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Bard, Draven, Galio, Malzahar, Senna, Swain, Alune, Garen, Jinx, Kayle, Thresh, Xayah, Twisted Fate.

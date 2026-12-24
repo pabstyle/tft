@@ -83,7 +83,7 @@ Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 
 | To change | Go to |
 |---|---|
-| A champion's ability | `sim/src/content/champions.js`, `champions_mid.js` or `champions_high.js`, then `node sim/tools/abilities.mjs` to remake the list of gaps and `sim/tools/score_all.py` to check every recorded fight |
+| A champion's ability | `sim/src/content/champions.js`, `champions_mid.js` or `champions_high.js`, then `node sim/tools/abilities.mjs` to remake the list of gaps and `sim/tools/score_all.py` to check every recorded fight (`--rate` for damage per second of every champion, `--why NAME` for one, fight by fight) |
 | An augment | `sim/src/content/augments.js` (seen in recordings), `augments_more.js` (from the text only) or `heroes.js` (hero augments), then freeze the patch again |
 | How all fights work | `sim/rules/set19.json`, and `sim/src/engine.js` if it needs new code |
 | A wrong game number | `game-data/corrections/`, then rebuild and freeze the patch again |

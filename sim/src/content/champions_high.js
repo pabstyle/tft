@@ -115,14 +115,20 @@ export const HIGH = {
     } },
   },
   DA_Garen19: {
-    status: 'built', notes: ['The width of his wave, 2.7 hexes, is by eye'], ownTrait: true,
+    status: 'built', notes: [], ownTrait: true,
     init(S, u, v) { // Synthwave, his own trait
       S.on(u, 'taken', () => { if (u.waved || !(u.hp > 0) || S.frac(u) > v('UniqueTrait_HealthThreshold')) return; u.waved = true; S.shield(u, u, v('UniqueTrait_PercentHealShieldRepeat') * (u.gotHealing ?? 0), v('UniqueTrait_ShieldDuration')); });
       S.on(u, 'healed', x => { u.gotHealing = (u.gotHealing ?? 0) + x; });
     },
     cast: { time: 1.5, at: 0, run(S, u, t, v) {
       healOver(S, u, S.ap(u, v('HealAP')) + v('HealPercentHealth') * u.maxHp, v('PercentHealUpFront'), v('HealOverSeconds'), 0.3);
-      later(S, u, 0.87, () => { const at = live(S, u, t); if (at) for (const e of S.onLine(u, at, 99, 1.35)) later(S, u, Math.hypot(e.x - u.x, e.y - u.y) / 6, () => { if (e.dead) return; S.applyDebuff(u, e, 'weaken', v('WeakenPercent') / 100, v('WeakenDuration')); S.damage(u, e, S.ad(u, v('Damage')), 'physical'); }); }); // the wave leaves at 0.87s, is 2.5 to 3 hexes wide and runs to the edge of the board: front row hit at about 1.0s, back row at 1.5s (two casts, read December 24)
+      // The wave leaves at 0.87s, is 3 hexes wide all the way, flies 8.3 hexes a second off the board and also hits units right beside him.
+      // Three casts, read December 24: 7 of 10, 6 of 10 and all 9 enemies hit, everyone up to 1.3 hexes to the side and nobody from 2.2 on.
+      // The 0.25 on top of half its width is the size of the unit it touches, the same as for Kayn.
+      later(S, u, 0.87, () => {
+        const at = live(S, u, t); if (!at) return; const d = Math.hypot(at.x - u.x, at.y - u.y) || 1, back = 0.25 / d, from = { team: u.team, x: u.x - back * (at.x - u.x), y: u.y - back * (at.y - u.y) };
+        for (const e of S.onLine(from, at, 99, 1.5 + 0.25)) later(S, u, Math.hypot(e.x - u.x, e.y - u.y) / 8.3, () => { if (e.dead) return; S.applyDebuff(u, e, 'weaken', v('WeakenPercent') / 100, v('WeakenDuration')); S.damage(u, e, S.ad(u, v('Damage')), 'physical'); });
+      });
     } },
   },
   DA_Graves19: {
@@ -154,7 +160,10 @@ export const HIGH = {
     status: 'built', notes: [],
     cast: { time: 2.25, at: 0, run(S, u, t, v) {
       const n = v('BaseMissiles') + Math.floor(Math.max(0, u.s.as) / v('BonusASPerBonusMissile') + 1e-6), main = v('PercentMissilesOnCurrentTarget'), close = main + v('PercentMissilesOnNHexWithinTarget');
-      later(S, u, 0.55, () => repeat(S, u, n, 1.7 / n, () => { // missiles from 0.55 to about 2.25s (December 22)
+      // Two casts frame by frame, read December 24: 18 or 19 missiles and then about 20 leave from 0.35s on, one every 0.067s, and land from 0.9 to 2.6s.
+      // Every fifth one that leaves counts as an attack: the Flickerblades counter on her bar goes up by 3 to 4 during a cast.
+      const each5 = v('NumMissilesPerSimulatedAuto'); for (let k = 1; k * each5 <= n; k++) later(S, u, 0.35 + 0.067 * (k * each5 - 1), () => { const e = live(S, u, t); if (e) S.simulateAttack(u, e); });
+      later(S, u, 0.55, () => repeat(S, u, n, 1.7 / n, () => { // these times are the landings, less a normal shot's flight
         const e = live(S, u, t); if (!e) return; const r = S.rand(), l = r < main ? [] : (r < close ? S.enemiesNear(u, v('NHex'), e.hex) : S.enemies(u)).filter(k => k !== e && S.targetable(k)), k = l.length ? l[(S.rand() * l.length) | 0] : e;
         S.projectile(u, k, o => S.damage(u, o, S.ad(u, v('DamagePerMissileAD')) + S.ap(u, v('DamagePerMissileAP')), 'physical'));
       }));
@@ -418,7 +427,8 @@ export const HIGH = {
     // agrim: he rolls around with the ball, kind of like Singed. So he never stops to attack.
     // His path in 6-1 and 6-2 of the third recording, read December 24: he goes through units and even off the board, turns in curves of about half a hex, and
     // covers 1.3 hexes a second, 1.5 after a cast. The ball is about 1.2 hexes across, half a hex to a hex in front of him, and hurts only what it touches.
-    status: 'partial', notes: ['He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths)', 'The ball touches an enemy whose middle is within 0.3 hexes of its edge (guess)'], ownTrait: true,
+    // Panel, 5-6 and 6-5 of the third recording: about 11 touches in 12.4s and 14 in 17s. With 0.3 hexes past the ball's edge the sim has 17 and 23, with none 11 and 15.
+    status: 'partial', notes: ['He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths)', 'The ball touches an enemy whose middle is within 0.1 hexes of its edge (guess that gives his number of hits in two recorded fights)', 'He sometimes lands a tiny attack of 7 to 16 damage, which is left out'], ownTrait: true,
     init(S, u, v) {
       u.usesMana = true; u.canAttack = false; u.ghost = true; u.ball = 1; u.crushed = new Map(); S.mod(u, 'manaRegen', v('ManaRegen')); S.mod(u, 'moveSpeed', v('MinMovementSpeed') - S.R.move_speed);
       let way = null, past = 0;
@@ -432,7 +442,7 @@ export const HIGH = {
         if (!past && Math.hypot(u.target.x - u.x, u.target.y - u.y) < 0.5) past = 1.5;
         let best = u.hex, d = Infinity; for (const h of [u.hex, ...NEIGHBOURS[u.hex]]) { const q = Math.hypot(X[h] - u.x, Y[h] - u.y); if (q < d) { d = q; best = h; } } u.hex = best;
         const bx = u.x + 0.75 * Math.cos(way), by = u.y + 0.75 * Math.sin(way);
-        for (const e of S.enemies(u)) if (S.time - (u.crushed.get(e) ?? -9) >= v('DamageCooldown') - 1e-6 && Math.hypot(e.x - bx, e.y - by) <= 0.6 * u.ball + 0.3) { u.crushed.set(e, S.time); S.damage(u, e, S.ap(u, v('Damage')) * u.ball, 'magic', 'ability', { by: 'disco ball' }); }
+        for (const e of S.enemies(u)) if (S.time - (u.crushed.get(e) ?? -9) >= v('DamageCooldown') - 1e-6 && Math.hypot(e.x - bx, e.y - by) <= 0.6 * u.ball + 0.1) { u.crushed.set(e, S.time); S.damage(u, e, S.ap(u, v('Damage')) * u.ball, 'magic', 'ability', { by: 'disco ball' }); }
       };
       S.on(u, 'start', () => { for (const a of S.allies(u)) S.every(a, 1, () => S.heal(null, a, 0.008 * a.maxHp)); }); // the damage panel credits nobody with this heal (4-5 of the sixth recording, 5-1 of the fourth). Disco, his own trait. 0.8% a second and 125% are in its text
     },
@@ -459,10 +469,10 @@ export const HIGH = {
   },
   DA_Rell19: {
     // Round 4-2 of December 23: Rhythm Blaster comes first, on her own hex, with no Mana for 4.3s (her shield lasts 4s).
-    status: 'built', notes: ['How long she pauses her attacks when she casts unmounted (1.1s), and whether she can act while she mounts, are guesses'], ownTrait: true,
-    init(S, u, v) { // Beat Master, her own trait: she mounts up at half Health
+    status: 'built', notes: ['How long she pauses her attacks when she casts unmounted (1.1s) is a guess'], ownTrait: true,
+    init(S, u, v) { // Beat Master, her own trait: she mounts up at half Health. No attacks or Mana for those 1.5s: with them, her casts came 1.4s closer together than in three recorded gaps, without them 0.4s further apart
       u.resist = () => u.s.armor + u.s.mr;
-      S.on(u, 'taken', () => { if (u.mounted || !(u.hp > 0) || S.frac(u) > v('Trait_PercentHealthTransform')) return; u.mounted = true; u.rides = 0; u.base.maxMana -= v('Trait_MaxManaReduction'); healOver(S, u, u.maxHp - u.hp, 0, v('Trait_ReviveTime')); S.ev('form', { v: u.i, name: 'Mounted' }); });
+      S.on(u, 'taken', () => { if (u.mounted || !(u.hp > 0) || S.frac(u) > v('Trait_PercentHealthTransform')) return; u.mounted = true; u.rides = 0; u.base.maxMana -= v('Trait_MaxManaReduction'); healOver(S, u, u.maxHp - u.hp, 0, v('Trait_ReviveTime')); S.keepCasting(u, v('Trait_ReviveTime')); S.ev('form', { v: u.i, name: 'Mounted' }); });
       S.on(u, 'hit', t => { if (!u.mounted || ++u.rides % 3) return; const l = S.onLine(u, t, 3); if (!l.includes(t)) l.push(t); for (const e of l) S.damage(u, e, v(`Trait_LineDamagePercentArmorMR_Level${Math.min(3, u.star)}`) * u.resist(), 'magic', 'ability', { by: 'Beat Master' }); });
     },
     cast: { time: 1.1, at: 0, run(S, u, t, v) {
@@ -516,8 +526,8 @@ export const HIGH = {
     // December 23: slams at about 0.7s after her Mana empties and every 0.45s after that. Her next attack comes at 3.5s.
     cast: { time: 3.1, at: 0, run(S, u, t, v) {
       S.shield(u, u, S.ap(u, v('ShieldAmountAP')), v('ShieldDuration')); for (const a of S.nearest(u, S.allies(u).filter(a => a !== u), v('NumBonusAlliesForShield'))) S.shield(u, a, S.ap(u, v('AllyShieldPercentAP')), v('ShieldDuration'));
-      const n = v('BoardSlamsTotal') + (u.edm ? v('EDMExtraSlams') : 0), gap = Math.min(0.45, 2.3 / (n - 1));
-      later(S, u, 0.7, () => repeat(S, u, n, gap, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; let d = 0; for (const k of S.enemiesNear(u, 2, e.hex)) d += S.damage(u, k, S.ad(u, v(k === e ? 'ADDamageOnTarget' : 'ADDamageOnOtherUnits')), 'physical'); if (u.edm) S.heal(u, u, d * v('EDMUpgradeHealPercent')); }));
+      const n = v('BoardSlamsTotal') + (u.edm ? v('EDMExtraSlams') : 0), gap = Math.min(0.45, 2.3 / (n - 1)); let strikes = 0;
+      later(S, u, 0.7, () => repeat(S, u, n, gap, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; let d = 0; for (const k of S.enemiesNear(u, 2, e.hex)) d += S.damage(u, k, S.ad(u, v(k === e ? 'ADDamageOnTarget' : 'ADDamageOnOtherUnits')), 'physical'); if (++strikes % v('NumStrikesForSimulatedAuto') === 0) S.simulateAttack(u, e); if (u.edm) S.heal(u, u, d * v('EDMUpgradeHealPercent')); }));
     } },
   },
   DA_Vladimir19: {
@@ -537,7 +547,7 @@ export const HIGH = {
     status: 'built', notes: ['Each laser comes from a random side of the arena (guess)'], ownTrait: true,
     init(S, u, v) { S.on(u, 'dealt', i => { if (!u.bitten) u.bitten = new Set(); if (i.kind !== 'attack' && i.kind !== 'ability' || u.bitten.has(i.tgt)) return; u.bitten.add(i.tgt); const k = v('UniqueTraitADSteal'); S.mod(i.tgt, 'ad', -k); S.mod(u, 'ad', k); }); },
     // Two casts, read December 24: she leaves at 0.8 and is back by 1.35, the lasers fire from 2.1 to 2.55 from points around the arena, each across the whole board through her target, and her next attack comes at 2.76.
-    cast: { time: 2.6, at: 2.1 / 2.6, run(S, u, t, v) { repeat(S, u, v('NumLasers'), 0.09, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const a = S.rand() * 2 * Math.PI, l = S.onLine({ team: u.team, x: e.x + 20 * Math.cos(a), y: e.y + 20 * Math.sin(a) }, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); }); } },
+    cast: { time: 2.6, at: 2.1 / 2.6, run(S, u, t, v) { let strikes = 0; repeat(S, u, v('NumLasers'), 0.09, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const a = S.rand() * 2 * Math.PI, l = S.onLine({ team: u.team, x: e.x + 20 * Math.cos(a), y: e.y + 20 * Math.sin(a) }, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); if (++strikes % v('SimulateAutoEveryXLasers') === 0) S.simulateAttack(u, e); }); } },
   },
 
   // ---- 7-costs -------------------------------------------------------------------------------
