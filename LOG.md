@@ -13,6 +13,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **Olaf's way to the backline in 3-6** (agrim: "in the real game, olaf walks towards the backline, not the infernal idol")
 - He goes round because the Infernal Idol takes the last free hex in front of him. In the sim he turns right instead, mostly because of Sett's wrong first step, and otherwise because he beats the Idol to that hex.
+- agrim explained why it decides the fight: with Olaf at the back the enemy Swain doesn't step back, so Zoe's ability doesn't kill agrim's Zoe and splash onto Yunara, who can then survive a full one later. Every link shows up in the sim when only Olaf and the Idol trade places (agrim 10% against 0%, Yunara at 100% against 51% Health at 22s).
+- agrim's Swain dying 5s early is explained too, by the enemy Renekton's tie and by whom Zoe's second ball hits. So what is left in 3-6 comes down to two target ties and that race for a hex.
 - That gave a new idea: once units are walking, the one further left seems to get a hex two of them want (13 of 18 cases), the opposite of the first step. It is in the sim as a rule that is switched off. It was found on fights already used, so it will be tested on the second recording's paths, which nobody has read yet, with the pass mark written down first ([STATUS.md](sim/STATUS.md)).
 
 **Blocked and healing in the app** (agrim: "these numbers need to be added in the sim too so we can compare")
