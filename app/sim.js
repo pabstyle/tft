@@ -26,7 +26,7 @@ const AUGS = [...(patch.augments ?? []).map(a => a.name), ...Object.values(m_set
 const teamOf = u => (u.hex < N / 2 ? 0 : 1);
 function toSpec(b = board) {
   const o = { ...(b.name ? { name: b.name } : {}), patch: patch.patch, stage: b.stage, arena: b.arena };
-  for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), ...(b[k].others?.length ? { others: b[k].others } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, row: s.row, col: s.col, items: u.items }; }) };
+  for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), ...(b[k].others?.length ? { others: b[k].others } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, ...(u.consumables?.length ? { consumables: u.consumables } : {}), row: s.row, col: s.col, items: u.items }; }) };
   return o;
 }
 function fromSpec(s) {
@@ -40,7 +40,7 @@ function fromSpec(s) {
     const counts = (x, ok) => Object.fromEntries(Object.entries(x && typeof x === 'object' ? x : {}).filter(([n, v]) => ok(n) && +v > 0).map(([n, v]) => [n, Math.min(9999, Math.round(+v))]));
     for (const [q, ok] of [['stored', n => AUGS.includes(n)], ['stacks', n => champs.has(n)]]) { const l = counts(op[q], ok); if (Object.keys(l).length) b[k].options[q] = l; }
     if (patch.traits.some(t => t.name === op.stickTogether)) b[k].options.stickTogether = op.stickTogether; if (champs.has(op.fourcing)) b[k].options.fourcing = op.fourcing; if (Array.isArray(op.huge)) b[k].options.huge = op.huge.filter(n => champs.has(n)); if (Array.isArray(op.moreSpotlights)) { const l = op.moreSpotlights.map(spot).filter(Boolean).slice(0, 2); if (l.length) b[k].options.moreSpotlights = l; }
-    if (Array.isArray(op.contracts)) b[k].options.contracts = op.contracts.filter(n => champs.has(n)); if (+op.contractKills > 0) b[k].options.contractKills = Math.min(999, Math.round(+op.contractKills)); if (op.bardHorn === false) b[k].options.bardHorn = false; if (+op.gold > 0) b[k].options.gold = Math.min(999, Math.round(+op.gold)); if (+op.hype > 0) b[k].options.hype = Math.min(9999, +op.hype);
+    if (Array.isArray(op.contracts)) b[k].options.contracts = op.contracts.filter(n => champs.has(n)); if (+op.contractKills > 0) b[k].options.contractKills = Math.min(999, Math.round(+op.contractKills)); if (op.bardHorn === false) b[k].options.bardHorn = false; if (+op.gold > 0) b[k].options.gold = Math.min(999, Math.round(+op.gold)); if (+op.hype > 0) b[k].options.hype = Math.min(9999, +op.hype); for (const q of ['mysticalInstruments', 'fanGifts']) if (+op[q] > 0) b[k].options[q] = Math.min(9999, Math.round(+op[q]));
     if (Array.isArray(T.others)) { const l = T.others.filter(x => ['Training Dummy', 'The Tower'].includes(x?.name) && spot(x)).slice(0, 4).map(x => ({ name: x.name, star: [1, 2, 3].includes(+x.star) ? +x.star : 1, ...spot(x), ...(+x.health > 0 ? { health: Math.min(99999, Math.round(+x.health)) } : {}), items: (Array.isArray(x.items) ? x.items : []).slice(0, 3).filter(n => itemOf(n)) })); if (l.length) b[k].others = l; }
     const ten = x => Math.min(10, Math.max(0, Math.round(+x) || 0));
     if (BANDS.includes(op.sonaBand)) b[k].options.sonaBand = op.sonaBand; if (op.mixer && typeof op.mixer === 'object') b[k].options.mixer = { health: ten(op.mixer.health), ad: ten(op.mixer.ad), ap: ten(op.mixer.ap) };
@@ -49,6 +49,7 @@ function fromSpec(s) {
       const c = champOf(u.champion); if (!c) throw new Error(`No champion called "${u.champion}" in patch ${patch.patch}`);
       const hex = m_hex.fromSeat(i, +u.row, +u.col); if (used.has(hex)) throw new Error(`Two units share a hex on team ${k.toUpperCase()}`); used.add(hex);
       b.units.push({ champion: c.name, star: [1, 2, 3].includes(+u.star) ? +u.star : 1, hex, items: (u.items ?? []).slice(0, 3).map(n => { const x = itemOf(n); if (!x) throw new Error(`No item called "${n}" in patch ${patch.patch}`); return x.name; }) });
+      const boosts = (Array.isArray(u.consumables) ? u.consumables : []).map(itemOf).filter(x => x && m_items.BOOSTS[x.id]).map(x => x.name).slice(0, 20); if (boosts.length) b.units.at(-1).consumables = boosts; // charms and stat boosters used on it in earlier rounds
     }
   }
   for (const [t, k] of ['a', 'b'].entries()) for (const i of b[k].options.instruments ?? []) { const h = m_hex.fromSeat(t, i.row, i.col); if (used.has(h)) throw new Error('Something shares a hex with an instrument'); used.add(h); }
@@ -272,7 +273,7 @@ const setStar = n => { change(d => { d.units[sel].star = n; }); };
 function refresh() {
   const u = board.units[sel]; $('unit').hidden = !u; $('intro').hidden = !!u; if (JSON.stringify(drumsLeft()) !== drumKey) grid();
   if (u) {
-    const c = champOf(u.champion); $('uIcon').replaceChildren(icon('champions', c)); $('uName').textContent = c.name; $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. ${STATUS[m_setup.buildStatus(c, patch)]}`;
+    const c = champOf(u.champion); $('uIcon').replaceChildren(icon('champions', c)); $('uName').textContent = c.name; $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. ${STATUS[m_setup.buildStatus(c, patch)]}`; if (u.consumables) $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. With ${u.consumables.join(', ')}`; $('uInfo').title = $('uInfo').textContent;
     $('uStars').replaceChildren(...[1, 2, 3].map(n => { const b = el('button', '', n + '★'); b.setAttribute('aria-pressed', n === u.star); b.setAttribute('aria-label', n + ' star'); b.onclick = () => setStar(n); return b; }));
     $('held').replaceChildren(...u.items.map((n, j) => { const b = el('button'); b.title = `Remove ${n}`; b.setAttribute('aria-label', b.title); b.append(icon('items', itemOf(n))); b.onclick = () => takeItem(sel, j); b.oncontextmenu = e => { e.preventDefault(); if (lastPointer !== 'touch') takeItem(sel, j); }; return b; }), ...(u.items.length ? [] : [el('span', 'soft', 'No items yet')]));
     const T = 'ab'[teamOf(u)], can = ['Kayn', 'Sett', 'Ezreal', "K'Sante", 'Alune', 'Yone', 'Aphelios'].includes(c.name) || (c.name === 'Sona' && board[T].options.sonaBand === 'Heartsteel'); $('biasBox').hidden = !can; $('bias').checked = (board[T].options.biases ?? []).includes(c.name);

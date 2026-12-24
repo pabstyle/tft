@@ -8,6 +8,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - 5 of the 97 recorded fights couldn't be opened in the app, because the board editor was strict about capitals in item names ("Hand of Justice") and the engine isn't. All 97 open now, and a test checks each one against the engine.
 - Picking a fight while odds were still running did nothing either. It now stops that run and opens the fight. If a board ever can't be opened, the reason stays in view while scrolling.
 
+**Recorded fights in the app now have everything that was read about them**
+- The app ran the second to fifth recordings without the charms, Record Contracts, spotlights, Mystical Instruments, Mixer settings, Hype, Thief's Gloves items and some Infernal Idols, because only the prediction script knew them. Both now take them from [one file](sim/predictions/extras.mjs), and the prediction script gives the same numbers as before.
+- agrim's odds in the app move a lot in some rounds: 5-6 of the third recording from 45 to 93% (won), 3-2 of the fifth from 89 to 9% (lost). Not every change helps: 5-3, 5-5 and 5-6 of the fifth, all lost, went up to 50 to 85%. 150 runs each, and not a blind test.
+
 ## December 24, 2026
 
 **Champions whose damage was off** (agrim said yes to fixing Graves, Rell, Nunu, Garen, Shyvana and Yuumi)
