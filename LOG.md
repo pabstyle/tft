@@ -4,6 +4,14 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Four more Tocker's test runs planned** (agrim: "i can pump out the runs fairly quickly, so dont hesitate")
+- They test which of two equal ways a unit takes and what a unit does behind a teammate, each board played as it is and flipped left to right. Any five melee units will do. The predictions and how to judge them were saved before playing ([plan](vod-fights/tockers_2026-12-24/plan2/PLAN.md)).
+
+**What still goes wrong in the first second** (agrim: "we're only at 87%. what is still going wrong?")
+- Sorted all 141 wrong units: 85 open wrong, and the other 56 go wrong on a later step. With the real first steps forced, the sim goes from 87 to 94%.
+- Gwen's text says she dashes to new targets, and the recordings show she does so at the very start too. The sim walked her there. Now 9 of her 13 openings that need a move land on the right hex. The right winner went from 68 to 67 of 76 ([STATUS.md](sim/STATUS.md)).
+- Tried and dropped: other pathfinding methods and targets for the choice between equal ways, a rule from where on the board a unit stands (13 of 26 on other cases, a coin flip), and letting blocked units wait for a teammate to leave.
+
 **App: Home board or Away board** (agrim: "make it a home board or away board thing rather than \"fight on\"")
 - Two buttons under team A replace the "Fight on" list. A board that doesn't say which counts as a home board, so nothing is picked by chance any more.
 

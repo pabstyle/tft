@@ -262,6 +262,12 @@ test("Evelynn's openings land where they did in agrim's recording", () => {
   assert.ok(stayed > 0);
 });
 
+test('Gwen dashes to her first target, onto the hex a teammate just left, and stays put when it is in range', () => {
+  const first = (g, ...mates) => { const S = build(prepare(spec([one('Gwen', { row: g[0], col: g[1] }), ...mates], [one('Leona', { row: 1, col: 4 })]), patch, files), 1, true); S.run(); return S.log.find(e => ['dash', 'move'].includes(e.type) && e.u === 0 && e.t < 0.2); };
+  const d = first([3, 4], one("K'Sante", { row: 2, col: 4 })); assert.equal(d.type, 'dash'); // K'Sante sets off from the hex she lands on
+  assert.ok(Math.abs(d.to - d.from) <= 7, 'one row forward'); assert.equal(first([2, 4]), undefined);
+});
+
 test("round 2-5: Karthus goes Annie, Gragas, Evelynn when it opens as agrim's did", () => {
   const [P, luck] = recorded25(); let n = 0;
   for (let seed = 1; seed <= 40; seed++) {
