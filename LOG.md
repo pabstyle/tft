@@ -11,6 +11,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim pointed out how much crits decide there. Forcing eight of the enemy Syndra's ability hits to crit or not moves agrim's odds in 3-6 from 0% to 71%, with everything else the same. The real ones, read from the Health bars, were about average. Because of luck like this, agrim decided that the winner of one fight is a weak measure, so every fight is judged by its events first.
 - The live app was updated to v107, which has the taunt fix.
 
+**Blind test of the movement rules on the second recording**
+- The rule found from Olaf's race with the Infernal Idol (after the first step, the unit further left gets the hex) didn't pass: only two such cases, one each way, and no better paths. It is taken out, as decided before the paths were read. What decides that race in 3-6 is open again.
+- The rules already in the sim held up on these unseen paths: 81% of units are in the right place after 1s, against 71% with a random turn order ([STATUS.md](sim/STATUS.md)).
+
 **Taunts and Syndra's crits, read from the recordings**
 - agrim's description of the taunt ring made it possible to read 12 of Olaf's taunts and three of K'Sante's. All of them get enemies who can already hit the taunter, so K'Sante's taunt is changed too (it used 2 hexes).
 - That fixes 3-6 of the Gu Feng game, a clear miss until now: the real winner gets 85%, up from 0%. Two close fights of the Ionic Spark game move the wrong way. Over the 76 fights it is 68 right winners against 69, and 449 of 795 damage totals close against 442. It stays in because it is what the recordings show.

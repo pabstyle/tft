@@ -1,5 +1,5 @@
 // Who gets a hex that two units both need for their first step?
-//   node tools/contested.mjs [-v]
+//   node tools/contested.mjs [-v] [FOLDER ...]      (default: the last four recordings)
 // Goes through the recorded paths of the last four recordings. A case counts when the loser had only one shortest first step towards
 // its target, the hex was empty, and the recording shows another unit taking it. -v lists every case.
 // Compares the sim's order (rows nearest the middle, then right to left) with a player's claim: Fighters and Assassins first, then higher Attack Speed
@@ -21,7 +21,8 @@ function readPaths(folder) {
   }
   return rounds;
 }
-for (const folder of ['blind_2026-12-23b', 'blind_2026-12-23c', 'blind_2026-12-23d', 'blind_2026-12-24']) for (const [round, paths] of Object.entries(readPaths(folder))) {
+const named = process.argv.slice(2).filter(a => a !== '-v');
+for (const folder of named.length ? named : ['blind_2026-12-23b', 'blind_2026-12-23c', 'blind_2026-12-23d', 'blind_2026-12-24']) for (const [round, paths] of Object.entries(readPaths(folder))) {
   const S = build(prepare(JSON.parse(readFileSync(new URL(`${folder}/${round}.json`, root))), patch, rules), 1), turnOrder = S.turnOrder.bind(S); let units;
   S.turnOrder = () => { // the board as it stands just before anyone moves
     const order = turnOrder(); units = S.units.map(u => {
