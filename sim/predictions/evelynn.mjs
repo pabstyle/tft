@@ -1,4 +1,4 @@
-// Where Evelynn lands at the start of a fight, by today's sim and by an idea to test:   node predictions/evelynn.mjs FOLDER
+// Where Evelynn lands at the start of a fight, by today's sim and by an idea to test:   node predictions/evelynn.mjs FOLDER [2-1,2-2]
 // The idea (sim/STATUS.md, December 24): behind a target that stands still, but in front of one that has just set off, in the
 // direction it walks. If that hex is taken she takes the nearest free one next to the target, her own included.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ const dir = new URL(`../../vod-fights/${process.argv[2]}/`, import.meta.url), pa
 const name = h => { const r = 4 - Math.round(Y[h] / (Math.sqrt(3) / 2)); return `${r}.${Math.round(r % 2 ? X[h] + 1 : X[h] + 0.5)}`; };
 const apart = (x, y, h) => Math.hypot(X[h] - x, Y[h] - y);
 console.log('Hexes are row.column on the shared grid: agrim\'s rows 1 (front) to 4, the enemy\'s 0 (front) to -3, columns from agrim\'s left.\n\n| Round | Side | Starts | Target at the start | Target walks | Sim lands | The idea |\n|---|---|---|---|---|---|---|');
-for (const file of readdirSync(dir).filter(f => /^\d-\d+\.json$/.test(f)).sort()) {
+for (const file of readdirSync(dir).filter(f => /^\d-\d+\.json$/.test(f) && (!process.argv[3] || process.argv[3].split(',').includes(f.slice(0, -5)))).sort()) {
   const S = build(prepare(JSON.parse(readFileSync(new URL(file, dir))), patch, rules), 1, true);
   const eves = S.units.filter(u => u.name === 'Evelynn'), start = S.units.map(u => u.hex), dash = S.dash.bind(S), rows = [];
   S.dash = (u, h, ...rest) => {

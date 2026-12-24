@@ -15,6 +15,7 @@ await Promise.all(cpus().map(async () => { for (let r; (r = todo.shift());) text
 const frozen = `frozen/${rounds.length}_fights_${sum}.tgz`, commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: sim }).toString().trim();
 if (!process.argv.includes('--trial')) execFileSync('tar', ['czf', `predictions/${frozen}`, 'src', 'rules', 'patches', 'tools', 'predictions/predict.mjs', 'predictions/evelynn.mjs'], { cwd: sim });
 const row = r => { const m = text[r].match(/a (\S+), b .*?Length (.*?)s\.\n/s); return `| ${r} | ${m[1]} | ${m[2]} |`; };
+const eve = execFileSync('node', ['predictions/evelynn.mjs', folder, rounds.join()], { cwd: sim }).toString();
 writeFileSync(out, `# ${title}
 
 Saved before any result, path or cast time was read. ${runs} runs per fight. Commit ${commit}, code checksum ${sum}, copy in \`${frozen}\`. Run one with \`RUNS=${runs} node predictions/predict.mjs <round> x ${folder}\`.
@@ -23,9 +24,6 @@ Saved before any result, path or cast time was read. ${runs} runs per fight. Com
 |---|---|---|
 ${rounds.map(row).join('\n')}
 
-## Where Evelynn lands
-
-${execFileSync('node', ['predictions/evelynn.mjs', folder], { cwd: sim })}
-${rounds.map(r => `## ${r}\n\n${text[r].trim()}`).join('\n\n')}
+${eve.trim().split('\n').length > 4 ? `## Where Evelynn lands\n\n${eve}\n` : ''}${rounds.map(r => `## ${r}\n\n${text[r].trim()}`).join('\n\n')}
 `);
 console.log(sum, rounds.length, 'fights');
