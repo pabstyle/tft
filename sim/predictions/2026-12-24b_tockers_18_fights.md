@@ -1,5 +1,7 @@
 # agrim's K/DA Tocker's run: 18 fights predicted before any result
 
+**Not used as a test** (agrim, December 24): Tocker's runs are only footage of agrim's own units. Kept as a record, and not scored.
+
 Saved before any result, path or cast time was read. 600 runs per fight. Commit 5e42194, code checksum 75bc2672, copy in `frozen/18_fights_75bc2672.tgz`. Run one with `RUNS=600 node predictions/predict.mjs <round> x tockers_2026-12-24b`.
 
 **Inputs that are guesses.** The enemy hexes marked "less sure" in the first run (3-5 and 3-9 True Damage Akali, 3-8 Camille and the Infernal Idol). The Idol was read as 4 star and the sim makes him 3 star from the same Rock level. K/DA Akali's cast length is a guess, and Rakan's clones rest on guesses too.

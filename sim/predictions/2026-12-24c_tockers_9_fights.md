@@ -1,5 +1,7 @@
 # agrim's Lulu Tocker's run: 9 fights predicted before any result
 
+**Not used as a test** (agrim, December 24): Tocker's runs are only footage of agrim's own units. Kept as a record, and not scored.
+
 Saved before any result, path or cast time was read. 600 runs per fight. Commit 58e7187, code checksum 75bc2672, copy in `frozen/9_fights_75bc2672.tgz`. Run one with `RUNS=600 node predictions/predict.mjs <round> x tockers_2026-12-24c`.
 
 **Known when this was saved.** Only that agrim won all 18 fights of the K/DA run, the other new recording. The sim had given them 0% in 2-3 there, against the same enemy as in 2-3 here. Nothing was changed because of it.
