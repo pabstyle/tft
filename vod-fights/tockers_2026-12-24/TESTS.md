@@ -20,3 +20,9 @@ Taric's second try went to 3.6, the hex Olaf had just left, so the retry uses th
 **Not foreseen.** Elise on 2.4 never walks in 1-6 or 1-7. The enemy in front of them steps to 1.5, next to them, on the first tick. If Elise had planned on the starting board and gone left (1.4), they would have walked. Either they planned 1.5 and lost it, or they already saw the enemy's move.
 
 Still open until runs 2 and 3: whether a repeated round plays out the same, and whether the race winner follows the side or the champion (Olaf and Sett were on the right both times).
+
+## Run 2 (read December 24, 2026)
+
+Same boards as run 1, but agrim had a different augment. **Every unit on both sides walked the same hexes in the same order as in run 1**, each step within 0.1s, over the first 5s of 1-5, 1-6 and 1-7 (4.7s in 1-7). The races had the same winners and the losers were again one tick late. The predicted sign of luck (at least one difference) didn't appear, so on an identical board the opening is fixed as far as three rounds can show.
+
+1-4 wasn't recorded, so run 3 gives the only reading of it.
