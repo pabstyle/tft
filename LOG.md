@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Whom Rakan's feathers hit, by simulating his fights** (agrim: "why not sim the fight and make an educated guess")
+- Five ways to hand out the feathers, each with clones reaching 1 or 2 hexes, 400 runs of 6-2 and 6-5 of the third recording. With his real number of casts, sharing the 8 feathers between the enemies gives 3,900 to 4,200 damage in 6-5 (3,858 really) and 4,200 to 5,300 in 6-2 (3,746). 8 feathers for every enemy would give at least 7,500 and 15,400, so they are shared.
+- Who gets which feather (in turns, at random, nearest or lowest Health first) can't be told apart: all come within about 10% of each other. The enemies' deaths fit turns and random slightly better. Clones reaching 1 hex, as the text says, fit 6-2 a little better than 2. So the sim stays as it was, with those two marked as guesses.
+
 **Tocker's runs are footage of agrim's own units, not tests** (agrim: "you defintely should not be using these runs as anything but footage for the units on my team")
 - The K/DA run had been scored: the sim favoured agrim in 15 of 18 fights. That is not a valid test, so it doesn't count towards the sim's accuracy. The scoring, and the idea that Tocker's enemies have other Health, were dropped, and the Lulu run's predictions won't be scored.
 - Kept, because she is agrim's unit: Evelynn takes the hex behind a standing target before anyone else can. The idea for walking targets failed and was dropped ([landings](sim/predictions/2026-12-24b_evelynn.md)).

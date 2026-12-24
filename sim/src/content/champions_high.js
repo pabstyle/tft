@@ -556,7 +556,7 @@ export const HIGH = {
     } },
   },
   DA_Rakan19: {
-    status: 'partial', notes: ['His clones stand on the nearest free hexes unless the fight places them (options.clones)', 'A clone hits within 1 hex and knocks nobody up', 'Clones cast on their own Mana, and the feathers take turns between enemies (guesses, not readable)'], ownTrait: true,
+    status: 'partial', notes: ['His clones stand on the nearest free hexes unless the fight places them (options.clones)', 'The 8 feathers are shared out between the enemies in reach, one after another. That they are shared fits the damage in 6-2 and 6-5 of the third recording (8 for every enemy would be two to four times too much). Who gets which is a guess', 'A clone hits within 1 hex and knocks nobody up, as the text says. The recordings can\'t confirm it'], ownTrait: true,
     copies(S, u, v, opt) {
       const p = u.make, s = p.c.stats, near = Array.from({ length: N }, (_, h) => h).filter(h => (h < N / 2) === (u.team === 0)).sort((x, y) => DIST[u.hex][x] - DIST[u.hex][y] || x - y);
       return Array.from({ length: v('NumClones') }, (_, k) => {
@@ -565,6 +565,7 @@ export const HIGH = {
         c.hpMult = v('CloneHealthMulitiplier'); c.dmgMult = v('CloneDamageMultiplier'); c.clone = true; c.swing = 0; S.refreshHp(c); return c;
       });
     },
+    // Clones cast on their own Mana (own casts, 3-3).
     cast: { time: 0.9, at: 0, run(S, u, t, v) { // read December 24: he is there as the bar empties, feathers hit from 0.2 to 0.7, Mana back at 0.5 to 1.2
       const best = open(S, u).map(e => ({ e, n: S.enemiesNear(u, 2, e.hex).length - DIST[u.hex][e.hex] * 0.1 })).sort((a, b) => b.n - a.n)[0]?.e ?? t; jumpTo(S, u, best, 0.1);
       later(S, u, 0.2, () => { const l = S.enemiesNear(u, u.clone ? 1 : 2), n = v('NumFeathers'); if (!u.clone) for (const e of l) knock(S, u, e, v('KnockupDuration')); repeat(S, u, n, 0.5 / n, k => { const o = l.filter(e => !e.dead), e = o[k % Math.max(1, o.length)]; if (e) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }); });
