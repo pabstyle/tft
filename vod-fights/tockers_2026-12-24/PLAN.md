@@ -13,3 +13,5 @@ What each idea predicts
 - Side (further right first): runs 1 and 2 Olaf gets 2.5 and Sett 3.7. Run 3 Kayn and Taric.
 - The Reddit post (Fighters first, then Attack Speed): Kayn gets 2.5 and Taric 3.7 in all three runs. Attack Speeds: Kayn 0.75, Taric 0.65, Olaf and Sett 0.60.
 - All at once, then retry: the loser of each race sets off about 0.05s after the winner. One at a time: they set off together.
+
+**Change of order, before any result was seen:** agrim played A in 1-5 and B in 1-6 and 1-7 in run 1. The same choices and races arise there, so runs 2 and 3 keep that order (run 3 with B swapped). A run now has 5 equal-way choices on A, and 2 races and Elise's equal way in each of 1-6 and 1-7.
