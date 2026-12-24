@@ -70,11 +70,16 @@ Make sheets of a small crop at 10 to 30 frames a second around one cast, and cou
 
 **Taunts.** A taunted unit gets a glowing red-orange ring near the ground, wide for about 0.2s and then faint around its body until the taunt ends (from agrim). `ring.py` lists moments to look at, and [taunts_2026-12-24.md](../taunts_2026-12-24.md) has what was found.
 
-**Enemy hits and crits** (agrim's method). When the damage panel is open during a fight it counts up live for both sides, so the jump in a unit's total is the damage of one hit, even for enemies. `panel.py` reads every jump of every unit from a clip of the panel, about 400 in one fight ([3-6 of the third recording](../blind_2026-12-23b/panel_3-6.csv)). [panel_all.py](panel_all.py) does the same for a whole fight without pointing out the portraits first, and was used on 32 fights for [who a unit attacks next](../target_ties/). To call a crit, compare hits of the same ability on the same target: a crit is 1.4 times a plain one. Attacks also show whom a unit is hitting, because the same attack does less to more Armor. Watch for:
+**Enemy hits and crits** (agrim's method). When the damage panel is open during a fight it counts up live for both sides, so the jump in a unit's total is the damage of one hit, even for enemies. `panel.py` reads every jump of every unit from a clip of the panel, about 400 in one fight ([3-6 of the third recording](../blind_2026-12-23b/panel_3-6.csv)). [panel_all.py](panel_all.py) does the same for a whole fight without pointing out the portraits first, and was used on 32 fights for [who a unit attacks next](../target_ties/). Its output is in [panels/](../panels/README.md). To call a crit, compare hits of the same ability on the same target: a crit is 1.4 times a plain one. Attacks also show whom a unit is hitting, because the same attack does less to more Armor. Watch for:
 - an attack landing in the same jump, or a cast that hits several units at once
 - a target's Durability or resists changing between two hits
 - damage past zero Health, which the panel counts
-- the panel must show Damage Dealt. Blocked and healing are other tabs
+- the panel must show Damage Dealt. Blocked and healing are other tabs, and agrim often opens the panel on one of them. `panel_all.py` skips those frames (its first version didn't)
+- a leading 3 read as a 5: a jump of about 2,000, then a row that stands still
+
+**What marks a hit.** Garen's wave leaves a yellow star on each unit it hits, Shyvana's area hit draws a purple circle, and Yuumi's stack stands as records above the target's bar (gold when the next disc topples it). agrim's own units show their numbers: orange is physical, blue is magic.
+
+**Casts the reader misses.** A champion whose Mana fills again in under 2s (Yuumi) loses every second cast in `events.json`. Look for Mana falling from over 90% to under 12% in `bars.json` instead.
 
 ## The moment a unit sets off
 

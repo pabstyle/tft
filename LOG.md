@@ -10,6 +10,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Shyvana's area hits match exactly, so what's left there, and for Jinx, Rell and Yuumi, is about whom they reach ([details](sim/STATUS.md), item 8). In the recorded normal games the real winner is favoured in 69 of 76, was 68. Not a blind test.
 - Durability multiplies (agrim: "this is easily cheeckable"): Amumu with two Spirit Visages shows 19% in agrim's own recording, not 20%.
 
+**Damage read hit by hit for the champions the sim gets wrong** (agrim: "yes there should be footage on them")
+- Durability from two sources multiplies: Amumu's own panel shows 19% with two 10% items. Shyvana's area hit is 1 hex around her target, Garen's wave is 3 hexes wide to the edge of the board, five of Jinx's missiles count as one attack, and Yuumi throws two discs per cast ([readings](vod-fights/damage_readings_2026-12-24.md)).
+- Every hit in 33 fights where agrim had the damage panel open is now in the repo ([panels](vod-fights/panels/README.md)). The first version was wrong: it mixed in the Healing and Blocked tabs, so the reader now checks which tab is open.
+
 **Whom Rakan's feathers hit, by simulating his fights** (agrim: "why not sim the fight and make an educated guess")
 - Five ways to hand out the feathers, each with clones reaching 1 or 2 hexes, 400 runs of 6-2 and 6-5 of the third recording. With his real number of casts, sharing the 8 feathers between the enemies gives 3,900 to 4,200 damage in 6-5 (3,858 really) and 4,200 to 5,300 in 6-2 (3,746). 8 feathers for every enemy would give at least 7,500 and 15,400, so they are shared.
 - Who gets which feather (in turns, at random, nearest or lowest Health first) can't be told apart: all come within about 10% of each other. The enemies' deaths fit turns and random slightly better. Clones reaching 1 hex, as the text says, fit 6-2 a little better than 2. So the sim stays as it was, with those two marked as guesses.
