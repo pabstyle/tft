@@ -68,10 +68,15 @@ def follow(frames, greys, usable, place, known):
             seen.append((i / 30, v))
     last, jumps = 0, []
     # A leading 3 is often read as a 5. From under 4,000 a unit nearly never lands in the 5,000s at once, so it's a 3.
-    real = lambda w: w - 2000 if last < 4000 and 5000 <= w < 6000 and w - 2000 >= last else w
+    # The same goes for 300s read as 500s, once the row has shown a hit.
+    def real(w):
+        for size in (1000, 100):
+            if (jumps or size == 1000) and last < 4 * size and 5 * size <= w < 6 * size and w - 2 * size >= last:
+                return w - 2 * size
+        return w
     for i, (t, v) in enumerate(seen):
         v, after = real(v), [real(w) for _, w in seen[i:i + 4]]
-        if last < v < last + 2500 and after.count(v) >= 3:
+        if last < v and (v < last + 2500 or not jumps) and after.count(v) >= 3:
             jumps.append((round(t, 2), v, v - last, max(0, round(t - (seen[i - 1][0] if i else 0) - 1 / 30, 2))))
             last = v
     return jumps
