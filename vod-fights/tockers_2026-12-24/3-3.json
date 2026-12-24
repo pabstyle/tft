@@ -1,0 +1,127 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 3-3",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 9,
+  "augments": [
+   "Ionic Spark Prismatic Tour",
+   "Booster Pack"
+  ],
+  "units": [
+   {
+    "champion": "Shyvana",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow",
+     "Steadfast Heart",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Gwen",
+    "star": 2,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Nashor's Tooth",
+     "Jeweled Gauntlet",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Infinity Edge",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "K'Sante",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Bramble Vest",
+     "Dragon's Claw",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Alune",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Blue Buff",
+     "Hextech Gunblade",
+     "Zhonya's Paradox"
+    ]
+   },
+   {
+    "champion": "Aphelios",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Edge of Night",
+     "Hextech Gunblade"
+    ]
+   }
+  ]
+ }
+}

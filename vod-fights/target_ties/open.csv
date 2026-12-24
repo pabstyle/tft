@@ -1,0 +1,81 @@
+case,recording,round,time,unit,unit_hex,dead_target,candidate,candidate_hex,unit_moving,steps_to_reach,hexes_apart,straight_line,exact_tie,role,star,items,health_pct,health_points,already_hitting_unit,chosen,sure,saw
+1,"2 (Dec 23, 14:22)",2-2,6.9,Katarina (b),0.3,Sett (a),Gragas (a),0.2,standing,0,1,1.0,yes,Tank,1,,89,1000,likely,no,yes,
+1,"2 (Dec 23, 14:22)",2-2,6.9,Katarina (b),0.3,Sett (a),Illaoi (a),1.3,standing,0,1,1.0,yes,Tank,1,,56,721,unknown,yes,yes,"47 damage on the panel at 7.93 fits what Illaoi lost, Gragas lost nothing; star flash on Illaoi at 8.03"
+2,"2 (Dec 23, 14:22)",2-2,6.9,Sett (b),0.4,Sett (a),Illaoi (a),1.3,standing,1,2,1.73,no,Tank,1,,56,721,no,no,yes,
+2,"2 (Dec 23, 14:22)",2-2,6.9,Sett (b),0.4,Sett (a),Gragas (a),0.2,standing,1,2,2.0,no,Tank,1,,89,1000,no,yes,yes,"walked about a hex first; star on Gragas at 8.43, then 65, 66 and 70 on the panel fit Gragas; Illaoi lost nothing at 9.33"
+3,"2 (Dec 23, 14:22)",2-5,10.93,Draven (a),4.2,Lillia (b),K'Sante (b),1.5,standing,0,4,3.61,no,Tank,1,,93,1192,no,yes,yes,"panel hits 43, 39 and 43 at 11.47, 11.97 and 12.3 fit what K'Sante lost; Renekton lost nothing at 12.3 and 13.47; axe at 11.8 flies towards K'Sante, away from Renekton. (The enemy Sett had already died at 7.7)"
+3,"2 (Dec 23, 14:22)",2-5,10.93,Draven (a),4.2,Lillia (b),Renekton (b),0.4,standing,0,4,4.0,no,Tank,1,B.F. Sword,78,1010,no,no,yes,
+4,"2 (Dec 23, 14:22)",2-5,22.33,Lux (b),-3.6,Illaoi (a),Gnar (a),0.2,standing,1,5,4.36,no,Specialist,2,Striker's Flail; Kraken's Fury,100,1323,unknown,yes,yes,panel hits 24 and 24 fit Gnar; Draven and Samira lost nothing. Gnar was the nearest
+4,"2 (Dec 23, 14:22)",2-5,22.33,Lux (b),-3.6,Illaoi (a),Draven (a),1.3,standing,1,5,4.58,no,Caster,1,,100,957,likely,no,yes,
+4,"2 (Dec 23, 14:22)",2-5,22.33,Lux (b),-3.6,Illaoi (a),Samira (a),2.4,standing,1,5,4.58,no,Caster,1,,100,783,unknown,no,yes,
+5,"2 (Dec 23, 14:22)",3-1,15.6,Zoe (b),-3.6,Illaoi (a),Draven (a),4.6,standing,3,7,6.08,yes,Caster,1,,100,957,no,no,yes,
+5,"2 (Dec 23, 14:22)",3-1,15.6,Zoe (b),-3.6,Illaoi (a),Samira (a),4.5,standing,3,7,6.08,yes,Caster,1,,100,783,no,yes,yes,"first attack comes late, after a cast at 16.07; bolt and star on Samira at 19.43 to 19.58; panel 34 and 35 fit Samira, Draven and Gnar lost nothing"
+5,"2 (Dec 23, 14:22)",3-1,15.6,Zoe (b),-3.6,Illaoi (a),Gnar (a),4.7,standing,3,7,6.24,no,Specialist,2,Striker's Flail; Kraken's Fury,50,661,no,no,yes,
+6,"2 (Dec 23, 14:22)",3-1,15.6,Katarina (b),0.4,Illaoi (a),Samira (a),4.5,walking,3,4,3.61,no,Caster,1,,100,783,no,yes,yes,"panel 35 at 17.0 fits Samira, Draven lost nothing. Samira was the nearest"
+6,"2 (Dec 23, 14:22)",3-1,15.6,Katarina (b),0.4,Illaoi (a),Draven (a),4.6,walking,3,4,4.0,no,Caster,1,,100,957,no,no,yes,
+7,"2 (Dec 23, 14:22)",3-1,15.6,Neeko (b),-3.5,Illaoi (a),Samira (a),4.5,standing,3,7,6.08,no,Caster,1,,100,783,no,yes,yes,"panel 23 and 23 at 18.03 and 19.53 fit Samira, Draven lost nothing. Samira was the nearest"
+7,"2 (Dec 23, 14:22)",3-1,15.6,Neeko (b),-3.5,Illaoi (a),Draven (a),4.6,standing,3,7,6.24,no,Caster,1,,100,957,no,no,yes,
+7,"2 (Dec 23, 14:22)",3-1,15.6,Neeko (b),-3.5,Illaoi (a),Gnar (a),4.7,standing,3,7,6.56,no,Specialist,2,Striker's Flail; Kraken's Fury,50,661,no,no,yes,
+8,"2 (Dec 23, 14:22)",3-2,7.87,Samira (a),4.5,Gragas (b),Camille (b),3.7,standing,0,2,1.73,yes,Fighter,2,Edge of Night; Hand Of Justice,100,1350,no,yes,yes,"fires to the right at Camille, star on Camille at 8.73; 26 at 8.73 and 26 at 11.4 fit Camille, Kayn lost nothing either time"
+8,"2 (Dec 23, 14:22)",3-2,7.87,Samira (a),4.5,Gragas (b),Kayn (b),2.5,standing,0,2,1.73,yes,Fighter,2,,100,1170,no,no,yes,
+8,"2 (Dec 23, 14:22)",3-2,7.87,Samira (a),4.5,Gragas (b),Olaf (b),1.6,standing,0,3,2.65,no,Tank,1,Gargoyle Stoneplate; Radiant Crownguard,78,743,no,no,yes,
+9,"2 (Dec 23, 14:22)",3-3,18.23,Seraphine (b),-1.7,Olaf (a),Draven (a),4.6,standing,1,5,4.36,yes,Caster,1,Sparring Gloves,59,569,no,yes,yes,bolt goes straight down on Draven at 19.6; Gnar lost nothing through three attacks
+9,"2 (Dec 23, 14:22)",3-3,18.23,Seraphine (b),-1.7,Olaf (a),Gnar (a),4.7,standing,1,5,4.36,yes,Specialist,2,Needlessly Large Rod; Kraken's Fury; Radiant Striker's Flail,99,1468,unknown,no,yes,
+10,"2 (Dec 23, 14:22)",3-3,18.57,Draven (a),4.6,K'Sante (b),Kennen (b),3.6,standing,0,1,1.0,no,Tank,3,Spirit Visage,66,1704,likely,yes,yes,"panel hits fit Kennen, Jax lost nothing and Lillia nothing at first. Kennen was the nearest"
+10,"2 (Dec 23, 14:22)",3-3,18.57,Draven (a),4.6,K'Sante (b),Jax (b),3.5,standing,0,2,1.73,no,Fighter,2,Negatron Cloak; Titan's Resolve,100,1350,no,no,yes,
+10,"2 (Dec 23, 14:22)",3-3,18.57,Draven (a),4.6,K'Sante (b),Lillia (b),2.4,standing,0,3,2.65,no,Tank,2,,99,1245,no,no,yes,
+10,"2 (Dec 23, 14:22)",3-3,18.57,Draven (a),4.6,K'Sante (b),Nasus (b),3.4,standing,0,3,2.65,no,Tank,1,,100,950,no,no,yes,
+11,"2 (Dec 23, 14:22)",3-5,5.67,K'Sante (b),0.3,Sett (a),Illaoi (a),0.5,standing,1,2,2.0,yes,Tank,1,,84,1240,no,no,yes,
+11,"2 (Dec 23, 14:22)",3-5,5.67,K'Sante (b),0.3,Sett (a),Olaf (a),2.4,standing,1,2,2.0,yes,Tank,1,,83,741,no,yes,yes,"walks one step; 75 at 7.67 and 54 at 9.17 fit Olaf, star on Olaf at 7.77; Illaoi was not next to him"
+12,"2 (Dec 23, 14:22)",3-5,13.17,Draven (a),4.6,Swain (b),K'Sante (b),3.5,standing,0,2,1.73,no,Tank,2,Warmog's Armor,65,2032,no,yes,yes,"panel hits fit K'Sante, Lillia lost nothing. K'Sante was the nearest"
+12,"2 (Dec 23, 14:22)",3-5,13.17,Draven (a),4.6,Swain (b),Lillia (b),1.6,standing,0,3,2.65,no,Tank,1,,69,549,no,no,yes,
+12,"2 (Dec 23, 14:22)",3-5,13.17,Draven (a),4.6,Swain (b),Renekton (b),1.5,standing,0,3,3.0,no,Tank,2,,52,1084,no,no,yes,
+13,"2 (Dec 23, 14:22)",3-6,5.7,Illaoi (a),-1.4,Swain (b),Neeko (b),-3.4,standing,1,2,1.73,yes,Caster,1,,100,693,unknown,no,yes,
+13,"2 (Dec 23, 14:22)",3-6,5.7,Illaoi (a),-1.4,Swain (b),Yorick (b),0.2,standing,1,2,1.73,yes,Tank,1,,83,1239,no,yes,yes,steps up to Yorick and hits him from 8.3; Neeko and Senna lost nothing
+13,"2 (Dec 23, 14:22)",3-6,5.7,Illaoi (a),-1.4,Swain (b),Senna (b),-3.3,standing,1,2,2.0,no,Caster,1,,100,843,unknown,no,yes,
+14,"2 (Dec 23, 14:22)",3-6,5.7,Sett (a),1.4,Swain (b),Yorick (b),0.2,standing,1,2,1.73,no,Tank,1,,83,1239,no,no,yes,
+14,"2 (Dec 23, 14:22)",3-6,5.7,Sett (a),1.4,Swain (b),Sett (b),1.2,standing,1,2,2.0,no,Tank,1,,97,1094,no,yes,yes,walks round his own Swain to agrim's left and hits Sett from 7.47 (star and 69 on him). Yorick was nearer in a straight line
+15,"2 (Dec 23, 14:22)",4-2,6.3,Kai'Sa (a),4.7,Yorick (b),Braum (b),0.5,standing,0,4,4.0,no,Tank,1,,43,468,no,yes,yes,"panel hits fit Braum, Olaf lost nothing until Braum was gone. Braum was the nearest"
+15,"2 (Dec 23, 14:22)",4-2,6.3,Kai'Sa (a),4.7,Yorick (b),Olaf (b),0.4,standing,0,5,4.58,no,Tank,2,Radiant Bramble Vest; Gargoyle Stoneplate; Radiant Crownguard,100,1647,no,no,yes,
+16,"2 (Dec 23, 14:22)",4-6,9.0,Draven (a),4.6,Shyvana (b),K'Sante (b),2.3,standing,0,4,3.46,yes,Tank,1,Sunfire Cape; Protector's Vow,69,1132,no,yes,yes,"axe flies left to K'Sante, 216 shows on K'Sante at 9.4 and again later. The axe left within about 0.05s of the death"
+16,"2 (Dec 23, 14:22)",4-6,9.0,Draven (a),4.6,Shyvana (b),Yone (b),0.6,standing,0,4,3.46,yes,Fighter,2,Hextech Gunblade; Titan's Resolve; Sterak's Gage,79,2094,no,no,yes,
+16,"2 (Dec 23, 14:22)",4-6,9.0,Draven (a),4.6,Shyvana (b),Kayn (b),3.3,standing,0,4,3.61,no,Fighter,2,,93,1332,no,no,yes,
+16,"2 (Dec 23, 14:22)",4-6,9.0,Draven (a),4.6,Shyvana (b),Sett (b),0.5,standing,0,4,3.61,no,Tank,2,Bramble Vest; Protector's Vow; Gargoyle Stoneplate,8,175,no,no,yes,
+17,"2 (Dec 23, 14:22)",4-3,14.43,Braum (a),1.5,Amumu (b)',Amumu (b),0.5,standing,0,1,1.0,yes,Tank,2,Gargoyle Stoneplate,44,995,unknown,yes,no,"turned to the right towards Amumu, and Amumu lost Health at each attack, but Ekko did too at the first three"
+17,"2 (Dec 23, 14:22)",4-3,14.43,Braum (a),1.5,Amumu (b)',Ekko (b),1.4,standing,0,1,1.0,yes,Tank,1,Ionic Spark; Gargoyle Stoneplate,52,804,unknown,no,no,
+18,"2 (Dec 23, 14:22)",5-1,8.23,K'Sante (b),2.6,Illaoi (a),Olaf (a),2.7,walking,0,1,1.0,yes,Tank,2,,74,1069,no,no,yes,
+18,"2 (Dec 23, 14:22)",5-1,8.23,K'Sante (b),2.6,Illaoi (a),Swain (a),3.6,walking,0,1,1.0,yes,Tank,2,,65,1730,unknown,yes,yes,"276, 241 and 86 on the panel fit Swain, Olaf lost almost nothing at all three. He had just cast his ability (8.1)"
+19,"2 (Dec 23, 14:22)",5-2,5.87,Vi (b),0.4,Illaoi (a),Braum (a),1.5,standing,0,1,1.0,yes,Tank,3,Crownguard; Warmog's Armor; Gargoyle Stoneplate,55,3294,likely,yes,no,"140 at 6.37 fits Braum and is four times too much for Olaf, later hits fit both"
+19,"2 (Dec 23, 14:22)",5-2,5.87,Vi (b),0.4,Illaoi (a),Olaf (a),0.5,standing,0,1,1.0,yes,Tank,2,,90,1310,likely,no,no,
+20,"3 (Dec 23, 19:06)",2-6,5.73,Olaf (a),0.5,Dummy (b),Evelynn (b),-1.5,walking,0,1,1.0,yes,Fighter,1,,98,837,unknown,no,yes,
+20,"3 (Dec 23, 19:06)",2-6,5.73,Olaf (a),0.5,Dummy (b),Gragas (b),0.6,walking,0,1,1.0,yes,Tank,1,,100,950,unknown,yes,yes,"turns to Gragas and swings at him from 6.1 to 8.1, axe and stars on Gragas, small orange numbers on him"
+20,"3 (Dec 23, 19:06)",2-6,5.73,Olaf (a),0.5,Dummy (b),Qiyana (b),-1.6,walking,0,1,1.0,yes,Fighter,1,Edge of Night; Hand Of Justice,100,750,unknown,no,yes,
+21,"3 (Dec 23, 19:06)",3-1,12.47,Seraphine (b),-3.5,Sett (a),Olaf (a),-1.5,standing,0,2,1.73,no,Tank,2,,77,1036,no,yes,yes,"every panel hit fits Olaf, Swain and Camille lost nothing. Olaf was the nearest"
+21,"3 (Dec 23, 19:06)",3-1,12.47,Seraphine (b),-3.5,Sett (a),Swain (a),0.5,standing,0,3,2.65,no,Tank,1,,74,1093,no,no,yes,
+21,"3 (Dec 23, 19:06)",3-1,12.47,Seraphine (b),-3.5,Sett (a),Camille (a),0.3,standing,0,3,3.0,no,Fighter,1,,100,925,no,no,yes,
+21,"3 (Dec 23, 19:06)",3-1,12.47,Seraphine (b),-3.5,Sett (a),Idol (a),0.3,standing,0,3,3.0,no,,,,48,,unknown,no,yes,
+22,"3 (Dec 23, 19:06)",3-6,7.7,Renekton (b),0.6,Braum (a),Sett (a),1.6,standing,0,1,1.0,yes,Tank,2,Lightshield Crest; Crownguard; Sunfire Cape,100,2317,unknown,yes,yes,"33 and 47 on the panel from 8.57 to 20.17 fit Sett's Armor, and he faces Sett. He stands next to both and does not walk"
+22,"3 (Dec 23, 19:06)",3-6,7.7,Renekton (b),0.6,Braum (a),Swain (a),1.7,standing,0,1,1.0,yes,Tank,1,,63,921,unknown,no,yes,
+23,"3 (Dec 23, 19:06)",5-6,8.5,Amumu (b),0.3,Leona (a),Dr. Mundo (a),1.4,standing,0,1,1.0,yes,Tank,2,Lightshield Crest; Protector's Vow; Spirit Visage,100,2960,no,yes,yes,"48 at 9.63 fits Dr. Mundo, star on him at 9.73; Jax lost nothing"
+23,"3 (Dec 23, 19:06)",5-6,8.5,Amumu (b),0.3,Leona (a),Jax (a),0.4,standing,0,1,1.0,yes,Fighter,1,,59,545,no,no,yes,
+24,"3 (Dec 23, 19:06)",6-1,11.77,Dr. Mundo (a),1.6,Graves (b),Ekko (b),0.5,standing,0,1,1.0,yes,Tank,3,Evenshroud; Spirit Visage; Sunfire Cape,100,4606,unknown,yes,yes,briefcase swings to the left at 13.27 to 13.72 with the flash on Ekko. First swing is 1.5s after the death
+24,"3 (Dec 23, 19:06)",6-1,11.77,Dr. Mundo (a),1.6,Graves (b),Qiyana (b),1.7,standing,0,1,1.0,yes,Fighter,3,Deathblade; Edge of Night; Hand Of Justice,88,2141,unknown,no,yes,
+25,"3 (Dec 23, 19:06)",6-5,4.2,Graves (b),0.7,Vi (a),Nunu & Willump (a),0.6,standing,0,1,1.0,yes,Specialist,2,,21,583,unknown,no,no,
+25,"3 (Dec 23, 19:06)",6-5,4.2,Graves (b),0.7,Vi (a),Smeech (a),1.7,standing,0,1,1.0,yes,Specialist,1,,53,802,unknown,yes,no,"star flash on Smeech at 4.8 and pellets past him, but the 142 on the panel at 4.9 fits what Nunu lost and Smeech lost nothing (he may have had a shield)"
+26,"3 (Dec 23, 19:06)",6-5,17.83,Leona (a),1.2,K'Sante (b),Evelynn (b),1.3,standing,0,1,1.0,yes,Fighter,3,Rabadon's Deathcap; Void Staff; Nashor's Tooth,27,795,likely,yes,no,"54 at 17.97 fits Evelynn and Qiyana lost nothing, but it is only 0.14s after the death, so the swing may have started before"
+26,"3 (Dec 23, 19:06)",6-5,17.83,Leona (a),1.2,K'Sante (b),Qiyana (b),2.2,standing,0,1,1.0,yes,Fighter,3,Deathblade; Edge of Night; Hand Of Justice,33,800,unknown,no,no,
+27,"3 (Dec 23, 19:06)",6-5,18.97,Bard (a),4.3,Evelynn (b),Ekko (b),1.4,standing,0,3,2.65,no,Tank,3,Evenshroud; Spirit Visage; Sunfire Cape,57,2632,no,yes,yes,"four panel hits fit Ekko, Qiyana lost nothing. Ekko was the nearest"
+27,"3 (Dec 23, 19:06)",6-5,18.97,Bard (a),4.3,Evelynn (b),Gragas (b),0.2,standing,0,4,3.61,no,Tank,3,Spirit Visage; Gargoyle Stoneplate,75,2598,no,no,yes,
+27,"3 (Dec 23, 19:06)",6-5,18.97,Bard (a),4.3,Evelynn (b),Qiyana (b),1.1,standing,0,4,3.61,no,Fighter,3,Deathblade; Edge of Night; Hand Of Justice,38,926,no,no,yes,
+28,5 (Baron Nashor),4-5,14.8,Malzahar (a),4.7,Braum (b),Swain (b),0.2,standing,3,7,6.08,yes,Tank,2,Thief's Gloves,58,1653,no,yes,yes,"his ability was running: its beam jumps from Braum to Swain at 14.95 and stays; panel hits fit Swain, Yuumi lost nothing. So this is an ability target, which may follow another rule"
+28,5 (Baron Nashor),4-5,14.8,Malzahar (a),4.7,Braum (b),Yuumi (b),-3.7,standing,3,7,6.08,yes,Caster,1,Jeweled Gauntlet; Adaptive Helm; Morellonomicon,100,1392,no,no,yes,
+29,5 (Baron Nashor),5-1,18.37,Aphelios (b),-3.1,Ekko (a),Alune (a),-1.5,standing,0,5,4.36,yes,Caster,1,Giant Slayer; Adaptive Helm; Morellonomicon,88,989,unknown,yes,yes,"chakram flies past Malzahar to Alune, star on Alune at 19.17; Malzahar lost nothing"
+29,5 (Baron Nashor),5-1,18.37,Aphelios (b),-3.1,Ekko (a),Malzahar (a),0.4,standing,0,5,4.36,yes,Caster,2,Adaptive Helm; Jeweled Gauntlet; Rabadon's Deathcap,100,1616,unknown,no,yes,
+29,5 (Baron Nashor),5-1,18.37,Aphelios (b),-3.1,Ekko (a),Lux (a),2.2,standing,0,5,4.58,no,Caster,1,,77,560,unknown,no,yes,
+29,5 (Baron Nashor),5-1,18.37,Aphelios (b),-3.1,Ekko (a),Neeko (a),1.4,standing,0,5,4.58,no,Caster,2,,85,918,unknown,no,yes,
+30,5 (Baron Nashor),6-3,9.2,Jinx (b),0.5,Rell (a),Baron Nashor (a),-1.5,standing,0,1,1.0,yes,Fighter,2,Blue Buff; Deathblade; Deathblade,79,3747,unknown,no,yes,
+30,5 (Baron Nashor),6-3,9.2,Jinx (b),0.5,Rell (a),Ekko (a),1.5,standing,0,1,1.0,yes,Tank,2,Spirit Visage; Dragon's Claw,67,1820,no,yes,yes,"five panel hits from 9.4 to 11.47 fit Ekko, Baron Nashor lost nothing at the first four"
+30,5 (Baron Nashor),6-3,9.2,Jinx (b),0.5,Rell (a),Braum (a),1.3,standing,0,3,2.65,no,Tank,2,,70,1538,no,no,yes,
+30,5 (Baron Nashor),6-3,9.2,Jinx (b),0.5,Rell (a),Alune (a),4.6,standing,0,4,3.61,no,Caster,2,Giant Slayer; Adaptive Helm; Morellonomicon,85,1549,likely,no,yes,
+30,5 (Baron Nashor),6-3,9.2,Jinx (b),0.5,Rell (a),Malzahar (a),4.7,standing,0,4,4.0,no,Caster,2,Adaptive Helm; Jeweled Gauntlet; Rabadon's Deathcap,53,883,unknown,no,yes,
+30,5 (Baron Nashor),6-3,9.2,Jinx (b),0.5,Rell (a),Neeko (a),4.3,standing,0,4,4.0,no,Caster,2,,72,813,likely,no,yes,

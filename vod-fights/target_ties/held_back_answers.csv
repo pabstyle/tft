@@ -1,0 +1,27 @@
+case,chosen,sure,saw
+1,Briar (a),yes,"Briar lost Health at each of four attacks, Annie nothing at the first"
+2,Annie (a),yes,star on Annie at 11.0 and 11.3 as he swings; Taric lost nothing then
+3,Swain (b),yes,"bolt flies to Swain, star on him at 20.97; Galio lost nothing at the next two attacks"
+4,Briar (a),yes,"four attacks fit what Briar lost, Annie lost nothing at three"
+5,Annie (a),yes,"three attacks fit Annie, Rell lost nothing at any of them"
+6,Annie (a),yes,"attacks at 12.03 and 13.37 fit Annie, Rell lost nothing"
+7,Shyvana (a),yes,"star on Shyvana at 11.88 and 12.12, she loses Health at each attack; Annie lost nothing at eight attacks, Rell nothing at 11.9 and 13.4"
+8,Shyvana (a),no,"Annie lost nothing at four attacks and Shyvana did at three, though others hit Shyvana too"
+9,Swain (b),yes,"faces Swain; Swain lost Health at three attacks, Galio nothing at any"
+10,Nunu & Willump (b),no,"49 at 12.1 fits Nunu and Galio lost nothing, but the first hits fit both"
+11,Gwen (a),yes,"63 at 12.93 and 64 at 14.43 on the panel fit Gwen, stars on her at 12.9 to 13.1; Shyvana lost nothing at 12.93"
+12,Gwen (a),yes,"57, 43, 31 and 34 on the panel fit Gwen"
+13,Locke (b),yes,"three panel hits fit Locke, Rell lost nothing at two"
+14,Elise (a),yes,"panel hits fit Elise, Shyvana and Gwen lost nothing"
+15,K'Sante (a),yes,"four panel hits fit K'Sante, Shyvana lost nothing at two and Elise nothing at the first two"
+16,K'Sante (b),no,"swings to the right at K'Sante, but Sett lost Health at the same moments"
+17,Illaoi (a),yes,"Illaoi lost Health at both attacks, Elise nothing"
+18,Illaoi (a),yes,"Illaoi lost Health at both attacks, Elise nothing"
+19,Illaoi (a),yes,cannonball flies towards Illaoi at 18.9 to 19.0; Elise lost nothing at 18.87 and 20.0
+20,Jax (a),yes,"she had just cast (7.67); steps down next to Jax, star on him at 8.86, three attacks fit Jax. Illaoi and Elise lost nothing at 8.8"
+21,Draven (a),yes,"three attacks fit Draven, Elise and Kai'Sa lost nothing"
+22,Sett (a),yes,"three panel hits of about 40 fit Sett, Elise lost nothing at two"
+23,Kayn (b),yes,"swings down at Kayn at 9.7 to 9.9, star on him at 9.8; Briar lost nothing"
+24,Yone (a),yes,"Yone lost Health at five attacks, Wukong nothing at three of them"
+25,Wukong (a),no,"Wukong lost Health at 11.33 and Yone nothing, later attacks fit both"
+26,Graves (b),yes,turns left and swings at Graves at 7.6 (86 on him); Evelynn lost almost nothing then

@@ -1,0 +1,349 @@
+round,unit,hex,sets_off_s,after_first_s,wave,speed_px_s,note
+1-1,Taric (a),3.4,-0.021,0.0,1,306,
+1-1,Melee Minion (b),-1.3,-0.027,-0.007,1,329,
+1-1,Melee Minion (b)',-1.5,-0.018,0.002,1,252,
+1-2,Olaf (a),3.3,-0.015,-0.001,1,380,
+1-2,Olaf (a)',3.5,-0.015,0.0,1,404,
+1-2,Melee Minion (b),-1.3,-0.003,0.012,1,266,
+1-2,Melee Minion (b)',-1.5,-0.065,-0.05,1,227,
+1-2,Caster Minion (b),-2.2,0.018,0.033,2,261,
+1-2,Caster Minion (b)',-2.5,,,,286,moving from the first frame it is seen in
+1-3,Olaf (a),3.3,-0.015,-0.0,1,380,
+1-3,Taric (a),3.4,-0.005,0.01,1,311,
+1-3,Olaf (a)',3.5,-0.015,0.0,1,403,
+1-3,Seraphine (b),-1.4,,,,,stays on its hex
+1-4,Sett (a),3.2,-0.023,-0.0,1,304,
+1-4,Kayn (a),3.3,-0.026,-0.003,1,418,
+1-4,Kennen (a),3.5,-0.023,0.001,1,321,
+1-4,K'Sante (a),3.6,-0.025,-0.002,1,336,
+1-4,Lillia (b),0.2,-0.023,0.0,1,295,
+1-4,Kennen (b),0.5,-0.022,0.001,1,287,
+1-4,Neeko (b),-3.2,,,,,stays on its hex
+1-4,Gnar (b),-3.6,,,,,stays on its hex
+1-5,Elise (a),3.3,-0.019,0.0,1,302,
+1-5,Annie (a),3.4,-0.019,-0.0,1,300,
+1-5,Kennen (a),3.5,-0.015,0.004,1,319,
+1-5,K'Sante (a),3.6,-0.018,0.001,1,332,
+1-5,Lux (a),4.4,,,,,stays on its hex
+1-5,Olaf (b),-1.4,-0.023,-0.004,1,438,
+1-6,Elise (a),3.3,0.005,0.029,2,292,
+1-6,Annie (a),3.4,-0.023,0.001,1,304,
+1-6,Kennen (a),3.5,-0.024,0.0,1,315,
+1-6,K'Sante (a),3.6,-0.025,-0.001,1,331,
+1-6,Lux (a),4.4,,,,,stays on its hex
+1-6,Elise (b),0.4,-0.024,-0.0,1,279,
+1-6,Katarina (b),-2.4,,,,371,moving from the first frame it is seen in
+1-7,Elise (a),3.3,0.011,0.032,2,302,
+1-7,Annie (a),3.4,-0.021,-0.0,1,300,
+1-7,Kennen (a),3.5,-0.02,0.001,1,314,
+1-7,K'Sante (a),3.6,-0.021,0.0,1,332,
+1-7,Lux (a),4.4,,,,,stays on its hex
+1-7,Kobuko (b),0.4,-0.025,-0.004,1,317,
+1-7,Lulu (b),-3.3,,,,,stays on its hex
+1-7,Ziggs (b),-3.4,,,,,stays on its hex
+1-7,Tristana (b),-3.5,,,,,stays on its hex
+1-8,Elise (a),3.3,-0.019,-0.001,1,316,
+1-8,Annie (a),3.4,-0.018,-0.0,1,315,
+1-8,Kennen (a),3.5,-0.017,0.001,1,329,
+1-8,K'Sante (a),3.6,-0.018,0.0,1,316,
+1-8,Lux (a),4.4,2.673,,,310,later in the fight
+1-8,Pentakill Ghoul (b),0.1,,,,,stays on its hex until last seen at 2.0s
+1-8,Pentakill Ghoul (b)',0.4,2.017,,,2402,later in the fight
+1-8,Pentakill Ghoul (b)'',0.7,,,,,stays on its hex until last seen at 2.0s
+1-8,Pentakill Ghoul (b)''',-1.3,,,,,stays on its hex until last seen at 2.0s
+1-8,Pentakill Ghoul (b)'''',-1.6,,,,,stays on its hex until last seen at 2.0s
+1-8,Pentakill Ghoul (b)''''',-2.4,1.959,,,282,later in the fight
+1-8,Pentakill Ghoul (b)'''''',-2.7,1.978,,,318,later in the fight
+1-8,Pentakill Ghoul (b)''''''',-3.1,,,,,only shifts a little or is pushed
+1-8,Pentakill Ghoul (b)'''''''',-3.3,1.911,,,293,later in the fight
+1-8,Pentakill Ghoul (b)''''''''',-3.6,1.812,,,221,later in the fight
+1-9,Elise (a),3.3,-0.01,-0.001,1,304,
+1-9,Annie (a),3.4,-0.009,0.001,1,300,
+1-9,Tibbers (a),3.5,-0.018,0.0,1,370,
+1-9,K'Sante (a),3.6,-0.011,-0.001,1,336,
+1-9,Lux (a),4.4,,,,,stays on its hex
+1-9,Yunara (a),4.3,,,,,stays on its hex
+1-9,Taric (b),-1.4,,,,263,moving from the first frame it is seen in
+1-9,Renekton (b),-1.5,-0.01,0.0,1,254,
+1-9,Syndra (b),-2.4,,,,,stays on its hex
+1-9,Zoe (b),-3.4,,,,,stays on its hex
+1-9,Ashe (b),-3.5,,,,,stays on its hex
+1-10,Elise (a),3.3,-0.033,-0.0,1,303,
+1-10,Annie (a),3.4,-0.031,0.002,1,300,
+1-10,Tibbers (a),3.5,-0.04,-0.0,1,366,
+1-10,K'Sante (a),3.6,-0.032,0.0,1,335,
+1-10,Lux (a),4.4,,,,,stays on its hex
+1-10,Yunara (a),4.3,,,,,stays on its hex
+1-10,Briar (b),-1.4,-0.031,0.002,1,378,
+2-1,Elise (a),3.3,-0.028,-0.0,1,306,
+2-1,Annie (a),3.4,-0.025,0.002,1,304,
+2-1,Tibbers (a),3.5,-0.036,-0.001,1,368,
+2-1,K'Sante (a),3.6,-0.029,-0.002,1,335,
+2-1,Lux (a),4.4,,,,,stays on its hex
+2-1,Yunara (a),4.3,,,,,stays on its hex
+2-1,Nasus (b),0.3,-0.026,0.001,1,262,
+2-1,Nasus (b)',0.5,-0.027,0.0,1,278,
+2-1,Yuumi (b),-2.4,,,,,stays on its hex
+2-2,Elise (a),3.3,-0.026,-0.0,1,312,
+2-2,Annie (a),3.4,-0.026,0.0,1,309,
+2-2,Tibbers (a),3.5,-0.034,0.0,1,376,
+2-2,K'Sante (a),3.6,-0.028,-0.002,1,341,
+2-2,Lux (a),4.4,,,,,stays on its hex
+2-2,Yunara (a),4.3,,,,,stays on its hex
+2-2,Kennen (b),0.3,-0.026,-0.0,1,286,
+2-2,Kennen (b)',0.5,-0.024,0.003,1,273,
+2-2,Lux (b),-3.1,,,,,stays on its hex
+2-2,Lux (b)',-3.2,,,,,stays on its hex
+2-2,Lux (b)'',-3.3,,,,,stays on its hex
+2-2,Lux (b)''',-3.4,,,,,stays on its hex
+2-2,Lux (b)'''',-3.5,,,,,stays on its hex
+2-2,Lux (b)''''',-3.6,,,,,stays on its hex
+2-2,Lux (b)'''''',-3.7,,,,,stays on its hex
+2-3,Elise (a),1.7,,,,,stays on its hex
+2-3,Annie (a),3.3,-0.013,0.001,1,292,
+2-3,K'Sante (a),3.2,-0.015,-0.0,1,298,
+2-3,Tibbers (a),3.1,0.016,0.038,2,410,
+2-3,Lux (a),4.1,,,,,stays on its hex
+2-3,Yunara (a),4.2,,,,,stays on its hex
+2-3,Camille (a),4.3,-0.015,0.0,1,478,
+2-3,Ekko (b),0.1,-0.015,-0.0,1,303,
+2-3,Kennen (b),-1.1,0.02,0.034,2,236,
+2-3,Qiyana (b),-2.1,-0.013,0.002,1,322,
+2-3,Senna (b),-3.1,,,,,stays on its hex
+2-3,Amumu (b),0.7,,,,,stays on its hex
+2-4,Annie (a),1.4,,,,,stays on its hex
+2-4,Tibbers (a),2.2,-0.017,0.007,1,306,
+2-4,Briar (a),3.3,-0.019,-0.003,1,454,
+2-4,Elise (a),3.1,,,,,hidden until 0.28s
+2-4,Jinx (a),4.1,,,,,stays on its hex until last seen at 4.3s
+2-4,Yunara (a),4.2,,,,,stays on its hex
+2-4,Lux (a),4.3,,,,,stays on its hex
+2-4,Yone (b),-2.2,-0.015,0.001,1,327,
+2-4,Yasuo (b),-2.6,-0.017,-0.001,1,330,
+2-4,Training Dummy (b),0.4,,,,,stays on its hex until last seen at 3.6s
+2-4,Training Dummy (b)',-1.4,,,,,stays on its hex
+2-4,Training Dummy (b)'',-2.4,,,,,stays on its hex
+2-4,Training Dummy (b)''',-3.4,,,,,stays on its hex
+2-5,K'Sante (a),1.5,-0.027,-0.002,1,289,
+2-5,Elise (a),1.4,-0.025,-0.0,1,276,
+2-5,Tibbers (a),1.3,-0.002,0.031,2,309,
+2-5,Briar (a),2.6,-0.025,0.0,1,443,
+2-5,Annie (a),3.1,-0.025,0.0,1,343,
+2-5,Lux (a),4.7,-0.024,0.001,1,359,
+2-5,Jinx (a),4.1,-0.026,-0.001,1,361,
+2-5,Yunara (a),4.4,,,,,stays on its hex
+2-5,Locke (b),-1.4,3.177,,,1239,later in the fight
+2-6,Annie (a),1.5,,,,,stays on its hex
+2-6,Tibbers (a),1.3,,,,,stays on its hex
+2-6,Elise (a),1.4,,,,,stays on its hex
+2-6,K'Sante (a),1.6,,,,,stays on its hex
+2-6,Briar (a),2.6,-0.045,0.0,1,388,
+2-6,Lux (a),3.1,,,,,stays on its hex
+2-6,Jinx (a),4.7,,,,,stays on its hex
+2-6,Yunara (a),4.4,,,,,stays on its hex
+2-6,Galio (b),0.2,,,,,stays on its hex
+2-6,Galio (b)',0.4,,,,,stays on its hex
+2-6,Galio (b)'',0.6,,,,,stays on its hex
+2-6,Bard (b),-3.1,,,,,stays on its hex
+2-6,Bard (b)',-3.2,,,,,stays on its hex
+2-6,Bard (b)'',-3.3,,,,,stays on its hex
+2-6,Bard (b)''',-3.4,,,,,stays on its hex
+2-6,Bard (b)'''',-3.5,,,,,stays on its hex
+2-6,Bard (b)''''',-3.6,,,,,stays on its hex
+2-6,Bard (b)'''''',-3.7,,,,,stays on its hex
+2-7,Annie (a),1.5,4.591,,,357,later in the fight
+2-7,Tibbers (a),1.3,,,,,stays on its hex
+2-7,Elise (a),1.4,,,,,stays on its hex
+2-7,K'Sante (a),1.6,4.589,,,368,later in the fight
+2-7,Briar (a),2.6,-0.019,0.0,1,415,
+2-7,Lux (a),3.1,,,,,stays on its hex
+2-7,Jinx (a),4.7,,,,,stays on its hex
+2-7,Yunara (a),4.4,,,,,stays on its hex
+2-7,Gragas (b),0.3,,,,,stays on its hex
+2-7,Braum (b),0.5,,,,,stays on its hex until last seen at 4.9s
+2-7,Kai'Sa (b),-3.1,,,,,stays on its hex
+2-7,Evelynn (b),-3.2,,,,,only shifts a little or is pushed
+2-7,Draven (b),-3.7,,,,,stays on its hex
+2-8,Shyvana (a),1.4,,,,,stays on its hex
+2-8,K'Sante (a),1.6,,,,,stays on its hex
+2-8,Elise (a),1.3,,,,,stays on its hex
+2-8,Annie (a),1.5,,,,,stays on its hex
+2-8,Gwen (a),2.4,,,,,stays on its hex
+2-8,Tibbers (a),3.1,-0.019,0.0,1,339,
+2-8,Jinx (a),4.7,,,,,stays on its hex
+2-8,Lux (a),4.1,,,,,stays on its hex
+2-8,Garen (b),0.3,,,,,stays on its hex
+2-8,Garen (b)',0.5,,,,,stays on its hex
+2-8,Taliyah (b),-3.1,,,,,stays on its hex
+2-8,Ezreal (b),-3.4,,,,,stays on its hex
+2-8,Taliyah (b)',-3.7,,,,,stays on its hex
+2-9,Shyvana (a),1.4,,,,,stays on its hex
+2-9,Annie (a),1.5,,,,,stays on its hex
+2-9,Tibbers (a),2.5,-0.013,0.006,1,290,
+2-9,Elise (a),2.3,-0.013,-0.002,1,303,
+2-9,Gwen (a),2.4,,,,,stays on its hex
+2-9,Jinx (a),3.1,,,,,stays on its hex
+2-9,Lux (a),4.1,,,,,stays on its hex
+2-9,Miss Fortune (a),4.3,,,,,stays on its hex
+2-9,Ekko (b),0.4,,,,,stays on its hex
+2-9,Vi (b),-2.4,-0.011,0.0,1,365,
+2-9,Mel (b),-3.4,,,,,stays on its hex
+2-9,Jinx (b),-3.5,,,,,stays on its hex
+2-10,Shyvana (a),1.4,,,,,stays on its hex
+2-10,Annie (a),1.5,,,,,stays on its hex
+2-10,Tibbers (a),2.5,-0.019,0.005,1,285,
+2-10,Elise (a),2.3,-0.02,-0.005,1,297,
+2-10,Gwen (a),2.4,,,,,stays on its hex
+2-10,Jinx (a),4.7,,,,,stays on its hex
+2-10,Lux (a),4.1,,,,,stays on its hex
+2-10,Miss Fortune (a),4.3,,,,,stays on its hex
+2-10,Rakan (b),0.4,,,,,stays on its hex
+2-10,Rakan (b)',0.2,,,,,stays on its hex
+2-10,Rakan (b)'',0.6,,,,,stays on its hex
+2-10,Xayah (b),-3.4,,,,,stays on its hex
+3-1,Shyvana (a),1.4,,,,,stays on its hex
+3-1,K'Sante (a),1.5,,,,,stays on its hex
+3-1,Tibbers (a),2.5,-0.026,0.009,1,297,
+3-1,Elise (a),2.3,-0.029,-0.001,1,306,
+3-1,Gwen (a),2.4,,,,,stays on its hex
+3-1,Briar (a),3.1,-0.028,0.0,1,512,
+3-1,Jinx (a),4.7,,,,,stays on its hex
+3-1,Lux (a),4.1,,,,,stays on its hex
+3-1,Miss Fortune (a),4.4,,,,,stays on its hex
+3-1,Leona (b),0.3,,,,,stays on its hex
+3-1,Thresh (b),0.5,,,,,stays on its hex
+3-1,Ahri (b),-3.1,,,,,stays on its hex
+3-1,Vladimir (b),-3.7,,,,,stays on its hex
+3-2,Shyvana (a),1.4,,,,,stays on its hex
+3-2,K'Sante (a),1.6,,,,,stays on its hex
+3-2,Tibbers (a),2.5,-0.039,0.002,1,364,
+3-2,Elise (a),2.3,-0.035,-0.002,1,291,
+3-2,Gwen (a),2.4,,,,,stays on its hex
+3-2,Aurora (a),3.1,,,,,stays on its hex
+3-2,Jinx (a),4.7,,,,,stays on its hex
+3-2,Miss Fortune (a),4.4,,,,,stays on its hex
+3-2,Lux (a),4.1,,,,,stays on its hex
+3-2,Tibbers (b),0.3,,,,,stays on its hex
+3-2,Gwen (b),0.4,,,,,stays on its hex
+3-2,Jax (b),0.5,,,,,stays on its hex
+3-2,Kai'Sa (b),-3.1,,,,,stays on its hex
+3-2,Zeri (b),-3.4,,,,,stays on its hex
+3-2,Kayle (b),-3.7,,,,,stays on its hex
+3-3,Shyvana (a),1.4,,,,,only shifts a little or is pushed
+3-3,Tibbers (a),1.5,,,,,only shifts a little or is pushed
+3-3,K'Sante (a),1.6,-0.022,-0.0,1,297,
+3-3,Elise (a),1.3,-0.022,0.0,1,297,
+3-3,Annie (a),2.3,-0.02,0.002,1,376,
+3-3,Gwen (a),3.1,0.008,0.03,2,1498,jumps or dashes
+3-3,Miss Fortune (a),4.5,,,,,stays on its hex
+3-3,Jinx (a),4.7,,,,,stays on its hex
+3-3,Aurora (a),4.1,,,,,stays on its hex
+3-3,K'Sante (b),0.4,,,,,stays on its hex until last seen at 3.8s
+3-3,Alune (b),-3.1,,,,,stays on its hex
+3-3,Aphelios (b),-3.7,,,,,stays on its hex
+3-4,Tibbers (a),1.4,,,,,stays on its hex
+3-4,K'Sante (a),1.5,4.258,,,601,later in the fight
+3-4,Gwen (a),2.4,,,,,stays on its hex
+3-4,Elise (a),2.5,-0.021,-0.003,1,308,
+3-4,Annie (a),2.3,-0.018,0.0,1,302,
+3-4,Shyvana (a),3.1,-0.019,-0.001,1,367,
+3-4,Jinx (a),4.1,,,,,stays on its hex
+3-4,Miss Fortune (a),4.3,,,,,stays on its hex
+3-4,Aurora (a),4.7,,,,,stays on its hex
+3-4,Thresh (b),0.1,-0.018,0.001,1,323,
+3-4,Thresh (b)',0.3,,,,,stays on its hex
+3-4,Thresh (b)'',0.5,4.408,,,463,later in the fight
+3-4,Thresh (b)''',0.7,-0.018,0.0,1,390,
+3-4,Jhin (b),-3.1,,,,,stays on its hex
+3-4,Jhin (b)',-3.3,,,,,stays on its hex
+3-4,Jhin (b)'',-3.5,,,,,stays on its hex
+3-4,Jhin (b)''',-3.7,,,,,stays on its hex
+3-4,Twisted Fate (b),-3.4,,,,,stays on its hex
+3-5,Shyvana (a),1.5,-0.038,0.002,1,282,
+3-5,Tibbers (a),1.4,,,,,stays on its hex
+3-5,Gwen (a),2.4,0.024,0.064,3,1056,jumps or dashes
+3-5,Elise (a),2.5,-0.04,-0.001,1,291,
+3-5,Annie (a),2.3,-0.039,0.0,1,281,
+3-5,Briar (a),3.4,-0.042,-0.002,1,571,
+3-5,Yunara (a),3.1,,,,,stays on its hex
+3-5,Aurora (a),4.7,-0.039,-0.0,1,366,
+3-5,Jinx (a),4.1,,,,,stays on its hex
+3-5,Lux (a),4.6,,,,,stays on its hex
+3-5,Akali (K/DA) (b),-1.3,-0.037,0.003,1,357,
+3-5,Akali (True Damage) (b),-1.5,,,,,stays on its hex until last seen at 4.3s
+3-6,Shyvana (a),1.4,,,,,stays on its hex
+3-6,Tibbers (a),1.5,,,,,stays on its hex
+3-6,Gwen (a),2.4,,,,,stays on its hex
+3-6,Elise (a),2.5,-0.036,-0.001,1,304,
+3-6,Annie (a),2.3,-0.035,0.0,1,294,
+3-6,Briar (a),3.4,-0.036,-0.001,1,603,jumps or dashes
+3-6,Yunara (a),3.1,,,,,stays on its hex
+3-6,Aurora (a),4.7,,,,,only shifts a little or is pushed
+3-6,Jinx (a),4.1,,,,,stays on its hex
+3-6,Lux (a),4.6,,,,,stays on its hex
+3-6,Olaf (b),0.3,,,,,stays on its hex
+3-6,Mordekaiser (b),0.4,,,,,stays on its hex until last seen at 4.7s
+3-6,Yorick (b),0.5,,,,,stays on its hex
+3-6,Gnar (b),-3.1,,,,,stays on its hex
+3-6,Viego (b),-3.3,-0.032,0.004,1,366,
+3-6,Karthus (b),-3.5,,,,,stays on its hex until last seen at 3.5s
+3-6,Kayle (b),-3.7,,,,,stays on its hex until last seen at 3.6s
+3-7,Shyvana (a),3.3,-0.016,-0.0,1,338,
+3-7,Lux (a),3.7,,,,,stays on its hex
+3-7,Yunara (a),3.1,,,,,stays on its hex
+3-7,Gwen (a),4.4,0.01,0.026,2,778,jumps or dashes
+3-7,Aurora (a),4.7,,,,,only shifts a little or is pushed
+3-7,Briar (a),4.2,-0.016,-0.001,1,459,
+3-7,Jinx (a),4.1,3.852,,,356,later in the fight
+3-7,Tibbers (a),4.6,-0.04,-0.016,1,368,
+3-7,Elise (a),4.5,-0.016,-0.0,1,359,
+3-7,Annie (a),4.3,-0.015,0.0,1,350,
+3-7,Nunu & Willump (b),0.3,,,,,bar not found
+3-7,Nunu & Willump (b)',0.5,,,,,bar not found
+3-7,Miss Fortune (b),-3.1,-0.003,0.012,1,204,
+3-7,Miss Fortune (b)',-3.2,,,,,stays on its hex
+3-7,Miss Fortune (b)'',-3.3,,,,,stays on its hex
+3-7,Miss Fortune (b)''',-3.5,,,,,stays on its hex until last seen at 4.8s
+3-7,Miss Fortune (b)'''',-3.6,-0.016,0.0,1,237,
+3-7,Miss Fortune (b)''''',-3.7,-0.014,0.001,1,230,
+3-8,Shyvana (a),3.3,-0.026,0.0,1,305,
+3-8,Lux (a),3.7,,,,,stays on its hex
+3-8,Yunara (a),3.1,4.313,,,274,later in the fight
+3-8,Gwen (a),4.4,-0.002,0.024,2,764,jumps or dashes
+3-8,Aurora (a),4.7,,,,,only shifts a little or is pushed
+3-8,Briar (a),4.2,0.038,0.064,3,449,
+3-8,Jinx (a),4.1,4.154,,,368,later in the fight
+3-8,Tibbers (a),4.6,-0.036,-0.002,1,418,
+3-8,Elise (a),4.5,-0.028,-0.002,1,349,
+3-8,Annie (a),4.3,0.007,0.034,2,326,
+3-8,Olaf (b),0.2,-0.036,-0.01,1,358,
+3-8,Pyke (b),0.3,0.009,0.035,2,519,
+3-8,Locke (b),0.5,-0.024,0.002,1,403,
+3-8,Swain (b),0.6,0.013,0.039,2,299,
+3-8,Vayne (b),-3.1,2.463,,,610,later in the fight
+3-8,Varus (b),-3.7,-0.023,0.003,1,230,
+3-8,Camille (b),-2.7,-0.024,0.002,1,321,
+3-8,Infernal Idol (b),0.4,,,,,bar not found
+3-9,Shyvana (a),3.3,-0.021,-0.0,1,339,
+3-9,Lux (a),3.7,,,,,stays on its hex
+3-9,Yunara (a),3.1,,,,,stays on its hex
+3-9,Gwen (a),4.4,0.006,0.027,2,808,jumps or dashes
+3-9,Aurora (a),4.7,,,,,stays on its hex
+3-9,Briar (a),4.2,-0.021,0.0,1,465,
+3-9,Jinx (a),4.1,,,,,stays on its hex
+3-9,Tibbers (a),4.6,-0.028,0.001,1,435,
+3-9,Elise (a),4.5,-0.021,-0.0,1,362,
+3-9,Annie (a),4.3,-0.02,0.001,1,354,
+3-9,Dr. Mundo (b),0.4,,,,,bar not found
+3-9,Aurora (b),-3.1,,,,,bar not found
+3-9,Gwen (b),-3.2,0.013,0.034,2,1195,jumps or dashes
+3-9,Ahri (b),-3.4,,,,340,moving from the first frame it is seen in
+3-9,Karthus (b),-3.7,-0.018,0.002,1,228,
+3-9,Sett (b),-2.3,-0.022,-0.002,1,250,
+3-9,Akali (True Damage) (b),-2.4,,,,467,moving from the first frame it is seen in
+3-10,Gwen (a),4.2,0.024,0.028,2,1096,jumps or dashes
+3-10,Gwen (a)',4.5,0.023,0.027,2,810,jumps or dashes
+3-10,Gwen (a)'',4.3,0.043,0.048,2,1054,jumps or dashes
+3-10,Gwen (a)''',4.4,0.023,0.027,2,799,jumps or dashes
+3-10,Baron Nashor (b),0.4,,,,,only shifts a little or is pushed
+3-10,Malzahar (b),-3.1,-0.004,0.0,1,204,

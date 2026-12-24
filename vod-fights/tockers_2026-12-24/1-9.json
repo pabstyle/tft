@@ -1,0 +1,108 @@
+{
+ "name": "agrim's Tocker's Trials run, December 24, round 1-9",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 1,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Ionic Spark Prismatic Tour"
+  ],
+  "units": [
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Tibbers",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Jeweled Gauntlet",
+     "Morellonomicon",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Last Whisper"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Zoe",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Ashe",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Deathblade"
+    ]
+   }
+  ]
+ }
+}

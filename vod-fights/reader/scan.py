@@ -2,7 +2,9 @@
 
 python3 scan.py fight.json work_folder
 fight.json: {"video", "start", "end" (seconds in the video), "zero" (fight start, seconds), "board" (a fight file),
-             "colours": {"a": "g", "b": "r"}}
+             "colours": {"a": "g", "b": "r"},
+             "fps": 60, "from_still": true}         (both optional, for set_off.py: every frame of a 60 fps recording,
+             and units followed from 0.33s before zero, while they still stand on their hexes)
 Writes work_folder/bars.json: per unit, per frame [time, x, y, health low, high, mana low, high, how].
 """
 import json
@@ -18,7 +20,6 @@ import bars
 import board_fit as bf
 
 CROP = (430, 40, 1700, 1100)
-FPS = 30
 STEP = 8                    # a full search every 8 frames, a local one in between
 
 
@@ -64,13 +65,14 @@ def held(q):
 
 def main(cfg, work):
     c = json.load(open(cfg))
+    FPS = c.get('fps', 30)
     board = json.load(open(c['board']))
     os.makedirs(work + '/f', exist_ok=True)
     n = round((c['end'] - c['start']) * FPS)
     if len(os.listdir(work + '/f')) < n:
         x, y, w, h = CROP
         subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(c['start']), '-i', os.path.expanduser(c['video']), '-frames:v', str(n),
-                        '-vf', f'fps=30,scale=2560:1440:flags=lanczos,crop={w}:{h}:{x}:{y}', '-q:v', '2', '-start_number', '0', f'{work}/f/%05d.jpg'], check=True)
+                        '-vf', f'fps={FPS},scale=2560:1440:flags=lanczos,crop={w}:{h}:{x}:{y}', '-q:v', '2', '-start_number', '0', f'{work}/f/%05d.jpg'], check=True)
     N = len(os.listdir(work + '/f'))
     with Pool() as p:
         ks = sorted(set(range(0, N, STEP)) | {N - 1})
@@ -110,7 +112,7 @@ def main(cfg, work):
         for q, k, j in cand:
             if q < 75 and k not in got and j not in got.values():
                 got[k] = j
-        if best is None or len(got) >= len(best[1]):
+        if best is None or len(got) >= len(best[1]) + bool(c.get('from_still')):
             best = (i, got)
     i0, got = best
     print('bars named at', t(i0), ':', len(got), 'of', len(U), [U[k]['name'] for k in range(len(U)) if k not in got])
