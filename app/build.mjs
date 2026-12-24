@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { ROOT as SIM, loadPatch, loadRules } from '../sim/src/load.js'; import { version } from './version.mjs';
 
 const APP = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(APP, '..');
-const ORDER = ['src/hex.js', 'src/rng.js', 'src/targeting.js', 'src/engine.js', 'src/content/util.js', 'src/content/kit.js', 'src/content/champions_mid.js', 'src/content/champions_high.js', 'src/content/champions.js', 'src/content/standin.js', 'src/content/items.js', 'src/content/traits.js', 'src/content/augments.js', 'src/content/heroes.js', 'src/setup.js', 'src/batch.js'];
+const ORDER = ['src/hex.js', 'src/rng.js', 'src/targeting.js', 'src/engine.js', 'src/content/util.js', 'src/content/kit.js', 'src/content/champions_mid.js', 'src/content/champions_high.js', 'src/content/champions.js', 'src/content/standin.js', 'src/content/items.js', 'src/content/traits.js', 'src/content/augments_more.js', 'src/content/augments_none.js', 'src/content/augments.js', 'src/content/heroes.js', 'src/setup.js', 'src/batch.js'];
 /** Put the engine's modules in one script, each in its own scope. */
 export function bundle() {
   const key = f => 'm_' + path.basename(f, '.js');
@@ -25,6 +25,7 @@ const json = (...p) => JSON.parse(fs.readFileSync(path.join(REPO, ...p), 'utf8')
 
 // ---- recorded fights -----------------------------------------------------------------------------
 const RECORDINGS = [ // newest first. A new recording is one more line here.
+  { title: 'December 24, sixth recording', dir: 'vod-fights/blind_2026-12-24' },
   { title: 'December 23, fifth recording', dir: 'vod-fights/blind_2026-12-23d' },
   { title: 'December 23, fourth recording', dir: 'vod-fights/blind_2026-12-23c' },
   { title: 'December 23, third recording', dir: 'vod-fights/blind_2026-12-23b' },

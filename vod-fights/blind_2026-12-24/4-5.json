@@ -1,0 +1,182 @@
+{
+ "name": "agrim's sixth recording, December 24, round 4-5",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 6. Not confirmed by agrim. Champions and stars checked against the damage panel. The spotlight is under b's Yuumi. b's Illbeats mix, its contract and its Call To Chaos reward can't be seen.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 8,
+  "augments": [
+   "Shimmerscale Essence",
+   "Invested+",
+   "Call To Chaos"
+  ],
+  "units": [
+   {
+    "champion": "Wukong",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Mogul's Mail",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Yone",
+    "star": 1,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Yuumi",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Blue Buff",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Xayah",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   }
+  ],
+  "options": {
+   "gold": 33,
+   "mixer": {
+    "health": 6,
+    "ap": 4
+   }
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Cheat Code III",
+   "Radiant Relics",
+   "Call To Chaos"
+  ],
+  "units": [
+   {
+    "champion": "Yuumi",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Spear of Shojin",
+     "Radiant Archangel's Staff"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Giant Slayer",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Warmog's Armor",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Thief's Gloves",
+     "Jeweled Gauntlet",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Thief's Gloves",
+     "Titan's Resolve",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 1,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Thief's Gloves",
+     "Kraken's Fury",
+     "Sterak's Gage"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ],
+  "options": {
+   "spotlight": {
+    "row": 4,
+    "col": 7
+   }
+  }
+ }
+}

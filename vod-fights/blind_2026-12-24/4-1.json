@@ -1,0 +1,143 @@
+{
+ "name": "agrim's sixth recording, December 24, round 4-1",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 2. Not confirmed by agrim. Champions and stars checked against the damage panel. Takedowns stored on b's Deathblade are not known.",
+ "patch": "19.2b",
+ "stage": 4,
+ "a": {
+  "level": 7,
+  "augments": [
+   "Shimmerscale Essence",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Crownguard",
+     "Mogul's Mail",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   }
+  ],
+  "options": {
+   "gold": 90,
+   "mixer": {
+    "health": 10
+   }
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Deadlier Blades",
+   "The Immortal Journey"
+  ],
+  "units": [
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Blue Buff",
+     "Spear of Shojin",
+     "Deathblade"
+    ]
+   },
+   {
+    "champion": "Sett",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Evenshroud"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Wukong",
+    "star": 1,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Bramble Vest",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   }
+  ]
+ }
+}

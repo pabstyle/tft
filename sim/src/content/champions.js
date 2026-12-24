@@ -1,12 +1,13 @@
 // Champions with their own code, by game id. Most cast times are read from agrim's December 22 game: `time` is
 // from the Mana emptying to when the next attack starts, `at` is when in that the ability goes off. Anyone missing here gets the stand-in (standin.js).
-//   status: 'built' or 'partial'; notes say what is simplified or guessed.
+//   status: 'built', or 'partial' when something in the text is missing or its shape is a guess that matters.
+//   notes: only what is still a guess or left out. Facts read from a recording go in a comment. ABILITIES.md is made from these (tools/abilities.mjs).
 //   init(S, u, v): passives.  cast: { time, at, busy, run(S, u, target, v) }.
 //   v('Key') reads a number from the patch file at the unit's star level.
 // If a patch changes how an ability works, turn its entry into a list of { since: '19.3', ... }.
 
 import { NEIGHBOURS, X, Y } from '../hex.js';
-import { adjacent, later, live, volley } from './kit.js';
+import { adjacent, later, live, stacks, volley } from './kit.js';
 import { MID } from './champions_mid.js';
 import { HIGH } from './champions_high.js';
 /** Of the two hexes behind t, on t's own back-row side, the one most in line with u, or -1 if it is taken.
@@ -25,10 +26,10 @@ const ORB_DELAY = 0.085, ORB_GAP = 0.017;
 export const CHAMPIONS = {
   ...MID, ...HIGH,
   DA_Annie19: {
-    status: 'built', notes: ['The size of her cone (2 hexes, 45 degrees either side) is a guess'],
+    status: 'built', notes: ['The width of her cone (45 degrees either side) is a guess. It reaches 2 hexes and hits next to her on both sides'],
     cast: { at: 0, run(S, u, t, v) {
       S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration'));
-      later(S, u, 0.25, () => { const at = live(S, u, t); if (!at) return; for (const e of S.cone(u, at, 2, 45)) { S.applyDebuff(u, e, 'burn', v('BurnLevel') / 100, v('BurnDuration')); S.applyDebuff(u, e, 'wound', v('WoundLevel') / 100, v('BurnDuration')); S.damage(u, e, S.ap(u, v('TargetDamageAP')), 'magic'); } }); // 0.15 to 0.35s after her Mana empties (one cast, 2-6)
+      later(S, u, 0.18, () => { const at = live(S, u, t); if (!at) return; for (const e of S.cone(u, at, 2, 45)) { S.applyDebuff(u, e, 'burn', v('BurnLevel') / 100, v('BurnDuration')); S.applyDebuff(u, e, 'wound', v('WoundLevel') / 100, v('BurnDuration')); S.damage(u, e, S.ap(u, v('TargetDamageAP')), 'magic'); } }); // 0.1 to 0.2s after her Mana empties (three casts, read December 24)
     } },
   },
   DA_Briar19: {
@@ -49,15 +50,15 @@ export const CHAMPIONS = {
   DA_Camille19: {
     status: 'built', notes: ['Her cone reaches 1 hex, 60 degrees either side. That is worked out from who it hit in a real fight', 'Her hookshot lands on the nearest enemy'],
     init(S, u, v) {
-      S.onTeam(u.team, 'enemyDeath', e => { if (u.dead || S.over || u.target !== e) return; S.after(0.2, () => {
+      S.onTeam(u.team, 'enemyDeath', e => { if (u.dead || S.over || u.target !== e) return; S.after(0.4, () => { // she lands 0.5 to 0.9s after the death (three jumps, read December 24)
         if (u.dead || S.over) return; const n = S.nearest(u, S.enemies(u).filter(k => S.targetable(k)))[0]; if (!n) return;
         if (S.dist(u, n) > 1) { const h = S.freeHexBeside(u, n); if (h >= 0) S.dash(u, h, 0.3); } if (S.dist(u, n) <= 1) u.target = n; S.damage(u, n, S.ad(u, v('PassiveDamage')), 'physical'); }); });
     },
     cast: { time: 0.8, run(S, u, t, v) { for (const e of S.cone(u, t, 1, 60)) S.damage(u, e, S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical'); } },
   },
   DA_Elise19: {
-    status: 'partial', // Turning into a spider doesn't drop aggro (agrim).
-    notes: ['Spider Form counts as extra max Health', 'The Bite Marks hero augment is not included'],
+    status: 'built', // Turning into a spider doesn't drop aggro (agrim). Her Bite Marks hero augment is not included.
+    notes: ['Spider Form counts as extra max Health', 'How fast and how wide her web flies is a guess'],
     cast: { time: 1, at: 0.2, run(S, u, _t, v) { // webbed at about 0.25s and Mana back at 1.07s (one cast, 2-1)
       if (!u.spider) { u.spider = true; S.mod(u, 'flatHp', S.ap(u, v('BonusHealth'))); } else S.heal(u, u, S.ap(u, v('HealAmount')));
       const top = S.enemies(u).filter(e => S.targetable(e)).sort((a, b) => b.stats.damage - a.stats.damage)[0]; if (!top) return;
@@ -118,7 +119,7 @@ export const CHAMPIONS = {
     } },
   },
   DA_Katarina19: {
-    status: 'built', notes: ['The current target takes both the spin and the strike'],
+    status: 'built', notes: [],
     // The spin lands as her Mana empties and the strike 0.85s later: read in rounds 2-3 and 2-6.
     cast: { time: 1.1, at: 0, run(S, u, t, v) {
       for (const e of adjacent(S, u, v('AoERadius'))) { S.captivate(u, e, v('CaptivateDuration')); S.damage(u, e, S.ap(u, v('AoEDamageAp')), 'magic'); }
@@ -126,7 +127,7 @@ export const CHAMPIONS = {
     } },
   },
   DA_Gragas19: {
-    status: 'built', notes: ['The bonus for 3-star K/DA allies counts only those on the board at the start', 'His slow swing lands about 0.9s after it starts, read from two fights (2-5 and 2-6)'], windups: [0.5],
+    status: 'built', notes: [], windups: [0.5], // his slow swing lands about 0.9s after it starts, read from two fights (2-5 and 2-6)
     init(S, u, v) {
       S.on(u, 'hit', e => { if (S.time < u.boisterous) S.damage(u, e, (v('PercentHPMagicDamage') * u.maxHp + S.ap(u, v('DamageAP'))) * u.fans(), 'magic', 'ability', { by: 'Fan Clubbing' }); });
       u.boisterous = -1; u.fans = () => 1 + v('KDAIncrease') * S.units.filter(k => k.team === u.team && k !== u && k.star >= 3 && k.traits.has('K/DA')).length;
@@ -134,21 +135,22 @@ export const CHAMPIONS = {
     cast: { noTarget: true, time: 0.35, lock: 4.8, run(S, u, _t, v) { const d = v('Duration'), gap = v('HealTickRate'); u.boisterous = S.time + d; const sip = () => S.heal(u, u, (v('MaxHealthRegen') * u.maxHp + S.ap(u, v('HealAP'))) * gap * u.fans()); sip(); S.every(u, gap, sip, Math.round(d / gap) - 1); } }, // the first heal shows 0.03s after his Mana empties (2-6)
   },
   DA_Illaoi19: {
-    status: 'built', notes: ['Fame only counts from one round to the next, so it is left out'],
+    status: 'built', notes: ['She only has her Platinum Durability if the fight says so (options.stacks: { Illaoi: 1 })'],
+    init(S, u, v) { if (stacks(S, u)) S.durability(u, v('BlingDurability')); },
     cast: { time: 1.05, at: 0, run(S, u, t, v) { S.heal(u, u, S.ap(u, v('APHeal'))); S.after(0.65, () => { const e = live(S, u, t); if (e && !u.dead) this.slam(S, u, e, v); }); }, slam(S, u, t, v) { const line = S.onLine(u, t, 2); if (!line.includes(t)) line.push(t); for (const e of line) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); } },
   },
   DA_Kayn19: {
-    status: 'partial', notes: ['Where he lands after the dash is a guess', 'He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
+    status: 'built', notes: ['He stays where he is if the hex on the far side of his target is taken (guess: he stayed in 5 of 11 casts)', 'He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
     init(S, u, v) {
       if (!u.bias) return; const m = v('HeartsteelStan_MagicDamagePostTransform'); let on = false;
       S.on(u, 'taken', () => { if (!on && !u.dead && u.hp > 0 && S.frac(u) <= v('HeartsteelStan_PercentHealthTrigger')) { on = true; S.ev('form', { v: u.i, name: 'Shadow Assassin' }); S.untargetable(u, 0.5); } });
       S.on(u, 'dealt', i => { if (on && (i.kind === 'attack' || i.kind === 'ability') && i.raw > 0) S.damage(u, i.tgt, i.raw * m, 'magic', 'trait', { by: 'Shadow Assassin' }); });
     },
-    cast: { time: 0.65, run(S, u, t, v) {
+    cast: { time: 0.65, at: 0.15, run(S, u, t, v) { // he is past his target by 0.1s (11 casts, read December 24)
       const line = S.onLine(u, t, v('SpellHexLength'), v('SpellWidth') / 2 / S.R.hex_size + 0.25);
       if (!line.includes(t)) line.push(t);
       for (const e of line) S.damage(u, e, S.ad(u, v('SpellPhysicalDamage')) + S.ap(u, v('SpellMagicDamage')), 'physical');
-      if (!u.dead) { const h = S.freeHexNear(t.hex, 1); if (h >= 0) S.dash(u, h); }
+      if (!u.dead) { const L = Math.hypot(t.x - u.x, t.y - u.y) || 1, x = u.x + 2 * (t.x - u.x) / L, y = u.y + 2 * (t.y - u.y) / L, h = X.findIndex((_, k) => Math.hypot(X[k] - x, Y[k] - y) < 0.55); if (h >= 0 && S.grid[h] === -1) S.dash(u, h, 0.1); }
     } },
   },
   DA_Kennen19: {
@@ -160,9 +162,9 @@ export const CHAMPIONS = {
     },
   },
   DA_Kobuko19: {
-    status: 'partial', notes: ['Hyperpop Hype adds Health only if the fight gives a Hype number (options.hype)', 'His 1.1s cast is a guess; he may have no cast time'],
+    status: 'partial', notes: ['Hyperpop Hype adds Health only if the fight gives a Hype number (options.hype)', 'How long he pauses his attacks when he casts (0.4s, while he grows) is a guess, not readable'],
     init(S, u, v) { S.onTeam(u.team, 'start', () => { const k = S.units.filter(x => x.team === u.team && x.name === u.name).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0]; if (k === u) S.mod(u, 'flatHp', v('HealthPerHype') * (S.teamOpt?.[u.team]?.hype ?? 0)); }); },
-    cast: { noTarget: true, busy: 8, lock: 8.4, run(S, u, _t, v) { S.every(u, 1, () => S.heal(u, u, S.ap(u, v('APHeal')) + v('MaxHealthHeal') * u.maxHp), v('Duration')); } },
+    cast: { noTarget: true, time: 0.4, at: 0, busy: 8, lock: 8.4, run(S, u, _t, v) { const heal = () => S.heal(u, u, S.ap(u, v('APHeal')) + v('MaxHealthHeal') * u.maxHp); heal(); S.every(u, 1, heal, v('Duration') - 1); } }, // the first heal comes at once, then one a second (three casts, read December 24)
   },
   DA_Lillia19: {
     // Her first hit comes 0.85 to 0.87s in when she walks up (2-5, 3-1) and 0.45s in when she stands still (2-6).
@@ -189,7 +191,8 @@ export const CHAMPIONS = {
   },
   DA_Neeko19: {
     // From round 2-6: she launches 0.61s into the fight, then every 1.43 to 1.47s. Her streams hit 0.53, 0.74 and 0.94s after her Mana empties.
-    status: 'built', notes: [], windups: [0.43],
+    status: 'built', notes: ['Ability Power from kills in earlier rounds only counts if the fight gives it (options.stacks: { Neeko: 5 })'], windups: [0.43],
+    init(S, u, v) { if (stacks(S, u)) S.mod(u, 'ap', stacks(S, u) * v('APGain')); },
     cast: { time: 0.46, lock: 0.95, at: 0, run(S, u, t, v) { // no Mana until the last stream has hit
       volley(S, u, v('NumProjectiles'), 0.2, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => { S.damage(u, k, m * S.ap(u, v('DamageAP')), 'magic', 'ability', { by: 'Neeko' }); if (k.dead && k.neekoed !== u) { k.neekoed = u; S.mod(u, 'ap', v('APGain')); } }); });
     } },
@@ -201,8 +204,8 @@ export const CHAMPIONS = {
       S.on(u, 'beforeDeath', () => {
         if (u.revived) { if (!u.reviving) return false; u.hp = 1; return true; }
         u.revived = u.reviving = true; u.hp = 1; S.untargetable(u, v('ReviveHealOverTimeDuration')); S.ev('revive', { v: u.i });
-        const n = 8; for (let k = 1; k <= n; k++) S.after(v('ReviveHealOverTimeDuration') * k / n, () => { if (!u.dead) u.hp = Math.min(u.maxHp, u.hp + u.maxHp / n); });
-        S.mod(u, 'as', v('BonusAS'));
+        const n = 8; for (let k = 1; k <= n; k++) S.after(v('ReviveHealOverTimeDuration') * k / n, () => { if (!u.dead) S.heal(u, u, u.maxHp / n); }); // a heal like any other: the panel counts it, and it falls short of his full Health when he is Wounded (4-6 and 5-5 of the fourth recording, 5-2 of the fifth)
+        S.mod(u, 'as', v('BonusAS')); S.keepCasting(u, v('ReviveHealOverTimeDuration') + 1.1 - S.R.attack_windup / S.attackSpeed(u)); // his next attack lands 1.1s after he is full (2-5 and 3-6 of the third recording, read December 24)
         S.after(v('ReviveHealOverTimeDuration'), () => { u.reviving = false; for (const e of S.enemiesNear(u, 2)) S.taunt(u, e, 1); });
         S.after(v('ReviveHealOverTimeDuration'), () => S.every(u, v('HealthDrainTickRate'), () => S.damage(null, u, u.maxHp * v('HealthDrainPercent') * v('HealthDrainTickRate'), 'true', 'item')));
         return true;
@@ -277,8 +280,8 @@ export const CHAMPIONS = {
     } },
   },
   DA_Taric19: {
-    status: 'built', notes: ['Who he shields is a guess: the damaged ally within 3 hexes with the lowest share of Health left'],
-    cast: { noTarget: true, at: 0.09, run(S, u, _t, v) {
+    status: 'built', notes: ['Who he shields is a guess: the damaged ally within 3 hexes with the lowest share of Health left. In three casts that ally was also the nearest'],
+    cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { // no cast time, and both shields come at once (read December 24)
       const amt = S.ap(u, v('ShieldAmountAP')); S.shield(u, u, amt, v('Duration'));
       const a = S.allies(u).filter(k => k !== u && k.hp < k.maxHp && S.dist(u, k) <= 3).sort((x, y) => S.frac(x) - S.frac(y))[0];
       if (a) S.shield(u, a, amt, v('Duration'));
@@ -294,11 +297,11 @@ export const CHAMPIONS = {
     } },
   },
   DA_Viego19: {
-    status: 'built', notes: ['The delay before the swords land (0.4s) is a guess', 'Permanent swords from takedowns are left out'], // all 10 land as one hit: seen in agrim's round 2-2
-    cast: { time: 1.65, at: 0, run(S, u, t, v) { S.after(0.98, () => { const e = live(S, u, t); if (e && !u.dead) S.damage(u, e, v('NumBaseSwords') * (S.ad(u, v('DamagePerSwordAD')) + S.ap(u, v('DamagePerSwordAP'))), 'physical', 'ability', { by: 'swords' }); }); } },
+    status: 'built', notes: ['His permanent swords only count if the fight gives them (options.stacks: { Viego: 2 }). An enemy\'s can\'t be seen'], // all 10 land as one hit: seen in agrim's round 2-2
+    cast: { time: 1.65, at: 0, run(S, u, t, v) { S.after(0.98, () => { const e = live(S, u, t); if (e && !u.dead) S.damage(u, e, (v('NumBaseSwords') + stacks(S, u)) * (S.ad(u, v('DamagePerSwordAD')) + S.ap(u, v('DamagePerSwordAP'))), 'physical', 'ability', { by: 'swords' }); }); } },
   },
   DA_Yunara19: {
-    status: 'built', notes: ['Extra orbs stack with each cast. They hit the enemy she is attacking, and any left over when that enemy dies go to her next target (agrim)'],
+    status: 'built', notes: [], // extra orbs stack with each cast. They hit the enemy she is attacking, and any left over when that enemy dies go to her next target (agrim)
     init(S, u, v) {
       const hit = e => S.damage(u, e, S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical', 'ability', { by: 'orb' });
       // An orb whose target is dead waits for the next enemy she picks and flies on to them.

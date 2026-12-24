@@ -1,0 +1,80 @@
+{
+ "name": "agrim's sixth recording, December 24, round 2-3",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 3. Not confirmed by agrim. Champions and stars rest on the models and badge colours, because the damage panel was not opened.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Shimmerscale Essence"
+  ],
+  "units": [
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ],
+  "options": {
+   "gold": 20
+  }
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Flexible"
+  ],
+  "units": [
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Rock Emblem"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}

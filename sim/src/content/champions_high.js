@@ -1,5 +1,6 @@
 // The 4-, 5- and 7-costs, with the same layout as champions.js. Built from the ability text and data on December 23.
 // No `time` on a cast means its length hasn't been read from a recording, so the usual 1.1s applies.
+// "Read December 24" points to vod-fights/ability_readings_2026-12-24.md.
 // ownTrait: the trait only this champion has is built in here too.
 import { N, X, Y, DIST, NEIGHBOURS, fromSeat } from '../hex.js';
 import { adjacent, live, volley, repeat, later, split, jumpTo, empower, healOver } from './kit.js';
@@ -7,9 +8,9 @@ import { adjacent, live, volley, repeat, later, split, jumpTo, empower, healOver
 const away = (h, u) => Math.hypot(X[h] - u.x, Y[h] - u.y);
 const open = (S, u) => S.enemies(u).filter(e => S.targetable(e));
 /** The straight line, from any of these hexes through an enemy, that hits the most enemies. */
-function bestLine(S, u, hexes, length, count = () => 1) {
+function bestLine(S, u, hexes, length, count = () => 1, halfWidth = 0.5) {
   let best = null, top = 0;
-  for (const h of hexes) { const from = { team: u.team, x: X[h], y: Y[h] }; for (const e of S.enemies(u)) { const hit = S.onLine(from, e, length), n = hit.reduce((a, k) => a + count(k), 0) + S.rand() * 1e-3; if (hit.length && n > top) { top = n; best = { hex: h, to: e, hit }; } } }
+  for (const h of hexes) { const from = typeof h === 'object' ? { team: u.team, ...h } : { team: u.team, x: X[h], y: Y[h] }; for (const e of S.enemies(u)) { const hit = S.onLine(from, e, length, halfWidth), n = hit.reduce((a, k) => a + count(k), 0) + S.rand() * 1e-3; if (hit.length && n > top) { top = n; best = { hex: h, from, to: e, hit }; } } }
   return best;
 }
 /** Knocks enemies up: they can't act, like a Stun. */
@@ -69,7 +70,7 @@ export const HIGH = {
     } },
   },
   DA_Alune19: {
-    status: 'built', notes: ['Damage past zero Health carries on to the 2 enemies nearest the one who died'],
+    status: 'built', notes: [],
     // Rounds 4-3 and 4-6 of December 23: everything lands 0.80 to 0.84s after her Mana empties, Mana comes back at 1.07s.
     cast: { time: 1.07, at: 0.766, run(S, u, t, v) {
       const hp = t.hp + S.shieldTotal(t), at = t.hex, x = S.ap(u, v('Damage')), dealt = S.damage(u, t, x, 'magic');
@@ -79,7 +80,7 @@ export const HIGH = {
     } },
   },
   DA_Aphelios19: {
-    status: 'built', notes: ['Each split sends one bolt through every other enemy'],
+    status: 'built', notes: ['A split bolt hits enemies up to 0.3 hexes from its path, and only one bolt of a split hits the same enemy (guesses)'],
     init(S, u, v) {
       const full = v('HeartsteelStan_MaxChakrams'); u.chakrams = u.bias ? v('HeartsteelStan_CombatStartChakrams') : 0;
       S.on(u, 'attack', a => {
@@ -90,7 +91,11 @@ export const HIGH = {
     // December 23: his bolts land 1.10, 1.17 and 1.30s after his Mana empties.
     cast: { time: 1.3, at: 0, run(S, u, _t, v) {
       const x = S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'));
-      S.nearest(u, open(S, u), v('NumEnemies')).forEach((k, j) => later(S, u, 1.1 + 0.1 * j, () => { S.damage(u, k, x, 'physical'); for (const o of S.enemies(u)) if (o !== k) S.damage(u, o, x * v('PercentSecondaryDamage'), 'physical'); }));
+      S.nearest(u, open(S, u), v('NumEnemies')).forEach((k, j) => later(S, u, 1.1 + 0.1 * j, () => { S.damage(u, k, x, 'physical'); 
+        // The bolts leave as an even ring, so a distant enemy can stand in a gap (read December 24).
+        const n = v('NumBoltsToSplitTo'), turn = S.rand() * 2 * Math.PI, { x: kx, y: ky } = k;
+        later(S, u, 0.2, () => { for (const o of S.enemies(u)) { if (o === k) continue; const d = Math.hypot(o.x - kx, o.y - ky), a = (Math.atan2(o.y - ky, o.x - kx) - turn) * n / (2 * Math.PI), off = Math.abs(a - Math.round(a)) * 2 * Math.PI / n; if (d * Math.sin(off) <= 0.3) S.damage(u, o, x * v('PercentSecondaryDamage'), 'physical'); } });
+      }));
       S.mod(u, 'as', v('PostCaseAS'), v('PostCaseASDuration'));
     } },
   },
@@ -103,33 +108,35 @@ export const HIGH = {
     } },
   },
   DA_Garen19: {
-    status: 'built', notes: [], ownTrait: true,
+    status: 'built', notes: ['The width of his wave, 2.7 hexes, is by eye'], ownTrait: true,
     init(S, u, v) { // Synthwave, his own trait
       S.on(u, 'taken', () => { if (u.waved || !(u.hp > 0) || S.frac(u) > v('UniqueTrait_HealthThreshold')) return; u.waved = true; S.shield(u, u, v('UniqueTrait_PercentHealShieldRepeat') * (u.gotHealing ?? 0), v('UniqueTrait_ShieldDuration')); });
       S.on(u, 'healed', x => { u.gotHealing = (u.gotHealing ?? 0) + x; });
     },
     cast: { time: 1.5, at: 0, run(S, u, t, v) {
       healOver(S, u, S.ap(u, v('HealAP')) + v('HealPercentHealth') * u.maxHp, v('PercentHealUpFront'), v('HealOverSeconds'), 0.3);
-      later(S, u, 0.8, () => { const at = live(S, u, t); if (at) for (const e of S.onLine(u, at, v('HexRange'))) later(S, u, 0.1 * Math.max(0, S.dist(u, e) - 1), () => { if (e.dead) return; S.applyDebuff(u, e, 'weaken', v('WeakenPercent') / 100, v('WeakenDuration')); S.damage(u, e, S.ad(u, v('Damage')), 'physical'); }); }); // the wave hits from 0.8s, farther enemies up to about 1.0s (December 22)
+      later(S, u, 0.87, () => { const at = live(S, u, t); if (at) for (const e of S.onLine(u, at, 99, 1.35)) later(S, u, Math.hypot(e.x - u.x, e.y - u.y) / 6, () => { if (e.dead) return; S.applyDebuff(u, e, 'weaken', v('WeakenPercent') / 100, v('WeakenDuration')); S.damage(u, e, S.ad(u, v('Damage')), 'physical'); }); }); // the wave leaves at 0.87s, is 2.5 to 3 hexes wide and runs to the edge of the board: front row hit at about 1.0s, back row at 1.5s (two casts, read December 24)
     } },
   },
   DA_Graves19: {
-    status: 'built', notes: ['All 5 bullets hit his target when it is alone in the cone. Otherwise 3 hit it and the other 2 hit someone else in the cone (guess)', 'He dashes only if his target is out of range'],
-    cast: { noTarget: true, time: 0.3, run(S, u, _t, v) {
+    status: 'built', notes: ['All 5 bullets hit his target when it is alone in the cone. Otherwise 3 hit it and the other 2 hit someone else in the cone (guess)'],
+    // His cycle, read December 24 from seven casts: no Mana for 0.9s while he fires both, then normal attacks at 1.05 and 2.1 after his Mana empties, and the next cast at 3.0.
+    cast: { noTarget: true, time: 0.1, at: 0, lock: 0.9, run(S, u, _t, v) {
       const fire = t => {
         if (S.dist(u, t) > S.range(u)) jumpTo(S, u, t); const rest = S.cone(u, t, S.range(u) + 1, 30).filter(e => e !== t), n = v('NumMissiles'), main = rest.length ? 3 : n, was = u.stats.kills;
         for (let k = 0; k < n; k++) S.damage(u, k < main ? t : rest[(k - main) % rest.length], S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical');
-        if (u.stats.kills > was) { const left = u.empowered.left; empower(S, u, left + v('ExtraAttackPerKill'), v('AttackSpeed'), fire, { noMana: true }); }
+        if (u.stats.kills > was) { const left = u.empowered.left; empower(S, u, left + v('ExtraAttackPerKill'), v('AttackSpeed'), fire, { noMana: true, through: true }); }
+        return main;
       };
-      empower(S, u, v('NumAttacks'), v('AttackSpeed'), fire, { noMana: true }); // his Mana comes back 1.25 to 1.6s after a cast, too late for these attacks to give any (December 22)
+      empower(S, u, v('NumAttacks'), v('AttackSpeed'), fire, { noMana: true, through: true, share: v('OnHitEffectivenessPerBullet') });
     } },
   },
   DA_Jhin19: {
-    status: 'partial', notes: ['One violin joins after each attack, so his attacks hit with 0, 1, 2 and 3 violins', 'From the 4th sequence, all 3 violins play along'],
+    status: 'built', notes: ['From the 4th sequence, all 4 violins play along (not seen yet)'], // his first four attacks come with 1, 2, 3 and 4 violins, which fire with him, then it starts again from 1 (read December 24)
     init(S, u, v) {
       u.asToAd = v('ASToADRatio'); let shot = 0, ends = 0;
       S.on(u, 'attack', a => {
-        const free = ends >= v('Num4thShotsToAscend'), fourth = shot === 3, violins = free ? 3 : shot; if (fourth) { a.amount = S.ad(u, v('4thShotDamageAD')) + S.ap(u, v('4thShotDamageAP')); a.kind = 'ability'; }
+        const free = ends >= v('Num4thShotsToAscend'), fourth = shot === 3, violins = free ? 4 : shot + 1; if (fourth) { a.amount = S.ad(u, v('4thShotDamageAD')) + S.ap(u, v('4thShotDamageAP')); a.kind = 'ability'; }
         for (let k = 0; k < violins; k++) S.projectile(u, a.tgt, e => { S.captivate(u, e, v('CaptivateDuration')); S.damage(u, e, S.ad(u, v('ViolinDamageAD')), 'physical', 'ability', { by: 'violin' }); }, { look: 'small' });
         if (free) { const amount = a.amount, kind = a.kind; a.hits = t => { const l = S.onLine(u, t, 99); if (!l.includes(t)) l.unshift(t); l.forEach((e, k) => S.damage(u, e, amount * (1 - v('DamageReductionPerHit')) ** k, 'physical', kind)); if (!u.dead) S.fire(u, 'hit', t, a); }; }
         shot = fourth ? 0 : shot + 1; if (fourth && ++ends === v('Num4thShotsToAscend')) S.mod(u, 'range', 99);
@@ -147,12 +154,12 @@ export const HIGH = {
     } },
   },
   DA_Kayle19: {
-    status: 'built', notes: ['The swords take 0.3s to land (guess)'],
+    status: 'built', notes: [],
     init(S, u, v) { S.on(u, 'attack', () => { if (u.swords !== undefined) u.swords++; }); S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('APDamage')), 'magic', 'ability', { by: 'passive' })); },
-    cast: { noTarget: true, time: 0, at: 0, lock: 4.9, run(S, u, _t, v) {
+    cast: { noTarget: true, time: 0, at: 0, lock: 5.3, run(S, u, _t, v) { // the swords hit 0.5s after her 4.5s, and she attacks again from 5.5s on (two casts, read December 24)
       const d = v('Duration'); u.swords = 0; S.mod(u, 'as', v('BonusAttackSpeed'), d); S.mod(u, 'range', 99, d);
-      later(S, u, d, () => { if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.3); }); // she doesn't attack while the swords land (agrim)
-      later(S, u, d + 0.3, () => { const e = live(S, u, u.target ?? u), n = u.swords; u.swords = undefined; if (!e) return; const at = e.hex; S.damage(u, e, n * S.ap(u, v('SwordAPDamage')), 'magic'); for (const k of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+      later(S, u, d, () => { if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.75); }); // she doesn't attack while the swords land (agrim)
+      later(S, u, d + 0.5, () => { const e = live(S, u, u.target ?? u), n = u.swords; u.swords = undefined; if (!e) return; const at = e.hex; S.damage(u, e, n * S.ap(u, v('SwordAPDamage')), 'magic'); for (const k of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
     } },
   },
   DA_Leona19: {
@@ -203,7 +210,7 @@ export const HIGH = {
   },
   DA_Vayne19: {
     // Round 4-2 of December 23: both tumbles went 3 hexes sideways along her row in 0.25s, starting as her Mana empties. Her next attack counts 0.8s after that.
-    status: 'built', notes: ['Which way she tumbles is a coin flip if both ways are free', 'Her tumble gives 22% Durability, more with Ability Power'],
+    status: 'built', notes: ['Which way she tumbles is a coin flip if both ways are free (guess)'],
     init(S, u, v) {
       u.tumble = () => {
         if (u.dead || S.over || S.time < (u.tumbleAt ?? 0)) return; u.tumbleAt = S.time + v('TumbleCooldown');
@@ -216,8 +223,8 @@ export const HIGH = {
     cast: { noTarget: true, time: 0.43, at: 0, run(S, u, _t, v) { u.tumble(); empower(S, u, v('NumAttacks'), 0, e => { S.damage(u, e, S.ad(u, v('DamageAD')), 'physical'); S.damage(u, e, v('PercentMaxHealthDamage') * e.maxHp, 'true'); }); } },
   },
   DA_Wukong19: {
-    status: 'built', notes: ['Each enemy within 2 hexes is hit by one clone on the way out and one on the way back', 'The slower part of his heal takes 1s'],
-    cast: { noTarget: true, run(S, u, _t, v) {
+    status: 'built', notes: ['Each enemy within 2 hexes is hit by one clone on the way out and one on the way back (guess)'],
+    cast: { noTarget: true, time: 0.6, at: 0, run(S, u, _t, v) { // sixth recording: the clones are out at once and back by 0.65s, and his Mana moves again at 0.57s at the earliest
       healOver(S, u, S.ap(u, v('HealAP')) + v('HealPercentHealth') * u.maxHp, v('HealPercentInitial'), 1); let took = 0;
       const pass = () => { for (const e of S.enemiesNear(u, 2)) { const k = v('ResistStealPerHit'); S.mod(e, 'armor', -k); S.mod(e, 'mr', -k); took += k; S.damage(u, e, S.ad(u, v('DamageAD')), 'physical'); } };
       pass(); later(S, u, 0.5, () => { pass(); S.mod(u, 'armor', took); S.mod(u, 'mr', took); });
@@ -282,51 +289,56 @@ export const HIGH = {
 
   // ---- 5-costs -------------------------------------------------------------------------------
   DA_DrMundo19: {
-    status: 'partial', notes: ['His 0.5s cast is a guess; he may have no cast time', 'The permanent Health from his contracts only counts if the fight gives the number of kills (options.contractKills)', 'He stays Pumped Up once he gets there'],
+    status: 'partial', notes: ['The permanent Health from his contracts only counts if the fight gives the number of kills (options.contractKills)', 'He stays Pumped Up once he gets there'],
     init(S, u, v) {
       const check = () => { if (!u.pumped && u.maxHp >= v('PumpedUp_MaxHealthReq')) { u.pumped = true; S.mod(u, 'flatHp', (v('PumpedUp_PercentHealthGain') - 1) * u.maxHp); S.ev('form', { v: u.i, name: 'Pumped Up' }); } };
       S.on(u, 'start', check); S.every(u, 0.5, check);
       S.on(u, 'hit', e => { if (u.pumped) S.damage(u, e, v('PumpedUp_DamagePercentHealth') * u.maxHp + v('PumpedUp_FlatDamage'), 'magic', 'ability', { by: 'Pumped Up' }); });
     },
-    cast: { noTarget: true, time: 0.5, lock: 5.45, run(S, u, _t, v) { // no Mana while he heals (two casts, third recording)
-      const d = v('Duration'), gap = v('TickRate'); healOver(S, u, v('PercentHealthHeal') * u.maxHp + S.ap(u, v('FlatHealing')), v('ActiveHealInitialPercent'), d);
+    cast: { noTarget: true, time: 0, at: 0, lock: 5.45, run(S, u, _t, v) { // no Mana while he heals. His swings go on through the cast and the slower heals come once a second (read December 24)
+      const d = v('Duration'), gap = v('TickRate'); healOver(S, u, v('PercentHealthHeal') * u.maxHp + S.ap(u, v('FlatHealing')), v('ActiveHealInitialPercent'), d, gap);
       S.every(u, gap, () => { for (const e of S.enemiesNear(u, v('AOEHexRadius'))) S.damage(u, e, (v('AOEDamageHealth') * u.maxHp + S.ap(u, v('AOEDamageAP'))) * gap, 'magic'); }, Math.floor(d / gap));
     } },
   },
   DA_Gwen19: {
-    status: 'built', notes: ['Her cone is 60 degrees either side', 'Allies count as inside the Mist while they stand next to her'], ownTrait: true,
+    status: 'built', notes: ['The 3 rows her snip covers are by eye', 'Her cone is 60 degrees either side', 'Allies count as inside the Mist while they stand next to her'], ownTrait: true,
     init(S, u, v) {
       S.on(u, 'start', () => S.untargetable(u, v('UniqueTraitSeconds')));
       S.on(u, 'hit', t => { S.damage(u, t, S.ap(u, v('BonusAutoDamageAP')), 'magic', 'ability', { by: 'passive' }); for (const e of S.cone(u, t, S.range(u), 60)) if (e !== t) S.damage(u, e, S.ap(u, v('BonusConeDamageAP')), 'magic', 'ability', { by: 'passive' }); });
       S.on(u, 'start', () => { for (const a of S.allies(u)) if (a !== u) S.on(a, 'reduce', () => (!u.dead && S.time < v('UniqueTraitSeconds') && S.dist(a, u) <= v('UniqueTraitHexRange') ? v('UniqueTraitDR') : 0)); });
       S.onTeam(u.team, 'enemyDeath', e => { if (u.target === e) later(S, u, 0.1, () => { const n = S.nearest(u, open(S, u))[0]; if (n && S.dist(u, n) > S.range(u)) jumpTo(S, u, n); }); });
     },
-    cast: { time: 2.07, at: 1.1 / 2.07, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, Mana is back at 2.07
+    cast: { time: 2.07, at: 1.1 / 2.07, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, over the whole width of the board and 3 rows (four casts, read December 24), Mana is back at 2.07
       later(S, u, 0.2, () => {
-        const e = live(S, u, t); if (!e) return; const row = (e.hex / 7) | 0, l = S.enemies(u).filter(k => ((k.hex / 7) | 0) === row), few = l.length <= v('RefundManaNumEnemies');
+        const e = live(S, u, t); if (!e) return; const row = (e.hex / 7) | 0, l = S.enemies(u).filter(k => Math.abs(((k.hex / 7) | 0) - row) <= 1), few = l.length <= v('RefundManaNumEnemies');
         for (const k of l) S.damage(u, k, S.ap(u, v('RowDamageAP')) + S.ap(u, v('SplitDamageAP')) / l.length, 'magic'); if (few) S.gainMana(u, v('RefundManaAmount'), { grant: true });
       });
     } },
   },
   DA_Janna19: {
     status: 'built', notes: ['Her opening tornado goes straight up her own column, 1 hex wide'], ownTrait: true,
-    init(S, u, v) { S.on(u, 'start', () => { const x = u.x; later(S, u, 0.6, () => { for (const e of S.enemies(u)) if (Math.abs(e.x - x) <= 0.6) knock(S, u, e, v('UniqueKnockupDuration')); }); }); },
-    cast: { run(S, u, _t, v) {
-      for (const e of S.nearest(u, open(S, u), v('NumMissiles'))) S.projectile(u, e, k => S.damage(u, k, S.ap(u, v('MissileDamageAP')), 'magic'));
+    init(S, u, v) { S.on(u, 'start', () => { // only the strongest Janna sends the tornado
+      if (S.units.filter(k => k.team === u.team && k.name === u.name).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0] !== u) return;
+      const x = u.x; later(S, u, 0.6, () => { for (const e of S.enemies(u)) if (Math.abs(e.x - x) <= 0.6) knock(S, u, e, v('UniqueKnockupDuration')); }); }); },
+    // Sixth recording: the dragons leave at 0.15, 0.37 and 0.6s, and her Mana moves again from 1.25s.
+    cast: { time: 1.25, at: 0.12, run(S, u, _t, v) {
+      S.nearest(u, open(S, u), v('NumMissiles')).forEach((e, k) => { const go = () => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('MissileDamageAP')), 'magic')); if (k) later(S, u, 0.22 * k, go); else go(); });
       if (u.stats.casts >= v('NumCastsForStorm') && !u.storm) { u.storm = true; const gap = v('StormTickRate'), n = Math.round(v('StormDuration') / gap); S.every(u, gap, () => { for (const e of S.enemies(u)) S.damage(u, e, S.ap(u, v('StormDamageAP')) / n, 'magic'); }, n); }
     } },
   },
   DA_LeeSin19: {
-    status: 'built', notes: ['Each move of the combo takes 0.6s (guess)', 'The bonus true damage is 4 times the punch'],
+    // Sixth recording: slam by 0.1s, spin hits at 0.65, 0.8 and 0.95s, punch at 2.1s. His Mana moves again at 1.6s after two moves and 2.5s after three.
+    status: 'built', notes: ['A combo longer than three moves starts over 2.5s after the last slam (guess)', 'The bonus true damage is 4 times the punch'],
     cast: { time: 0.5, at: 0.2, run(S, u, t, v) {
-      const n = Math.min(12, v('BaseComboMoves') + v('ExtraMovesPerCast') * (u.stats.casts - 1)), base = () => S.ad(u, v('SlamDamageAD')) + S.ap(u, v('SlamDamageAP')); S.keepCasting(u, n * 0.6); u.punched ??= new Set();
+      const n = Math.min(12, v('BaseComboMoves') + v('ExtraMovesPerCast') * (u.stats.casts - 1)), base = () => S.ad(u, v('SlamDamageAD')) + S.ap(u, v('SlamDamageAP')); u.punched ??= new Set();
       const area = (e, x, r, share) => { for (const k of S.enemiesNear(u, r, e.hex)) if (k !== e) S.damage(u, k, x * share, 'physical'); S.damage(u, e, x, 'physical'); };
-      repeat(S, u, n, 0.6, k => {
-        if (u.stunUntil > S.time) return; const e = live(S, u, t); if (!e) return; if (S.dist(u, e) > 1) jumpTo(S, u, e, 0.2);
-        if (k % 3 === 0) area(e, base(), v('SlamHexRange'), v('SlamAOEPercent'));
-        else if (k % 3 === 1) { knock(S, u, e, v('SpinKnockupDuration')); area(e, base() * v('SpinDamagePercent'), v('SpinHexRange'), v('SpinAOEPercent')); }
-        else { const x = base() * v('PunchDamagePercent'); S.damage(u, e, x, 'physical'); if (u.punched.has(e)) { u.punched.delete(e); S.damage(u, e, x * v('PunchBonusPercent'), 'true'); } else u.punched.add(e); }
-      });
+      const loop = 2.5, ends = [0.6, 1.55, 2.4]; S.keepCasting(u, loop * Math.floor((n - 1) / 3) + ends[(n - 1) % 3]);
+      const reach = () => { if (u.stunUntil > S.time) return null; const e = live(S, u, t); if (e && S.dist(u, e) > 1) jumpTo(S, u, e, 0.2); return e; };
+      for (let k = 0; k < n; k++) { const from = loop * Math.floor(k / 3), at = (x, f) => (from + x > 0 ? later(S, u, from + x, f) : f());
+        if (k % 3 === 0) at(0, () => { const e = reach(); if (e) area(e, base(), v('SlamHexRange'), v('SlamAOEPercent')); });
+        else if (k % 3 === 1) { const hits = v('SpinDamageSplitOverNHits'); for (let h = 0; h < hits; h++) at(0.55 + 0.15 * h, () => { const e = reach(); if (!e) return; if (!h) knock(S, u, e, v('SpinKnockupDuration')); area(e, base() * v('SpinDamagePercent') / hits, v('SpinHexRange'), v('SpinAOEPercent')); }); }
+        else at(2, () => { const e = reach(); if (!e) return; const x = base() * v('PunchDamagePercent'); S.damage(u, e, x, 'physical'); if (u.punched.has(e)) { u.punched.delete(e); S.damage(u, e, x * v('PunchBonusPercent'), 'true'); } else u.punched.add(e); });
+      }
     } },
   },
   DA_MissFortune19: {
@@ -366,86 +378,118 @@ export const HIGH = {
   },
   DA_Nidalee19: {
     // agrim: she doesn't drop aggro. She only gets out of reach by jumping away.
-    status: 'built', notes: ['As a cougar her range is 1 and she needs 15 less Mana', 'Flowers land next to her target and hit everyone within 1 hex of it'], ownTrait: true,
+    status: 'built', notes: ['Which enemy within 2 hexes she pounces on next is random (guess)', 'All 3 flowers hit everyone within 1 hex of her target (guess)'], ownTrait: true,
     init(S, u, v) {
       u.human = away => { if (!u.cougar) return; u.cougar = false; S.mod(u, 'range', 5); u.base.maxMana += v('CougarManaReduction'); if (away) { let best = -1, b = -1; for (let h = 0; h < N; h++) if (S.grid[h] === -1 && DIST[u.hex][h] <= 4) { const d = Math.min(...S.enemies(u).map(e => Math.hypot(X[h] - e.x, Y[h] - e.y))); if (d > b) { b = d; best = h; } } if (best >= 0) S.dash(u, best, 0.4); } S.ev('form', { v: u.i, name: 'Human Form' }); };
       S.on(u, 'taken', () => { if (u.cougar && u.hp > 0 && S.frac(u) < v('HealthThresholdHuman')) S.after(S.dt, () => { if (!u.dead) u.human(true); }); });
     },
-    cast: { run(S, u, t, v) {
+    // Read December 24: pounces land at 0.2, 0.7, 1.2 and 1.75, never twice running on one enemy, and Mana is back at 1.25. As a human her javelin leaves at 0.55, lands at 0.9 and the flowers go off 0.9 later.
+    cast: { time: 1.25, at: 0, run(S, u, t, v) {
       if (S.frac(u) > v('HealthThresholdCougar')) {
         if (!u.cougar) { u.cougar = true; S.mod(u, 'range', -5); u.base.maxMana -= v('CougarManaReduction'); S.ev('form', { v: u.i, name: 'Cougar Form' }); }
-        const n = Math.min(20, v('NumPounces')); S.keepCasting(u, n * 0.3);
-        repeat(S, u, n, 0.3, k => { const e0 = live(S, u, t); if (!e0) return; const l = S.enemiesNear(u, v('PounceSearchRadius'), e0.hex).filter(e => S.targetable(e)), e = l.length ? l[(S.rand() * l.length) | 0] : e0; jumpTo(S, u, e, 0.2); S.damage(u, e, S.ap(u, v('PounceDamageAP')) * (1 + v('ExtraDamagePercentPerPounce') * k), 'magic'); });
+        const n = Math.min(20, v('NumPounces')); let last = null; S.keepCasting(u, 0.5 * n - 0.75);
+        later(S, u, 0.2, () => repeat(S, u, n, 0.52, k => {
+          const e0 = last && !last.dead ? last : live(S, u, t); if (!e0) return; const l = S.enemiesNear(u, v('PounceSearchRadius'), e0.hex).filter(e => e !== last && S.targetable(e)), e = !last || !l.length ? e0 : l[(S.rand() * l.length) | 0];
+          last = e; jumpTo(S, u, e, 0.2); S.damage(u, e, S.ap(u, v('PounceDamageAP')) * (1 + v('ExtraDamagePercentPerPounce') * k), 'magic');
+        }));
       } else {
         S.heal(u, u, S.ap(u, v('HealAP')));
-        S.projectile(u, t, k => { const at = k.hex; S.damage(u, k, S.ap(u, v('SpearDamageAP')), 'magic'); S.after(0.8, () => { if (!S.over) for (let j = 0; j < v('NumFlowers'); j++) for (const e of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, e, S.ap(u, v('FlowerDamageAP')), 'magic'); }); });
+        later(S, u, 0.55, () => { const e = live(S, u, t); if (e) S.projectile(u, e, k => { const at = k.hex; S.damage(u, k, S.ap(u, v('SpearDamageAP')), 'magic'); S.after(0.9, () => { if (!S.over) for (let j = 0; j < v('NumFlowers'); j++) for (const e of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, e, S.ap(u, v('FlowerDamageAP')), 'magic'); }); }, { speed: 14 }); });
       }
     } },
   },
   DA_Nunu19: {
     // agrim: he rolls around with the ball, kind of like Singed. So he never stops to attack.
-    status: 'partial', notes: ['He rolls to whichever enemy the ball has gone longest without hitting (guess)', 'The ball reaches 1.1 hexes from him and grows by 30% a cast (the 1.1 is a guess)', 'He goes around units, not through them (guess)'], ownTrait: true,
+    // His path in 6-1 and 6-2 of the third recording, read December 24: he goes through units and even off the board, turns in curves of about half a hex, and
+    // covers 1.3 hexes a second, 1.5 after a cast. The ball is about 1.2 hexes across, half a hex to a hex in front of him, and hurts only what it touches.
+    status: 'partial', notes: ['He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths)', 'The ball touches an enemy whose middle is within 0.3 hexes of its edge (guess)'], ownTrait: true,
     init(S, u, v) {
-      u.usesMana = true; u.canAttack = false; u.ball = 1; u.crushed = new Map(); S.mod(u, 'manaRegen', v('ManaRegen')); S.mod(u, 'moveSpeed', v('MinMovementSpeed') - S.R.move_speed);
+      u.usesMana = true; u.canAttack = false; u.ghost = true; u.ball = 1; u.crushed = new Map(); S.mod(u, 'manaRegen', v('ManaRegen')); S.mod(u, 'moveSpeed', v('MinMovementSpeed') - S.R.move_speed);
+      let way = null, past = 0;
+      const pick = () => { const l = open(S, u), other = l.filter(e => e !== u.target), from = other.length ? other : l; u.target = from.length ? from[(S.rand() * from.length) | 0] : null; past = 0; if (u.target) S.ev('target', { u: u.i, v: u.target.i }); };
       u.roll = () => {
-        const last = e => u.crushed.get(e) ?? -1, l = open(S, u).sort((p, q) => last(p) - last(q) || Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y)); if (!l.length) return;
-        const was = u.target; u.target = l[0]; if (was !== u.target) S.ev('target', { u: u.i, v: u.target.i });
-        if (S.dist(u, u.target) > 1) S.step(u);
-        if (u.move) return; const free = NEIGHBOURS[u.hex].filter(h => S.grid[h] === -1), close = free.filter(h => DIST[h][u.target.hex] <= 1), to = close.length ? close : free; // already there or blocked: keep rolling around
-        if (to.length) S.stepTo(u, to[(S.rand() * to.length) | 0]);
+        if (S.grid[u.hex] === u.i) S.grid[u.hex] = -1;
+        const step = (S._speed + u.s.moveSpeed) / S.R.hex_size * S.dt; if (past > 0 && (past -= step) <= 0 || !u.target || !past && !S.targetable(u.target)) pick(); if (!u.target) return;
+        const to = Math.atan2(u.target.y - u.y, u.target.x - u.x); way ??= to;
+        if (!past) { let turn = to - way; turn = Math.atan2(Math.sin(turn), Math.cos(turn)); const most = step / 0.45; way += Math.max(-most, Math.min(most, turn)); }
+        u.x += Math.cos(way) * step; u.y += Math.sin(way) * step;
+        if (!past && Math.hypot(u.target.x - u.x, u.target.y - u.y) < 0.5) past = 1.5;
+        let best = u.hex, d = Infinity; for (const h of [u.hex, ...NEIGHBOURS[u.hex]]) { const q = Math.hypot(X[h] - u.x, Y[h] - u.y); if (q < d) { d = q; best = h; } } u.hex = best;
+        const bx = u.x + 0.75 * Math.cos(way), by = u.y + 0.75 * Math.sin(way);
+        for (const e of S.enemies(u)) if (S.time - (u.crushed.get(e) ?? -9) >= v('DamageCooldown') - 1e-6 && Math.hypot(e.x - bx, e.y - by) <= 0.6 * u.ball + 0.3) { u.crushed.set(e, S.time); S.damage(u, e, S.ap(u, v('Damage')) * u.ball, 'magic', 'ability', { by: 'disco ball' }); }
       };
-      S.every(u, S.dt, () => { if (u.stunUntil > S.time) return; for (const e of S.enemies(u)) if (S.time - (u.crushed.get(e) ?? -9) >= v('DamageCooldown') - 1e-6 && Math.hypot(e.x - u.x, e.y - u.y) <= 1.1 * u.ball) { u.crushed.set(e, S.time); S.damage(u, e, S.ap(u, v('Damage')) * u.ball, 'magic', 'ability', { by: 'disco ball' }); } });
-      S.on(u, 'start', () => { for (const a of S.allies(u)) S.every(a, 1, () => S.heal(u, a, 0.008 * a.maxHp)); }); // Disco, his own trait. 0.8% a second and 125% are in its text
+      S.on(u, 'start', () => { for (const a of S.allies(u)) S.every(a, 1, () => S.heal(null, a, 0.008 * a.maxHp)); }); // the damage panel credits nobody with this heal (4-5 of the sixth recording, 5-1 of the fourth). Disco, his own trait. 0.8% a second and 125% are in its text
     },
     cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { u.ball += v('SizeDamageIncrease'); S.mod(u, 'moveSpeed', Math.min(v('MoveSpeed'), v('MaxMovementSpeed') - S.R.move_speed - u.s.moveSpeed)); if (u.stats.casts === 5) for (const a of S.allies(u)) S.mod(a, 'as', 1.25); } },
   },
   DA_Pyke19: {
-    status: 'built', notes: ['The X reaches 2 hexes from its middle', 'His execute casts land at once and he ends up back where he was'],
+    // Four casts, read December 24: he jumps in at 0.2, the X hits everyone at 0.30 and he is back on his hex by 0.55. Its arms are about 1.3 hexes long.
+    // Once a second X followed 0.6s after the first and cost no Mana, which fits an execute that starts when the first cast is over.
+    status: 'built', notes: ['An execute is a whole extra cast that waits for the one before it (inferred from one)', 'He ends up back where he was after an execute'],
     init(S, u, v) {
-      u.limit = () => v('ExecuteBase') + S.ap(u, v('ExecuteAP'));
+      u.limit = () => v('ExecuteBase') + S.ap(u, v('ExecuteAP')); u.marked = new Set();
       u.cut = t => {
-        const at = t.hex, x0 = t.x, y0 = t.y; u.cutting = true; const inX = e => { const dx = e.x - x0, dy = e.y - y0; return Math.hypot(dx, dy) <= 2.25 && Math.min(Math.abs(dx - dy), Math.abs(dx + dy)) / Math.SQRT2 <= 0.5; };
+        const x0 = t.x, y0 = t.y; u.cutting = true; const inX = e => { const dx = e.x - x0, dy = e.y - y0; return Math.hypot(dx, dy) <= 1.5 && Math.min(Math.abs(dx - dy), Math.abs(dx + dy)) / Math.SQRT2 <= 0.5; };
         const l = S.enemies(u).filter(e => e !== t && inX(e)); S.damage(u, t, S.ad(u, v('BigBoomADDamage')), 'physical'); for (const e of l) S.damage(u, e, S.ad(u, v('DashADDamage')), 'physical');
-        for (const e of [t, ...l]) if (!e.dead && S.frac(e) <= u.limit()) S.execute(u, e); u.cutting = false; return at;
+        for (const e of [t, ...l]) if (!e.dead && S.frac(e) <= u.limit()) S.execute(u, e); u.cutting = false;
       };
-      S.onTeam(1 - u.team, 'taken', i => { const e = i.tgt; if (u.dead || u.cutting || S.over || e.dead || !(e.hp > 0) || e.pyked || S.frac(e) >= u.limit()) return; e.pyked = true; S.after(0.15, () => { e.pyked = false; if (!u.dead && !e.dead && !S.over && !(u.stunUntil > S.time)) u.cut(e); }); });
+      S.onTeam(1 - u.team, 'taken', i => { const e = i.tgt; if (!u.dead && !u.cutting && !S.over && !e.dead && e.hp > 0 && S.frac(e) < u.limit()) u.marked.add(e); });
+      S.every(u, S.dt, () => {
+        if (!u.marked.size || S.over || u.stunUntil > S.time || (u.cast && u.cast.end > S.time)) return; const [e] = u.marked; u.marked.delete(e); if (e.dead || S.frac(e) >= u.limit()) return;
+        S.keepCasting(u, 0.55); later(S, u, 0.3, () => { if (!e.dead) u.cut(e); });
+      });
     },
-    cast: { run(S, u, t) { u.cut(t); } },
+    cast: { time: 0.55, at: 0.3 / 0.55, run(S, u, t) { u.cut(t); } },
   },
   DA_Rell19: {
     // Round 4-2 of December 23: Rhythm Blaster comes first, on her own hex, with no Mana for 4.3s (her shield lasts 4s).
-    status: 'built', notes: ['Her speakers hit every enemy within 2 hexes of her once a second (guess)'], ownTrait: true,
+    status: 'built', notes: ['How long she pauses her attacks when she casts unmounted (1.1s), and whether she can act while she mounts, are guesses'], ownTrait: true,
     init(S, u, v) { // Beat Master, her own trait: she mounts up at half Health
       u.resist = () => u.s.armor + u.s.mr;
       S.on(u, 'taken', () => { if (u.mounted || !(u.hp > 0) || S.frac(u) > v('Trait_PercentHealthTransform')) return; u.mounted = true; u.rides = 0; u.base.maxMana -= v('Trait_MaxManaReduction'); healOver(S, u, u.maxHp - u.hp, 0, v('Trait_ReviveTime')); S.ev('form', { v: u.i, name: 'Mounted' }); });
       S.on(u, 'hit', t => { if (!u.mounted || ++u.rides % 3) return; const l = S.onLine(u, t, 3); if (!l.includes(t)) l.push(t); for (const e of l) S.damage(u, e, v(`Trait_LineDamagePercentArmorMR_Level${Math.min(3, u.star)}`) * u.resist(), 'magic', 'ability', { by: 'Beat Master' }); });
     },
-    cast: { run(S, u, t, v) {
-      const x = v('PercentArmorMRSpeakerDamage') * u.resist();
-      if (u.mounted) { const l = S.enemiesNear(u, 2, t.hex); S.damage(u, t, x * v('SlamSingleTargetDamageMultOfConeDamage'), 'magic'); const left = l.filter(e => !e.dead); if (left.length) split(S, u, left, x * v('SlamDamageMultOfConeDamage'), 'magic'); return; }
-      S.shield(u, u, S.ap(u, v('ShieldAmount')), v('ShieldDuration')); S.every(u, 1, () => { for (const e of S.enemiesNear(u, 2)) S.damage(u, e, v('PercentArmorMRSpeakerDamage') * u.resist(), 'magic'); }, v('ShieldDuration'));
+    cast: { time: 1.1, at: 0, run(S, u, t, v) {
+      const x = () => v('PercentArmorMRSpeakerDamage') * u.resist();
+      if (u.mounted) { // slam at 0.78, Mana back at 1.23 (one cast, read December 24)
+        S.keepCasting(u, 1.23); later(S, u, 0.78, () => { const c = live(S, u, t); if (!c) return; const at = c.hex; S.damage(u, c, x() * v('SlamSingleTargetDamageMultOfConeDamage'), 'magic'); const l = S.enemiesNear(u, 2, at); if (l.length) split(S, u, l, x() * v('SlamDamageMultOfConeDamage'), 'magic'); }); return;
+      }
+      // Four blasts, at 0.30 and then every 1.03s, all around her but only on enemies next to her (two casts, read December 24).
+      S.shield(u, u, S.ap(u, v('ShieldAmount')), v('ShieldDuration')); later(S, u, 0.3, () => repeat(S, u, v('ShieldDuration'), 1.03, () => { for (const e of adjacent(S, u)) S.damage(u, e, x(), 'magic'); }));
     } },
   },
   DA_Taliyah19: {
-    status: 'built', notes: ['Her wave replaces the rocks on every 3rd cast and runs through the most enemies it can from a hex within 1 of her'],
-    cast: { run(S, u, t, v) {
-      if (u.stats.casts % v('WaveEveryNthCast')) { volley(S, u, v('SmallSpellNumRocks'), 0.15, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => S.damage(u, k, m * S.ap(u, v('SmallSpellDamageAP')), 'magic')); }); return; }
-      const b = bestLine(S, u, [u.hex, ...NEIGHBOURS[u.hex].filter(h => S.grid[h] === -1)], 99); if (!b) return; if (b.hex !== u.hex) S.dash(u, b.hex, 0.2);
-      for (const e of b.hit) { knock(S, u, e, v('KnockupDuration')); S.damage(u, e, S.ap(u, v('SpellDamageAP')) + S.ap(u, v('PercentMaxHPDamageAP')) * e.maxHp, 'magic'); }
+    // Two normal casts and two waves, read December 24: rocks land at 0.32, 0.75 and 1.15, Mana is back at 1.7. For the wave she is gone from 1.1, it starts behind
+    // the enemy's back row at 1.9, runs back over the whole board and is over by 3.1. She ends in her own back row.
+    status: 'built', notes: ['Her wave is 3 hexes wide (by eye) and takes the line that hits the most enemies (guess)', 'She can still be attacked where she stood while she is away with the wave (guess)', 'She comes back to the free hex of her back row nearest to where the wave leaves the board (guess)'],
+    cast: { time: 1.25, at: 0, lock: 1.7, run(S, u, t, v) {
+      if (u.stats.casts % v('WaveEveryNthCast')) { volley(S, u, v('SmallSpellNumRocks'), 0.415, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => S.damage(u, k, m * S.ap(u, v('SmallSpellDamageAP')), 'magic')); }); return; }
+      S.keepCasting(u, 3.1);
+      later(S, u, 1.9, () => {
+        const row = Array.from({ length: N }, (_, h) => h), far = (u.team === 0 ? Math.max : Math.min)(...Y), own = (u.team === 0 ? Math.min : Math.max)(...Y), y = far + (u.team === 0 ? 0.87 : -0.87);
+        const b = bestLine(S, u, row.filter(h => Y[h] === far).map(h => ({ x: X[h], y })), 99, undefined, 1.5); if (!b) return;
+        const dx = b.to.x - b.from.x, dy = b.to.y - y, L = Math.hypot(dx, dy);
+        for (const e of b.hit) later(S, u, ((e.x - b.from.x) * dx + (e.y - y) * dy) / L / 6, () => { if (e.dead) return; knock(S, u, e, v('KnockupDuration')); S.damage(u, e, S.ap(u, v('SpellDamageAP')) + S.ap(u, v('PercentMaxHPDamageAP')) * e.maxHp, 'magic'); });
+        const x = b.from.x + dx * (own - y) / dy, home = row.filter(h => Y[h] === own && S.grid[h] === -1).sort((p, q) => Math.abs(X[p] - x) - Math.abs(X[q] - x))[0]; if (home !== undefined) later(S, u, 1.2, () => S.dash(u, home, 0.1));
+      });
     } },
   },
   DA_Teemo19: {
-    status: 'built', notes: ['Viral starts afresh when applied again and does not stack', 'Zombies run 2 hexes a second (guess), and can not be stopped or killed'],
+    status: 'built', notes: ['His mushroom lands where it deals the most in all (guess: it was seen to land between two lines of enemies, not on one)', 'Viral starts afresh when applied again and does not stack', 'Zombies run 2 hexes a second (guess), and can not be stopped or killed'],
     init(S, u, v) {
       u.viral = new Map(); const gap = v('DOTTickRate'), n = Math.round(v('ViralDuration') / gap), sick = e => (u.viral.get(e) ?? 0) > 0;
       u.infect = e => { if (e.dead) return; const fresh = !sick(e); u.viral.set(e, n); if (!fresh) return; const tick = () => { if (e.dead || S.over) return; S.damage(u, e, S.ap(u, v('ViralDamage')) / n, 'magic', 'ability', { overTime: true }); const left = u.viral.get(e) - 1; u.viral.set(e, left); if (left > 0) S.after(gap, tick); }; S.after(gap, tick); };
       S.on(u, 'hit', e => u.infect(e));
       S.onTeam(u.team, 'enemyDeath', e => { if (!sick(e)) return; const l = S.enemies(u), clean = l.filter(k => !sick(k)), k = S.nearest(e, clean.length ? clean : l)[0]; if (k) S.after(Math.max(0.2, Math.hypot(k.x - e.x, k.y - e.y) / 2), () => { if (!S.over) for (const o of S.enemiesNear(u, 1, k.hex)) { S.damage(u, o, S.ap(u, v('ZombieExplosionDamage')), 'magic'); u.infect(o); } }); });
     },
-    cast: { run(S, u, t, v) { S.projectile(u, t, k => { const at = k.hex; for (const e of S.enemiesNear(u, 3, at)) { u.infect(e); S.damage(u, e, S.ap(u, v('CastDamage')) * (1 - v('PercentReductionFromCenter') * DIST[at][e.hex]), 'magic'); } }); } },
+    // Two casts, read December 24: the mushroom goes up at 0.7 and lands at 1.65, and Mana is back at about 1.9.
+    cast: { time: 1.9, at: 0.7 / 1.9, run(S, u, _t, v) {
+      const share = d => (d > 3 ? 0 : 1 - v('PercentReductionFromCenter') * d), foes = open(S, u); let at = -1, top = 0; for (let h = 0; h < N; h++) { const x = foes.reduce((a, e) => a + share(DIST[h][e.hex]), 0) + S.rand() * 1e-3; if (x > top) { top = x; at = h; } }
+      if (at >= 0) later(S, u, 0.95, () => { for (const e of S.enemiesNear(u, 3, at)) { u.infect(e); S.damage(u, e, S.ap(u, v('CastDamage')) * share(DIST[at][e.hex]), 'magic'); } });
+    } },
   },
   DA_TwistedFate19: {
-    status: 'built', notes: ['His partner is the ally nearest to him when the fight starts'], ownTrait: true,
+    status: 'built', notes: [], ownTrait: true,
     init(S, u, v) { // Tango, his own trait
       S.on(u, 'start', () => { const p = S.nearest(u, S.allies(u).filter(a => a !== u))[0]; for (const a of p ? [u, p] : [u]) { S.mod(a, 'as', v('TraitAttackSpeed')); S.on(a, 'dealt', i => { if (i.kind !== 'attack' && i.kind !== 'ability') return; S.applyDebuff(a, i.tgt, 'burn', v('BurnPercent') / 100, v('Duration')); S.applyDebuff(a, i.tgt, 'wound', v('WoundPercent') / 100, v('Duration')); }); } });
     },
@@ -466,15 +510,16 @@ export const HIGH = {
       S.mod(u, 'omnivamp', v('PassiveOmnivamp')); const bad = ['burn', 'wound', 'shred', 'sunder', 'weaken', 'slow', 'vulnerable'];
       S.every(u, 0.25, () => { for (const e of S.enemies(u)) if (!(e.captivatedUntil > S.time + 0.3) && bad.some(k => S.debuff(e, k) > 0)) S.captivate(u, e, v('CaptivateDuration')); });
     },
-    cast: { time: 0.75, run(S, u, t, v) {
+    cast: { time: 0.75, at: 0.33, run(S, u, t, v) { // hits three enemies at 0.2 to 0.3 (two casts, read December 24)
       const at = t.hex; for (const e of S.nearest(u, open(S, u), v('NumEnemiesMainCast'))) { S.captivate(u, e, v('CaptivateSpellDuration')); S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }
       if (u.stats.casts % v('NumCastsForChandelier') === 0) later(S, u, 0.5, () => { for (const e of S.enemies(u)) S.damage(u, e, S.ap(u, v('ChandelierDamage')) * Math.max(v('DamageMinimumPercent'), 1 - v('DamageReductionPerHexFromCenter') * DIST[at][e.hex]), 'magic'); });
     } },
   },
   DA_Zeri19: {
-    status: 'built', notes: ['She fires from where she stands. Her dashes around the arena would change who the lasers pass through', 'The 6 lasers take 1.5s (guess)'], ownTrait: true,
+    status: 'built', notes: ['Each laser comes from a random side of the arena (guess)'], ownTrait: true,
     init(S, u, v) { S.on(u, 'dealt', i => { if (!u.bitten) u.bitten = new Set(); if (i.kind !== 'attack' && i.kind !== 'ability' || u.bitten.has(i.tgt)) return; u.bitten.add(i.tgt); const k = v('UniqueTraitADSteal'); S.mod(i.tgt, 'ad', -k); S.mod(u, 'ad', k); }); },
-    cast: { time: 2.9, at: 0.75 / 2.9, run(S, u, t, v) { repeat(S, u, v('NumLasers'), 0.25, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const l = S.onLine(u, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); }); } },
+    // Two casts, read December 24: she leaves at 0.8 and is back by 1.35, the lasers fire from 2.1 to 2.55 from points around the arena, each across the whole board through her target, and her next attack comes at 2.76.
+    cast: { time: 2.6, at: 2.1 / 2.6, run(S, u, t, v) { repeat(S, u, v('NumLasers'), 0.09, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const a = S.rand() * 2 * Math.PI, l = S.onLine({ team: u.team, x: e.x + 20 * Math.cos(a), y: e.y + 20 * Math.sin(a) }, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); }); } },
   },
 
   // ---- 7-costs -------------------------------------------------------------------------------
@@ -492,7 +537,7 @@ export const HIGH = {
     } },
   },
   DA_Rakan19: {
-    status: 'partial', notes: ['His clones stand on the nearest free hexes unless the fight places them (options.clones)', 'A clone hits within 1 hex and knocks nobody up'], ownTrait: true,
+    status: 'partial', notes: ['His clones stand on the nearest free hexes unless the fight places them (options.clones)', 'A clone hits within 1 hex and knocks nobody up', 'Clones cast on their own Mana, and the feathers take turns between enemies (guesses, not readable)'], ownTrait: true,
     copies(S, u, v, opt) {
       const p = u.make, s = p.c.stats, near = Array.from({ length: N }, (_, h) => h).filter(h => (h < N / 2) === (u.team === 0)).sort((x, y) => DIST[u.hex][x] - DIST[u.hex][y] || x - y);
       return Array.from({ length: v('NumClones') }, (_, k) => {
@@ -501,21 +546,21 @@ export const HIGH = {
         c.hpMult = v('CloneHealthMulitiplier'); c.dmgMult = v('CloneDamageMultiplier'); c.clone = true; c.swing = 0; S.refreshHp(c); return c;
       });
     },
-    cast: { run(S, u, t, v) {
-      const best = open(S, u).map(e => ({ e, n: S.enemiesNear(u, 2, e.hex).length - DIST[u.hex][e.hex] * 0.1 })).sort((a, b) => b.n - a.n)[0]?.e ?? t; jumpTo(S, u, best, 0.3);
-      later(S, u, 0.3, () => { const l = S.enemiesNear(u, u.clone ? 1 : 2), n = v('NumFeathers'); if (!u.clone) for (const e of l) knock(S, u, e, v('KnockupDuration')); repeat(S, u, n, 0.8 / n, k => { const o = l.filter(e => !e.dead), e = o[k % Math.max(1, o.length)]; if (e) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }); });
+    cast: { time: 0.9, at: 0, run(S, u, t, v) { // read December 24: he is there as the bar empties, feathers hit from 0.2 to 0.7, Mana back at 0.5 to 1.2
+      const best = open(S, u).map(e => ({ e, n: S.enemiesNear(u, 2, e.hex).length - DIST[u.hex][e.hex] * 0.1 })).sort((a, b) => b.n - a.n)[0]?.e ?? t; jumpTo(S, u, best, 0.1);
+      later(S, u, 0.2, () => { const l = S.enemiesNear(u, u.clone ? 1 : 2), n = v('NumFeathers'); if (!u.clone) for (const e of l) knock(S, u, e, v('KnockupDuration')); repeat(S, u, n, 0.5 / n, k => { const o = l.filter(e => !e.dead), e = o[k % Math.max(1, o.length)]; if (e) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }); });
     } },
   },
   DA_Smeech19: {
-    status: 'built', notes: ['A cast uses up his Beats', 'His 4 strikes come 0.2s apart (guess)'],
+    status: 'built', notes: ['A cast uses up his Beats', 'The area hit comes 0.5s after his Shield, and the strikes from 1.1s on, 0.55s apart: read from one cast, and only the first two strikes were visible'],
     init(S, u, v) {
       u.beats = 0; const lo = v('BeatGainMin'), hi = v('BeatGainMax'); S.on(u, 'attack', () => { u.beats += lo + ((S.rand() * (hi - lo + 1)) | 0); });
       // The 4 seconds don't count down while the shield from his own cast is up (rule shield_blocks_mana): third recording, 6-2, casts at 4.1 and 11.2.
       let ready = 0, own = null; S.every(u, 0.1, () => {
         if (!(S.R.shield_blocks_mana && u.shields.includes(own))) ready += 0.1;
         if (ready < v('PassiveDuration') - 1e-6 || u.stunUntil > S.time) return; const t = u.target && S.targetable(u.target) ? u.target : S.nearest(u, open(S, u))[0]; if (!t) return; ready = 0; u.stats.casts++; S.ev('cast', { u: u.i, v: t.i, name: 'Upswing' });
-        const b = u.beats; u.beats = 0; own = S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); for (const e of S.enemiesNear(u, 2)) S.damage(u, e, S.ad(u, v('AoEDamageAD')), 'physical'); S.keepCasting(u, 1);
-        repeat(S, u, v('MaxStrikes'), 0.2, () => { const e = live(S, u, t); if (e) S.damage(u, e, S.ad(u, v('BaseDamagePerStrike') + b * v('DamagePerBeat')), 'physical'); });
+        const b = u.beats; u.beats = 0; own = S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); S.keepCasting(u, 1.1 + 0.55 * (v('MaxStrikes') - 1) + 0.1); later(S, u, 0.5, () => { for (const e of S.enemiesNear(u, 2)) S.damage(u, e, S.ad(u, v('AoEDamageAD')), 'physical'); });
+        later(S, u, 1.1, () => repeat(S, u, v('MaxStrikes'), 0.55, () => { const e = live(S, u, t); if (e) S.damage(u, e, S.ad(u, v('BaseDamagePerStrike') + b * v('DamagePerBeat')), 'physical'); }));
       });
     },
   },

@@ -4,6 +4,24 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Augments** (agrim: "get as many combat augments functional as possible")
+- Built 75 more augments and six hero augments (Olaf, Elise, Lillia, Kennen, Sett and Annie). With the 34 from before, 115 of the game's 373 augments now work in fights. The other 258 only give gold, XP, champions or items, and a test checks that none is forgotten ([the list, with every guess](sim/AUGMENTS.md)).
+- Almost all augments in agrim's recorded games were built already. Of the new ones only Heart of Steel and Deadlier Blades are in them, so the rest are checked against their texts, not against real fights.
+- Heart of Steel makes the enemy Illaoi in the Baron Nashor game live longer, as really happened, but not long enough: in 5-2 it dies at 11.4s without stored Health and 12.8s with a guessed 450, and really at 17.4s. The guess is not in the fight files. The scores of the recorded fights are otherwise unchanged.
+- The app has all of them in its augment lists, and asks for a number where an augment grows from round to round.
+- Also in: Chalice of Power, Zeke's Herald and Randuin's Omen.
+
+**Champion abilities** (agrim: "try to get champion abilities near completion")
+- Checked all 94 champions' ability text against the code and wrote [the list of what isn't complete](sim/ABILITIES.md), with the recorded fights each one is in. It is made from the notes in the code, and a test keeps it up to date. Only Alistar and K/DA Akali are in no recording.
+- Added [a script](sim/tools/score_all.py) that runs every recorded fight and shows how far off each champion is. It found a dozen that miss in the same direction in most fights (Nunu, Rell, K'Sante, Olaf and Qiyana most), so those are read from the recordings first.
+- On-hit effects now work at 45% per arrow for Ashe and 40% per bullet for Graves, as Riot's notes say. Olaf's revive is a heal that Wound cuts, which the damage panels show. Viego's extra swords, Neeko's kills and Illaoi's Platinum count if a fight lists them.
+- First eleven champions rebuilt from [new readings](vod-fights/ability_readings_2026-12-24.md): Pyke, Taliyah, Nidalee, Rell, Teemo, Rakan, Kobuko, Dr. Mundo, Taric, Annie and Galio. The biggest changes: Taliyah's third cast is a wave from behind the enemy's back row, Rell's blasts only reach enemies next to her, and Dr. Mundo and Taric have no cast time. The recorded fights as a whole score the same as before (67 of 76 winners).
+- Ten more whose damage was off in most fights: Garen, Qiyana, Zeri, Graves, Olaf, K'Sante, Nunu, Smeech and Vladimir rebuilt, Braum confirmed. Garen's wave crosses the board, Zeri's lasers each cross it through her target, K'Sante's slam hurts only his target, and Nunu rolls through units in wide curves. The sim now favours the real winner in 68 of the 76 recorded fights (66 before this work), and more damage totals (448 against 426 of 795) and death times (348 against 324 of 594) are close. These fights aren't blind any more. Nunu, Smeech, Vladimir and Graves still deal too much.
+- A last round from the readings: Lucian, Kayn, Gwen, Kayle, Jhin, Aphelios, Camille and Graves. Lucian dashes along his own row, Kayn lands behind his target, Gwen's snip covers three rows and Jhin starts with one violin instead of none. After all of it the sim favours the real winner in 69 of the 76 recorded fights (66 before), with 447 of 795 damage totals close (426 before) and 337 of 594 death times (324 before). How units walk is unchanged (82.7% in the right place after 1s).
+
+**Abilities read from the recordings**
+- Went through four recordings for how about 35 champions' abilities really work, because agrim wants every ability close to complete in the sim. Among the findings: Garen's wave reaches the back row, Gwen's snip covers about three rows, Graves gets no Mana from his empowered attacks, and Taliyah's surf starts behind the enemy ([all readings](vod-fights/ability_readings_2026-12-24.md)). What couldn't be read is listed there too.
+
 **The app**
 - The app now shows its version in the top bar, because agrim was playing an older sim than the one being tested and nobody could tell. The build takes it from git by itself ([how to read it](app/README.md#which-version-is-this)).
 - The live app moved to the current sim, with the second movement pass and the charms. Before this it ran the code from commit bb61f83, on the evening of December 23.
@@ -33,7 +51,17 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Saved [predictions for 20 fights](sim/predictions/2026-12-23d_20_fights.md) before any result, for the first time with where every unit walks. That makes it the fair test of the movement rules.
 - Added Sweet Treats, Forever Burning Brighter, Malzahar's Composer trait and a few more that those boards use ([list and guesses](sim/README.md)).
 
+**Gu Feng game**
+- agrim asked to do this game next. Saved [predictions for 17 fights](sim/predictions/2026-12-24_17_fights.md) before any result, unit routes included. This is the first fair test of when units drop their first target.
+- [Scored them](sim/predictions/2026-12-24_scores.md): the right winner in 11 of 17, the lowest of the last four games.
+- Three of the six misses had one cause. The sim gave Hyperpop champions Attack Speed and Health for every Hype level, which the fights show they don't get. Without that it gets 14 of 17, and the other recordings' winners don't change.
+- The movement rules hold on these unseen fights: 82% of units are in the right place after 1s, against 72% with a random turn order.
+- Lee Sin's, Janna's and Wukong's casts now follow timings read from this game.
+- Added what its boards need: Gambler's Blade, Mogul's Mail, Verticality III and Sword Overflow. Only the strongest Janna sends the tornado now.
+
 **Reading**
+- Read the [results of the Gu Feng game](vod-fights/blind_2026-12-24/RESULTS.md) after the predictions were saved: agrim won 11 of the 17 fights. The paths and damage are there too, and the first [timings of the abilities of Wukong, Janna and Lee Sin](vod-fights/blind_2026-12-24/README.md#ability-timings-wukong-janna-and-lee-sin), which the sim had guessed.
+- Read the [boards of the Gu Feng game](vod-fights/blind_2026-12-24/README.md) for the next blind test, after agrim gave the go-ahead: 17 fights, with 4 left out because an item goes on mid-fight. The Mixer, contract, spotlight, Hype and gold are in the fight files this time.
 - Added player 2's Beach Pop instrument to 3-2 of the Baron Nashor game. It had been left off the board, and that was the one fight there the sim got completely wrong. The saved predictions were made without it.
 - Wrote down [how to read a recording from start to finish](vod-fights/reader/GUIDE.md), with cleaned-up scripts, so a fresh thread can take over. The scripts were tried on the fifth recording: the fight starts and boards they gave matched the ones already read.
 - The third recording had no consumables either. The same check showed who held Dr. Mundo's contracts, which had been marked as not read: Zeri, then Vi and Sona.

@@ -1,6 +1,9 @@
 // Augments that change a fight, by id. Each one is called once per team before the fight starts.
-// Only the ones listed here do anything. A fight's other augments are reported as ignored.
+// f(S, { units, v, opt, stored, active, foes, spotlit, a }): the team, v('Key') from the patch file, the side's options, its number from
+// options.stored, the active traits of both sides, the hexes a Manager spotlight lights, and the augment itself.
+// Augments that change nothing in a fight are listed in augments_none.js. augments_more.js has the ones only built from their texts.
 import { N, row, DIST, fromSeat } from '../hex.js';
+import { MORE } from './augments_more.js';
 const rowOf = u => 4 - row(u.team ? N - 1 - u.hex : u.hex); // 1 is the front
 const omnivampShield = (omnivamp, cap) => (S, { units, v }) => {
   for (const u of units) {
@@ -18,18 +21,27 @@ const drop = (S, { units, v }) => S.after(v('Delay'), () => {
   if (S.over || !units.length) return; for (const u of units) if (!u.dead) S.heal(null, u, v('HealPercent') * u.maxHp);
   for (const e of S.units.filter(k => k.team !== units[0].team)) if (!e.dead) S.damage(null, e, v('DamagePercent') * e.maxHp, 'true', 'augment', { by: 'The Drop' });
 });
+const duet = (dura, amp) => (S, { units }) => { S.onTeam(units[0].team, 'start', () => { const l = S.units.filter(u => u.team === units[0].team), near = u => l.filter(k => k !== u && DIST[k.startHex][u.startHex] === 1); for (const u of l) { const n = near(u); if (n.length === 1 && near(n[0]).length === 1) { S.durability(u, dura); S.mod(u, 'amp', amp); } } }); };
+// One count per ally, however many traits they share. Every trait counts, active or not (guess).
+const verticality = (S, { units, v }) => {
+  for (const u of units) { const n = units.filter(k => k !== u && [...k.traits].some(t => u.traits.has(t))).length; for (const s of ['ad', 'ap']) S.mod(u, s, n * v('ADAP')); for (const s of ['armor', 'mr']) S.mod(u, s, n * v('Resists')); }
+};
 const holds = (u, item) => u.items.some(i => i.replace(/^Radiant /, '') === item);
 /** Which ally gets the orb is a guess: the nearest one to the body that is missing Health. */
 const healingOrbs = amount => (S, { units, v }) => S.onTeam(units[0].team, 'enemyDeath', e => { const a = S.nearest(e, S.within(e.hex, v('HexRange'), units[0].team).filter(k => k.hp < k.maxHp))[0]; if (a) S.heal(null, a, v(amount)); });
-/** Training Dummies. Source: game-data/data/other_units.json. They can't move or attack, and their team hasn't lost while one stands (guess). */
+/** Training Dummies, and The Tower. Source: game-data/data/other_units.json. They can't move or attack, and their team hasn't lost while one stands (guess). */
 export const DUMMY = { name: 'Training Dummy', role: 'Summon', hp: 650, ad: 50, attackSpeed: 0.4, armor: 30, mr: 30, range: 1, canAttack: false, summoned: true };
+export const TOWER = { ...DUMMY, name: 'The Tower', hp: 600 };
 export const AUGMENTS = {
+  ...MORE,
   DA_ArcaneViktory(S, { units, v }) { const team = units[0].team, go = () => { if (!S.over) for (const e of S.units) if (e.team !== team && !e.dead) S.stun(null, e, v('StunDuration')); }; S.after(v('InitialStunDelayInSeconds'), go); S.after(v('RepeatStunDelayInSeconds'), go); },
   DA_PlotArmor(S, { units, v }) { for (const u of units) { const a = v('ArmorInstant'), b = v('ThresholdArmorBoostCombined'); let low = false; for (const k of ['armor', 'mr']) S.mod(u, k, a); S.on(u, 'taken', () => { if (low || u.hp <= 0 || S.frac(u) >= v('HealthDropThreshold')) return; low = true; for (const k of ['armor', 'mr']) S.mod(u, k, b - a); }); } },
   DA_GiantAndMighty(S, { units, v }) { for (const u of units) { S.mod(u, 'flatHp', v('FlatHealth')); S.mod(u, 'pctHp', v('HealthMultiplier') - 1); } }, // their bigger size is left out
   DA_ItsMeBaby(S, { units, v }) { const u = units.find(k => k.startHex === fromSeat(k.team, 4, 7)); if (u) { S.mod(u, 'amp', v('DamageAmpPercent')); S.mod(u, 'as', v('AttackSpeed') - 1); } },
-  // The data lists other numbers for this one, so these two are from its text. Summons count as allies (guess).
-  DA_DangerousDuetII(S, { units }) { S.onTeam(units[0].team, 'start', () => { const l = S.units.filter(u => u.team === units[0].team), near = u => l.filter(k => k !== u && DIST[k.startHex][u.startHex] === 1); for (const u of l) { const n = near(u); if (n.length === 1 && near(n[0]).length === 1) { S.durability(u, 0.05); S.mod(u, 'amp', 0.08); } } }); },
+  // The data lists other numbers for these, so theirs are from their texts. Summons count as allies (guess).
+  DA_DangerousDuet: duet(0.03, 0.05),
+  DA_DangerousDuetII: duet(0.05, 0.08),
+  DA_DangerousDuetIII: duet(0.08, 0.14),
   // Damage is sent over before resistances, so the dummy's own count (guess).
   DA_Omelas(S, { units, v }) { const d = units.find(u => u.name === 'Training Dummy'); if (!d) return; S.durability(d, 1 - v('IncomingDamageMultiplier')); for (const u of units) if (u !== d) u.redirect = d; },
   DA_GlassCannon_Silver: glassCannon('DamageAmp', 'StartingHP'),
@@ -62,11 +74,13 @@ export const AUGMENTS = {
   DA_CyberneticImplants_Gold(S, { units, v }) { for (const u of units) if (u.items.length) { S.mod(u, 'flatHp', v('HPfromGold')); S.mod(u, 'ad', v('ADFromGold')); } },
   // Only belts that aren't built into anything (guess), and the same for Wand Overflow's rods.
   DA_BeltOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'flatHp', v('BonusHealthPerBelt') * u.items.filter(i => i === "Giant's Belt").length); },
+  DA_SwordOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'as', v('AttackSpeedPerSword') * u.items.filter(i => i === 'B.F. Sword').length); },
+  DA_VerticalityI: verticality,
+  DA_VerticalityII: verticality,
+  DA_VerticalityIII: verticality,
   DA_WandOverflow(S, { units, v }) { for (const u of units) S.mod(u, 'as', v('AttackSpeedPerRod') * u.items.filter(i => i === 'Needlessly Large Rod').length); },
   // options.fanGifts: how many gifts the fans have given so far.
   DA_IonicSpark19_ForeverBurningBrighter(S, { units, v, opt }) { const k = (v('BaseBonusPercent') + v('BonusPercentPerStep') * Math.floor((opt.fanGifts ?? 0) / v('GiftsPerStep'))) / 100; for (const u of units) if (u.traits.has('Ionic Spark')) { S.mod(u, 'ad', k); S.mod(u, 'ap', k); } },
   // Every emblem is built from a Spatula or a Frying Pan. Tactician's items aren't counted.
   DA_URF(S, { units, v }) { for (const u of units) { const n = u.items.filter(i => / Emblem$/.test(i)).length; S.mod(u, 'as', n * v('AS')); S.mod(u, 'manaRegen', n * v('ManaRegen')); } },
 };
-/** Augments that only give gold, items, champions or rerolls. What they gave is already on the board. */
-export const NO_FIGHT_EFFECT = new Set(['Booster Pack', 'Fighter Apprentice', 'Tank Apprentice', 'reroll.exe', 'Money Hungry', 'Gold Destiny', 'Late Game Specialist', "Pandora's Items", 'Max Build', 'Augmented Power', 'Exclusive Customization', "Pandora's Items III", 'Big Grab Bag', "Caretaker's Favor", 'Champion Airdrop', 'Good FOURtune', 'Nesting Anvils', 'Portable Forge', 'Prismatic Destiny', 'Woven Magic']);

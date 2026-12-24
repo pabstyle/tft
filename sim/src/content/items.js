@@ -1,9 +1,12 @@
+import { DIST, row } from '../hex.js';
 // Item effects, by the plain item's id. The radiant version runs the same code with its own numbers.
 // Flat stats (Health, AD and so on) come from the item's stat line and need nothing here.
 // f(S, u, v): v('Key') reads the patch file, and v('A', 'B') takes whichever name exists.
 // Some values are stored as 30 and some as 0.3, so pct() accepts both.
 const pct = x => (x > 1 ? x / 100 : x), over1 = x => x - 1;
 const below = (S, u, at, fn) => { let done = false; S.on(u, 'taken', () => { if (!done && !u.dead && u.hp > 0 && S.frac(u) <= at) { done = true; fn(); } }); };
+/** The unit and its allies who start within `r` hexes, in the same row only if `line`. */
+const beside = (S, u, r, line) => S.units.filter(a => a.team === u.team && DIST[a.startHex][u.startHex] <= r && (!line || row(a.startHex) === row(u.startHex)));
 const direct = i => i.kind === 'attack' || i.kind === 'ability';
 
 // Wit's End's damage at stages 1 to 6, from its text (the patch file only lists the first).
@@ -49,7 +52,7 @@ export const ITEMS = {
   },
   // Every stun and knock-up the holder lands sets it off (whether knock-ups count is a guess).
   DA_Artifact_HorizonFocus(S, u, v) { const p = v('HealthPercentDamage'); S.on(u, 'stunned', e => S.damage(u, e, p * e.maxHp, 'magic', 'item', { by: 'Horizon Focus' })); },
-  DA_HextechGunblade(S, u, v) { const r = v('DamageToHealRatio'); S.on(u, 'dealt', i => { if (!direct(i)) return; const a = S.allies(u).sort((x, y) => S.frac(x) - S.frac(y))[0]; if (a) S.heal(u, a, r * i.lost); }); },
+  DA_HextechGunblade(S, u, v) { const r = v('DamageToHealRatio'); S.on(u, 'dealt', i => { if (!direct(i)) return; S.allies(u).sort((x, y) => S.frac(x) - S.frac(y)).slice(0, u.gunbladeSecond ? 2 : 1).forEach((a, k) => S.heal(u, a, r * (k ? u.gunbladeSecond : 1) * i.lost)); }); }, // gunbladeSecond: Armed and Generous
   DA_InfinityEdge(S, u) { S.mod(u, 'precision', 1); },
   DA_IonicSpark(S, u, v) {
     const k = v('EnemyCastManaAsDamagePercent'), r = v('HexRange'); aura(S, u, r, 'shred', pct(v('ShredPercent')));
@@ -58,7 +61,7 @@ export const ITEMS = {
   DA_JeweledGauntlet(S, u) { S.mod(u, 'precision', 1); },
   DA_KrakensFury(S, u, v) { const a = pct(v('ADCounter')), max = v('MaxStacks'), as = v('Bonus_AS'); let n = 0; S.on(u, 'attack', () => { if (n >= max) return; S.mod(u, 'ad', a); if (++n === max) S.mod(u, 'as', as); }); },
   DA_LastWhisper(S, u, v) { const p = pct(v('SunderPercent')), d = v('SunderDuration'); S.on(u, 'dealt', i => { if (direct(i)) S.applyDebuff(u, i.tgt, 'sunder', p, d); }); },
-  DA_Artifact_LichBane(S, u, v) { const d = v.stage('ProcDamage', S.stage); let on = false; S.on(u, 'cast', () => { on = true; }); S.on(u, 'hit', e => { if (on) { on = false; S.damage(u, e, d, 'magic', 'item', { by: 'Lich Bane' }); } }); },
+  DA_Artifact_LichBane(S, u, v) { const d = v.stage('ProcDamage', S.stage); let on = false; S.on(u, 'cast', () => { on = true; }); S.on(u, 'hit', (e, a) => { if (on) { on = false; S.damage(u, e, d * share(a), 'magic', 'item', { by: 'Lich Bane' }); } }); },
   DA_Artifact_LightshieldCrest(S, u, v) {
     const p = v('PercentHealthShield'), d = v('AllyShieldDuration'), size = () => p * (u.s.armor + u.s.mr);
     S.every(u, v('ShieldFrequency'), () => { const a = S.allies(u).sort((x, y) => S.frac(x) - S.frac(y))[0]; if (a) S.shield(u, a, size(), d); });
@@ -98,11 +101,22 @@ export const ITEMS = {
 
   DA_Bard19_UniqueItem(S, u, v) { if (u.name !== 'Bard') return; u.base.maxMana += v('BonusMaxManaWhileEquiiped'); S.mod(u, 'manaPerAttack', u.make.v('ManaPerAttack')); }, // Bard's Horn. The XP it earns isn't part of a fight
 
+  // ---- Support items ----
+  DA_ChaliceOfPower(S, u, v) { for (const a of beside(S, u, v('AllyHexes'), true)) { S.mod(a, 'ap', v('AllyAP')); S.mod(a, 'manaRegen', v('AllyMana')); } },
+  DA_RanduinsOmen(S, u, v) { for (const a of beside(S, u, v('AllyHexes'))) { S.mod(a, 'armor', v('AllyResists')); S.mod(a, 'mr', v('AllyResists')); } },
+  DA_ZekesHerald(S, u, v) { for (const a of beside(S, u, v('AllyHexes'), true)) S.mod(a, 'as', over1(v('AllyAS'))); },
+
   // ---- Artifacts ----
   // Reads StageScalingMultiplier as the share of Armor healed per stage (guess).
   DA_Artifact_AegisOfDawn(S, u, v) {
     const k = v('ArmorSteal'), h = v('StageScalingMultiplier') * S.stage;
     S.every(u, v('AOEFrequency'), () => { for (const e of S.enemiesNear(u, 1)) { S.mod(e, 'armor', -k); S.mod(u, 'armor', k); } S.heal(u, u, h * u.s.armor); });
+  },
+  // options.gold: the bank at the start of the fight. Gold it drops during the fight isn't added (guess).
+  DA_Artifact_GamblersBlade(S, u, v) { S.mod(u, 'as', v('ScalingAttackSpeed') * Math.min(v('MaxCoinScaling'), S.teamOpt?.[u.team]?.gold ?? 0)); },
+  DA_Artifact_MogulsMail(S, u, v) {
+    const a = v('ArmorPerStack'), m = v('MRPerStack'), h = v('HealthPerStack'), max = v('MaxStacks'); let n = 0;
+    S.on(u, 'taken', () => { if (n >= max || u.dead) return; n++; S.mod(u, 'armor', a); S.mod(u, 'mr', m); S.mod(u, 'flatHp', h); });
   },
   DA_Artifact_Dawncore(S, u, v) {
     const min = v('MinimumMana'), k = 1 - v('ReductionOnSpellcastPercent') / 100, set = x => { u.base.maxMana = Math.max(Math.min(min, u.base.maxMana), x); };
@@ -143,7 +157,7 @@ export const ITEMS = {
   },
   DA_Artifact_WitsEnd(S, u, v) {
     const d = WITS_END[Math.min(WITS_END.length, S.stage) - 1], h = v('MagicVampPercent') / 100;
-    S.on(u, 'hit', e => S.damage(u, e, d, 'magic', 'item', { by: "Wit's End" })); S.on(u, 'dealt', i => { if (i.type === 'magic') S.heal(u, u, h * i.lost); });
+    S.on(u, 'hit', (e, a) => S.damage(u, e, d * share(a), 'magic', 'item', { by: "Wit's End" })); S.on(u, 'dealt', i => { if (i.type === 'magic') S.heal(u, u, h * i.lost); });
   },
   DA_Artifact_ZhonyasParadox(S, u, v) { const d = v('InvulnerableDuration'); below(S, u, v('HealthRatioThreshold'), () => { S.untargetable(u, d); S.unstoppable(u, d); u.invulnerableUntil = S.time + d; }); },
 
@@ -159,13 +173,13 @@ export const ITEMS = {
   DA_Virtuosos19_Emblem(S, u, v) { const d = v('CaptivateDuration'); S.on(u, 'dealt', i => { if (i.kind === 'ability') S.captivate(u, i.tgt, d); }); },
   DA_Frontman19_Emblem(S, u, v) { // the first one is ready 5 seconds in
     const gap = v('EmpoweredAttackCadence'), p = v('PercentHealthDamage'); let next = gap;
-    S.on(u, 'hit', e => { if (S.time < next) return; next = S.time + gap; S.damage(u, e, p * u.maxHp, 'magic', 'item', { by: 'Frontman Emblem' }); });
+    S.on(u, 'hit', (e, a) => { if (S.time < next) return; next = S.time + gap; S.damage(u, e, p * u.maxHp * share(a), 'magic', 'item', { by: 'Frontman Emblem' }); });
   },
   DA_Juggernaut19_Emblem(S, u, v) { const a = v('DamageAmpPer1000Health') / 1000; S.unstoppable(u, v('UnstoppableDuration')); S.on(u, 'ampAgainst', () => a * u.maxHp); },
   TFT_Emblem_CHANGEME(S, u, v) { const x = v('PerXManaSpent'), p = v('HealthGainPercent'); S.on(u, 'cast', spent => S.mod(u, 'pctHp', p * spent / x)); }, // Prodigy
   DA_Renegade19_Emblem(S, u, v) { u.bigCrit = { chance: v('EmpoweredCritDamageChance'), bonus: v('EmpoweredAdditionalCritDamage') }; },
   DA_Mosher19_Emblem(S, u, v) { const a = v('EnemyHealthBasedDamageIncrease'); S.on(u, 'ampAgainst', t => a * (1 - S.frac(t))); }, // Slayer
-  DA_Swiftstriker19_Emblem(S, u, v) { const d = v.stage('OnHitTrueDamage', S.stage); S.on(u, 'hit', e => S.damage(u, e, d, 'true', 'item', { by: 'Swiftstriker Emblem' })); },
+  DA_Swiftstriker19_Emblem(S, u, v) { const d = v.stage('OnHitTrueDamage', S.stage); S.on(u, 'hit', (e, a) => S.damage(u, e, d * share(a), 'true', 'item', { by: 'Swiftstriker Emblem' })); },
 };
 const frontRows = u => { const r = (u.startHex / 7) | 0; return u.team === 0 ? r >= 2 : r <= 5; };
 /** Emblems with an extra effect that isn't in yet. The other emblems only give stats and the trait. */
@@ -173,6 +187,8 @@ export const EMBLEMS_MISSING = { DA_Heartsteel19_Emblem: 'the Bias bonus', DA_Ma
 // Burn is stored as 1 for 1%.
 const pct2 = x => x / 100;
 function aura(S, u, r, kind, p) { const go = () => { for (const e of S.enemiesNear(u, r)) S.applyDebuff(u, e, kind, p, 0.6); }; S.on(u, 'start', () => { go(); S.every(u, 0.25, go); }); }
+/** Some abilities replace attacks and carry on-hit effects at a share of their strength (Ashe, Graves). */
+const share = a => a?.share ?? 1;
 function burnOnHit(S, u, b, w, d) { S.on(u, 'dealt', i => { if (!direct(i)) return; S.applyDebuff(u, i.tgt, 'burn', b, d); S.applyDebuff(u, i.tgt, 'wound', w, d); }); }
 
 /** Items whose only effect outside their stats has nothing to do with fights. */
@@ -186,7 +202,7 @@ export const BOOSTS = {
 };
 export const STATS_ONLY = new Set(['DA_TacticiansCape', 'DA_TacticiansCrown', 'DA_TacticiansShield', 'DA_ThiefsGloves', 'DA_Component_BFSword', 'DA_Component_ChainVest',
   'DA_Component_GiantsBelt', 'DA_Component_NeedlesslyLargeRod', 'DA_Component_NegatronCloak', 'DA_Component_RecurveBow', 'DA_Component_SparringGloves',
-  'DA_Component_TearOfTheGoddess', 'DA_Component_Spatula', 'DA_Component_FryingPan']);
+  'DA_Component_TearOfTheGoddess', 'DA_Component_Spatula', 'DA_Component_FryingPan', 'DA_Heavenscale19_DangerousItem']);
 export const plainId = id => id.replace(/_?Radiant$/, '');
 
 const LINE = { Health: ['flatHp', 1], AD: ['ad', .01], AP: ['ap', .01], 'Attack Speed': ['as', .01], Armor: ['armor', 1], MR: ['mr', 1], 'Mana Regen': ['manaRegen', 1],

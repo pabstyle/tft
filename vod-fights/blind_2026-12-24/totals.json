@@ -1,0 +1,640 @@
+{
+ "about": "# Results of the sixth recording's blind test (agrim's Gu Feng game, December 24)\n\nWritten after the predictions were saved in sim/predictions/2026-12-24_17_fights.md (commit 35c3b8c). a is agrim. a won {won} of {of} ({rounds}); b won {lost}.\n\nWinners and lengths come from stills around each fight's end, with the panel's tick or cross and both players' health. Damage, Blocked, and Shields and Healing are the final totals from the in-game panels, where agrim opened them. A blank means that tab wasn't open or that row wasn't visible. ≤ means the row was below the visible list.\n\nDeaths and casts come from the reader, which follows each Health and Mana bar. A death is the last moment a bar was seen. ? after a death means the bar was covered by others then, so the unit may have lived a little longer. Seconds from fight zero. Deaths the reader got wrong are corrected from stills and said so under the round.\n\nThe numbers are also in totals.json, for scripts.",
+ "rounds": {
+  "2-1": {
+   "winner": "b",
+   "seconds": 15.5,
+   "note": "Only agrim's damage was open. The reader moved Qiyana's name to Illaoi's bar when Illaoi died, which is corrected here.",
+   "dies": {
+    "b Illaoi": "10.6",
+    "b Qiyana": "alive"
+   },
+   "a": {
+    "dealt": {
+     "Ziggs": 1646,
+     "Karthus": 596,
+     "Nasus": 277,
+     "Elise": 206
+    }
+   }
+  },
+  "2-2": {
+   "winner": "b",
+   "seconds": 20.9,
+   "note": "Only agrim's damage was open.",
+   "dies": {
+    "b Lucian": "alive"
+   },
+   "a": {
+    "dealt": {
+     "Ziggs": 1675,
+     "Karthus": 1423,
+     "Renekton": 489,
+     "Elise": 475
+    }
+   }
+  },
+  "2-3": {
+   "winner": "b",
+   "seconds": 22.9,
+   "note": "Only agrim's damage was open.",
+   "a": {
+    "dealt": {
+     "Kai'Sa": 3408,
+     "Gnar": 681,
+     "Renekton": 533,
+     "Elise": 359
+    }
+   }
+  },
+  "2-5": {
+   "winner": "a",
+   "seconds": 15.1,
+   "a": {
+    "dealt": {
+     "Kai'Sa": 2081,
+     "Draven": 931,
+     "Amumu": 576,
+     "Elise": 428,
+     "Renekton": 341
+    },
+    "blocked": {
+     "Amumu": 1407,
+     "Elise": 77,
+     "Renekton": 17,
+     "Kai'Sa": 0,
+     "Draven": 0
+    },
+    "healing": {
+     "Amumu": 450,
+     "Elise": 0,
+     "Renekton": 0,
+     "Kai'Sa": 0,
+     "Draven": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Ziggs": 773,
+     "Seraphine": 417,
+     "Kobuko": 358,
+     "Lulu": 341
+    },
+    "blocked": {
+     "Kobuko": 987,
+     "Ziggs": 312,
+     "Seraphine": 218,
+     "Lulu": 212
+    },
+    "healing": {
+     "Kobuko": 237,
+     "Lulu": 175,
+     "Ziggs": 0,
+     "Seraphine": 0
+    }
+   }
+  },
+  "2-6": {
+   "winner": "b",
+   "seconds": 19.2,
+   "note": "The reader moved Briar's name to K'Sante's bar when K'Sante died, which is corrected here.",
+   "dies": {
+    "b K'Sante": "13.1",
+    "b Briar": "alive"
+   },
+   "a": {
+    "dealt": {
+     "Kai'Sa": 2498,
+     "Renekton": 465,
+     "Elise": 433,
+     "Amumu": 422,
+     "Draven": 209
+    }
+   },
+   "b": {
+    "dealt": {
+     "Camille": 2480,
+     "Briar": 2461,
+     "Kayn": 1100,
+     "Jax": 929,
+     "K'Sante": 538
+    }
+   }
+  },
+  "3-1": {
+   "winner": "a",
+   "seconds": 26.5,
+   "a": {
+    "dealt": {
+     "Kai'Sa": 4109,
+     "Draven": 1269,
+     "Elise": 548,
+     "Leona": 477,
+     "Illaoi": 418
+    }
+   },
+   "b": {
+    "dealt": {
+     "Ezreal": 3224,
+     "Renata Glasc": 1295,
+     "Sett": 975,
+     "Kennen": 405,
+     "K'Sante": 394
+    }
+   }
+  },
+  "3-2": {
+   "winner": "a",
+   "seconds": 30.7,
+   "a": {
+    "dealt": {
+     "Kai'Sa": 6756,
+     "Draven": 2413,
+     "Elise": 1038,
+     "Leona": 812,
+     "Jax": 748,
+     "Illaoi": 492
+    },
+    "blocked": {
+     "Leona": 5446,
+     "Elise": 994,
+     "Illaoi": 993,
+     "Jax": 874,
+     "Draven": 145,
+     "Kai'Sa": 120
+    },
+    "healing": {
+     "Leona": 1250,
+     "Illaoi": 300,
+     "Jax": 85,
+     "Elise": 0,
+     "Draven": 0,
+     "Kai'Sa": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Ziggs": 3526,
+     "Tristana": 2480,
+     "Lulu": 1200,
+     "Seraphine": 812,
+     "Kobuko": 740,
+     "Swain": 349
+    },
+    "blocked": {
+     "Kobuko": 2918,
+     "Swain": 895,
+     "Ziggs": 559,
+     "Tristana": 392,
+     "Lulu": 386,
+     "Seraphine": 238
+    },
+    "healing": {
+     "Kobuko": 1727,
+     "Lulu": 582,
+     "Swain": 0,
+     "Ziggs": 0,
+     "Tristana": 0,
+     "Seraphine": 0
+    }
+   }
+  },
+  "3-3": {
+   "winner": "b",
+   "seconds": 17.0,
+   "a": {
+    "healing": {
+     "Leona": 625,
+     "Illaoi": 300,
+     "Jax": 58,
+     "Kai'Sa": 0,
+     "Draven": 0,
+     "Elise": 0
+    }
+   },
+   "b": {
+    "healing": {
+     "K'Sante": 600,
+     "Ekko": 527,
+     "Qiyana": 469,
+     "Kennen": 0,
+     "Samira": 0,
+     "Evelynn": 0
+    }
+   }
+  },
+  "3-5": {
+   "winner": "a",
+   "seconds": 27.5,
+   "a": {
+    "dealt": {
+     "Kai'Sa": 6477,
+     "Draven": 1212,
+     "Leona": 594,
+     "Elise": 570,
+     "Jax": 486,
+     "Sett": 286,
+     "Illaoi": 218
+    }
+   },
+   "b": {
+    "dealt": {
+     "Ziggs": 4650,
+     "Seraphine": 1997,
+     "Tristana": 1444,
+     "Lulu": 1181,
+     "Kobuko": 986
+    }
+   }
+  },
+  "3-6": {
+   "winner": "b",
+   "seconds": 25.4,
+   "a": {
+    "dealt": {
+     "Kai'Sa": 7777,
+     "Xayah": 1155,
+     "Draven": 1042,
+     "Leona": 596,
+     "Elise": 378,
+     "K'Sante": 369,
+     "Illaoi": 319
+    }
+   },
+   "b": {
+    "dealt": {
+     "Camille": 4356,
+     "Briar": 4274,
+     "K'Sante": 996,
+     "Samira": 971,
+     "Kayn": 714,
+     "Galio": 637,
+     "Nasus": 386
+    }
+   }
+  },
+  "4-1": {
+   "winner": "a",
+   "seconds": 21.0,
+   "note": "Lucian (b) is the last to die, behind player 2's name tag, where the reader can't follow him. His casts after 7.1 are missing. Nunu & Willump leave the top of the reader's picture at 16.5 and live.",
+   "dies": {
+    "b Lucian": "21.0",
+    "a Nunu & Willump": "alive"
+   },
+   "a": {
+    "dealt": {
+     "Kai'Sa": 6244,
+     "Nunu & Willump": 2942,
+     "Draven": 1518,
+     "Xayah": 1168,
+     "Leona": 801,
+     "K'Sante": 587,
+     "Illaoi": 551
+    }
+   },
+   "b": {
+    "dealt": {
+     "Xayah": 6559,
+     "Lucian": 1891,
+     "Renekton": 987,
+     "Wukong": 845,
+     "Swain": 434,
+     "Sett": 420,
+     "Illaoi": 270
+    }
+   }
+  },
+  "4-5": {
+   "winner": "a",
+   "seconds": 20.9,
+   "a": {
+    "dealt": {
+     "Xayah": 8760,
+     "Yuumi": 4121,
+     "Yone": 1762,
+     "Nunu & Willump": 1407,
+     "Lucian": 1290,
+     "Wukong": 769,
+     "Galio": 341,
+     "Illaoi": 166
+    },
+    "blocked": {
+     "Wukong": 5656,
+     "Galio": 1272,
+     "Yone": 1048,
+     "Nunu & Willump": 959,
+     "Illaoi": 542,
+     "Xayah": 346,
+     "Lucian": 206,
+     "Yuumi": 117
+    },
+    "healing": {
+     "Wukong": 2450,
+     "Galio": 666,
+     "Illaoi": 233,
+     "Xayah": 86,
+     "Yone": 62,
+     "Nunu & Willump": 44,
+     "Lucian": 30,
+     "Yuumi": 10
+    }
+   },
+   "b": {
+    "dealt": {
+     "Yuumi": 7977,
+     "Mel": 3361,
+     "Dr. Mundo": 1069,
+     "K'Sante": 1025,
+     "Sett": 783,
+     "Draven": 612,
+     "Leona": 323,
+     "Garen": 212
+    },
+    "blocked": {
+     "K'Sante": 7140,
+     "Dr. Mundo": 2406,
+     "Leona": 2199,
+     "Sett": 1710,
+     "Garen": 1697,
+     "Yuumi": 642,
+     "Mel": 633,
+     "Draven": 392
+    },
+    "healing": {
+     "K'Sante": 1714,
+     "Dr. Mundo": 1318,
+     "Leona": 671,
+     "Sett": 534,
+     "Garen": 213,
+     "Yuumi": 0,
+     "Mel": 0,
+     "Draven": 0
+    }
+   }
+  },
+  "5-1": {
+   "winner": "a",
+   "seconds": 12.9,
+   "note": "Nobody on agrim's side dies.",
+   "a": {
+    "healing": {
+     "Wukong": 2761,
+     "Lee Sin": 422,
+     "Yone": 32,
+     "Galio": 8,
+     "Illaoi": 2,
+     "Lucian": 0,
+     "Xayah": 0,
+     "Janna": 0,
+     "Yuumi": 0
+    }
+   },
+   "b": {
+    "healing": {
+     "K'Sante": 1459,
+     "Camille": 420,
+     "Briar": 174,
+     "Nasus": 143,
+     "Jhin": 33,
+     "Katarina": 4,
+     "Samira": 0,
+     "Mel": 0
+    }
+   }
+  },
+  "5-2": {
+   "winner": "a",
+   "seconds": 17.0,
+   "note": "Lee Sin lives, above the top of the reader's picture from 14.5 on.",
+   "dies": {
+    "a Lee Sin": "alive"
+   },
+   "a": {
+    "dealt": {
+     "Xayah": 5975,
+     "Yuumi": 4679,
+     "Janna": 4325,
+     "Lee Sin": 4281,
+     "Wukong": 2095,
+     "Yone": 1313,
+     "Lucian": 1046,
+     "Leona": 610,
+     "Galio": 544,
+     "Illaoi": "≤544"
+    },
+    "blocked": {
+     "Wukong": 15014,
+     "Galio": 1900,
+     "Lee Sin": 1083,
+     "Yone": 1025,
+     "Illaoi": 925,
+     "Leona": 654,
+     "Janna": 401,
+     "Xayah": 273,
+     "Yuumi": 244,
+     "Lucian": "≤244"
+    },
+    "healing": {
+     "Wukong": 5213,
+     "Lee Sin": 690,
+     "Leona": 686,
+     "Galio": 683,
+     "Illaoi": 345,
+     "Xayah": 268,
+     "Yuumi": 188,
+     "Janna": 173,
+     "Yone": 45,
+     "Lucian": "≤45"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Ziggs": 8118,
+     "Seraphine": 4100,
+     "Tristana": 3345,
+     "Teemo": 2804,
+     "Zeri": 707,
+     "Lulu": 643,
+     "Garen": 577,
+     "Swain": 434,
+     "Kobuko": 422
+    },
+    "blocked": {
+     "Kobuko": 12482,
+     "Garen": 1397,
+     "Swain": 1296,
+     "Tristana": 1289,
+     "Seraphine": 526,
+     "Teemo": 488,
+     "Lulu": 486,
+     "Zeri": 469,
+     "Ziggs": 375
+    },
+    "healing": {
+     "Kobuko": 1134,
+     "Garen": 970,
+     "Lulu": 442,
+     "Swain": 150
+    }
+   }
+  },
+  "5-3": {
+   "winner": "a",
+   "seconds": 17.9,
+   "note": "Janna is the one with items. Two rows of the Blocked tab are Jannas (876 and 751), and which is which can't be told.",
+   "a": {
+    "dealt": {
+     "Janna": 5511,
+     "Xayah": 5499,
+     "Yuumi": 4897,
+     "Lee Sin": 3859,
+     "Wukong": 2963,
+     "Janna 2": 1058,
+     "Lucian": 978,
+     "Leona": 500,
+     "Galio": 391,
+     "Illaoi": "≤391"
+    },
+    "blocked": {
+     "Wukong": 9252,
+     "Lee Sin": 1847,
+     "Galio": 1630,
+     "Leona": 1139,
+     "Illaoi": 509,
+     "Xayah": 331,
+     "Yuumi": 318,
+     "Lucian": "≤318"
+    },
+    "healing": {
+     "Wukong": 3840,
+     "Leona": 663,
+     "Galio": 654,
+     "Lee Sin": 616,
+     "Illaoi": 225,
+     "Janna": 0,
+     "Xayah": 0,
+     "Yuumi": 0,
+     "Janna 2": 0,
+     "Lucian": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Teemo": 5772,
+     "Ziggs": 5126,
+     "Seraphine": 4688,
+     "Tristana": 3254,
+     "Kobuko": 2367,
+     "Garen": 902,
+     "Lulu": 842,
+     "Swain": 672
+    },
+    "blocked": {
+     "Kobuko": 14975,
+     "Garen": 1609,
+     "Swain": 1137,
+     "Tristana": 881,
+     "Ziggs": 744,
+     "Teemo": 713,
+     "Lulu": 638,
+     "Seraphine": 538
+    },
+    "healing": {
+     "Kobuko": 1329,
+     "Teemo": 921,
+     "Garen": 747,
+     "Lulu": 336,
+     "Ziggs": 0,
+     "Seraphine": 0,
+     "Tristana": 0,
+     "Swain": 0
+    }
+   }
+  },
+  "5-6": {
+   "winner": "a",
+   "seconds": 16.0,
+   "a": {
+    "dealt": {
+     "Xayah": 4787,
+     "Yuumi": 4665,
+     "Janna": 2985,
+     "Lee Sin": 2595,
+     "Wukong": 1342,
+     "Lucian": 861,
+     "Rell": 396,
+     "Leona": 372,
+     "Galio": 354,
+     "Illaoi": "≤354",
+     "Dr. Mundo": "≤354"
+    },
+    "blocked": {
+     "Wukong": 8087,
+     "Lee Sin": 2653,
+     "Illaoi": 1295,
+     "Leona": 871,
+     "Galio": 859,
+     "Rell": 787,
+     "Janna": 634,
+     "Yuumi": 507,
+     "Xayah": 355,
+     "Lucian": "≤355",
+     "Dr. Mundo": "≤355"
+    },
+    "healing": {
+     "Wukong": 3938,
+     "Leona": 663,
+     "Galio": 658,
+     "Rell": 607,
+     "Lee Sin": 486,
+     "Illaoi": 393,
+     "Janna": 0,
+     "Yuumi": 0,
+     "Xayah": 0,
+     "Lucian": 0,
+     "Dr. Mundo": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aurora": 6664,
+     "Qiyana": 6480,
+     "Evelynn": 3950,
+     "Ekko": 1412,
+     "Graves": 736,
+     "Kennen": 697,
+     "Gragas": 266,
+     "K'Sante": 260
+    },
+    "blocked": {
+     "Ekko": 7033,
+     "Gragas": 6669,
+     "Qiyana": 3032,
+     "Evelynn": 2260,
+     "Kennen": 1555,
+     "K'Sante": 1484,
+     "Aurora": 1142,
+     "Graves": 956
+    },
+    "healing": {
+     "Qiyana": 1159,
+     "Gragas": 1121,
+     "Ekko": 1072,
+     "K'Sante": 600,
+     "Evelynn": 459,
+     "Aurora": 0,
+     "Kennen": 0,
+     "Graves": 0
+    }
+   }
+  },
+  "6-1": {
+   "winner": "a",
+   "seconds": 17.5,
+   "note": "agrim's last fight of the game. The panel was never opened. From 15.3 on the reader swaps Yuumi's and Lucian's names. Both live.",
+   "dies": {
+    "a Lucian": "alive"
+   }
+  }
+ }
+}

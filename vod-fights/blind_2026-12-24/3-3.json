@@ -1,0 +1,123 @@
+{
+ "name": "agrim's sixth recording, December 24, round 3-3",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 1. Not confirmed by agrim. Champions and stars rest on the models and badge colours, because the damage panel was not opened. b's level is assumed from its 6 units. b's record player is pink and shows 0 Bling, taken as A-Side.",
+ "patch": "19.2b",
+ "stage": 3,
+ "a": {
+  "level": 6,
+  "augments": [
+   "Shimmerscale Essence",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Mogul's Mail",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   }
+  ],
+  "options": {
+   "gold": 88,
+   "mixer": {
+    "health": 10
+   }
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Renegade Crown",
+   "Sword Overflow"
+  ],
+  "units": [
+   {
+    "champion": "Samira",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Evelynn",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Qiyana",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Deathblade",
+     "Edge of Night",
+     "Hand of Justice"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Renegade Emblem"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 0
+  }
+ }
+}

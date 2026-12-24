@@ -12,7 +12,7 @@ const report = read('report'), built = report.patch;
 if (built && !String(built).startsWith(patch) && !args.includes('--force')) { console.error(`The game data says it is for ${built}, not ${patch}. Add --force if that is right.`); process.exit(1); }
 const o = {
   patch, rules: opt('--rules', 'set19'), frozen_from: read('champions')[0].sources.base,
-  champions: read('champions').map(c => ({ ...keep(c, ['id', 'name', 'cost', 'traits', 'role', 'stats', 'values']), ability: keep(c.ability, ['name', 'text']) })),
+  champions: read('champions').map(c => ({ ...keep(c, ['id', 'name', 'cost', 'traits', 'role', 'stats', 'values']), ...(c.unlock ? { unlock: true } : {}), ability: keep(c.ability, ['name', 'text']) })),
   traits: read('traits').map(t => keep(t, ['id', 'name', 'type', 'tiers', 'values'])),
   items: read('items').map(t => keep(t, ['id', 'name', 'group', 'stats', 'text', 'values'])),
   augments: read('augments').filter(a => AUGMENTS[a.id]).map(a => keep(a, ['id', 'name', 'tier', 'text', 'values'])),

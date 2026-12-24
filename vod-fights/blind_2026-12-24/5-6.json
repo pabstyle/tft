@@ -1,0 +1,215 @@
+{
+ "name": "agrim's sixth recording, December 24, round 5-6",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 1. Not confirmed by agrim. Champions and stars checked against the damage panel. agrim's contract is assumed to be on Xayah still. b's record player is pink, taken as A-Side.",
+ "patch": "19.2b",
+ "stage": 5,
+ "a": {
+  "level": 10,
+  "augments": [
+   "Shimmerscale Essence",
+   "Invested+",
+   "Call To Chaos"
+  ],
+  "units": [
+   {
+    "champion": "Wukong",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Mogul's Mail",
+     "Radiant Sunfire Cape",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Lee Sin",
+    "star": 1,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Edge of Night",
+     "Scroll of The Beast",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Yuumi",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Blue Buff",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Janna",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Radiant Adaptive Helm",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Xayah",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Deathblade",
+     "Tacticians Crown"
+    ]
+   }
+  ],
+  "options": {
+   "gold": 6,
+   "mixer": {
+    "health": 6,
+    "ap": 4
+   },
+   "spotlight": {
+    "row": 4,
+    "col": 7
+   },
+   "contracts": [
+    "Xayah"
+   ]
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Renegade Crown",
+   "Sword Overflow",
+   "Golden Gamble"
+  ],
+  "units": [
+   {
+    "champion": "Aurora",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Spear of Shojin",
+     "Striker's Flail",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Graves",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Evelynn",
+    "star": 2,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Edge of Night",
+     "Hand of Justice",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Qiyana",
+    "star": 3,
+    "row": 1,
+    "col": 1,
+    "items": [
+     "Deathblade",
+     "Edge of Night",
+     "Hand of Justice"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Crownguard",
+     "Spirit Visage",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Crownguard",
+     "Gargoyle Stoneplate",
+     "Renegade Emblem"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 233
+  }
+ }
+}

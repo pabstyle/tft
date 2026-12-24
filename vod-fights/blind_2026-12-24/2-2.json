@@ -1,0 +1,81 @@
+{
+ "name": "agrim's sixth recording, December 24, round 2-2",
+ "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 2. Not confirmed by agrim. The damage panel showed agrim's side only. Takedowns stored on b's Deathblade are not known.",
+ "patch": "19.2b",
+ "stage": 2,
+ "a": {
+  "level": 4,
+  "augments": [
+   "Shimmerscale Essence"
+  ],
+  "units": [
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Ziggs",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Striker's Flail",
+     "Gambler's Blade"
+    ]
+   }
+  ],
+  "options": {
+   "gold": 13
+  }
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Deadlier Blades"
+  ],
+  "units": [
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Sparring Gloves",
+     "Deathblade"
+    ]
+   },
+   {
+    "champion": "Ezreal",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Sett",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}
