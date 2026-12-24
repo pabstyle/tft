@@ -1,0 +1,23 @@
+round,unit,hex,sets_off_s,after_first_s,wave,speed_px_s,note
+1-5,Kayn (a),1.1,-0.022,0.011,1,430,
+1-5,Taric (a),2.1,-0.024,0.009,1,323,
+1-5,Elise (a),2.4,-0.023,0.01,1,300,
+1-5,Olaf (a),1.6,-0.038,-0.005,1,508,
+1-5,Sett (a),2.7,-0.023,0.01,1,325,
+1-5,Olaf (b),-1.4,-0.033,0.0,1,425,
+1-6,Elise (a),2.4,,,,,stays on its hex
+1-6,Kayn (a),3.5,-0.01,0.031,2,522,
+1-6,Olaf (a),3.6,-0.058,-0.017,1,386,
+1-6,Taric (a),4.6,-0.01,0.031,2,332,
+1-6,Sett (a),4.7,-0.042,-0.0,1,353,
+1-6,Elise (b),0.4,-0.041,0.0,1,270,
+1-6,Katarina (b),-2.4,,,,330,moving from the first frame it is seen in
+1-7,Elise (a),2.4,,,,,stays on its hex until last seen at 4.7s
+1-7,Kayn (a),3.5,0.013,0.039,2,581,
+1-7,Olaf (a),3.6,-0.031,-0.006,1,421,
+1-7,Taric (a),4.6,0.012,0.038,2,366,
+1-7,Sett (a),4.7,-0.022,0.004,1,370,
+1-7,Kobuko (b),0.4,-0.026,0.0,1,322,
+1-7,Lulu (b),-3.3,,,,,stays on its hex until last seen at 4.7s
+1-7,Ziggs (b),-3.4,,,,,stays on its hex until last seen at 4.7s
+1-7,Tristana (b),-3.5,,,,,stays on its hex until last seen at 4.7s

@@ -93,6 +93,7 @@ Give `scan.py` `"fps": 60, "from_still": true` and an end 5.2 s after zero, then
 | 5 | `A:` "2026-12-23 23-05-50.mp4", Baron Nashor | Done, [blind_2026-12-23d](../blind_2026-12-23d/). Its zeros are below |
 | 6 | `A:` "2026-12-24 00-30-00.mp4", Gu Feng, no level 11 | Done, [blind_2026-12-24](../blind_2026-12-24/). Its zeros are below |
 | 7 | `A:` "2026-12-24 16-24-30.mp4", Tocker's Trials | Boards and first 5s read, [tockers_2026-12-24](../tockers_2026-12-24/). Its zeros are in `enemy_boards.csv` |
+| 8 to 10 | `A:` "2026-12-24 18-00-31.mp4", "18-09-41" and "18-13-58", movement tests | First 5s read, [tests](../tockers_2026-12-24/tests/), with their zeros. `compare_runs.py` compares two runs |
 
 Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
 
