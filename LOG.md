@@ -2,6 +2,14 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 25, 2026
+
+**Boards of a new game for a fair test of the sim** (agrim: "vod is ready")
+- 23 fights of the Kayle game, 2-1 to 7-1, with 3 left out because items go on mid-fight ([boards](vod-fights/blind_2026-12-24b/README.md)). Results are held back until the predictions are saved.
+
+**Janna's tornado is wider than the sim has it** (agrim: "did janna not knock up teemo with her tornado in this fight")
+- It did: in 5-3 of the Gu Feng game it hits Swain, Ziggs and Teemo, so it reaches one hex to either side of her column, not only the column itself.
+
 ## December 24, 2026
 
 **Champions whose damage was off** (agrim said yes to fixing Graves, Rell, Nunu, Garen, Shyvana and Yuumi)

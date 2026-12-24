@@ -1,0 +1,109 @@
+{
+ "name": "agrim's Kayle game, December 24, round 3-2",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. The enemy's Illbeats Mixer is not read.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "home",
+ "a": {
+  "level": 5,
+  "augments": [
+   "Living Forge",
+   "Augmented Power"
+  ],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Illbeats Crown",
+   "Corrosion"
+  ],
+  "units": [
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Recurve Bow",
+     "IllBeats Emblem"
+    ]
+   },
+   {
+    "champion": "Samira",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ }
+}

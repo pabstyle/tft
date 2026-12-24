@@ -1,0 +1,117 @@
+{
+ "name": "agrim's Kayle game, December 24, round 3-3",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. Neeko rests on her model only.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Living Forge",
+   "Augmented Power"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Worth the Wait II",
+   "4/4 Time"
+  ],
+  "units": [
+   {
+    "champion": "Ezreal",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Needlessly Large Rod",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Kayn",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Tear Of The Goddess",
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Amumu",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   }
+  ],
+  "options": {
+   "biases": [
+    "Ezreal"
+   ]
+  }
+ }
+}
