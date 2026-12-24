@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Olaf's taunt and the enemy Zac in 3-6** (agrim: "the unexplained behaviour is why zac paths left instead of right", "also check olafs taunt")
+- Olaf's taunt after his revive now takes every enemy who can hit him from where they stand, instead of everyone within 2 hexes. agrim saw it take Zoe, Syndra and Ashe but not Renekton, Swain or Zac, and in the same game 8 melee enemies two steps away stayed where they were. The 76 recorded fights score about the same (69 right winners before and after, 442 of 795 damage totals close against 447, 333 of 594 death times against 337).
+- Zac goes left in the sim only because agrim's Sett steps left first. Sett's step is a tie between two enemies that the sim breaks the wrong way. Seven other tie rules were tried and none was clearly better, so it stays open.
+- agrim spotted that Lightshield Crest saves Yunara from a Syndra ability at the end. With the real opening the sim shows the same save, within 0.1s of Syndra's real cast. agrim also asked if winning a "fair share" would show the sim is right when the margins are this small. It wouldn't, so this fight is now judged by its events ([STATUS.md](sim/STATUS.md)).
+- agrim pointed out how much crits decide there. Forcing eight of the enemy Syndra's ability hits to crit or not moves agrim's odds in 3-6 from 0% to 71%, with everything else the same. The real ones, read from the Health bars, were about average.
+
 **Blocked and healing in the app** (agrim: "these numbers need to be added in the sim too so we can compare")
 - The replay now has the game's three panels: Damage, Blocked (split into physical and magic) and Shields and healing, with the Infernal Idol and clones listed too. For a recorded fight the real numbers stand beside the sim's ([how it works](app/README.md#comparing-with-the-in-game-panels)). Damage now counts overkill, as the game does.
 - agrim's screenshots are the panels of 3-6 of the third recording, so [those numbers](vod-fights/blind_2026-12-23b/RESULTS.md) are saved. The sim is close for most units, but its Taric heals and shields about 1,740 and really did 865. The real Olaf blocked mostly magic damage, and the sim's blocks mostly physical.
@@ -44,7 +50,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **3-6 of the third recording**
 - Found why the enemy Taric lives too long and Sett dies early, which agrim asked about: the sim sends units to the wrong places at the start. Put where they really stood, Taric, Renekton and the Idol die within 2 seconds of their real times ([details](sim/STATUS.md)).
 - agrim found wins easily in the app. The app's older code gives 11% and the newest gives 1%, because the new turn order makes most runs open the same wrong way. The turn order was then tested on the Baron Nashor paths and kept.
-- agrim saw 46% in the updated app. That was a changed board (stage 4, and something else): on the recorded one the app gives 1% too.
+- agrim saw 46% in the updated app and sent the board: it is the recorded one with the augment The Drop II added. Without it the app gives under 1% too.
+- Checked how far off the sim is there. With the real opening, 10% less enemy damage makes it a coin flip, so the odds look far surer than the sim's own errors allow ([details](sim/STATUS.md)).
+- Tried letting the odds allow for the sim's own errors, by making every unit about 15% stronger or weaker at random in each run. It fits the 76 recorded results better, but agrim called it a bandaid: it fixes no cause. Taken out again. The code and scores are in commit 14597f2, for a blind comparison on the next recording if agrim wants one.
+- Looked for the real causes instead. The enemy Taric's healing is right per cast. The clearest error found is a tie: after Braum dies the enemy Renekton should go for Sett, not Swain. Fixing that alone doesn't win agrim the fight. Also found that units set off in two waves 0.08s apart, but the first version of that in the sim was no better overall, so no rule changed ([details](sim/STATUS.md)).
+- agrim sent a Reddit post on who moves first and who gets targeted. Its targeting rule is the one the sim already has. Its movement rule (Fighters and Assassins first, then higher Attack Speed) doesn't fit agrim's recordings, where the unit further right on the screen won 16 of 19 races between teammates in the same row. No rule changed ([details](sim/STATUS.md#how-units-move)).
 
 **Baron Nashor game**
 - Scored the [blind predictions](sim/predictions/2026-12-23d_scores.md): the right winner in 18 of 20 fights. The two misses are fights agrim lost, so the sim doesn't always rate agrim's side too low. 3-2 was a gap in the board: the enemy's Beach Pop instrument was missing. With it, the sim favours the right side there too.

@@ -11,7 +11,7 @@ Default: if the ability text doesn't mention dropping aggro, assume it doesn't. 
 | Elise | Doesn't drop aggro when she becomes a spider | Yes |
 | Gnar | His rocks are ordinary projectiles | Yes |
 | Kayn | Drops aggro on his Heartsteel form change, as his text says | Yes. The 0.5s length is a guess |
-| Olaf | Drops aggro while reviving, then taunts when it finishes | Yes. Taunt reach (2 hexes) and length (1s) are guesses |
+| Olaf | Drops aggro while reviving, then taunts when it finishes | Yes. The taunt gets every enemy who can hit him from where they stand, and nobody walks to him: in 3-6 of the third recording agrim saw it take Zoe, Syndra and Ashe, but not Renekton, Swain or Zac. Its length (1s) is a guess |
 | Swain | Doesn't drop aggro when he transforms | Yes |
 | Evelynn | Untargetable to attacks while enshrouded, as her text says, but not invincible. Teleports only to the hex straight behind her target, and stays put if it is taken (from agrim's recording) | Built |
 | Akali (True Damage) | As her text says: untargetable by attacks while casting, with 30% Durability | Yes, for 2s (read from three fights). **Unknown:** whom she slashes next when her target dies partway. agrim is unsure too (December 23), so look for it in later recordings. In 4-5 she went from Swain to Draven in the back row, though Braum was closer to Swain. The sim uses the nearest enemy |
