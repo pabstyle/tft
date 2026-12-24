@@ -418,7 +418,8 @@ export const HIGH = {
     // agrim: he rolls around with the ball, kind of like Singed. So he never stops to attack.
     // His path in 6-1 and 6-2 of the third recording, read December 24: he goes through units and even off the board, turns in curves of about half a hex, and
     // covers 1.3 hexes a second, 1.5 after a cast. The ball is about 1.2 hexes across, half a hex to a hex in front of him, and hurts only what it touches.
-    status: 'partial', notes: ['He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths)', 'The ball touches an enemy whose middle is within 0.3 hexes of its edge (guess)'], ownTrait: true,
+    // Panel, 5-6 and 6-5 of the third recording: about 11 touches in 12.4s and 14 in 17s. With 0.3 hexes past the ball's edge the sim has 17 and 23, with none 11 and 15.
+    status: 'partial', notes: ['He heads for a random enemy, rolls 1.5 hexes past it, then turns to another (guess from two paths)', 'The ball touches an enemy whose middle is within 0.1 hexes of its edge (guess that gives his number of hits in two recorded fights)', 'He sometimes lands a tiny attack of 7 to 16 damage, which is left out'], ownTrait: true,
     init(S, u, v) {
       u.usesMana = true; u.canAttack = false; u.ghost = true; u.ball = 1; u.crushed = new Map(); S.mod(u, 'manaRegen', v('ManaRegen')); S.mod(u, 'moveSpeed', v('MinMovementSpeed') - S.R.move_speed);
       let way = null, past = 0;
@@ -432,7 +433,7 @@ export const HIGH = {
         if (!past && Math.hypot(u.target.x - u.x, u.target.y - u.y) < 0.5) past = 1.5;
         let best = u.hex, d = Infinity; for (const h of [u.hex, ...NEIGHBOURS[u.hex]]) { const q = Math.hypot(X[h] - u.x, Y[h] - u.y); if (q < d) { d = q; best = h; } } u.hex = best;
         const bx = u.x + 0.75 * Math.cos(way), by = u.y + 0.75 * Math.sin(way);
-        for (const e of S.enemies(u)) if (S.time - (u.crushed.get(e) ?? -9) >= v('DamageCooldown') - 1e-6 && Math.hypot(e.x - bx, e.y - by) <= 0.6 * u.ball + 0.3) { u.crushed.set(e, S.time); S.damage(u, e, S.ap(u, v('Damage')) * u.ball, 'magic', 'ability', { by: 'disco ball' }); }
+        for (const e of S.enemies(u)) if (S.time - (u.crushed.get(e) ?? -9) >= v('DamageCooldown') - 1e-6 && Math.hypot(e.x - bx, e.y - by) <= 0.6 * u.ball + 0.1) { u.crushed.set(e, S.time); S.damage(u, e, S.ap(u, v('Damage')) * u.ball, 'magic', 'ability', { by: 'disco ball' }); }
       };
       S.on(u, 'start', () => { for (const a of S.allies(u)) S.every(a, 1, () => S.heal(null, a, 0.008 * a.maxHp)); }); // the damage panel credits nobody with this heal (4-5 of the sixth recording, 5-1 of the fourth). Disco, his own trait. 0.8% a second and 125% are in its text
     },
