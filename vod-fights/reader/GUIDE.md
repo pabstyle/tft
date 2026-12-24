@@ -82,6 +82,10 @@ Give `scan.py` `"fps": 60, "from_still": true` and an end 5.2 s after zero, then
 
 **Tocker's Trials** has its clock further right (x 1170 to 1240, y 0 to 40) and no planning timer, so `zeros.py` finds nothing. The Fight button (x 1500 to 1700, y 950 to 1010) is blue while planning. The fight starts about 2 s after it is pressed, on the first frame the clock shows 30.
 
+## Home or visitor
+
+Each fight is on the arena of one of the two players. On a trip the picture fades out about 3.5s before the clock starts, and a portal opens on the half of the player who travels, about 0.6s before the fight. Compare the arena with the one agrim plans on to be sure; two arenas can look alike (5-2 of the Ionic Spark game). All 105 fights are in `../home_or_visitor.csv`.
+
 ## The recordings so far
 
 | | File | State |

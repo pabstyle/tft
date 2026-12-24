@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**How long a unit waits when its target dies** (agrim noticed that units don't update their path instantly)
+- Read 91 cases, 30 of them checked by eye ([readings](vod-fights/walk_after_kill/README.md)). There is no fixed wait: it runs from 0 to about 0.6s, and seems shorter the longer ago the unit's own last attack landed. That last part still needs a test on other cases.
+- Also read whose arena each of 105 fights was on ([list](vod-fights/home_or_visitor.csv)): 61 at home, 44 as the visitor.
+
 **The three Tocker's Trials test runs** (agrim played all three)
 - agrim played the same boards against the same enemies in runs 1 and 2, and every unit walked the same hexes at the same times. In run 3 two pairs swapped places and took over each other's routes, so the starting place decides who gets a hex, not the champion ([readings](vod-fights/tockers_2026-12-24/tests/README.md)).
 - The right-hand unit of the two got the hex each time. The runs only cover pairs side by side in one row on agrim's side.
