@@ -10,8 +10,8 @@ ball,lands,target,jump,crit,why
 5 first hit,18.43,Olaf,402,no,"The hit that sets off his revive"
 5 bounce,19.00,Zoe,230,yes,"Kills her. More than she had left, so the panel counts damage past zero Health"
 6 first hit,22.07,Olaf,570,yes,"The one after the taunt. He dies for good. 570 / 402 = 1.42"
-6 bounce,22.17,Swain,197,probably yes,"The ball is seen on him. A plain bounce on a target with 50 Magic Resist should be about 150 and a crit about 210. An attack inside the jump can't be ruled out"
-7 first hit,25.63,Braum,450,probably no,"Kills him. Between his plain 389 and crit 531, nearer the plain one after allowing for Durability"
+6 bounce,22.17,Camille,197,yes,"The ball is seen on her. With 45 Magic Resist a plain bounce should be about 141 and a crit about 198"
+7 first hit,25.63,Camille,450,no,"Kills her. With 45 Magic Resist a plain hit should be about 450"
 7 bounce,26.20,Yunara,230,yes,
 8 first hit,28.83,Sett,557,yes,"With 85 Magic Resist a plain hit should be about 395 and a crit about 553"
 8 bounce,29.07,Yunara,230,yes,
