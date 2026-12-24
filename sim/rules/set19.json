@@ -71,6 +71,8 @@
     "overtime_heal_step": { "value": 0.1, "status": "reported", "note": "Healing, shields and crowd control lose this much per step" },
     "overtime_heal_floor": { "value": 0.3, "status": "reported", "source": "tftips.app/en/specs/battle" },
     "overtime_cc_immune": { "value": 8, "status": "reported", "source": "tftips.app/en/specs/battle" },
-    "overtime_move_speed": { "value": 700, "status": "reported", "source": "tftips.app/en/specs/battle" }
+    "overtime_move_speed": { "value": 700, "status": "reported", "source": "tftips.app/en/specs/battle" },
+
+    "strength_spread": { "value": { "unit": 0.15 }, "status": "measured", "source": "tools/spread.mjs on 76 recorded fights. See STATUS.md", "note": "Not a game rule. How far off a unit's strength in the sim usually is. Only odds that allow for the sim's errors use it" }
   }
 }

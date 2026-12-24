@@ -365,13 +365,13 @@ $('paste').onclick = () => { if (!pasteText($('text').value, waiting)) say('That
 
 // ---- running fights in the background ------------------------------------------------------------
 let job = null, P = null, sum = null;
-const workerMain = () => { onmessage = e => { const { spec, patch, rules, from, n } = e.data; try { const P = m_setup.prepare(spec, patch, rules); for (let k = 0; k < n; k += 25) postMessage({ res: m_batch.runMany(P, { seed: from + k, runs: Math.min(25, n - k) }) }); postMessage({ done: true }); } catch (x) { postMessage({ error: x.message }); } }; };
+const workerMain = () => { onmessage = e => { const { spec, patch, rules, from, n } = e.data; try { const P = m_setup.prepare(spec, patch, rules); for (let k = 0; k < n; k += 20) postMessage({ res: m_batch.runBoth(P, { seed: from + k, runs: Math.min(20, n - k) }) }); postMessage({ done: true }); } catch (x) { postMessage({ error: x.message }); } }; };
 function simulate(spec, runs, progress) {
   const from = 1 + Math.floor(Math.random() * 1e6), Q = m_setup.prepare(spec, patch, D.rules), res = [];
   return new Promise((ok, no) => {
-    const finish = () => { res.sort((a, b) => a.seed - b.seed); ok({ P: Q, sum: m_batch.summarise(Q, res) }); };
-    const here = () => { const step = () => { try { const n = Math.min(10, runs - res.length); res.push(...m_batch.runMany(Q, { seed: from + res.length, runs: n })); progress(res.length); if (res.length < runs) setTimeout(step, 0); else finish(); } catch (e) { no(e); } }; step(); };
-    let ws = []; const count = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), each = Math.ceil(runs / count); let left = 0, failed = false; const kill = () => { ws.forEach(w => w.terminate()); URL.revokeObjectURL(url); };
+    const finish = () => { res.sort((a, b) => a.seed - b.seed); ok({ P: Q, sum: m_batch.summariseBoth(Q, res) }); };
+    const here = () => { const step = () => { try { const n = Math.min(10, runs - res.length); res.push(...m_batch.runBoth(Q, { seed: from + res.length, runs: n })); progress(res.length); if (res.length < runs) setTimeout(step, 0); else finish(); } catch (e) { no(e); } }; step(); };
+    let ws = []; const count = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)), each = 20 * Math.ceil(runs / count / 20); let left = 0, failed = false; const kill = () => { ws.forEach(w => w.terminate()); URL.revokeObjectURL(url); };
     const url = URL.createObjectURL(new Blob([$('engine').textContent, `\n(${workerMain})();`], { type: 'text/javascript' }));
     const fallback = () => { if (failed) return; failed = true; kill(); res.length = 0; here(); };
     try {
@@ -426,7 +426,8 @@ function results() {
   const q = sum, s = q.simplified, L = []; $('title').textContent = P.spec.name || 'Fight result'; $('sub').textContent = `Patch ${q.patch}, stage ${P.stage}. Team A is blue (bottom), team B is orange (top).`;
   const one = q.runs === 1; $('odds').hidden = $('usual').hidden = one; $('getOdds').hidden = !one; $('getOdds').textContent = `Get the odds (${(+$('runs').value).toLocaleString()} runs)`;
   $('odds').replaceChildren(...[[q.win_share.a, 'var(--a)', 'A '], [q.win_share.b, 'var(--b)', 'B ']].map(([v, c, n]) => { const e = el('div'); e.style.cssText = `flex:${Math.max(v, .001)} 0 0;background:${c}`; if (v > .18) { e.textContent = n + pc(v); e.style.padding = '0 10px'; } return e; }));
-  $('oddsText').textContent = one ? 'This is one random fight, so it says little about who usually wins.' : `Over ${q.runs.toLocaleString()} runs, team A won ${pc(q.win_share.a)} and team B won ${pc(q.win_share.b)}${q.win_share.draw ? `, with ${pc(q.win_share.draw)} draws` : ''}. Most fights lasted ${Math.round(q.seconds.low)} to ${Math.round(q.seconds.high)} seconds.`;
+  $('oddsText').textContent = one ? 'This is one random fight, so it says little about who usually wins.' : `Over ${q.runs.toLocaleString()} runs, team A won ${pc(q.win_share.a)} and team B won ${pc(q.win_share.b)}${q.win_share.draw ? `, with ${pc(q.win_share.draw)} draws` : ''}. This allows for how far off the sim usually is about each unit. Most fights lasted ${Math.round(q.seconds.low)} to ${Math.round(q.seconds.high)} seconds.`;
+  $('exact').hidden = !q.exact; if (q.exact) $('exact').textContent = `If the sim's numbers were exactly right: team A ${pc(q.exact.win_share.a)}, team B ${pc(q.exact.win_share.b)} (${q.exact.runs.toLocaleString()} runs).`;
   for (const [n, v] of Object.entries(s.standin_champions)) L.push(`${n}: ${v}`); for (const [n, v] of Object.entries(s.partly_built_champions)) L.push(`${n}: ${v.join('. ')}`); for (const i of s.items_with_stats_only) L.push(`${i}: only its stats count`); for (const [n, v] of Object.entries(s.traits)) L.push(`${n} trait: ${v}`); for (const a of s.augments_ignored) L.push(`Augment ${a}: ignored`); for (const [n, v] of Object.entries(s.augments_partial ?? {})) L.push(`Augment ${n}: ${v}`);
   L.push(`${s.guessed_rules.length} timing and combat rules are guesses for now, such as cast time and projectile speed`); $('list').replaceChildren(...L.map(x => el('li', '', x)));
   const head = el('div', 'u head'); head.append(el('span'), el('div'), el('div'), el('span', '', 'Damage'), el('span', '', one ? '' : 'Lives'));

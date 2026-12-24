@@ -1,13 +1,23 @@
 // Run one fight many times, describe the spread, and place a real fight within it.
 import { build, simplified } from './setup.js';
 
-export function runMany(P, { runs = 1000, seed = 1 } = {}) {
+/** `spread` varies how strong each unit is from run to run (varyStrength in setup.js). */
+export function runMany(P, { runs = 1000, seed = 1, spread = null } = {}) {
   const res = [];
   for (let k = 0; k < runs; k++) {
-    const S = build(P, seed + k), o = S.run();
-    res.push({ seed: seed + k, winner: o.winner, time: o.time, units: S.units.map(u => ({ dead: u.dead, hp: u.dead ? 0 : u.hp / u.maxHp, ...u.stats })) });
+    const S = build(P, seed + k, false, null, spread), o = S.run();
+    res.push({ seed: seed + k, varied: !!spread, winner: o.winner, time: o.time, units: S.units.map(u => ({ dead: u.dead, hp: u.dead ? 0 : u.hp / u.maxHp, ...u.stats })) });
   }
   return res;
+}
+/** Half the runs with the sim's exact numbers, half allowing for how far off those usually are. */
+export function runBoth(P, { runs = 1000, seed = 1 } = {}) {
+  const exact = runs >> 1; return [...runMany(P, { runs: exact, seed }), ...runMany(P, { runs: runs - exact, seed: seed + exact, spread: P.rules.values.strength_spread })];
+}
+/** Sums up runBoth. The figures allow for errors. `exact` holds the exact odds, and the typical run is an exact one, so its seed can be replayed. */
+export function summariseBoth(P, res) {
+  const exact = summarise(P, res.filter(r => !r.varied));
+  return { ...summarise(P, res.filter(r => r.varied)), typical_run_seed: exact.typical_run_seed, exact: { runs: exact.runs, win_share: exact.win_share } };
 }
 export const quantile = (sorted, q) => { const i = (sorted.length - 1) * q, a = Math.floor(i); return sorted[a] + (sorted[Math.min(a + 1, sorted.length - 1)] - sorted[a]) * (i - a); };
 /** Damage as the in-game panel shows it. */

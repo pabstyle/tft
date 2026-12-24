@@ -42,6 +42,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim found wins easily in the app. The app's older code gives 11% and the newest gives 1%, because the new turn order makes most runs open the same wrong way. The turn order was then tested on the Baron Nashor paths and kept.
 - agrim saw 46% in the updated app and sent the board: it is the recorded one with the augment The Drop II added. Without it the app gives under 1% too.
 - Checked how far off the sim is there. With the real opening, 10% less enemy damage makes it a coin flip, so the odds look far surer than the sim's own errors allow ([details](sim/STATUS.md)).
+- The app's main odds now allow for that: each run makes every unit up to about 15% stronger or weaker at random. The exact odds stay underneath so agrim can compare. The coordinating Claude chose to go ahead, not agrim. On 76 recorded fights the new odds fit the real winners better, also with the code from before each result was known. 3-6 goes from 0% to about 16% ([scores](sim/STATUS.md#how-sure-the-odds-are)).
 
 **Baron Nashor game**
 - Scored the [blind predictions](sim/predictions/2026-12-23d_scores.md): the right winner in 18 of 20 fights. The two misses are fights agrim lost, so the sim doesn't always rate agrim's side too low. 3-2 was a gap in the board: the enemy's Beach Pop instrument was missing. With it, the sim favours the right side there too.

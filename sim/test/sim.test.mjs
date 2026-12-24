@@ -7,7 +7,7 @@ import { resolveRules, build, prepare, simplified } from '../src/setup.js';
 import { statLine } from '../src/content/items.js';
 import { parseAbility, READING_IDS } from '../src/content/standin.js';
 import { lineUp, readLuck } from '../src/lineup.js';
-import { runMany, summarise, compare } from '../src/batch.js';
+import { runBoth, runMany, summarise, summariseBoth, compare } from '../src/batch.js';
 
 const files = loadRules(), patch = loadPatch('19.2b');
 const near = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} should be ${b}`);
@@ -703,4 +703,12 @@ test("Gwen's snip covers three rows; Kayle's swords hit 0.5s after her 4.5s; Jhi
   assert.ok(timed('Kayle', { row: 3 }).run().hits(0).some(e => Math.abs(e.t - 5) < 0.06));
   const j = timed('Jhin', { row: 4 }); j.S.run(); const shots = j.S.log.filter(e => e.type === 'damage' && e.u === 0), n = []; for (const e of shots) if (e.by === 'violin') n[Math.round(e.t * 10)] = (n[Math.round(e.t * 10)] ?? 0) + 1;
   assert.deepEqual(n.filter(Boolean).slice(0, 5), [1, 2, 3, 4, 1]);
+});
+test("a spread varies each unit's strength without touching exact runs", () => {
+  const P = loadFight(new URL('../fights/example.json', import.meta.url).pathname), play = spread => { const S = build(P, 5, true, null, spread); S.run(); return S; };
+  assert.deepEqual(play({ unit: 0 }).log, play(null).log);
+  const S = play({ unit: 0.15 }), again = play({ unit: 0.15 }); assert.deepEqual(S.log, again.log);
+  assert.equal(new Set(S.units.map(u => u.dealtMult)).size, S.units.length); assert.ok(S.units.every(u => u.takenMult > 0.4 && u.takenMult < 2.5));
+  const res = runBoth(P, { runs: 40 }), s = summariseBoth(P, res), exact = runMany(P, { runs: 20 });
+  assert.equal(s.runs, 20); assert.equal(s.exact.runs, 20); assert.deepEqual(s.exact.win_share, summarise(P, exact).win_share); assert.ok(exact.some(r => r.seed === s.typical_run_seed));
 });

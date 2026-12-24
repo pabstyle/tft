@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // node sim.mjs fights/example.json [--runs 1000] [--seed 1] [--patch 19.2b] [--rule cast_time=0.4]
-//                                  [--json] [--replay out.html]
+//                                  [--json] [--replay out.html] [--spread]
+// --spread allows for how far off the sim usually is about each unit, as the app's main odds do.
 import fs from 'node:fs';
 import { loadFight } from './src/load.js';
 import { runMany, summarise, compare } from './src/batch.js';
 const args = process.argv.slice(2), file = args[0], opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
-if (!file || file.startsWith('--')) { console.log('Usage: node sim.mjs <fight.json> [--runs 1000] [--seed 1] [--patch 19.2b] [--rule name=value] [--json] [--replay out.html]'); process.exit(1); }
+if (!file || file.startsWith('--')) { console.log('Usage: node sim.mjs <fight.json> [--runs 1000] [--seed 1] [--patch 19.2b] [--rule name=value] [--json] [--replay out.html] [--spread]'); process.exit(1); }
 try {
   const overrides = {}; args.forEach((a, i) => { if (a === '--rule') { const [k, ...r] = args[i + 1].split('='); try { overrides[k] = JSON.parse(r.join('=')); } catch { overrides[k] = r.join('='); } } });
   const P = loadFight(file, { patch: opt('--patch'), overrides }), t0 = performance.now(), runs = +opt('--runs', 1000), seed = +opt('--seed', 1);
@@ -18,7 +19,7 @@ try {
     for (const r of m.rows) console.log(`${r === m.first ? '>' : r.parts ? '*' : ' '} ${f(r.t).padStart(4)}   ${f(r.simT).padStart(4)} (${r.rangeT ? r.rangeT.map(f).join('-') : ''})`.padEnd(32) + `${r.who} ${r.kind} ${r.n}${r.on ? ' on ' + r.on : ''}${r.amt != null ? `, ${r.amt} (sim ${r.simAmt == null ? '-' : Math.round(r.simAmt)})` : ''}${r.parts ? '   <- ' + r.parts : ''}`);
     console.log(m.first ? `\nFirst parts at ${f(m.first.t)}s: ${m.first.who} ${m.first.kind} ${m.first.n}, ${m.first.parts}` : '\nNothing parts'); console.log(`Closest run: seed ${m.closest}`); process.exit(0);
   }
-  const res = runMany(P, { runs, seed }), sum = summarise(P, res), took = (performance.now() - t0) / 1000, cmp = P.spec.vod ? compare(P, res, P.spec.vod) : null;
+  const res = runMany(P, { runs, seed, spread: args.includes('--spread') ? P.rules.values.strength_spread : null }), sum = summarise(P, res), took = (performance.now() - t0) / 1000, cmp = P.spec.vod ? compare(P, res, P.spec.vod) : null;
   if (args.includes('--json')) console.log(JSON.stringify({ ...sum, vod: cmp }, null, 1));
   else {
     const p = x => (100 * x).toFixed(x > 0 && x < 0.01 ? 1 : 0) + '%', r = x => Math.round(x);

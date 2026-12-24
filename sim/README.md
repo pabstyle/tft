@@ -13,6 +13,7 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node ../app/build.mjs                                  # the app, with the board editor (--patch, --fight)
     npm test                                               # all tests, about 20 seconds
     node tools/sensitivity.mjs                             # which guessed rules matter most
+    node tools/spread.mjs                                  # how sure the odds should be, against 76 real results
 
 ## A fight file
 

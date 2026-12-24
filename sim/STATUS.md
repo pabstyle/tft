@@ -30,6 +30,22 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 
 Rounds where an item goes on a champion mid-fight are left out (agrim).
 
+## How sure the odds are
+
+The exact sim is too sure of itself: a small error in one unit can turn a fight, as in 3-6 of the third recording. So the app's main odds let every unit deal and take about 15% more or less than the sim says, at random in each run (`strength_spread`). The exact odds are shown under them. `node tools/spread.mjs` scores both against who really won the 76 fights of the last four recordings.
+
+| Units vary by | Log score, sim now | Log score, blind | Right when 90% sure or more, blind | agrim in 3-6 of the third, sim now |
+|---|---|---|---|---|
+| 0 (exact) | 0.277 | 0.381 | 56 of 60 | 0% |
+| 10% | 0.228 | 0.281 | 45 of 46 | 11% |
+| **15%** | 0.227 | 0.282 | 38 of 38 | 16% |
+| 20% | 0.257 | 0.313 | 31 of 31 | 19% |
+| 30% | 0.291 | 0.320 | 22 of 22 | 29% |
+
+Lower log scores are better, and always saying 50% gives 0.693. "Blind" is the code frozen before each recording's results were known, on today's boards, some of which were corrected after the predictions. The 15% itself was picked with all these results in view, so a new recording is the fair test. 60 to 150 runs a fight, so differences of about 0.02 mean little. Varying a whole team together instead was no better (0.250 at 10%).
+
+The favourite rarely changes (69 of 76 right either way). It is still a flat 15% for every unit, though some are known better than others.
+
 ## How units move
 
 Evidence: positions every 0.1s in the first 5 seconds of 39 fights, 19 from the third recording and 20 from the fourth. `vod-fights/reader/routes.py` turns the reader's `paths_first_5s.csv` into `routes_first_5s.csv`, which corrects for the first frame (below) and marks units that don't fit any hex. `node tools/paths.mjs -v` compares the sim with those and lists the units that go wrong.
