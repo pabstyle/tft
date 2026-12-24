@@ -16,8 +16,8 @@ for k, r in R.items():
     board, end = json.load(open(f'{folder}/{k}.json')), r['seconds']
     o += [f"## {k}, {r['winner']} wins, {end}s", ''] + ([r['note'], ''] if r.get('note') else []) + ['| Unit | Dies | Casts | Damage | Blocked | Shields and healing |', '|---|---|---|---|---|---|']
     for s in 'ab':
-        units = {n.replace(f' ({s})', '').replace("'", ' 2') if n.endswith("'") else n.replace(f' ({s})', ''): v for n, v in S[k].items() if n.rstrip("'").endswith(f'({s})')}
-        names = [u['champion'] for u in board[s]['units']] + (['Idol'] if 'idol' in board[s].get('options', {}) else [])
+        units = {n[:-1].replace(f' ({s})', '') + ' 2' if n.endswith("'") else n.replace(f' ({s})', ''): v for n, v in S[k].items() if n.rstrip("'").endswith(f'({s})')}
+        names = [u['champion'] for u in board[s]['units']] + (['Idol'] if 'idol' in board[s].get('options', {}) else []) + ['Dummy' for o in board[s].get('others') or []]
         if sorted(names) != sorted(n.removesuffix(' 2') for n in units): print(k, s, 'board and reader differ', sorted(names), sorted(units))
         def dies(n):
             d, covered, _ = units[n]
@@ -28,7 +28,7 @@ for k, r in R.items():
             return f'{d:.1f}' + ('?' if covered else '')
         seen = [r.get(s, {}).get(c, {}) for c in COL]
         for n in sorted(units, key=lambda n: (dies(n) == 'alive', units[n][0] or 99)):
-            stop = end if dies(n) in ('alive', '?') else float(dies(n).strip('~?')) + .3
+            stop = end if dies(n) in ('alive', '?') else float(dies(n).split(' to ')[-1].strip('~?')) + .3
             o.append(f"| {s} {n} | {dies(n)} | {', '.join(f'{c:.1f}' for c in units[n][2] if c <= min(end, stop)) or '-'} | " + ' | '.join(str(x.get(n, '')) for x in seen) + ' |')
         for n in dict.fromkeys(n for x in seen for n in x if n not in units):
             if '(' not in n: print(k, s, 'panel name not on the board:', n)

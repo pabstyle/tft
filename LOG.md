@@ -8,10 +8,13 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - 23 fights of agrim's Kayle game, 2-1 to 7-1, predicted before any result was known ([predictions](sim/predictions/2026-12-24d_normal_23_fights.md)). It is the first unused normal game since the movement rules and the ability readings went in. 5-1, 5-5 and 5-6 are left out, because items go on during the fight.
 
 **Boards of a new game for a fair test of the sim** (agrim: "vod is ready")
-- 23 fights of the Kayle game, 2-1 to 7-1, with 3 left out because items go on mid-fight ([boards](vod-fights/blind_2026-12-24b/README.md)). Results are held back until the predictions are saved.
+- 23 fights of the Kayle game, 2-1 to 7-1, with 3 left out because items go on mid-fight ([boards](vod-fights/blind_2026-12-24b/README.md)). The predictions were saved before any result was read.
 
-**Janna's tornado is wider than the sim has it** (agrim: "did janna not knock up teemo with her tornado in this fight")
-- It did: in 5-3 of the Gu Feng game it hits Swain, Ziggs and Teemo, so it reaches one hex to either side of her column, not only the column itself.
+**Results of the Kayle game**
+- agrim won 16 of 23 fights, and the game ([results](vod-fights/blind_2026-12-24b/RESULTS.md)). Winners, lengths, deaths, casts, damage and every unit's first 5 seconds are read, so the sim can be scored. The fights are also in the app.
+
+**Kayle and Alistar read from the new game**
+- Kayle, over 24 casts: she stops attacking about 4.2 to 4.4s after her Mana empties and attacks again at 5.2 to 5.8. Alistar slams about 0.4s after his does, from one cast ([readings](vod-fights/ability_readings_2026-12-24.md)). Seraphine still needs footage.
 
 **Recorded fights that didn't open** (agrim noticed)
 - 5 of the 97 recorded fights couldn't be opened in the app, because the board editor was strict about capitals in item names ("Hand of Justice") and the engine isn't. All 97 open now, and a test checks each one against the engine.
