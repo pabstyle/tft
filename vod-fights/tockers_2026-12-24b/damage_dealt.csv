@@ -1,0 +1,150 @@
+round,row,unit,damage_dealt
+2-2,1,Neeko,5008
+2-2,2,Kai'Sa,1120
+2-2,3,Varus,638
+2-2,4,Gragas,589
+2-2,5,Ekko,530
+2-2,6,Lillia,66
+2-3,1,Neeko,5469
+2-3,2,Kai'Sa,1879
+2-3,3,Evelynn,999
+2-3,4,Gragas,631
+2-3,5,Varus,456
+2-3,6,Ekko,424
+2-3,7,Lillia,315
+2-4,1,Neeko,5456
+2-4,2,Kai'Sa,3602
+2-4,3,Evelynn,1367
+2-4,4,Gragas,548
+2-4,5,Ezreal,521
+2-4,6,Ekko,331
+2-4,7,Lillia,68
+2-5,1,Kai'Sa,4110
+2-5,2,Neeko,2972
+2-5,3,Evelynn,726
+2-5,4,Gragas,536
+2-5,5,Ezreal,504
+2-5,6,Ekko,353
+2-5,7,Lillia,245
+2-6,1,Neeko,4822
+2-6,2,Kai'Sa,4567
+2-6,3,Evelynn,2311
+2-6,4,Ahri,1401
+2-6,5,Gragas,1108
+2-6,6,Ezreal,432
+2-6,7,Ekko,326
+2-6,8,Lillia,259
+2-7,1,Neeko,4965
+2-7,2,Kai'Sa,4752
+2-7,3,Ahri,3124
+2-7,4,Gragas,1464
+2-7,5,Evelynn,1241
+2-7,6,Ezreal,725
+2-7,7,Ekko,391
+2-7,8,Lillia,242
+2-8,1,Neeko,4602
+2-8,2,Kai'Sa,4536
+2-8,3,Ahri,2317
+2-8,4,Gragas,1522
+2-8,5,Evelynn,1171
+2-8,6,Ezreal,448
+2-8,7,Ekko,302
+2-8,8,Lillia,197
+2-9,1,Kai'Sa,3094
+2-9,2,Neeko,2904
+2-9,3,Ahri,2889
+2-9,4,Evelynn,1505
+2-9,5,Gragas,744
+2-9,6,Leona,348
+2-9,7,Lillia,339
+2-9,8,Ekko,233
+2-10,1,Ahri,5188
+2-10,2,Akali (K/DA),3862
+2-10,3,Evelynn,2622
+2-10,4,Neeko,1098
+2-10,5,K/DA trait,935
+2-10,6,Gragas,910
+2-10,7,Kai'Sa,816
+2-10,8,Leona,798
+2-10,9,Lillia,751
+3-1,1,Ahri,4770
+3-1,2,Akali (K/DA),3900
+3-1,3,Evelynn,2775
+3-1,4,Gragas,1191
+3-1,5,K/DA trait,954
+3-1,6,Neeko,835
+3-1,7,Leona,777
+3-1,8,Kai'Sa,765
+3-1,9,Lillia,673
+3-2,1,Rakan,4673
+3-2,2,Akali (K/DA),3619
+3-2,3,Ahri,3525
+3-2,4,Evelynn,1360
+3-2,5,K/DA trait,1242
+3-2,6,Gragas,984
+3-2,7,Leona,930
+3-2,8,Kai'Sa,915
+3-2,9,Neeko,887
+3-3,1,Ahri,4709
+3-3,2,Rakan,3391
+3-3,3,Akali (K/DA),3085
+3-3,4,Evelynn,1076
+3-3,5,Gragas,919
+3-3,6,K/DA trait,856
+3-3,7,Neeko,833
+3-3,8,Kai'Sa,732
+3-3,9,Leona,575
+3-4,1,Akali (K/DA),10319
+3-4,2,Ahri,5974
+3-4,3,Vladimir,5890
+3-4,4,K/DA trait,2642
+3-4,5,Evelynn,1470
+3-4,6,Neeko,1366
+3-4,7,Kai'Sa,1228
+3-4,8,Leona,990
+3-4,9,Gragas,717
+3-5,1,Ahri,6283
+3-5,2,Akali (K/DA),3403
+3-5,3,Vladimir,3348
+3-5,4,Leona,1186
+3-5,5,K/DA trait,947
+3-5,6,Neeko,938
+3-5,7,Kai'Sa,898
+3-5,8,Evelynn,840
+3-5,9,Gragas,630
+3-6,1,Akali (K/DA),7718
+3-6,2,Ahri,5928
+3-6,3,Vladimir,5669
+3-6,4,Evelynn,2256
+3-6,5,K/DA trait,1969
+3-6,6,Leona,1733
+3-6,7,Neeko,1463
+3-6,8,Kai'Sa,1065
+3-6,9,Lillia,1004
+3-7,1,Akali (K/DA),7823
+3-7,2,Ahri,5530
+3-7,3,Vladimir,2508
+3-7,4,Leona,2472
+3-7,5,K/DA trait,1833
+3-7,6,Kai'Sa,1520
+3-7,7,Neeko,854
+3-7,8,Lillia,763
+3-7,9,Evelynn,720
+3-8,1,Akali (K/DA),8649
+3-8,2,Ahri,7071
+3-8,3,Vladimir,4803
+3-8,4,Leona,2485
+3-8,5,K/DA trait,2333
+3-8,6,Evelynn,1850
+3-8,7,Neeko,1697
+3-8,8,Kai'Sa,1263
+3-8,9,Gragas,991
+3-9,1,Akali (K/DA),9607
+3-9,2,Vladimir,5277
+3-9,3,Ahri,5111
+3-9,4,K/DA trait,2283
+3-9,5,Leona,1896
+3-9,6,Evelynn,1605
+3-9,7,Neeko,1216
+3-9,8,Lillia,938
+3-9,9,Kai'Sa,913
