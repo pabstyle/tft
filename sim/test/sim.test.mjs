@@ -811,7 +811,8 @@ test("agrim's own casts in the Tocker's runs: Vladimir, Thresh, Smeech, K/DA Aka
   };
   const near = (a, b) => assert.ok(Math.abs(a - b) < 0.07, `${a} is not ${b}`);
   near(after('Vladimir', 5).filter(e => e.t > 0.5)[0].t, 1.54);
-  const drain = after('Thresh', 1).filter(e => e.v === after('Thresh', 1)[0].v && e.t < 3.2); near(drain[0].t, 0.25); assert.equal(drain.length, 12); near(drain.at(-1).t, 3);
+  // With one enemy near, all three drains go to it: 12 ticks and 3 x 75 Health in all (with his Ability Power).
+  const drain = after('Thresh', 1).filter(e => e.dtype === 'true' && e.t < 3.2), ticks = [...new Set(drain.map(e => e.t.toFixed(2)))]; near(+ticks[0], 0.25); assert.equal(ticks.length, 12); near(+ticks.at(-1), 3); assert.equal(drain.length, 36); assert.ok(Math.abs(drain.reduce((a, e) => a + e.amt, 0) - 225) < 25);
   const strikes = after('Smeech', 1).filter(e => e.t > 1 && e.t < 3); assert.deepEqual(strikes.length, 4); [1.42, 1.92, 2.42, 2.92].forEach((t, k) => near(strikes[k].t, t));
   const burn = after('Akali (K/DA)', 3).filter(e => e.t > 1.2 && e.t < 2.2); assert.ok(burn.length && burn[0].t > 1.25 && burn.at(-1).t < 2.1);
   // Lulu: Whimsy to the damage dealer, then Wild Growth to the Tank who holds items, though Annie has less Health left.

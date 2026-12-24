@@ -39,6 +39,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
 | Fourth (Ionic Spark game, 20 fights) | [Predictions](predictions/2026-12-23c_20_fights.md) saved in commit cf20695, before any result, with the code frozen in `predictions/frozen/20_fights_a4c3e7ee.tgz`. Blind result: 17 of 20 winners ([scores](predictions/2026-12-23c_scores.md)). Now a tuning set. |
 | Fifth (Baron Nashor game, 20 fights) | [Predictions](predictions/2026-12-23d_20_fights.md) saved in commit 6d4146f, with unit routes, before any result or path, code frozen in `predictions/frozen/20_fights_9f895859.tgz`. Blind result: 18 of 20 winners ([scores](predictions/2026-12-23d_scores.md)). Now a tuning set. |
 | Sixth (Gu Feng game, 17 fights) | [Predictions](predictions/2026-12-24_17_fights.md) saved in commit 35c3b8c, with unit routes, before any result, path or cast time, code frozen in `predictions/frozen/17_fights_bc66f92c.tgz`. Blind result: 11 of 17 winners ([scores](predictions/2026-12-24_scores.md)), 14 since Hyperpop was fixed. Now a tuning set. |
+| Seventh (Kayle game, 23 fights) | [Predictions](predictions/2026-12-24d_normal_23_fights.md) saved in commit bdca808, before any result or path, code frozen in `predictions/frozen/23_fights_8f3d3011.tgz`. Blind result: 21 of 23 winners, 91% of units in the right place at 1.0s ([scores](predictions/2026-12-24d_scores.md), with what is still wrong). Now a tuning set. |
 
 Rounds where an item goes on a champion mid-fight are left out (agrim).
 
@@ -66,8 +67,9 @@ Evidence: positions every 0.1s in the first 5 seconds of 39 fights, 19 from the 
 | **Sixth, now** | 94.2% | 90.9% | 92.8% |
 | Second (blind, 60 runs), before December 24's rules | 83.8% | 81.1% | 81.4% |
 | **Second, now** | 88.9% | 85.7% | 85.6% |
+| **Seventh (blind)** | 92.4% | 90.1% | 90.1% |
 
-All rows use the corrected places. The rows in bold are 30 runs a fight with the rules below. The recordings were partly used to settle those rules, so a new recording is still needed for a blind score. Many units never move, so all of these start high.
+All rows use the corrected places. The rows in bold are 30 runs a fight with the rules below. The older recordings were partly used to settle those rules. The seventh was not, so its row is a blind score. Many units never move, so all of these start high.
 
 **The rules, rebuilt December 24** from agrim's Tocker's Trials test runs ([results](../vod-fights/tockers_2026-12-24/TESTS.md)). Nothing in walking is random any more: agrim played the same boards twice and every unit walked the same hexes.
 

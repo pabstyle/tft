@@ -227,10 +227,14 @@ export const HIGH = {
     status: 'built', notes: [],
     init(S, u, v) { S.every(u, v('CaptivateTimer'), () => { const l = open(S, u).filter(e => !(e.captivatedUntil > S.time)); if (l.length) S.captivate(u, S.farthest(u, l), v('CaptivateDuration')); }); },
     // Own casts: he stands still, heals as his Mana empties, drains every 0.25s from 0.25 to 3.0s, and Mana is back at 3.3 to 3.5s.
-    // A tick shows 20 true damage at 2 stars, so the 75 in his text is per second and not in all.
+    // The 75 in his text is for the whole drain. With one enemy near, all three drains go to it: a tick showed 20 at 2 stars, three times 75 / 12.
+    // Reading it as 75 a second made him deal 2 to 5 times too much in all five fights of the Kayle game.
     cast: { noTarget: true, time: 3.4, at: 0, run(S, u, _t, v) {
       S.heal(u, u, S.ap(u, v('APHeal'))); const d = v('DrainDuration'), gap = v('TickRate'), n = Math.round(d / gap), l = S.nearest(u, S.enemiesNear(u, 3), v('NumEnemiesToDrain')); S.durability(u, v('Durability'), d);
-      for (let k = 1; k <= n; k++) later(S, u, k * gap, () => { const x = S.ap(u, v('APHealthToSteal')) * gap; for (const e of l) if (!e.dead) { S.damage(u, e, x, 'true', 'ability', { noCrit: true }); S.mod(e, 'flatHp', -x); S.mod(u, 'flatHp', x); } });
+      for (let k = 1; k <= n; k++) later(S, u, k * gap, () => {
+        const x = S.ap(u, v('APHealthToSteal')) / n, left = l.filter(e => !e.dead);
+        if (left.length) for (let j = 0; j < v('NumEnemiesToDrain'); j++) { const e = left[j % left.length]; if (e.dead) continue; S.damage(u, e, x, 'true', 'ability', { noCrit: true }); S.mod(e, 'flatHp', -x); S.mod(u, 'flatHp', x); }
+      });
     } },
   },
   DA_Vayne19: {
