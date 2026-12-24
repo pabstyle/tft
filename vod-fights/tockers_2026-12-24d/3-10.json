@@ -1,0 +1,142 @@
+{
+ "name": "agrim's fourth Tocker's Trials run, December 24, round 3-10",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim. The two gold-framed items are the best matches, not sure.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "tockers",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Iron Assets",
+   "Band of Thieves"
+  ],
+  "options": {
+   "hype": 57
+  },
+  "units": [
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Yone",
+    "star": 2,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Void Staff",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 3,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Hextech Gunblade",
+     "Gargoyle Stoneplate",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Edge of Night",
+     "Bloodthirster",
+     "Radiant Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Hyperpop Emblem"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Dragon's Claw",
+     "Bloodthirster",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Jeweled Gauntlet",
+     "K/DA Emblem",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Swiftstriker Emblem",
+     "Radiant Archangel's Staff"
+    ]
+   },
+   {
+    "champion": "Jhin",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Baron Nashor",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Radiant Titan's Resolve",
+     "Death's Defiance",
+     "Giant Slayer"
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Spear of Shojin",
+     "Zhonya's Paradox",
+     "Morellonomicon"
+    ]
+   }
+  ]
+ }
+}

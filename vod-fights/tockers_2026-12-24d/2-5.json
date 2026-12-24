@@ -1,0 +1,98 @@
+{
+ "name": "agrim's fourth Tocker's Trials run, December 24, round 2-5",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "tockers",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Iron Assets",
+   "Band of Thieves"
+  ],
+  "units": [
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Adaptive Helm",
+     "Sunfire Cape",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Kraken's Fury",
+     "Blue Buff",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Jhin",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Locke",
+    "star": 2,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Quicksilver",
+     "Bloodthirster",
+     "Archangel's Staff"
+    ]
+   }
+  ]
+ }
+}

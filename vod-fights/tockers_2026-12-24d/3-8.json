@@ -1,0 +1,186 @@
+{
+ "name": "agrim's fourth Tocker's Trials run, December 24, round 3-8",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "tockers",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Iron Assets",
+   "Band of Thieves"
+  ],
+  "options": {
+   "hype": 29
+  },
+  "units": [
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Yone",
+    "star": 2,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Red Buff",
+     "Infinity Edge",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Swiftstriker Emblem",
+     "Bloodthirster",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 5,
+    "items": [
+     "Hyperpop Emblem"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Red Buff",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Jeweled Gauntlet",
+     "K/DA Emblem",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Jhin",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Pyke",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Edge of Night",
+     "Infinity Edge",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Edge of Night",
+     "Jeweled Gauntlet",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Vayne",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Hand Of Justice",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 3,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Camille",
+    "star": 3,
+    "row": 3,
+    "col": 1
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 1,
+    "col": 4
+   }
+  }
+ }
+}

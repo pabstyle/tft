@@ -1,0 +1,166 @@
+{
+ "name": "agrim's fourth Tocker's Trials run, December 24, round 3-2",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "tockers",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Iron Assets",
+   "Band of Thieves"
+  ],
+  "units": [
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Yone",
+    "star": 1,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Crownguard",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 1,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Swiftstriker Emblem",
+     "Bloodthirster",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "K/DA Emblem",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Jhin",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Swiftstriker Emblem",
+     "Ionic Spark",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Gwen",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Swiftstriker Emblem",
+     "Ionic Spark",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 3,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor",
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Zeri",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Spear of Shojin",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ }
+}

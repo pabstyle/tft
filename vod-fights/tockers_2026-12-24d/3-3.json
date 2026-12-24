@@ -1,0 +1,136 @@
+{
+ "name": "agrim's fourth Tocker's Trials run, December 24, round 3-3",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "tockers",
+ "a": {
+  "level": 9,
+  "augments": [
+   "Iron Assets",
+   "Band of Thieves"
+  ],
+  "units": [
+   {
+    "champion": "Thresh",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Yone",
+    "star": 1,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Morellonomicon",
+     "Ionic Spark",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Smeech",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Swiftstriker Emblem",
+     "Bloodthirster",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "K/DA Emblem",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Jhin",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Deathblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "K'Sante",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Bramble Vest",
+     "Dragon's Claw",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Alune",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Blue Buff",
+     "Hextech Gunblade",
+     "Zhonya's Paradox"
+    ]
+   },
+   {
+    "champion": "Aphelios",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Edge of Night",
+     "Hextech Gunblade"
+    ]
+   }
+  ]
+ }
+}

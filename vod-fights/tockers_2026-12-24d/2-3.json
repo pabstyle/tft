@@ -1,0 +1,118 @@
+{
+ "name": "agrim's fourth Tocker's Trials run, December 24, round 2-3",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "tockers",
+ "a": {
+  "level": 7,
+  "augments": [
+   "Iron Assets"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Nasus",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Renata Glasc",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword",
+     "Adaptive Helm",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Samira",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Last Whisper"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Crownguard",
+     "Crownguard",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Qiyana",
+    "star": 2,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Deathblade",
+     "Deathblade",
+     "Deathblade"
+    ]
+   },
+   {
+    "champion": "Amumu",
+    "star": 2,
+    "row": 1,
+    "col": 1,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   }
+  ]
+ }
+}
