@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**What is known about movement, and which kind of system fits** (agrim: "you need to structure what you know for sure to have a foundation of what to go off for movement, and then look at possible overarching logic styles that movement could use")
+- Separated what the recordings show from what the sim assumes, and compared six kinds of movement system ([write-up](https://claude.ai/artifact/DzYxB3fNoDJ7zr9VAR58WX)). The sim's kind, units deciding one after another, is probably wrong. The recordings fit everyone planning at once and the losers of a clash trying again about 0.05s later. The sim isn't changed yet ([STATUS.md](sim/STATUS.md#how-units-move)).
+- agrim asked whether the rules assume movement is deterministic. They did. Who gets a contested hex on later steps could be a coin flip, and agrim offered Tocker's Trials runs, where the same enemy board can be fought again, to test it.
+- Tried and dropped: when two enemies are equally close, going for the lowest percent of Health. It missed its pass mark on cases held back for the test ([result](sim/predictions/2026-12-24_target_ties.md)).
+
 **Paths of the second recording**
 - Read how every unit walks at the start of 15 fights ([paths](vod-fights/blind_2026-12-23/RESULTS.md#walking-paths)), as a blind test of the sim's new rule for two units that want the same hex.
 

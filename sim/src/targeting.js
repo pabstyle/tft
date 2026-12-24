@@ -21,11 +21,11 @@ export const TARGETING = {
   steps_then_distance_then_role(S, u, cands) {
     const tol = S.R.targeting_distance_tolerance, steps = c => c.steps, hexes = c => DIST[u.hex][c.e.hex];
     const line = c => between(u, c.e), prev = c => c.e === u.prevTarget ? 0 : 1;
-    const health = c => c.e.hp, share = S.R.targeting_health_share ? c => c.e.hp / c.e.maxHp : () => 0;
+    const health = c => c.e.hp;
     let l = keep(keep(cands, steps), hexes);
-    let p = pickAny(S, keep(keep(keep(keep(keep(l, line, tol), role), prev), share), health));
+    let p = pickAny(S, keep(keep(keep(keep(l, line, tol), role), prev), health));
     const near = cands.filter(c => c === p || DIST[c.e.hex][p.e.hex] === 1);
-    p = pickAny(S, keep(keep(keep(keep(keep(keep(keep(near, steps), hexes), role), line, tol), prev), share), health));
+    p = pickAny(S, keep(keep(keep(keep(keep(keep(near, steps), hexes), role), line, tol), prev), health));
     u.prevTarget = p.e; return p;
   },
   // Before patch 15.1: the same, with a coin flip on ties.
