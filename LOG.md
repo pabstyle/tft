@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Paths of the second recording**
+- Read how every unit walks at the start of 15 fights ([paths](vod-fights/blind_2026-12-23/RESULTS.md#walking-paths)), as a blind test of the sim's new rule for two units that want the same hex.
+
 **Olaf's taunt and the enemy Zac in 3-6** (agrim: "the unexplained behaviour is why zac paths left instead of right", "also check olafs taunt")
 - Olaf's taunt after his revive now takes every enemy who can hit him from where they stand, instead of everyone within 2 hexes. agrim saw it take Zoe, Syndra and Ashe but not Renekton, Swain or Zac, and in the same game 8 melee enemies two steps away stayed where they were. The 76 recorded fights score about the same (69 right winners before and after, 442 of 795 damage totals close against 447, 333 of 594 death times against 337).
 - Zac goes left in the sim only because agrim's Sett steps left first. Sett's step is a tie between two enemies that the sim breaks the wrong way. Seven other tie rules were tried and none was clearly better, so it stays open.
