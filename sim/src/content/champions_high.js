@@ -170,12 +170,19 @@ export const HIGH = {
     } },
   },
   DA_Kayle19: {
-    status: 'built', notes: [],
+    status: 'built', notes: ['Swords left over when the target dies go to her next target. Really they go to someone else, but whom is a guess'],
     init(S, u, v) { S.on(u, 'attack', () => { if (u.swords !== undefined) u.swords++; }); S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('APDamage')), 'magic', 'ability', { by: 'passive' })); },
-    cast: { noTarget: true, time: 0, at: 0, lock: 5.3, run(S, u, _t, v) { // the swords hit 0.5s after her 4.5s, and she attacks again from 5.5s on (two casts, read December 24)
+    // Afterwards comes a cast time (agrim). Two casts read from stills, 5-3 and 5-5 of the fourth recording: she lifts off right at 4.5s, the area hit lands 0.45 to 0.5s later
+    // where the target stood, even if it has died, and her next attack leaves 1.0s after the 4.5s. The swords fall one by one, about 0.1s apart, so she attacks while about half are still to land.
+    // If the target dies, the rest go to someone else.
+    cast: { noTarget: true, time: 0, at: 0, lock: 5.35, run(S, u, _t, v) {
       const d = v('Duration'); u.swords = 0; S.mod(u, 'as', v('BonusAttackSpeed'), d); S.mod(u, 'range', 99, d);
-      later(S, u, d, () => { if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.75); }); // she doesn't attack while the swords land (agrim)
-      later(S, u, d + 0.5, () => { const e = live(S, u, u.target ?? u), n = u.swords; u.swords = undefined; if (!e) return; const at = e.hex; S.damage(u, e, n * S.ap(u, v('SwordAPDamage')), 'magic'); for (const k of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+      later(S, u, d, () => {
+        if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.85);
+        const n = u.swords, aim = u.target ?? u; u.swords = undefined; let e = null;
+        later(S, u, 0.5, () => { e = live(S, u, aim); for (const k of S.enemiesNear(u, v('AOEHexRange'), aim.hex)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+        if (n) later(S, u, 0.6, () => repeat(S, u, n, 0.1, () => { const k = live(S, u, e ?? aim); if (k) S.damage(u, k, S.ap(u, v('SwordAPDamage')), 'magic'); }));
+      });
     } },
   },
   DA_Leona19: {
@@ -341,10 +348,13 @@ export const HIGH = {
     } },
   },
   DA_Janna19: {
-    status: 'built', notes: ['Her opening tornado goes straight up her own column, 1 hex wide'], ownTrait: true,
+    status: 'built', notes: ['Her opening tornado catches enemies up to 1.25 hexes to the side: one a hex away is hit and one about 2 away is not (one fight)'], ownTrait: true,
     init(S, u, v) { S.on(u, 'start', () => { // only the strongest Janna sends the tornado
       if (S.units.filter(k => k.team === u.team && k.name === u.name).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0] !== u) return;
-      const x = u.x; later(S, u, 0.6, () => { for (const e of S.enemies(u)) if (Math.abs(e.x - x) <= 0.6) knock(S, u, e, v('UniqueKnockupDuration')); }); }); },
+      // 5-3 of the sixth recording: it sets off up her column at 0.45s and reaches the enemy back row 0.85s later, 5.2 hexes away. Swain, Ziggs and Teemo were hit as it got to them.
+      const { x, y } = u, up = Math.sign(S.enemies(u)[0]?.y - y), hit = new Set(); later(S, u, 0.45, () => S.every(u, S.dt, k => {
+        for (const e of S.enemies(u)) if (!hit.has(e) && Math.abs(e.x - x) <= 1.25 && (e.y - y) * up >= 0 && (e.y - y) * up <= 6.1 * k * S.dt) { hit.add(e); knock(S, u, e, v('UniqueKnockupDuration')); }
+      }, Math.ceil(1.3 / S.dt))); }); },
     // Sixth recording: the dragons leave at 0.15, 0.37 and 0.6s, and her Mana moves again from 1.25s.
     cast: { time: 1.25, at: 0.12, run(S, u, _t, v) {
       S.nearest(u, open(S, u), v('NumMissiles')).forEach((e, k) => { const go = () => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('MissileDamageAP')), 'magic')); if (k) later(S, u, 0.22 * k, go); else go(); });

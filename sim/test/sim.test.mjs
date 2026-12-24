@@ -463,10 +463,12 @@ test("Yunara has no cast time: her attacks keep their rhythm through a cast (agr
   assert.ok(casts.length >= 1); assert.ok(Math.max(...gaps) - Math.min(...gaps) < 0.12, gaps.join(' '));
 });
 
-test("Kayle doesn't attack while her swords land (agrim)", () => {
-  const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Kayle', star: 2, row: 3, col: 4 }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true), u = S.units[0]; S.units[1].hp = S.units[1].maxHp = 60000;
+test("Kayle has a cast time after her 4.5s, then attacks while her swords still fall (agrim)", () => {
+  const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Kayle', star: 2, row: 3, col: 4, items: ["Guinsoo's Rageblade", "Guinsoo's Rageblade"] }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true), u = S.units[0]; S.units[1].hp = S.units[1].maxHp = 60000;
+  S.units[1].canAttack = S.units[1].usesMana = false; S.units[1].base.hp = 60000; // so that she lives through the whole ability
   const casts = [], attacks = []; S.on(u, 'cast', () => casts.push(S.time)); S.on(u, 'attack', () => attacks.push(S.time)); S.run();
-  assert.ok(casts.length >= 1); for (const c of casts) assert.ok(!attacks.some(t => t > c + 4.52 && t < c + 4.78), `cast ${c}`);
+  assert.ok(casts.length >= 1); for (const c of casts) assert.ok(!attacks.some(t => t > c + 4.52 && t < c + 5.23), `cast ${c}`);
+  const c = casts[0], swords = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.by !== 'passive' && e.t > c && e.t < c + 8).map(e => e.t); assert.ok(attacks.some(t => t > c + 5.2 && t < swords.at(-1)));
 });
 
 test('Celestial Blessing III gives 25% Omnivamp, and healing past full Health becomes a shield of at most 1,000 (rounds 4-1, 4-5 and 5-2 of December 23)', () => {
@@ -668,6 +670,11 @@ test("Gambler's Blade counts the bank up to 30 gold, and Mogul's Mail stacks 35 
   near(u.s.armor - was[0], 35); near(u.s.flatHp - was[1], 105);
 });
 
+test("Janna's opening tornado: 3 hexes wide, up her own column, and it reaches the back row at about 1.3s", () => {
+  const S = board({ units: [{ champion: 'Janna', star: 1, row: 3, col: 4 }] }, { units: [{ champion: 'Ziggs', star: 1, row: 4, col: 4 }, { champion: 'Teemo', star: 1, row: 4, col: 5 }, { champion: 'Lux', star: 1, row: 4, col: 7 }] }), stunned = {};
+  for (const e of S.units.slice(1)) { e.canMove = false; S.every(S.units[0], S.dt, () => { if (e.stunUntil > S.time) stunned[e.name] ??= S.time; }); } S.run();
+  for (const n of ['Ziggs', 'Teemo']) assert.ok(stunned[n] > 1.2 && stunned[n] < 1.4, `${n} ${stunned[n]}`); assert.ok(!(stunned.Lux < 2));
+});
 test('Verticality III counts allies that share a trait, and only the strongest Janna sends the tornado', () => {
   const S = board({ augments: ['Verticality III'], units: [{ champion: 'Lulu', star: 1, row: 4, col: 1 }, { champion: 'Ziggs', star: 1, row: 4, col: 2 }, { champion: 'Leona', star: 1, row: 1, col: 4 }] }, { units: [{ champion: 'Olaf', star: 1, row: 1, col: 4 }] });
   const plain = board({ units: [{ champion: 'Lulu', star: 1, row: 4, col: 1 }, { champion: 'Ziggs', star: 1, row: 4, col: 2 }, { champion: 'Leona', star: 1, row: 1, col: 4 }] }, { units: [{ champion: 'Olaf', star: 1, row: 1, col: 4 }] });

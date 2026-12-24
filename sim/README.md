@@ -188,7 +188,7 @@ Read by the other thread (`vod-fights/cast_sweep_2026-12-23.md`, one or two cast
 
 In no recording, so still with a guessed cast length: Alistar and Akali (K/DA). Nidalee, Pyke, Taliyah, Teemo, Rakan and about 20 others were read on December 24 ([readings](../vod-fights/ability_readings_2026-12-24.md)). Aurora, Lulu, Tristana, Locke, Gwen and Mordekaiser were read from the fourth recording (one to three casts each, about 0.07s either way), before its fights were predicted. Mordekaiser's claw line is at least 5 hexes wide and pulls people about one hex, not all the way to him.
 
-Yunara, Ashe and Kayle have no cast time (agrim, December 23). agrim is unsure about Kobuko and Dr. Mundo, so those stay guesses. Kayle doesn't attack while her swords land (agrim). How long that takes, 0.3s here, is a guess.
+Yunara, Ashe and Kayle have no cast time (agrim, December 23). agrim is unsure about Kobuko and Dr. Mundo, so those stay guesses. After her 4.5 seconds Kayle has a cast time and her next attack leaves 1.0s later, while her swords are still falling, about 0.1s apart (agrim, checked on two casts of the fourth recording).
 
 ### Augments, and why True Damage Akali died too early (December 23)
 
@@ -202,7 +202,7 @@ Changes, all from the nine fights 3-5 to 5-2, so these are no longer blind tests
 - Augments now in: Celestial Blessing, Glass Cannon I and II, The Drop I and II, Baron's Lair (first gain right at 8s is a guess), Flexible, Gilded Steel, Pain into Passion (`options.bling`, the number on the record player; 408 in 4-1, 560 in 4-5, hidden in 5-2 where 560 is used).
 - Kai'Sa has no cast time. Her first dozen casts in 4-1, 4-2 and 5-1 now fit within about 0.3s.
 - Seraphine's forms (`options.seraphineForm`): in 5-1 she is a Superstar and throws one high note at every enemy each cast. Her damage goes from 5,820 to 9,495 (really 9,705). Six extra notes near the target is from her text, their timing is a guess.
-- Rounds where an item goes on a champion mid-fight are left out of tests and tuning (agrim). In the December 23 game that is 5-1.
+- Rounds where an item goes on a champion mid-fight are left out of tests and tuning (agrim). In the December 23 game that is 5-1. The app still lists it, with the enemy K'Sante's Bramble Vest on from the start and a label saying an item was added mid-fight (`LATE_ITEMS` in `predictions/extras.mjs`).
 
 Result over the nine fights, before and after: the real winner is the favourite in 6, then 8 (5-2 is still wrong at 43%). Length inside the range 1, then 7. Deaths 43, then 52 of 86. Damage 77, then 88 of 127. Survivors 98, then 108 of 128. The usual damage error 22%, then 17%.
 

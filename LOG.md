@@ -23,6 +23,16 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**5-1 of the second recording: an item was missing** (agrim: "sim seems very wrong on this one")
+- The enemy K'Sante gets a Bramble Vest during the fight, and the board left it out. With it the real winner goes from 0 to 85%, and at 24s the four biggest damage dealers whose panel was read (Draven, Jax, Kai'Sa, K'Sante) are within 17% of the damage panel. The fight still lasts 29.6s instead of 24.1, so Draven ends too high. No champion was changed for it.
+- agrim's rule keeps rounds with a mid-fight item out of scores and tuning, so 5-1 counts for neither. The app still shows it, now labelled. The sim favours the real winner in 13 of that game's other 14 fights (3-1 is the miss, 41%).
+
+**Janna's opening tornado is about 3 hexes wide, not 1** (agrim asked whether it knocked up Teemo in 5-3 of the Gu Feng game)
+- It did, along with Swain and Ziggs, each as the tornado reached them. The sim now knocks up exactly those three, in all 40 runs. Whether it is as wide on both sides is from this one fight. The recorded games score the same on winners.
+
+**Kayle attacks while her swords fall** (agrim: "i think kayle does attack while her swords go, its just she has a cast time")
+- Two recorded casts, read from stills, agree: her next attack leaves 1.0s after her 4.5 seconds end, while about half the swords, about 0.1s apart, are still to land. The rest go to someone else if the target dies. The sim dropped all swords at once. Her total damage hardly changes. To be checked on her casts in agrim's Kayle game.
+
 **Champions whose damage was off** (agrim said yes to fixing Graves, Rell, Nunu, Garen, Shyvana and Yuumi)
 - Compared by damage per second alive, new in `score_all.py --rate` and `--why`, since totals also depend on how long a unit lives. Graves and Vladimir were right all along. Then the live damage panel of 33 fights was read hit by hit.
 - Fixed: Garen's wave is 3 hexes wide and hits about 7 enemies, not 5 (0.91 of his real damage, now 1.04). Nunu's ball touches fewer enemies (1.22, now 1.04). Rell does nothing for the 1.5s she takes to mount. Every fifth missile of Jinx counts as an attack for Flickerblades, seen on her bar, and by the same number in the data so do Vi's slams and Zeri's lasers.

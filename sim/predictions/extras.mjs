@@ -21,13 +21,17 @@ for(const x in GIFTS)(FIFTH[x]??={}).b={fanGifts:GIFTS[x]};
 const GLOVES=[['3-2','b','Renekton',['Tear Of The Goddess',"Nashor's Tooth"]],['4-5','b','Swain',["Striker's Flail","Protector's Vow"]],['5-2','b','Swain',['Hand Of Justice',"Nashor's Tooth"]]];
 
 const RECORDINGS = {
-  'blind_2026-12-23': { extra: FIRST },
+  // K'Sante's Bramble Vest goes on during the fight: a Chain Vest at 1.4s, whole by 5.4s. The damage panel shows it working (194 to 276 every 2.2 to 2.8s from 3.1s on, next to attacks of 86), so he holds it from the start here.
+  'blind_2026-12-23': { extra: FIRST, gloves: [['5-1', 'b', "K'Sante", ['Bramble Vest']]] },
   'blind_2026-12-23b': { extra: THIRD, gloves: [['4-5', 'b', "K'Sante", ['Last Whisper', 'Void Staff']], ['5-5', 'b', 'Syndra', ['Spirit Visage', "Titan's Resolve"]]] },
   'blind_2026-12-23c': { extra: FOURTH, gloves: [['5-3', 'b', 'Locke', ['Sunfire Cape', 'Giant Slayer']], ['6-1', 'a', "K'Sante", ["Titan's Resolve", 'Edge of Night']], ['6-2', 'a', "K'Sante", ['Void Staff', "Nashor's Tooth"]]], charms: [['4-6', 'Jinx', 'Fearless Charm'], ['5-1', 'Shyvana', 'Joyous Charm'], ['5-3', 'Gwen', 'Passion Charm'], ['5-6', 'Jinx', 'Energetic Charm'], ['6-2', 'Gwen', 'Passion Charm']] },
   'blind_2026-12-23d': { extra: FIFTH, gloves: GLOVES },
 };
 /** Which side True Damage was on, team b, worked out from the Bling. The rest are A-Side, the engine's default. predict.mjs takes the side as an argument instead. */
 export const TRUE_DAMAGE = { 'blind_2026-12-23b': { '6-1': 'B', '6-5': 'B' } };
+
+/** Rounds kept in the app although an item went on during the fight. agrim's rule leaves them out of scores and tuning, so the app labels them. */
+export const LATE_ITEMS = { 'blind_2026-12-23': { '5-1': "K'Sante's Bramble Vest" } };
 
 /** Adds it to a fight file's spec, in place. gloves: what Thief's Gloves held. charms: what agrim used, and the first round each counts in. */
 export function addExtras(spec, folder, round, { charms = true } = {}) {
