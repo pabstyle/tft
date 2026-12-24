@@ -64,6 +64,7 @@ These changed fights and were found late, so look for each one in every game.
 - Gnar's lower bar is red with three segments. It isn't Mana.
 - **A dead unit's bar can stay as "held" at full Health**, and its name can move to a neighbour's bar (Illaoi's to Sett in the sixth recording's 3-5).
 - **A unit that grows has a higher bar**, which puts its hex a row too far up: Renekton after his ability, and Shyvana at 2 stars. Go by the feet.
+- **A unit's name can go to a bar on the enemy's bench** (Braum in 4-5 and Akali in 5-3 of the Kayle game), or to Pentakill's ghoul, which has a plain bar (3-2, 3-6). Signs: the bar never moves or loses Health, or a dead unit comes back with most of its Health.
 - Lost bars are commonest from 5-5 on. Mark a doubtful time with "?", and leave a value out rather than guess.
 
 ## Reading how an ability works
@@ -106,7 +107,7 @@ Each fight is on the arena of one of the two players. On a trip the picture fade
 | 7 | `A:` "2026-12-24 16-24-30.mp4", Tocker's Trials | Boards and first 5s read, [tockers_2026-12-24](../tockers_2026-12-24/). Its zeros are in `enemy_boards.csv` |
 | 8 to 10 | `A:` "2026-12-24 18-00-31.mp4", "18-09-41" and "18-13-58", movement tests | First 5s read, [tests](../tockers_2026-12-24/tests/), with their zeros. `compare_runs.py` compares two runs |
 | 11 to 13 | `A:` "2026-12-24 20-31-26.mp4" (K/DA), "20-52-04" (Lulu) and "21-07-51" (Thresh, Smeech), Tocker's Trials | Only for agrim's own units: [own_casts_2026-12-24.md](../own_casts_2026-12-24.md) |
-| 14 | `A:` "2026-12-24 23-50-26.mp4", Kayle, normal game | Boards read, results held back until the predictions are saved, [blind_2026-12-24b](../blind_2026-12-24b/). Its zeros are below |
+| 14 | `A:` "2026-12-24 23-50-26.mp4", Kayle, normal game | Done, [blind_2026-12-24b](../blind_2026-12-24b/). Its zeros are below |
 
 Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
 
