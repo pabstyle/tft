@@ -31,6 +31,10 @@ The top bar shows a version such as `v62`. Press it for the build time, the comm
 - A `+` after the number means it was built with changes that weren't committed. Commit first, then build, before updating the live app.
 - `node app/version.mjs` prints the version of the code you have. `git checkout <commit>` goes back to the code behind any page.
 
+## Comparing with the in-game panels
+
+Next to the replay, Damage, Blocked and Shields and healing count up like the panels in the game (`panel()` in `sim/src/engine.js`). After "Run odds" there is also a "Usual" column, the middle of all runs. If the board is exactly one of the recorded fights and that panel was open in the recording, "Real" shows what the game said, read from the folder's `RESULTS.md` (`panels()` in `build.mjs`). Change anything on the board and "Real" goes away.
+
 ## Simulator controls
 
 "Watch one fight" plays a single random fight at once, and "Run odds" does the many runs. "Copy this board" gives a fight file. Drag to place, move, swap or hand over items, click a champion in the list to add it to the side shown by "Add to" (front rows for melee, back rows for ranged), click one on the board to step its stars, right click to remove. A drag never counts as a click. Copy and Paste next to Blue (team A) and Red (team B) move one team, mirrored, with its items, instruments and level.

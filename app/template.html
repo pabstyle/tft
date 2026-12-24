@@ -53,12 +53,12 @@ textarea{width:100%;min-height:110px;padding:10px;font:13px/1.4 ui-monospace,mon
 #saved{list-style:none;padding:0;margin:10px 0}#saved li{display:flex;gap:8px;align-items:center;padding:4px 0}#saved b{flex:1;overflow:hidden;text-overflow:ellipsis}
 [hidden]{display:none!important}#odds{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:14px 0 8px;color:var(--on);font-weight:700}
 #odds div{display:flex;align-items:center;white-space:nowrap;overflow:hidden}#odds div:last-child{justify-content:flex-end}
-.u{display:grid;grid-template-columns:26px 92px minmax(0,1fr) 48px 44px;gap:8px;align-items:center;font-size:15px;min-height:30px}
-.u .ic{width:26px;height:26px;border-radius:5px}.u b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u span{text-align:right;font-variant-numeric:tabular-nums}
-.u i{display:block;height:12px;border-radius:3px}.u.head{color:var(--soft);font-size:13px;min-height:20px}.dead b{text-decoration:line-through;color:var(--soft)}.dead .ic{filter:grayscale(1)}
+.u{display:grid;grid-template-columns:26px 92px minmax(0,1fr) repeat(var(--cols),48px);gap:8px;align-items:center;font-size:15px;min-height:30px}
+.u .ic{width:26px;height:26px;border-radius:5px;font-size:12px;line-height:20px}.u b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u span{text-align:right;font-variant-numeric:tabular-nums}
+.bar2{display:flex;height:12px;border-radius:3px;overflow:hidden}.u i{display:block;height:12px}#panels{margin:20px 0 8px}#panels button{font-size:15px;padding:0 10px}#dmg .sideB{margin-top:12px}.u.head{color:var(--soft);font-size:13px;min-height:20px}.dead b{text-decoration:line-through;color:var(--soft)}.dead .ic{filter:grayscale(1)}
 #notes{grid-column:1/-1;border-top:1px solid var(--line);padding:20px 20px 40px}#notes ul{margin:0;padding-left:20px;columns:2;column-gap:40px}#notes li{break-inside:avoid;margin-bottom:6px}
 #warn{background:var(--warn);padding:12px 14px;border-radius:8px;margin-bottom:16px;max-width:70ch}
-@media(max-width:760px){#notes ul{columns:1}.u{grid-template-columns:26px 62px minmax(0,1fr) 42px 40px;gap:5px;font-size:14px}}
+@media(max-width:760px){#notes ul{columns:1}.u{grid-template-columns:26px 62px minmax(0,1fr) repeat(var(--cols),40px);gap:5px;font-size:14px}}
 @media(max-width:560px){#viewSim{display:block}#stage{min-height:0;padding:12px 10px}canvas{width:100%}#editSide{height:auto;display:block}.tabs{display:grid}.paneHead h2{display:none}.paneHead select{width:100%;min-height:44px}.pane[data-off]{display:none}.grid{max-height:360px}}
 @media(max-width:480px){#teams{grid-template-columns:1fr}#teams section+section{border-left:0;border-top:1px solid var(--line)}}
 
@@ -133,7 +133,7 @@ svg{display:block;width:100%;height:280px;margin-top:12px}svg text{font:14px Out
 <section class="pane" id="paneC"><div class="paneHead"><h2>Champions</h2><div class="row seg" id="to" role="group" aria-label="Clicked champions join"><span class="soft">Add to</span><button id="toA">Blue</button><button id="toB">Red</button></div><select id="costs" aria-label="Show champions"></select></div><div class="grid" id="gridC"></div></section>
 <section class="pane" id="paneI" data-off><div class="paneHead"><h2>Items</h2><select id="kinds" aria-label="Show items"></select></div><div class="grid" id="gridI"></div></section></aside>
 
-<aside id="fightSide" hidden><h1 id="title">Fight result</h1><p class="soft" id="sub"></p><div id="odds"></div><p id="oddsText"></p><button id="getOdds" hidden></button><p class="soft" id="thisRun"></p><h2>Damage so far</h2><div id="dmg"></div></aside>
+<aside id="fightSide" hidden><h1 id="title">Fight result</h1><p class="soft" id="sub"></p><div id="odds"></div><p id="oddsText"></p><button id="getOdds" hidden></button><p class="soft" id="thisRun"></p><div class="row seg" id="panels" role="group" aria-label="Numbers to show"></div><p class="soft key" id="panelKey"></p><div id="dmg"></div></aside>
 
 <div id="teams"></div>
 <details id="boards"><summary>Save, load or share boards</summary>

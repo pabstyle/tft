@@ -164,6 +164,12 @@ All of a survive. The Training Dummy falls at 18.3.
 
 Only Yunara is left. A long, close one.
 
+Blocked: a Sett 4639, Olaf 1999, Braum 1940, Swain 1214, Idol 986, Camille 643, Yunara 291, Zoe 254; b Renekton 1776, Zac 1764, Taric 1297, Swain 873, Ashe 198, Zoe 191, Syndra 190.
+
+Shields and healing: a Sett 2957, Olaf 1563, Braum 468, Idol 91, Swain 0, Camille 0, Yunara 0, Zoe 0; b Renekton 1183, Taric 865, Zac 753, Swain 197, Ashe 76, Zoe 11, Syndra 0.
+
+Both lists are from agrim's screenshots of the panels, added December 24. By the bars, Sett's 2957 is about a third healing and two thirds shields.
+
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
 | a Braum | 7.7 (by eye) | 4.7 | 507 |

@@ -1,6 +1,6 @@
 // node --test app/test.mjs   The browser side is checked by hand; this covers what a data or file change can break.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { build } from '../sim/src/setup.js'; import { bundle, editorPage, fights, oddsData } from './build.mjs'; import { loadFight, loadPatch, loadRules } from '../sim/src/load.js'; import { version } from './version.mjs';
+import { build } from '../sim/src/setup.js'; import { bundle, editorPage, fights, oddsData, panels } from './build.mjs'; import { loadFight, loadPatch, loadRules } from '../sim/src/load.js'; import { version } from './version.mjs';
 
 test('every recorded fight loads in the simulator', () => {
   for (const g of fights()) { assert.ok(g.fights.length, g.title); for (const f of g.fights) assert.doesNotThrow(() => loadFight(f.spec), `${g.title}, ${f.round}`); }
@@ -32,4 +32,14 @@ test('the replay shows every bit of damage, auto attacks apart from the rest', (
   assert.equal(total(labels, l => l.lane === 'attack'), total(S.log, e => e.type === 'damage' && e.kind === 'attack'));
   assert.equal(total(labels, l => l.lane === 'ability'), total(S.log, e => e.type === 'damage' && e.kind !== 'attack'));
   const big = makeLabels(S.log, 60).filter(l => l.lane !== 'cast'); assert.ok(big.length && big.every(l => l.amt >= 60)); // the small numbers switched off
+});
+test('real panel numbers are read from tables and from sentences', () => {
+  const real = r => fights().find(g => g.title.includes('third')).fights.find(f => f.round === r).real;
+  assert.deepEqual(real('3-6').a.Sett, { damage: '3075', blocked: '4639', healing: '2957' }); assert.equal(real('3-6').a['Infernal Idol'].blocked, '986'); assert.equal(real('3-6').b.Syndra.healing, '0');
+  const second = fights().find(g => g.title.includes('second')).fights.find(f => f.round === '3-6').real; assert.equal(second.a.Illaoi.blocked, '1353'); assert.equal(second.b.Yorick.healing, '925');
+  const p = panels('## 5-1, a wins, 20s\n\n| Unit | Dies | Casts | Damage | Blocked | Shields and healing |\n|---|---|---|---|---|---|\n| a Sett | 3.0 | - | 10 | ≤20 |  |\n| b Zoe | 3.0 | - | 1 |  |  |\n| b Zoe 2 | 3.0 | - | 2 |  |  |\n')['5-1'];
+  assert.deepEqual(p.a, { Sett: { damage: '10', blocked: '≤20' } }); assert.equal(p.b.Zoe, undefined, 'two of one champion can\'t be told apart');
+});
+test('every real panel number belongs to a unit on its board', () => {
+  for (const g of fights()) for (const f of g.fights) if (f.real) { const P = loadFight(f.spec), names = build(P, 1).units.map(u => 'ab'[u.team] + u.name); for (const t of ['a', 'b']) for (const n of Object.keys(f.real[t])) if (!/^Ionic Spark|ghoul|flame| 2$|^Infernal Idol/.test(n)) assert.ok(names.includes(t + n), `${g.title}, ${f.round}: ${t} ${n}`); }
 });

@@ -38,12 +38,26 @@ function results(dir) {
   for (const m of fs.readFileSync(f, 'utf8').matchAll(/^## (\d-\d)[ ,(]+([ab]) wins, ~?([\d.]+)s/gm)) out[m[1]] = { winner: m[2], seconds: +m[3] };
   return out;
 }
+/** What the in-game panels said for each unit, by round: { a: { Sett: { damage, blocked, healing } }, b }. From the table under each
+ *  heading, or from a sentence such as "Blocked: a Sett 3656, Olaf 2795; b Kennen 3452." (a is agrim, and the default). Numbers stay text, because some are "≤120". */
+export function panels(text) {
+  const out = {}, two = new Set();
+  for (const part of text.split(/^## /m).slice(1)) {
+    const T = { a: {}, b: {} }, put = (t, name, k, v) => { if (/^[~≤≥]?\d+$/.test(v ?? '')) (T[t][name.replace(/^Idol$/, 'Infernal Idol')] ??= {})[k] = v; };
+    for (const [, t, name, rest] of part.matchAll(/^\| ([ab]) ([^|]+?) \|(.*)\|$/gm)) { const c = rest.split('|').map(x => x.trim()); ['damage', 'blocked', 'healing'].forEach((k, i) => put(t, name, k, c[i + 2])); if (/ 2$/.test(name)) two.add([part.slice(0, 3), t, name.slice(0, -2)].join()); }
+    for (const [, kind, list] of part.replace(/(\d),(?=\d{3}\b)/g, '$1').matchAll(/\b(Blocked|Shields and healing): (.*?)(?=\. |\.?$)/gim)) for (const [, t = 'a', units] of list.matchAll(/(?:^|; )(?:([ab]) )?([A-Z][^;]*)/g)) for (const [, name, v] of units.matchAll(/([A-Z][^,\d]*?) (~?\d+)(?=,|$)/g)) put(t, name, /^b/i.test(kind) ? 'blocked' : 'healing', v);
+    for (const t of 'ab') for (const n of Object.keys(T[t])) if (two.has([part.slice(0, 3), t, n].join())) delete T[t][n]; // two of one champion can't be told apart
+    if (/^\d-\d/.test(part) && Object.keys(T.a).length + Object.keys(T.b).length) out[part.slice(0, 3)] = T;
+  }
+  return out;
+}
 export function fights() {
   return RECORDINGS.map(({ title, dir, only = /^\d-\d\.json$/ }) => {
-    const known = results(dir);
+    const known = results(dir), file = path.join(REPO, dir, 'RESULTS.md'), seen = fs.existsSync(file) ? panels(fs.readFileSync(file, 'utf8')) : {};
+    const fromVod = d => d && Object.fromEntries(['a', 'b'].map(t => [t, Object.fromEntries(Object.entries(d[t] ?? {}).map(([n, v]) => [n, { damage: String(v) }]))]));
     return { title, fights: fs.readdirSync(path.join(REPO, dir)).filter(f => only.test(f) && f.endsWith('.json')).map(f => {
       const { vod, about: _about, deaths_seen: _seen, ...spec } = json(dir, f), round = /round (\d-\d)/.exec(spec.name)[1], watched = /^(\S+) against (\S+),/.exec(spec.name);
-      return { round, a: watched ? watched[1] : 'You', b: watched ? watched[2] : / against (\S+)$/.exec(spec.name)?.[1] ?? 'Opponent', result: vod?.winner ? { winner: vod.winner, seconds: vod.seconds } : known[round] ?? null, spec };
+      return { round, a: watched ? watched[1] : 'You', b: watched ? watched[2] : / against (\S+)$/.exec(spec.name)?.[1] ?? 'Opponent', result: vod?.winner ? { winner: vod.winner, seconds: vod.seconds } : known[round] ?? null, real: seen[round] ?? fromVod(vod?.damage) ?? null, spec };
     }).sort((x, y) => x.round.localeCompare(y.round)) };
   });
 }
