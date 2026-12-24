@@ -236,12 +236,13 @@ export const CHAMPIONS = {
     cast: { noTarget: true, time: 1.6, at: 0.625, run(S, u, _t, v) { S.mod(u, 'flatHp', S.ap(u, v('MaxHealthAP'))); for (const e of adjacent(S, u, v('AOEHexRange'))) S.damage(u, e, S.ad(u, v('DamageAD')) + v('DamageHPPercent') * u.maxHp, 'physical'); } },
   },
   DA_Seraphine19_Indie: {
-    status: 'partial', notes: ['Her form comes from options.seraphineForm (Rising Star or Superstar). Without it she has her first form', 'The 10 notes, and one high note per enemy per cast, are guesses'],
-    cast: { time: 2.5, at: 0.04, run(S, u, t, v) {
-      const n = 10; for (let k = 0; k < n; k++) S.after(k * 2.4 / n, () => { if (u.dead || S.over || u.stunUntil > S.time) return; const e = live(S, u, t); if (e) S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('DamageAP')) / n, 'magic')); });
+    status: 'partial', notes: ['Her form comes from options.seraphineForm (Rising Star or Superstar). Without it she has her first form', 'Whom her 6 bonus notes hit, and when, is a guess'],
+    // Five casts in 3-1 of the third recording and 5-1 of the second: 30 notes 0.077s apart, the first hitting at 0.7s. High notes leave at 0.35s, one for each enemy.
+    cast: { time: 2.5, at: 0, run(S, u, t, v) {
+      const n = 30, from = 0.37, gap = 0.077; for (let k = 0; k < n; k++) S.after(from + k * gap, () => { if (u.dead || S.over || u.stunUntil > S.time) return; const e = live(S, u, t); if (e) S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('DamageAP')) / n, 'magic')); });
       const form = ['Rising Star', 'Superstar'].indexOf(S.teamOpt?.[u.team]?.seraphineForm) + 1, more = v('RisingStarExtraNotes');
-      if (form) for (let k = 0; k < more; k++) later(S, u, (k + 0.5) * 2.4 / more, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const l = S.enemiesNear(u, 2, e.hex).filter(x => x !== e && S.targetable(x)), k2 = l.length ? l[k % l.length] : e; S.projectile(u, k2, x => S.damage(u, x, S.ap(u, v('ExtraNoteDamageAP')), 'magic')); });
-      if (form === 2) later(S, u, 1.2, () => { for (const e of S.enemies(u)) if (S.targetable(e)) S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('HighNoteDamageAP')), 'magic')); });
+      if (form) for (let k = 0; k < more; k++) later(S, u, from + (k + 0.5) * n * gap / more, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const l = S.enemiesNear(u, 2, e.hex).filter(x => x !== e && S.targetable(x)), k2 = l.length ? l[k % l.length] : e; S.projectile(u, k2, x => S.damage(u, x, S.ap(u, v('ExtraNoteDamageAP')), 'magic')); });
+      if (form === 2) later(S, u, 0.35, () => { for (const e of S.enemies(u)) if (S.targetable(e)) S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('HighNoteDamageAP')), 'magic')); });
     } },
   },
   DA_Sett19: {
