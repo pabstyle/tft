@@ -2,7 +2,7 @@
 
 Four Tocker's runs, each with one board for 1-4, 1-5, 1-6 and 1-7 ([boards.json](boards.json), pictures made by `draw.cjs`). Run 5 is run 4 flipped left to right, and run 7 is run 6 flipped. The enemies that matter in those rounds stand symmetrically, so flipping changes nothing but left and right.
 
-Any melee unit will do, because in the first test runs the hex decided and not the champion. Five different melee units by 1-4 come up in at least 97% of runs, counting only the shops that rounds 1-1 to 1-4 open with, and in practically all runs with three free rerolls (`shops.py`). Being level 5 by 1-4 is agrim's experience. With four units the orange one is left out.
+Any melee unit will do, because in the first test runs the hex decided and not the champion. Five different melee units by 1-4 come up in at least 97% of runs, counting only the shops that rounds 1-1 to 1-4 open with, and in practically all runs with three free rerolls (`shops.py`). Being level 5 by 1-4 is agrim's experience. With four units the orange one is left out and the bench is sold first, because bench units fill open slots (agrim). No later round needs what is sold: those take any five melee units.
 
 **Questions**
 - **Runs 4 and 5, equal ways.** Does a unit always take the way further left (the sim today), or the one nearest its target in a straight line, or neither? The two differ for 21 of the 44 units of agrim's that have two equal ways over all four runs.
