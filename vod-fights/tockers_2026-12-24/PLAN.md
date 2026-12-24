@@ -20,3 +20,5 @@ What each idea predicts
 - Kayn and Olaf both need 2.6. Side (further right first): Olaf in run 2, Kayn in run 3. The Reddit post: Kayn in both.
 - Taric (1.6 or 0.6) and Elise (1.5 or 1.6) have two equal ways, and should choose the same in both runs if the rule is fixed. They can also both want 1.6, where the row nearest the middle (Taric) should win.
 - The loser of a race sets off one tick (1/30 s) later.
+
+**1-4 is now five units, before any path was seen:** agrim says they can usually be level 5 there. Same board as above plus Sett at 3.2. The predictions above stand. Sett has two equal ways too (2.1 or 2.2) and should choose the same one in both runs if the rule is fixed. If only four units are on the board, Sett is the one left out. Pictures: run_2_five_units.png and run_3_five_units.png.
