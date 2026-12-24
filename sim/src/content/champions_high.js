@@ -170,12 +170,18 @@ export const HIGH = {
     } },
   },
   DA_Kayle19: {
-    status: 'built', notes: [],
+    status: 'built', notes: ['Swords left over when the target dies go to her next target (guess)'],
     init(S, u, v) { S.on(u, 'attack', () => { if (u.swords !== undefined) u.swords++; }); S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('APDamage')), 'magic', 'ability', { by: 'passive' })); },
-    cast: { noTarget: true, time: 0, at: 0, lock: 5.3, run(S, u, _t, v) { // the swords hit 0.5s after her 4.5s, and she attacks again from 5.5s on (two casts, read December 24)
+    // Afterwards comes a cast time: her last attack lands at about 4.35s, the area hit at 4.95 to 5.1, and she attacks again from about 5.5 (agrim: the pause is a cast time).
+    // The swords then fall one by one, about 0.1s apart, so with 15 of them she attacks while most are still falling (damage panel, casts at 11.1 in 5-3 and about 12.4 in 5-5 of the fourth recording).
+    cast: { noTarget: true, time: 0, at: 0, lock: 5.3, run(S, u, _t, v) {
       const d = v('Duration'); u.swords = 0; S.mod(u, 'as', v('BonusAttackSpeed'), d); S.mod(u, 'range', 99, d);
-      later(S, u, d, () => { if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.75); }); // she doesn't attack while the swords land (agrim)
-      later(S, u, d + 0.5, () => { const e = live(S, u, u.target ?? u), n = u.swords; u.swords = undefined; if (!e) return; const at = e.hex; S.damage(u, e, n * S.ap(u, v('SwordAPDamage')), 'magic'); for (const k of S.enemiesNear(u, v('AOEHexRange'), at)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+      later(S, u, d, () => {
+        if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.75);
+        const n = u.swords, aim = u.target ?? u; u.swords = undefined; let e = null;
+        later(S, u, 0.5, () => { e = live(S, u, aim); if (e) for (const k of S.enemiesNear(u, v('AOEHexRange'), e.hex)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+        if (n) later(S, u, 0.6, () => repeat(S, u, n, 0.1, () => { const k = live(S, u, e ?? aim); if (k) S.damage(u, k, S.ap(u, v('SwordAPDamage')), 'magic'); }));
+      });
     } },
   },
   DA_Leona19: {
