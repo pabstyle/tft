@@ -8,6 +8,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Stunned units gain Mana. A website said they don't, but the casts in 99 recorded fights fit better when they do. That was the shared cause of three missed Baron Nashor fights (5-3, 5-5, 5-6), which now go to the right winner.
 - The Infernal Idol's hits ignore Armor, and Bard's wave goes through the most enemies and weakens by 30% each time. Both dealt too little in nearly every fight they were in.
 - 3-6 of the Sona game: agrim saw that the enemy Taric should take the hex Zac lands on. Units now turn to an enemy who has just stepped closer, so Taric, Sett and Braum open as they really did. Zac still goes the wrong way, and agrim's odds there are only 5%.
+- The rest of 3-6 is right: with the real first steps of four units (Zac, Olaf, the Idol, Camille) most deaths come within 2 seconds of the recording. agrim still wins only 12 to 17% that way, so it was an unlikely win.
+- Dropped: changing whom a unit attacks when a taunt ends. Three ways gave the same results over 99 fights.
 - Right winner favoured in 91 of 99 fights together with the artifacts below. It was 90 before either, and each alone gives 91 or 92. Not blind. What is left, fight by fight: [sim/STATUS.md](sim/STATUS.md).
 
 **Why player 5 was too weak in the sim: four artifacts did nothing but give stats**
