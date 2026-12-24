@@ -21,7 +21,8 @@ for(const x in GIFTS)(FIFTH[x]??={}).b={fanGifts:GIFTS[x]};
 const GLOVES=[['3-2','b','Renekton',['Tear Of The Goddess',"Nashor's Tooth"]],['4-5','b','Swain',["Striker's Flail","Protector's Vow"]],['5-2','b','Swain',['Hand Of Justice',"Nashor's Tooth"]]];
 
 const RECORDINGS = {
-  'blind_2026-12-23': { extra: FIRST },
+  // K'Sante's Bramble Vest goes on during the fight: a Chain Vest at 1.4s, whole by 5.4s. The damage panel shows it working (194 to 276 every 2.2 to 2.8s from 3.1s on, next to attacks of 86), so he holds it from the start here.
+  'blind_2026-12-23': { extra: FIRST, gloves: [['5-1', 'b', "K'Sante", ['Bramble Vest']]] },
   'blind_2026-12-23b': { extra: THIRD, gloves: [['4-5', 'b', "K'Sante", ['Last Whisper', 'Void Staff']], ['5-5', 'b', 'Syndra', ['Spirit Visage', "Titan's Resolve"]]] },
   'blind_2026-12-23c': { extra: FOURTH, gloves: [['5-3', 'b', 'Locke', ['Sunfire Cape', 'Giant Slayer']], ['6-1', 'a', "K'Sante", ["Titan's Resolve", 'Edge of Night']], ['6-2', 'a', "K'Sante", ['Void Staff', "Nashor's Tooth"]]], charms: [['4-6', 'Jinx', 'Fearless Charm'], ['5-1', 'Shyvana', 'Joyous Charm'], ['5-3', 'Gwen', 'Passion Charm'], ['5-6', 'Jinx', 'Energetic Charm'], ['6-2', 'Gwen', 'Passion Charm']] },
   'blind_2026-12-23d': { extra: FIFTH, gloves: GLOVES },
