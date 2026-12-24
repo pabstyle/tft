@@ -8,7 +8,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - It did, along with Swain and Ziggs, each as the tornado reached them. The sim now knocks up exactly those three, in all 40 runs. Whether it is as wide on both sides is from this one fight. The recorded games score the same on winners.
 
 **Kayle attacks while her swords fall** (agrim: "i think kayle does attack while her swords go, its just she has a cast time")
-- Two recorded casts agree: about 0.75s without attacks after her 4.5 seconds, then the swords land one by one, about 0.1s apart, with attacks between them. The sim dropped all swords at once. Her total damage hardly changes. To be checked on agrim's Kayle game, once the fair test's predictions are saved.
+- Two recorded casts, read from stills, agree: her next attack leaves 1.0s after her 4.5 seconds end, while about half the swords, about 0.1s apart, are still to land. The rest go to someone else if the target dies. The sim dropped all swords at once. Her total damage hardly changes. To be checked on agrim's Kayle game, once the fair test's predictions are saved.
 
 **Champions whose damage was off** (agrim said yes to fixing Graves, Rell, Nunu, Garen, Shyvana and Yuumi)
 - Compared by damage per second alive, new in `score_all.py --rate` and `--why`, since totals also depend on how long a unit lives. Graves and Vladimir were right all along. Then the live damage panel of 33 fights was read hit by hit.

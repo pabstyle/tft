@@ -188,7 +188,7 @@ Read by the other thread (`vod-fights/cast_sweep_2026-12-23.md`, one or two cast
 
 In no recording, so still with a guessed cast length: Alistar and Akali (K/DA). Nidalee, Pyke, Taliyah, Teemo, Rakan and about 20 others were read on December 24 ([readings](../vod-fights/ability_readings_2026-12-24.md)). Aurora, Lulu, Tristana, Locke, Gwen and Mordekaiser were read from the fourth recording (one to three casts each, about 0.07s either way), before its fights were predicted. Mordekaiser's claw line is at least 5 hexes wide and pulls people about one hex, not all the way to him.
 
-Yunara, Ashe and Kayle have no cast time (agrim, December 23). agrim is unsure about Kobuko and Dr. Mundo, so those stay guesses. After her 4.5 seconds Kayle has a cast time of about 0.75s, then attacks again while her swords are still falling, about 0.1s apart (agrim, checked on two casts of the fourth recording).
+Yunara, Ashe and Kayle have no cast time (agrim, December 23). agrim is unsure about Kobuko and Dr. Mundo, so those stay guesses. After her 4.5 seconds Kayle has a cast time and her next attack leaves 1.0s later, while her swords are still falling, about 0.1s apart (agrim, checked on two casts of the fourth recording).
 
 ### Augments, and why True Damage Akali died too early (December 23)
 

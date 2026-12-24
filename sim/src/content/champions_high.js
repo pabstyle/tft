@@ -170,16 +170,17 @@ export const HIGH = {
     } },
   },
   DA_Kayle19: {
-    status: 'built', notes: ['Swords left over when the target dies go to her next target (guess)'],
+    status: 'built', notes: ['Swords left over when the target dies go to her next target. Really they go to someone else, but whom is a guess'],
     init(S, u, v) { S.on(u, 'attack', () => { if (u.swords !== undefined) u.swords++; }); S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('APDamage')), 'magic', 'ability', { by: 'passive' })); },
-    // Afterwards comes a cast time: her last attack lands at about 4.35s, the area hit at 4.95 to 5.1, and she attacks again from about 5.5 (agrim: the pause is a cast time).
-    // The swords then fall one by one, about 0.1s apart, so with 15 of them she attacks while most are still falling (damage panel, casts at 11.1 in 5-3 and about 12.4 in 5-5 of the fourth recording).
-    cast: { noTarget: true, time: 0, at: 0, lock: 5.3, run(S, u, _t, v) {
+    // Afterwards comes a cast time (agrim). Two casts read from stills, 5-3 and 5-5 of the fourth recording: she lifts off right at 4.5s, the area hit lands 0.45 to 0.5s later
+    // where the target stood, even if it has died, and her next attack leaves 1.0s after the 4.5s. The swords fall one by one, about 0.1s apart, so she attacks while about half are still to land.
+    // If the target dies, the rest go to someone else.
+    cast: { noTarget: true, time: 0, at: 0, lock: 5.35, run(S, u, _t, v) {
       const d = v('Duration'); u.swords = 0; S.mod(u, 'as', v('BonusAttackSpeed'), d); S.mod(u, 'range', 99, d);
       later(S, u, d, () => {
-        if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.75);
+        if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.85);
         const n = u.swords, aim = u.target ?? u; u.swords = undefined; let e = null;
-        later(S, u, 0.5, () => { e = live(S, u, aim); if (e) for (const k of S.enemiesNear(u, v('AOEHexRange'), e.hex)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+        later(S, u, 0.5, () => { e = live(S, u, aim); for (const k of S.enemiesNear(u, v('AOEHexRange'), aim.hex)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
         if (n) later(S, u, 0.6, () => repeat(S, u, n, 0.1, () => { const k = live(S, u, e ?? aim); if (k) S.damage(u, k, S.ap(u, v('SwordAPDamage')), 'magic'); }));
       });
     } },
