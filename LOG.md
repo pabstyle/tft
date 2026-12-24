@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Taunts and enemy crits**
+- agrim showed what a taunt looks like (a red-orange ring), so taunts can now be read. Olaf's reaches every enemy that can hit him from where it stands, or was already on him, and lasts about 1s. It isn't a 2-hex circle ([12 taunts of his and three of K'Sante's](vod-fights/taunts_2026-12-24.md)).
+- agrim's idea of reading enemy hits off the live damage panel works for every unit, not only Syndra: [each hit in 3-6 of the third recording](vod-fights/blind_2026-12-23b/panel_3-6.csv). Her ability crit on [four of eight first hits and probably six of eight bounces](vod-fights/blind_2026-12-23b/syndra_hits_3-6.csv), including the one Olaf takes after his taunt.
+
 **Blocked and healing in the app** (agrim: "these numbers need to be added in the sim too so we can compare")
 - The replay now has the game's three panels: Damage, Blocked (split into physical and magic) and Shields and healing, with the Infernal Idol and clones listed too. For a recorded fight the real numbers stand beside the sim's ([how it works](app/README.md#comparing-with-the-in-game-panels)). Damage now counts overkill, as the game does.
 - agrim's screenshots are the panels of 3-6 of the third recording, so [those numbers](vod-fights/blind_2026-12-23b/RESULTS.md) are saved. The sim is close for most units, but its Taric heals and shields about 1,740 and really did 865. The real Olaf blocked mostly magic damage, and the sim's blocks mostly physical.

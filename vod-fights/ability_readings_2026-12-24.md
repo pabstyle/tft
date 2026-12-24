@@ -92,6 +92,6 @@ Zeri's lasers, Nunu's path, Smeech and Vladimir's main cast are in batch 1b.
 
 **Illaoi** looks the same in every fight of R6 from 3-1 to 6-1 (nine compared), so there's no sign she went Platinum. No one opened her tooltip, so this is by look only.
 
-**Olaf's taunt after his revive** (R3 2-5 and 3-6): nobody 2.3 or more hexes away moved toward him in the next 3 seconds. Only the enemy Olaf moved (2-5), and he was next to him before and after. Whom the enemies attack couldn't be seen, so ranged enemies may have switched without moving. The same goes for K'Sante's taunt after his charge.
+**Olaf's and K'Sante's taunts** were read later the same day, once agrim said what a taunt looks like: [taunts_2026-12-24.md](taunts_2026-12-24.md).
 
 **Not looked at:** Thresh, who is only in a round left out of the tests and not tracked.
