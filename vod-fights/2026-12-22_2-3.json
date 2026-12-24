@@ -3,6 +3,7 @@
  "about": "Read from the recording, 8:31.9 to 8:44.6. agrim confirmed the units on December 22 (stars and items not mentioned). Death times are to within about 0.3 seconds.",
  "patch": "19.2b",
  "stage": 2,
+ "arena": "visitor",
  "a": {
   "level": 4,
   "augments": [

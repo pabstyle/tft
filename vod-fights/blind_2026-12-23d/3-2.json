@@ -3,6 +3,7 @@
  "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. Renekton's Thief's Gloves show Tear of the Goddess and Nashor's Tooth. b's instrument was added after the blind test, when the sim's thread noticed it was missing.",
  "patch": "19.2b",
  "stage": 3,
+ "arena": "home",
  "a": {
   "level": 5,
   "augments": [

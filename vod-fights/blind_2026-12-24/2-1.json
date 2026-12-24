@@ -3,6 +3,7 @@
  "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 1. Not confirmed by agrim. Champions and stars rest on the models and badge colours, because the damage panel was not opened. b's level is assumed from its 4 units.",
  "patch": "19.2b",
  "stage": 2,
+ "arena": "home",
  "a": {
   "level": 4,
   "augments": [

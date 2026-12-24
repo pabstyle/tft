@@ -3,6 +3,7 @@
  "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. Swain's Thief's Gloves show Hand Of Justice and Nashor's Tooth. The damage panel shows the Idol with 2 stars. agrim's Pyke is behind a tooltip at the start, near 4.1.",
  "patch": "19.2b",
  "stage": 5,
+ "arena": "visitor",
  "a": {
   "level": 8,
   "augments": [

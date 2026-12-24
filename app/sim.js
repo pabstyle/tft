@@ -17,18 +17,18 @@ function icon(kind, x) {
 function stamp(kind, x, px, py, size) { const s = ICONS[kind], i = s.at.get(x.id), im = sheets[kind]; if (i === undefined || !im.complete || !im.naturalWidth) return false; g.drawImage(im, i % s.cols * s.size, Math.floor(i / s.cols) * s.size, s.size, s.size, px, py, size, size); return true; }
 
 // ---- the board being edited ----------------------------------------------------------------------
-// board = { name, stage, a: { level, options }, b: { ... }, units: [{ champion, star, items, hex }] }
+// board = { name, stage, arena ('home' or 'visitor': where team A is, or nothing for either), a: { level, options }, b: { ... }, units: [{ champion, star, items, hex }] }
 const seat = h => { const t = h < N / 2 ? 0 : 1, k = t ? N - 1 - h : h; return { t, row: 4 - Math.floor(k / 7), col: k % 7 + 1 }; };
 const BANDS = patch.traits.filter(t => t.type === 'band').map(t => t.name).sort();
 const AUGS = [...(patch.augments ?? []).map(a => a.name), ...Object.values(m_setup.HERO_NAMES)].sort(); // the augments the sim knows
 const teamOf = u => (u.hex < N / 2 ? 0 : 1);
 function toSpec(b = board) {
-  const o = { ...(b.name ? { name: b.name } : {}), patch: patch.patch, stage: b.stage };
+  const o = { ...(b.name ? { name: b.name } : {}), patch: patch.patch, stage: b.stage, ...(b.arena ? { arena: b.arena } : {}) };
   for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), ...(b[k].others?.length ? { others: b[k].others } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, row: s.row, col: s.col, items: u.items }; }) };
   return o;
 }
 function fromSpec(s) {
-  const b = { name: typeof s.name === 'string' ? s.name.slice(0, 60) : '', stage: Math.min(7, Math.max(1, Math.round(+s.stage) || 4)), units: [] }, used = new Set();
+  const b = { name: typeof s.name === 'string' ? s.name.slice(0, 60) : '', stage: Math.min(7, Math.max(1, Math.round(+s.stage) || 4)), ...(['home', 'visitor'].includes(s.arena) ? { arena: s.arena } : {}), units: [] }, used = new Set();
   if (!s.a && !s.b) throw new Error('That text isn\'t a board');
   for (const [i, k] of ['a', 'b'].entries()) {
     const T = s[k] ?? {}, op = T.options ?? {}; b[k] = { level: Math.min(11, Math.max(0, Math.round(+T.level) || 0)), options: {} }; const aug = Array.isArray(T.augments) ? [...new Set(T.augments)].filter(n => AUGS.includes(n)).slice(0, 3) : []; if (aug.length) b[k].augments = aug; if (['Rising Star', 'Superstar'].includes(op.seraphineForm)) b[k].options.seraphineForm = op.seraphineForm; if (+op.bling > 0) b[k].options.bling = Math.min(9999, Math.round(+op.bling));
@@ -293,6 +293,10 @@ function teams() {
     const ul = el('ul', 'traits'); for (const x of tr) { const next = x.steps.find(q => q > x.count), li = el('li', x.tier || !x.steps.length ? 'on' : '', `${x.t.name} ${x.count}${next ? '/' + next : ''}`); li.title = x.tier ? 'Active' : 'Not active yet'; ul.append(li); } s.append(ul);
     const row = el('div', 'row'), names = tr.filter(x => x.tier).map(x => x.t.name), o = board[T].options;
     if (i === 0) row.append(num('Stage', 'stageNo', board.stage, 1, 7, v => change(b => { b.stage = v || 4; })));
+    if (i === 0) { // units walk the other way round equal paths for the visitor
+      const l = el('label', '', 'Fight on'), q = el('select'); q.id = 'arena'; for (const [v, n] of [['', 'Either arena'], ['home', 'Team A\'s arena'], ['visitor', 'Team B\'s arena']]) { const x = el('option', '', n); x.value = v; q.append(x); }
+      q.value = board.arena ?? ''; q.onchange = () => change(b => { if (q.value) b.arena = q.value; else delete b.arena; }); l.append(q); row.append(l);
+    }
     row.append(num('Player level', 'level' + T, board[T].level, 1, 11, v => change(b => { b[T].level = v; }), String(us.length || 1)));
     if (names.includes('Hyperpop')) row.append(num('Hype', 'hype' + T, o.hype, 0, 9999, v => change(b => { if (v) b[T].options.hype = v; else delete b[T].options.hype; }), '0')); // only Kobuko uses it
     const mine = board[T].augments ?? [];
@@ -315,7 +319,7 @@ function teams() {
 [0, 1].forEach(i => { $('to' + 'AB'[i]).onclick = () => { side = i; sel = -1; refresh(); }; });
 $('uRemove').onclick = () => remove(sel); $('undo').onclick = () => travel(past, future); $('redo').onclick = () => travel(future, past);
 $('clear').onclick = () => { change(b => { b.units = []; b.a.options = {}; b.b.options = {}; delete b.a.augments; delete b.b.augments; delete b.a.others; delete b.b.others; }); say('Board cleared. Undo brings it back.'); };
-$('swap').onclick = () => change(b => { for (const u of b.units) u.hex = N - 1 - u.hex; [b.a, b.b] = [b.b, b.a]; });
+$('swap').onclick = () => change(b => { for (const u of b.units) u.hex = N - 1 - u.hex; [b.a, b.b] = [b.b, b.a]; if (b.arena) b.arena = b.arena === 'home' ? 'visitor' : 'home'; });
 $('mirror').onclick = () => { change(b => { const a = b.units.filter(u => teamOf(u) === 0); b.units = [...a, ...a.map(u => ({ ...u, items: [...u.items], hex: N - 1 - u.hex }))]; b.b = JSON.parse(JSON.stringify(b.a)); }); say('Team B is now a copy of team A.'); };
 function loadBoard(spec, note) { try { const b = fromSpec(spec); if (mode !== 'edit') show('edit'); change(d => { for (const q of Object.keys(d)) delete d[q]; Object.assign(d, b); }); sel = -1; refresh(); say(note); return true; } catch (e) { say(e.message); return false; } }
 function savedList() { const l = store.get(SAVED); return Array.isArray(l) ? l : []; }
@@ -439,7 +443,7 @@ const PANELS = {
 };
 let panel = PANELS[store.get('tftsim.panel')] ? store.get('tftsim.panel') : 'damage';
 $('panels').replaceChildren(...Object.entries(PANELS).map(([k, p]) => { const b = el('button', '', p.name); b.type = 'button'; b.onclick = () => { panel = k; store.set('tftsim.panel', k); if (S) { table(); draw(); } }; b.dataset.k = k; return b; }));
-const boardKey = s => { const { name: _n, ...o } = toSpec(fromSpec(s)); for (const t of ['a', 'b']) o[t].units.sort((x, y) => x.row - y.row || x.col - y.col); return JSON.stringify(o); };
+const boardKey = s => { const { name: _n, arena: _a, ...o } = toSpec(fromSpec(s)); for (const t of ['a', 'b']) o[t].units.sort((x, y) => x.row - y.row || x.col - y.col); return JSON.stringify(o); };
 /** What the game's own panels said, if this is exactly the board of a recorded fight. */
 function realNumbers() { const key = boardKey(P.spec); for (const f of (app.recorded ?? []).flatMap(g => g.fights)) if (f.real) try { if (boardKey(f.spec) === key) return f.real; } catch { /* from an older patch */ } return null; }
 /** One row for every unit in the fight, so also the Infernal Idol and clones. "Usual" is the middle of all runs. */

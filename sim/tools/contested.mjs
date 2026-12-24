@@ -2,7 +2,7 @@
 //   node tools/contested.mjs [-v] [FOLDER ...]      (default: the last four recordings)
 // Goes through the recorded paths of the last four recordings. A case counts when the loser had only one shortest first step towards
 // its target, the hex was empty, and the recording shows another unit taking it. -v lists every case.
-// Compares the sim's order (rows nearest the middle, then right to left) with a player's claim: Fighters and Assassins first, then higher Attack Speed
+// Compares the sim's order (rows nearest the middle, then right to left on the own screen) with a player's claim: Fighters and Assassins first, then higher Attack Speed
 // (reddit.com/r/CompetitiveTFT/comments/1w6lliu, from Set 18).
 import { readFileSync } from 'node:fs';
 import { X, Y, NEIGHBOURS } from '../src/hex.js';
@@ -40,12 +40,12 @@ for (const folder of named.length ? named : ['blind_2026-12-23b', 'blind_2026-12
   for (const loser of units) if (loser.ways.length === 1 && loser.went !== undefined && loser.went !== loser.ways[0])
     for (const winner of units) if (winner !== loser && winner.ways.length && winner.went === loser.ways[0]) cases.push({ where: `${folder.slice(6)} ${round}`, winner, loser });
 }
-const off = k => Math.abs(Y[k.hex] - MIDDLE), row = c => { const d = off(c.loser) - off(c.winner); return Math.abs(d) > 0.3 ? d : 0; }, right = c => X[c.winner.hex] - X[c.loser.hex];
+const off = k => Math.abs(Y[k.hex] - MIDDLE), row = c => { const d = off(c.loser) - off(c.winner); return Math.abs(d) > 0.3 ? d : 0; }, right = c => (c.winner.u.team ? -1 : 1) * (X[c.winner.hex] - X[c.loser.hex]); // on the winner's own screen
 const role = c => c.winner.first - c.loser.first, speed = c => c.winner.speed - c.loser.speed;
 const same = cases.filter(c => !row(c) && c.winner.u.team === c.loser.u.team);
 for (const [name, list] of [['All cases', cases], ['Teammates in the same row, as in the claim', same]]) {
   console.log(`${name}: ${list.length}`);
-  for (const [rule, f] of [['row nearest the middle', row], ['further right', right], ['Fighters and Assassins', role], ['higher Attack Speed', speed], ['Fighters and Assassins, then higher Attack Speed', c => role(c) || speed(c)]]) {
+  for (const [rule, f] of [['row nearest the middle', row], ['further right on their own screen', right], ['Fighters and Assassins', role], ['higher Attack Speed', speed], ['Fighters and Assassins, then higher Attack Speed', c => role(c) || speed(c)]]) {
     const s = list.map(f); console.log(`  ${rule}: right ${s.filter(x => x > 1e-6).length}, wrong ${s.filter(x => x < -1e-6).length}, no say ${s.filter(x => Math.abs(x) <= 1e-6).length}`);
   }
 }

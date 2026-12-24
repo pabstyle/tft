@@ -3,6 +3,7 @@
  "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. b really has two Ezreals.",
  "patch": "19.2b",
  "stage": 3,
+ "arena": "visitor",
  "a": {
   "level": 7,
   "augments": [

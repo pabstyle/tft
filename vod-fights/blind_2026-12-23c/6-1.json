@@ -3,6 +3,7 @@
  "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. K'Sante's Thief's Gloves show Titan's Resolve and Edge of Night.",
  "patch": "19.2b",
  "stage": 6,
+ "arena": "home",
  "a": {
   "level": 9,
   "augments": [

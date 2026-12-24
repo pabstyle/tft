@@ -3,6 +3,7 @@
  "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. b shows the True Damage counter \"0/30\".",
  "patch": "19.2b",
  "stage": 3,
+ "arena": "home",
  "a": {
   "level": 5,
   "augments": [

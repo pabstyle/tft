@@ -3,6 +3,7 @@
  "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. The badge of b's Sett is covered, its star comes from the damage panel.",
  "patch": "19.2b",
  "stage": 2,
+ "arena": "home",
  "a": {
   "level": 4,
   "augments": [

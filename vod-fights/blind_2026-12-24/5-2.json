@@ -3,6 +3,7 @@
  "about": "Board only, read from the sixth recording at the moment the fight starts. The predictions were saved before any result was read. Opponent: player 4. Not confirmed by agrim. Champions and stars rest on the models and badge colours, because the damage panel was not opened. agrim fields 10 at level 9 with a Tacticians Crown still on the item bench. Hype is read off the counter (1287 of 1300). Seraphine's Superstar form is inferred from her model and b's five 3-star champions.",
  "patch": "19.2b",
  "stage": 5,
+ "arena": "home",
  "a": {
   "level": 9,
   "augments": [

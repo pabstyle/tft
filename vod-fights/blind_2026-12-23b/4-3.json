@@ -3,6 +3,7 @@
  "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. b shows a Hype counter of 174; the target is hidden.",
  "patch": "19.2b",
  "stage": 4,
+ "arena": "home",
  "a": {
   "level": 8,
   "augments": [

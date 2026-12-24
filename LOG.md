@@ -4,9 +4,18 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**How long a unit waits when its target dies** (agrim noticed that units don't update their path instantly)
+- Read 91 cases, 30 of them checked by eye ([readings](vod-fights/walk_after_kill/README.md)). There is no fixed wait: it runs from 0 to about 0.6s, and seems shorter the longer ago the unit's own last attack landed. That last part still needs a test on other cases.
+- Also read whose arena each of 105 fights was on ([list](vod-fights/home_or_visitor.csv)): 61 at home, 44 as the visitor.
+
 **The three Tocker's Trials test runs** (agrim played all three)
 - agrim played the same boards against the same enemies in runs 1 and 2, and every unit walked the same hexes at the same times. In run 3 two pairs swapped places and took over each other's routes, so the starting place decides who gets a hex, not the champion ([readings](vod-fights/tockers_2026-12-24/tests/README.md)).
 - The right-hand unit of the two got the hex each time. The runs only cover pairs side by side in one row on agrim's side.
+
+**Movement rebuilt from the test runs**
+- The board has one fixed left and right, and a visitor sees it turned around. The sim never knew that. A prediction of which fights were on agrim's arena, made from the paths alone, was right in 59 of 69 fights and in all 32 clear ones ([test](sim/predictions/2026-12-24_home_or_visitor.md)). Every fight file now says whose arena it was, and the app lets agrim choose.
+- The sim's units now all plan at once, and a unit that loses its hex tries again a tick later. Nothing in walking is random any more. Units in the right place after 1s went from about 81 to 87.5% over five recordings, but the right winners stayed at 68 of 76 ([STATUS.md](sim/STATUS.md)).
+- agrim noticed that units don't change their path instantly. While walking they decide at every hex without delay. After a kill a standing unit often waits up to 0.7s. 91 cases gave no clear rule, so that isn't in the sim yet.
 
 **agrim's first Tocker's Trials run** (agrim: "the best way to go is for me to just play a tockers game, send it to you, and then you can gauge what each level looks like")
 - Read both boards of all 30 rounds, agrim's gold and levels, and the first 5 seconds of every fight ([tockers_2026-12-24](vod-fights/tockers_2026-12-24/README.md)), so the test boards only ask for what agrim can get.

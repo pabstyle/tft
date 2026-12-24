@@ -3,6 +3,7 @@
  "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Level of b is its unit count. Stand-ins: Qiyana, Senna. True Damage side (A or B) not known, please run both.",
  "patch": "19.2b",
  "stage": 2,
+ "arena": "visitor",
  "a": {
   "level": 4,
   "augments": [

@@ -132,7 +132,7 @@ function dryRun(f, iv) {
 }
 
 export function build(P, seed = 1, record = false, luck = null) {
-  const S = new Fight({ rules: P.rules.values, seed, stage: P.stage, record }); S.luck = luck; // luck: see src/lineup.js
+  const S = new Fight({ rules: P.rules.values, seed, stage: P.stage, record, arena: P.spec.arena }); S.luck = luck; // luck: see src/lineup.js
   S.teamOpt = P.teams.map(T => T.opt);
   P.teams.forEach((T, team) => {
     for (const p of T.units) {

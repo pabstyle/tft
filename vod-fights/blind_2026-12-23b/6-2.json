@@ -3,6 +3,7 @@
  "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. agrim picks Heartsteel for Sona during planning. Annie's star is hidden, 1 is assumed. b's Illbeats mix isn't read. a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7. b's dummy is listed under others, not units.",
  "patch": "19.2b",
  "stage": 6,
+ "arena": "home",
  "a": {
   "level": 10,
   "augments": [

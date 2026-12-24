@@ -3,6 +3,7 @@
  "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. Swain's Thief's Gloves show Striker's Flail and Protector's Vow. agrim's Malzahar is behind a tooltip at the start, his hex comes from the rounds around it.",
  "patch": "19.2b",
  "stage": 4,
+ "arena": "visitor",
  "a": {
   "level": 7,
   "augments": [
