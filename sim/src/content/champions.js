@@ -67,12 +67,13 @@ export const CHAMPIONS = {
   },
   DA_Evelynn19: {
     // Her cast times in agrim's round 2-5 (4.9, 9.5, 12.9, 16.6, 21.3) need a late first attack and a Mana lock of about 0.5s.
-    status: 'partial', notes: ['Where she lands at the start is only right when her target stands still: 5 of 10 openings read are wrong. In most of those the target had just set off, or a hex behind it had just been left', 'Untargetable for 15s, but the 50% Durability needs 3 other allies alive. The text could also mean both need them'],
+    status: 'partial', notes: ['Where she lands at the start is only known when her target stands still. When it has just set off, the sim is usually wrong', 'Untargetable for 15s, but the 50% Durability needs 3 other allies alive. The text could also mean both need them'],
     init(S, u, v) {
       S.on(u, 'start', () => {
         S.untargetable(u, v('PassiveDuration')); u.canMove = u.canAttack = false; // she doesn't walk or attack until she reappears
-        let t; S.after(S.dt, () => { t = u.target; }); // her pick from before anyone moved
-        S.after(S.R.opening_teleport_at, () => { if (t && !u.dead) u.landed = S.dash(u, straightBehind(S, u, t), 0.3); });
+        // Her pick is from before anyone moved. Behind a target that stands still she has the hex before anyone can walk onto it.
+        let t, held = -1; S.after(S.dt, () => { t = u.target; if (S.R.opening_teleport_holds_hex && t && !(t.plan >= 0)) { held = straightBehind(S, u, t); if (held >= 0) S.grid[held] = u.i; } });
+        S.after(S.R.opening_teleport_at, () => { if (held >= 0) S.grid[held] = -1; if (t && !u.dead) u.landed = S.dash(u, held >= 0 ? held : straightBehind(S, u, t), 0.3); });
         S.after(S.R.opening_teleport_at + 0.3, () => { u.canMove = u.canAttack = true; u.ready = u.landed ? 1 : 1 - 0.35 * S.attackSpeed(u); }); // first hit at 1.05s when she stayed put (2-5), 0.77s when she landed (2-6)
       });
       S.on(u, 'reduce', () => (S.time < v('PassiveDuration') && S.allies(u).length - 1 >= v('PassiveNumAllies') ? v('PassiveDurability') : 0));

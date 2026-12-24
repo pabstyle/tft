@@ -340,6 +340,12 @@ test("Renata's Toxin takes two unpoisoned enemies first, and Syndra's ball bounc
   assert.ok(!S.log.some(e => e.type === 'damage' && e.kind === 'ability' && e.u === 4 && S.units[e.v].name === 'Katarina'));
 });
 
+test("Evelynn has the hex behind a standing target before Kennen can walk there (K/DA Tocker's run, 2-3)", () => {
+  const S = build(prepare(JSON.parse(readFileSync(new URL('../../vod-fights/tockers_2026-12-24b/2-3.json', import.meta.url))), patch, files), 1, true), at = (n, team) => S.units.find(u => u.name === n && u.team === team).i, eve = at('Evelynn', 0), kennen = at('Kennen', 1); S.run();
+  const place = (i, t) => { const [x, y] = S.frames.find(f => f[0] >= t + 0.099)[1][i]; let best = 0; for (let h = 0; h < 56; h++) if (Math.hypot(X[h] - x, Y[h] - y) < Math.hypot(X[best] - x, Y[best] - y)) best = h; const r = 4 - Math.round(Y[best] / (Math.sqrt(3) / 2)); return `${r}.${Math.round(r % 2 ? X[best] + 1 : X[best] + 0.5)}`; };
+  assert.equal(place(eve, 0.4), '-1.2'); assert.deepEqual([0, 0.4, 0.8, 1.2, 1.7].map(t => place(kennen, t)), ['-1.1', '-2.1', '-2.2', '-2.3', '-1.4']);
+});
+
 test('round 2-6: Evelynn lands on b r2c3 when Katarina stands beside her target', () => {
   const S = build(prepare(spec([{ champion: 'Evelynn', row: 1, col: 2 }], [{ champion: 'Lillia', row: 1, col: 4 }, { champion: 'Katarina', row: 1, col: 3 }]), patch, files), 1, true); S.run();
   assert.equal(S.log.find(e => e.type === 'dash').to, fromSeat(1, 2, 3));

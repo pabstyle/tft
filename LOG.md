@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**The K/DA run scored** (agrim played it, all 18 fights won)
+- The sim favoured agrim in 15 of 18, and 86% of units stood in the right place after 1s. It is clearly off on lengths. Lone enemies (Locke in 2-5, the Akalis in 3-5) live two to three times longer for real, while other teams die sooner than in the sim, so Tocker's enemies may not have normal Health ([scores](sim/predictions/2026-12-24b_scores.md)).
+- Evelynn now takes the hex behind a standing target before anyone else can. In 2-3 that also makes the enemy Kennen walk his real path. The idea for walking targets failed its test and was dropped.
+
 **Two of agrim's Tocker's runs predicted before their results** (agrim: "new vod is in. got a bunch of kda, rakan, vlad")
 - 18 fights, 2-2 to 3-9, with where units walk and where Evelynn lands. Saved with the code that made them ([predictions](sim/predictions/2026-12-24b_tockers_18_fights.md)). 3-10 is left out, because agrim adds items during the fight.
 - Then 9 fights of a second run, 1-6 to 2-5, with what Lulu casts and on whom ([predictions](sim/predictions/2026-12-24c_tockers_9_fights.md)).
