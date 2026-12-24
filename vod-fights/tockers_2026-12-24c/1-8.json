@@ -1,0 +1,125 @@
+{
+ "name": "agrim's third Tocker's Trials run, December 24, round 1-8",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 1,
+ "arena": "tockers",
+ "a": {
+  "level": 5,
+  "augments": [
+   "Crit Rune"
+  ],
+  "options": {
+   "hype": 24
+  },
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Kobuko",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Yunara",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Needlessly Large Rod",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Tristana",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Pentakill Ghoul",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ }
+}
