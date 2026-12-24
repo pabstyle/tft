@@ -1,0 +1,154 @@
+{
+ "name": "agrim's second full Tocker's Trials run, December 24, round 2-2",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "tockers",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Pandora's Bench"
+  ],
+  "units": [
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Spear of Shojin",
+     "Jeweled Gauntlet",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Infinity Edge",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Varus",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Tear Of The Goddess"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Blue Buff",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Blue Buff",
+     "Blue Buff",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Blue Buff",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Tear Of The Goddess"
+    ]
+   }
+  ]
+ }
+}
