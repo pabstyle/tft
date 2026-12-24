@@ -95,3 +95,24 @@ Zeri's lasers, Nunu's path, Smeech and Vladimir's main cast are in batch 1b.
 **Olaf's and K'Sante's taunts** were read later the same day, once agrim said what a taunt looks like: [taunts_2026-12-24.md](taunts_2026-12-24.md).
 
 **Not looked at:** Thresh, who is only in a round left out of the tests and not tracked.
+
+## From the Kayle game (R7, read December 25)
+
+Seraphine isn't on any board of this game, so she is still unread.
+
+**Kayle**, 24 casts of agrim's in 4-1 to 7-1, two or three a fight. Both her Flickerblades count her attacks, so an attack shows as the number going up. Last and next attack are from all 24 casts, the rest from stills of six.
+
+| Seconds after the Mana bar empties | First cast (14 to 16 stacks) | Second cast (34 to 37 stacks) |
+|---|---|---|
+| Last attack leaves | 3.97 to 4.23 | up to 4.1 |
+| She lifts off, and stops attacking | 4.4 | 4.2 |
+| The ring of swords flies up | 4.7 | 4.45 |
+| She is back down | 5.0 | 4.7 |
+| The area hits | 5.1 (5-2 and 6-6) | not read here, 4.93 in R4 |
+| Next attack leaves | 5.55 to 5.8 | 5.2 to 5.4 |
+
+- No attack leaves between 4.23 and 5.2 in any of the 24. So she stops a little before 4.5 on the clock used here. The bar empties about 0.25 after the cast starts, so 4.5 seconds from the real start is about 4.25 here, which fits.
+- The first cast runs about 0.2 later than the second. A likely reason, not proven: the finish waits for her next attack, and she attacks slower in the first cast.
+- Where nobody is in range after the cast, she walks from about 5.0 (4-1, 4-3, 5-3 and 6-2).
+
+**Alistar**, 1 star, one cast (6-2, the enemy's, in a crowd). His Health goes up at about -0.3, before the bar empties. He slams at about 0.4 to 0.45, and agrim's units next to him are in the air from then. Stars show over them for about 1.5. First Mana back at 1.33. So from heal to slam is about 0.7. His next attack wasn't clear. Fair.
