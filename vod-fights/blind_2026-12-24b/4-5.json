@@ -1,0 +1,162 @@
+{
+ "name": "agrim's Kayle game, December 24, round 4-5",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. A 2 star Gnar stands on the enemy's bench with a Health bar showing; he is not in the fight. The enemy's Illbeats Mixer is not read. The enemy Idol could be one row nearer the front.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "home",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Living Forge",
+   "Augmented Power",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Steadfast Heart",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Flickerblades",
+     "Flickerblades"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 4,
+    "col": 1
+   }
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Illbeats Crown",
+   "Corrosion",
+   "Portable Forge"
+  ],
+  "units": [
+   {
+    "champion": "Draven",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Blue Buff"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Recurve Bow",
+     "IllBeats Emblem",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Vayne",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Chain Vest"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Chain Vest",
+     "Warmog's Armor",
+     "Lightshield Crest"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 3,
+    "col": 7
+   }
+  }
+ }
+}

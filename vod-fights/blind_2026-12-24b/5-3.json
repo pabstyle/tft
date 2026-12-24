@@ -1,0 +1,164 @@
+{
+ "name": "agrim's Kayle game, December 24, round 5-3",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. Yasuo's Thief's Gloves show Guinsoo's Rageblade and Red Buff. A purple flash covers the board as the fight starts; the enemy's names were read just before and after it.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "visitor",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Living Forge",
+   "Augmented Power",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Spirit Visage",
+     "Steadfast Heart",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Locke",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Red Buff",
+     "Void Staff",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rabadon's Deathcap",
+     "Flickerblades",
+     "Flickerblades"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 4,
+    "col": 1
+   }
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Pain into Passion",
+   "The Drop II",
+   "Beltsmith II"
+  ],
+  "units": [
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Miss Fortune",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Morellonomicon",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Yasuo",
+    "star": 2,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Thief's Gloves",
+     "Guinsoo's Rageblade",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Amumu",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Crownguard",
+     "Evenshroud",
+     "Dragon's Claw"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 12
+  }
+ }
+}

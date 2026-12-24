@@ -1,0 +1,118 @@
+{
+ "name": "agrim's Kayle game, December 24, round 3-5",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 1. Not confirmed by agrim. The enemy's gold (Gambler's Blade) is not read. agrim has 2 Illbeats and the Mixer was not seen opened.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "home",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Living Forge",
+   "Augmented Power"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Shimmerscale Essence",
+   "Small Grab Bag"
+  ],
+  "units": [
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Recurve Bow",
+     "Jeweled Gauntlet",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Red Buff",
+     "Gambler's Blade"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Mogul's Mail"
+    ]
+   }
+  ]
+ }
+}

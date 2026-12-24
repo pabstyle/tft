@@ -1,0 +1,154 @@
+{
+ "name": "agrim's Kayle game, December 24, round 4-2",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. The enemy's instrument is the Maracas. The enemy count of Rabadon's Deathcap takedowns (Deadlier Caps) is not read.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "visitor",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Living Forge",
+   "Augmented Power",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Steadfast Heart",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Locke",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Flickerblades",
+     "Flickerblades"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 2,
+    "col": 4
+   }
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Deadlier Caps",
+   "Augmented Power",
+   "Commerce Core"
+  ],
+  "units": [
+   {
+    "champion": "Zoe",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Jeweled Gauntlet",
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Zac",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 2,
+     "col": 4
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "name": "agrim's Kayle game, December 24, round 4-1",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. Qiyana's Thief's Gloves show Gargoyle Stoneplate and Sunfire Cape. Yone rests on his model only.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "home",
+ "a": {
+  "level": 7,
+  "augments": [
+   "Living Forge",
+   "Augmented Power"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Steadfast Heart",
+     "Spirit Visage",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Viego",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Kayle",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Flickerblades",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Pain into Passion",
+   "The Drop II"
+  ],
+  "units": [
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Guinsoo's Rageblade",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Qiyana",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Thief's Gloves",
+     "Gargoyle Stoneplate",
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Yone",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Yasuo",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Amumu",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Dragon's Claw"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 27
+  }
+ }
+}

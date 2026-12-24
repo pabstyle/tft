@@ -1,0 +1,131 @@
+{
+ "name": "agrim's Kayle game, December 24, round 3-6",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim. The enemy has two K'Santes.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 7,
+  "augments": [
+   "Living Forge",
+   "Augmented Power"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Viego",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Flickerblades"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Golden Gamble",
+   "Late Game Specialist"
+  ],
+  "units": [
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow",
+     "Spear of Shojin",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Negatron Cloak",
+     "Evenshroud",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 181
+  }
+ }
+}

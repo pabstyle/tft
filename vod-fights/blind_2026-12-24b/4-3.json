@@ -1,0 +1,164 @@
+{
+ "name": "agrim's Kayle game, December 24, round 4-3",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "visitor",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Living Forge",
+   "Augmented Power",
+   "Invested+"
+  ],
+  "units": [
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Spirit Visage",
+     "Steadfast Heart",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Locke",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 2,
+    "col": 7
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Flickerblades",
+     "Flickerblades"
+    ]
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 4,
+    "col": 1
+   }
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Worth the Wait II",
+   "4/4 Time",
+   "Exclusive Customization"
+  ],
+  "units": [
+   {
+    "champion": "Ezreal",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Alune",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Yone",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   },
+   {
+    "champion": "Kayn",
+    "star": 2,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Protector's Vow",
+     "Dragon's Claw"
+    ]
+   }
+  ],
+  "options": {
+   "biases": [
+    "Ezreal",
+    "Sett"
+   ],
+   "spotlight": {
+    "row": 4,
+    "col": 7
+   }
+  }
+ }
+}
