@@ -465,6 +465,7 @@ test("Yunara has no cast time: her attacks keep their rhythm through a cast (agr
 
 test("Kayle has a cast time after her 4.5s, then attacks while her swords still fall (agrim)", () => {
   const S = build(prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Kayle', star: 2, row: 3, col: 4, items: ["Guinsoo's Rageblade", "Guinsoo's Rageblade"] }] }, b: { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] } }, patch, files, {}), 3, true), u = S.units[0]; S.units[1].hp = S.units[1].maxHp = 60000;
+  S.units[1].canAttack = S.units[1].usesMana = false; S.units[1].base.hp = 60000; // so that she lives through the whole ability
   const casts = [], attacks = []; S.on(u, 'cast', () => casts.push(S.time)); S.on(u, 'attack', () => attacks.push(S.time)); S.run();
   assert.ok(casts.length >= 1); for (const c of casts) assert.ok(!attacks.some(t => t > c + 4.52 && t < c + 5.23), `cast ${c}`);
   const c = casts[0], swords = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.by !== 'passive' && e.t > c && e.t < c + 8).map(e => e.t); assert.ok(attacks.some(t => t > c + 5.2 && t < swords.at(-1)));
