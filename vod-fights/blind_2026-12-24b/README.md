@@ -1,6 +1,11 @@
 # Seventh normal recording (Kayle game), December 24: blind test boards
 
-23 of agrim's own fights (2-1 to 7-1) from `A:\recordings\2026-12-24 23-50-26.mp4`, patch 19.2b. **Boards only.** Winners, lengths, deaths, damage, casts and paths are held back until the sim's predictions are saved.
+23 of agrim's own fights (2-1 to 7-1) from `A:\recordings\2026-12-24 23-50-26.mp4`, patch 19.2b. The boards were sent first, and the results were read only after the sim's predictions were saved (commit bdca808). agrim won 16 of 23, and the game.
+
+- [RESULTS.md](RESULTS.md) and totals.json: winners, lengths, deaths, casts and the damage panel.
+- `paths_first_5s.csv` and `routes_first_5s.csv`: every unit's path in the first 5 seconds, 10 times a second. Use routes. The columns are explained at the top of [routes.py](../reader/routes.py).
+
+How the boards were read:
 
 - Left out because items go on during the fight (agrim's rule): 5-1 (agrim's Mel), 5-5 (the enemy Xayah and Kennen) and 5-6 (the enemy Bard). They are in `dropped/`. Late items were checked on both sides at 3 and 7 seconds; one added later could be missed.
 - Champions and stars were checked against the damage panel's portraits in 4-2, 4-3, 4-5, 4-6, 5-1, 5-2, 5-5, 5-6 and 6-1 to 6-6. In 2-1 and 2-5 it showed agrim's side only. The other rounds rest on the models, the badge colours and agrim's shop.
@@ -28,3 +33,11 @@ agrim used no stat boosters, charms or contracts, and has no Rakan, Kai'Sa, Sera
 - The Biases in 5-2 (7 Heartsteel champions, no grille showing), and the Mixer: player 7's in 3-2 and 4-5, and agrim's in 3-5 (Braum and Illaoi; it was not seen opened).
 - The Artifacts' counts, the Rabadon's Deathcap takedowns of Deadlier Caps (2-2, 4-2), and the gold of enemies with Gambler's Blade.
 - An enemy's charms or stat boosters, which can't be seen.
+
+## Paths
+
+- Each unit's bar height is taken from before zero, so there is nothing to give back: the median `late` is 0, and a unit at rest is 0.03 hexes from a hex's middle.
+- **Wrong, don't use:** Braum (b) in 4-5 and Akali (b) in 5-3 (their names went to units on the bench), and Qiyana (b) in 4-1 after 0.6s (behind agrim's name tag).
+- **Don't trust:** Gnar (b) in 3-2, Locke (a) and Idol (a) in 4-2, K'Sante (b) in 5-2, Idol (a) in 5-3, Alistar (b) in 6-2. Lee Sin (b) in 6-2 has his bar height guessed, because his bar wasn't on its usual place before zero.
+- agrim's Gnar stands still for the first 5 seconds in every round but 3-3, where he goes to row 3. His `fit` is over 0.12 only because his bar moves with his attacks.
+- agrim's Olaf often stops 0.4 to 0.5 hexes from a hex's middle (3-3, 4-1 to 4-6, 6-3, 6-6, 7-1). Whether he or only his bar stands there wasn't checked, so go by his first step.

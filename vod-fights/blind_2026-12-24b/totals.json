@@ -1,0 +1,631 @@
+{
+ "about": "# Results of the Kayle game's blind test (agrim's seventh normal recording, December 24)\n\nWritten after the predictions were saved in sim/predictions/2026-12-24d_normal_23_fights.md (commit bdca808), without looking at them. a is agrim. a won {won} of {of} ({rounds}); b won {lost}.\n\nWinners and lengths come from stills around each fight's end, with the panel's tick or cross and both players' health. Damage, Blocked, and Shields and Healing are the final totals from the in-game panels, where agrim opened them. A blank means that tab wasn't open or that row wasn't visible. ≤ means the row was below the visible list.\n\nDeaths and casts come from the reader, which follows each Health and Mana bar. A death is the last moment a bar was seen. ? after a death means it isn't sure, and ? alone means it isn't known. Seconds from fight zero. Deaths the reader got wrong are corrected from stills and said so under the round. From 4-2 on the boards are crowded, so front line deaths can be off by a second or so.\n\nThe numbers are also in totals.json, for scripts.",
+ "rounds": {
+  "2-1": {
+   "winner": "a",
+   "seconds": 21.1,
+   "note": "Only agrim's damage was open.",
+   "dies": {
+    "a Braum": "alive"
+   },
+   "a": {
+    "dealt": {
+     "Gnar": 1657,
+     "Braum": 750,
+     "Taric": 525
+    }
+   }
+  },
+  "2-2": {
+   "winner": "a",
+   "seconds": 25.3,
+   "note": "Only agrim's damage was open.",
+   "a": {
+    "dealt": {
+     "Gnar": 2408,
+     "Braum": 797,
+     "Taric": 553
+    }
+   }
+  },
+  "2-3": {
+   "winner": "a",
+   "seconds": 19.4,
+   "note": "Only agrim's damage was open.",
+   "dies": {
+    "b Sett": "5.3?"
+   },
+   "a": {
+    "dealt": {
+     "Gnar": 1982,
+     "Samira": 1017,
+     "Taric": 608,
+     "Braum": 399
+    }
+   }
+  },
+  "2-5": {
+   "winner": "b",
+   "seconds": 14.4,
+   "note": "Only agrim's damage was open.",
+   "a": {
+    "dealt": {
+     "Gnar": 945,
+     "Samira": 317,
+     "Taric": 201,
+     "Braum": 21
+    }
+   }
+  },
+  "2-6": {
+   "winner": "a",
+   "seconds": 19.9,
+   "note": "Only agrim's damage was open.",
+   "a": {
+    "dealt": {
+     "Gnar": 1988,
+     "Samira": 851,
+     "Taric": 573,
+     "Braum": 407
+    }
+   }
+  },
+  "3-1": {
+   "winner": "a",
+   "seconds": 29.3,
+   "note": "Only agrim's damage was open. Lucian's bar was lost in his dashes; his death is from stills.",
+   "dies": {
+    "b Lucian": "23.8",
+    "b Senna": "29.3"
+   },
+   "a": {
+    "dealt": {
+     "Gnar": 3818,
+     "Taric": 694,
+     "Ekko": 613,
+     "Braum": 212,
+     "Gragas": 91
+    }
+   }
+  },
+  "3-2": {
+   "winner": "b",
+   "seconds": 21.4,
+   "note": "Only agrim's damage was open. The ghoul took the names of agrim's Olaf and Braum after about 13s. Olaf had 10% Health left at 12 and Braum's last reading is 11% at 10, but he cast (and shielded) at 12.2.",
+   "dies": {
+    "a Olaf": "12.5?",
+    "a Braum": "?"
+   },
+   "a": {
+    "dealt": {
+     "Gnar": 2867,
+     "Karthus": 837,
+     "Taric": 637,
+     "Braum": 439,
+     "Olaf": 289,
+     "Pentakill ghoul (effect)": 204
+    }
+   }
+  },
+  "3-3": {
+   "winner": "b",
+   "seconds": 24.2,
+   "note": "Only agrim's damage was open.",
+   "dies": {
+    "b Amumu": "alive"
+   },
+   "a": {
+    "dealt": {
+     "Gnar": 3014,
+     "Karthus": 1286,
+     "Taric": 839,
+     "Braum": 625,
+     "Olaf": 400,
+     "Ekko": 207,
+     "Pentakill ghoul (effect)": 181
+    }
+   }
+  },
+  "3-5": {
+   "winner": "b",
+   "seconds": 25.3,
+   "a": {
+    "dealt": {
+     "Gnar": 3031,
+     "Swain": 1467,
+     "Karthus": 1223,
+     "Taric": 626,
+     "Braum": 362,
+     "Illaoi": 187
+    }
+   },
+   "b": {
+    "dealt": {
+     "Karthus": 4388,
+     "Gnar": 3806,
+     "Ziggs": 1344,
+     "Swain": 1165,
+     "Annie": 888,
+     "Olaf": 478,
+     "Pentakill ghoul (effect)": 283
+    }
+   }
+  },
+  "3-6": {
+   "winner": "b",
+   "seconds": 30.1,
+   "note": "Only the enemy's damage was open. It goes to the last tenth of a second before the clock runs out. The two K'Sante can't be told apart in the panel. Every unit's bar blinked at 8.7, and the casts the reader saw there are left out.",
+   "dies": {
+    "a Gnar": "30.1",
+    "b Kennen": "alive"
+   },
+   "b": {
+    "dealt": {
+     "Senna": 7055,
+     "Xayah": 1808,
+     "Kennen": 1214,
+     "K'Sante": 1142,
+     "Qiyana": 1093,
+     "K'Sante 2": 582,
+     "Ekko": 581
+    }
+   }
+  },
+  "4-1": {
+   "winner": "a",
+   "seconds": 23.7,
+   "note": "The reader lost Qiyana when she walked behind agrim's name tag. In stills she is alive at 16 and gone at 20, with little Health left. Her casts are missing. 547 of the enemy's damage is an effect with a blue flame, not known.",
+   "dies": {
+    "b Qiyana": "16 to 20?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 7585,
+     "Gnar": 1546,
+     "Viego": 813,
+     "Taric": 715,
+     "Yorick": 628,
+     "Braum": 611,
+     "Olaf": 370,
+     "Pentakill ghoul (effect)": 290
+    }
+   },
+   "b": {
+    "dealt": {
+     "Senna": 4991,
+     "Qiyana": 2608,
+     "Yone": 1081,
+     "Yasuo": 714,
+     "Blue flame (effect)": 547,
+     "Ekko": 543,
+     "Kennen": 536,
+     "Amumu": 480
+    }
+   }
+  },
+  "4-2": {
+   "winner": "a",
+   "seconds": 19.5,
+   "note": "Locke's and Swain's bars are mixed up: one small unit of the two is alive at the end with 40% Health.",
+   "dies": {
+    "a Idol": "alive",
+    "a Locke": "?",
+    "a Swain": "?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 6325,
+     "Mel": 3744,
+     "Bard": 1674,
+     "Locke": 757,
+     "Olaf": 576,
+     "Galio": 551,
+     "Idol": 448,
+     "Yorick": 410,
+     "Pentakill ghoul (effect)": 237,
+     "Swain": "≤237"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Lux": 7015,
+     "Zoe": 892,
+     "Zac": 792,
+     "Olaf": 583,
+     "Annie": 419,
+     "Renekton": 365,
+     "Elise": 186
+    }
+   }
+  },
+  "4-3": {
+   "winner": "a",
+   "seconds": 16.8,
+   "note": "Crowded, with several bars on top of each other, so the enemy front line's deaths are rough. Alune stands behind player 3's name tag: she is there at 12 in stills, and her casts are missing. agrim's survivors from stills: Galio, Olaf, Yorick (16% Health), Bard, Mel and Kayle.",
+   "dies": {
+    "a Olaf": "alive",
+    "a Yorick": "alive",
+    "a Mel": "alive",
+    "a Kayle": "alive",
+    "a Idol": "12.9?",
+    "a Swain": "4.4?",
+    "b Alune": "12 to 16.8?",
+    "b Yone": "7.9?",
+    "b Kayn": "8.4?",
+    "b Leona": "9.2?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 8453,
+     "Mel": 3200,
+     "Bard": 2013,
+     "Yorick": 924,
+     "Locke": 736,
+     "Galio": 696,
+     "Olaf": 636,
+     "Idol": 337,
+     "Pentakill ghoul (effect)": 230,
+     "Swain": "≤230"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Ezreal": 7061,
+     "Alune": 865,
+     "Sett": 686,
+     "Yone": 597,
+     "Kayn": 457,
+     "Leona": 361,
+     "Galio": 292,
+     "Dr. Mundo": 267
+    }
+   }
+  },
+  "4-5": {
+   "winner": "a",
+   "seconds": 20.7,
+   "note": "The enemy Braum was mistaken for a unit on the bench, so his death and casts are missing. Locke's bar was lost from 4 to 12.",
+   "dies": {
+    "b Braum": "?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 8362,
+     "Mel": 4526,
+     "Locke": 2140,
+     "Bard": 1868,
+     "Yorick": 690,
+     "Galio": 648,
+     "Olaf": 588,
+     "Swain": 500,
+     "Idol": 442
+    }
+   },
+   "b": {
+    "dealt": {
+     "Draven": 5883,
+     "Vayne": 2560,
+     "Braum": 1501,
+     "Kai'Sa": 1368,
+     "Olaf": 722,
+     "Idol": 453,
+     "Illaoi": 410,
+     "Swain": 67
+    }
+   }
+  },
+  "4-6": {
+   "winner": "b",
+   "seconds": 22.6,
+   "a": {
+    "dealt": {
+     "Kayle": 9043,
+     "Mel": 3600,
+     "Bard": 1786,
+     "Galio": 751,
+     "Olaf": 716,
+     "Locke": 573,
+     "Yorick": 351,
+     "Idol": 226,
+     "Pentakill ghoul (effect)": 121,
+     "Swain": "≤121"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Jhin": 8834,
+     "Mel": 8317,
+     "Vladimir": 1948,
+     "Lucian": 1119,
+     "Thresh": 792,
+     "Nasus": 785,
+     "Galio": 572,
+     "K'Sante": 371,
+     "Dummy": 0
+    }
+   }
+  },
+  "5-2": {
+   "winner": "a",
+   "seconds": 21.6,
+   "note": "agrim's Locke has 82% Health when his bar is lost at 4.1, and he did 1093 damage, so he lived longer.",
+   "dies": {
+    "a Locke": "?",
+    "b Sett": "12.4?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 9129,
+     "Mel": 8253,
+     "Bard": 2131,
+     "Locke": 1093,
+     "Yorick": 996,
+     "Swain": 805,
+     "Galio": 504,
+     "Idol": 351,
+     "Olaf": 292
+    }
+   },
+   "b": {
+    "dealt": {
+     "Aphelios": 7467,
+     "K'Sante": 2490,
+     "Alune": 2055,
+     "Ezreal": 2010,
+     "Yone": 1553,
+     "Sett": 1429,
+     "Dr. Mundo": 1394,
+     "Leona": 1120,
+     "Kayn": 652
+    }
+   }
+  },
+  "5-3": {
+   "winner": "a",
+   "seconds": 17.2,
+   "note": "The panel was never open. Akali was mistaken for a unit on the bench, so her death and casts are missing.",
+   "dies": {
+    "a Kayle": "alive",
+    "b Akali (True Damage)": "?"
+   }
+  },
+  "6-1": {
+   "winner": "b",
+   "seconds": 22.1,
+   "note": "agrim opened all three tabs.",
+   "dies": {
+    "a Mel": "22.0",
+    "a Kayle": "22.1"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 10909,
+     "Mel": 7263,
+     "Smeech": 4571,
+     "Bard": 2082,
+     "Yorick": 1863,
+     "Locke": 1094,
+     "Idol": 432,
+     "Swain": 429,
+     "Galio": 244,
+     "Olaf": "≤244"
+    },
+    "blocked": {
+     "Yorick": 6669,
+     "Smeech": 3690,
+     "Locke": 1962,
+     "Galio": 1786,
+     "Olaf": 1756,
+     "Swain": 1391,
+     "Idol": 1074,
+     "Kayle": 619,
+     "Mel": 569,
+     "Bard": "≤569"
+    },
+    "healing": {
+     "Smeech": 2218,
+     "Yorick": 1675,
+     "Olaf": 1382,
+     "Galio": 674,
+     "Idol": 34,
+     "Locke": 0,
+     "Swain": 0,
+     "Kayle": 0,
+     "Mel": 0
+    }
+   },
+   "b": {
+    "dealt": {
+     "Jhin": 12499,
+     "Mel": 6368,
+     "Smeech": 5703,
+     "Vladimir": 1942,
+     "Thresh": 1232,
+     "Lucian": 1216,
+     "Nasus": 630,
+     "Galio": 522,
+     "K'Sante": 384,
+     "Dummy": "≤384"
+    },
+    "blocked": {
+     "Thresh": 12849,
+     "K'Sante": 2329,
+     "Smeech": 2173,
+     "Nasus": 1789,
+     "Galio": 1589,
+     "Vladimir": 1520,
+     "Dummy": 1478,
+     "Mel": 739,
+     "Lucian": 510,
+     "Jhin": "≤510"
+    },
+    "healing": {
+     "Thresh": 4730,
+     "Smeech": 1288,
+     "K'Sante": 784,
+     "Galio": 676,
+     "Vladimir": 501,
+     "Nasus": 244,
+     "Dummy": 0,
+     "Mel": 0,
+     "Lucian": 0
+    }
+   }
+  },
+  "6-2": {
+   "winner": "a",
+   "seconds": 18.7,
+   "dies": {
+    "a Yorick": "9.4?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 9285,
+     "Mel": 5944,
+     "Smeech": 5039,
+     "Bard": 1706,
+     "Locke": 1580,
+     "Yorick": 1388,
+     "Swain": 468,
+     "Galio": 222,
+     "Olaf": 176,
+     "Idol": "≤176"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Miss Fortune": 8248,
+     "Lee Sin": 6357,
+     "Xayah": 5372,
+     "Senna": 4182,
+     "Janna": 1779,
+     "Lucian": 784,
+     "Wukong": 738,
+     "Ekko": 573,
+     "Alistar": 529,
+     "Kennen": "≤529"
+    }
+   }
+  },
+  "6-3": {
+   "winner": "a",
+   "seconds": 21.3,
+   "note": "Yorick, whom the reader lost at 20.8, is alive in stills after the end.",
+   "dies": {
+    "a Yorick": "alive",
+    "b Mel": "19.7?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 9766,
+     "Smeech": 7139,
+     "Mel": 6838,
+     "Bard": 1801,
+     "Yorick": 1511,
+     "Locke": 746,
+     "Galio": 536,
+     "Swain": 420,
+     "Idol": 224,
+     "Olaf": "≤224"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Smeech": 7307,
+     "Jhin": 6927,
+     "Mel": 3430,
+     "Vladimir": 1424,
+     "Thresh": 1249,
+     "Lucian": 1240,
+     "Nasus": 1048,
+     "K'Sante": 346,
+     "Galio": 300,
+     "Dummy": "≤300"
+    }
+   }
+  },
+  "6-5": {
+   "winner": "a",
+   "seconds": 23.0,
+   "dies": {
+    "b Nasus": "11.0?",
+    "a Yorick": "22.8"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 12539,
+     "Mel": 7582,
+     "Smeech": 7335,
+     "Locke": 2336,
+     "Bard": 1668,
+     "Yorick": 1436,
+     "Swain": 699,
+     "Olaf": 303,
+     "Galio": 153,
+     "Idol": "≤153"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Jhin": 8796,
+     "Smeech": 8732,
+     "Vladimir": 7250,
+     "Mel": 3606,
+     "Lucian": 1350,
+     "Thresh": 1118,
+     "Nasus": 1012,
+     "Galio": 541,
+     "K'Sante": 464,
+     "Dummy": "≤464"
+    }
+   }
+  },
+  "6-6": {
+   "winner": "a",
+   "seconds": 20.8,
+   "note": "agrim's Olaf and the enemy Thresh were lost in the crowd with most of their Health left, so their deaths aren't known.",
+   "dies": {
+    "a Idol": "alive",
+    "a Olaf": "?",
+    "b Thresh": "?"
+   },
+   "a": {
+    "dealt": {
+     "Kayle": 8763,
+     "Smeech": 8124,
+     "Mel": 7726,
+     "Locke": 2174,
+     "Bard": 1744,
+     "Swain": 1213,
+     "Yorick": 1018,
+     "Idol": 471,
+     "Pentakill ghoul (effect)": 283,
+     "Galio": "≤283",
+     "Olaf": "≤283"
+    }
+   },
+   "b": {
+    "dealt": {
+     "Jhin": 8231,
+     "Smeech": 6645,
+     "Mel": 4372,
+     "Vladimir": 4281,
+     "Lucian": 1755,
+     "Thresh": 834,
+     "Nasus": 804,
+     "Galio": 751,
+     "K'Sante": 693,
+     "Dummy": "≤693"
+    }
+   }
+  },
+  "7-1": {
+   "winner": "a",
+   "seconds": 23.1,
+   "note": "The panel was never open. This fight won the game: agrim's Mel is the last one standing, with almost no Health.",
+   "dies": {
+    "b Thresh": "11.8?"
+   }
+  }
+ }
+}
