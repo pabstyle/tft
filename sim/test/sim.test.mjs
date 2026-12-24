@@ -670,6 +670,11 @@ test("Gambler's Blade counts the bank up to 30 gold, and Mogul's Mail stacks 35 
   near(u.s.armor - was[0], 35); near(u.s.flatHp - was[1], 105);
 });
 
+test("Janna's opening tornado: 3 hexes wide, up her own column, and it reaches the back row at about 1.3s", () => {
+  const S = board({ units: [{ champion: 'Janna', star: 1, row: 3, col: 4 }] }, { units: [{ champion: 'Ziggs', star: 1, row: 4, col: 4 }, { champion: 'Teemo', star: 1, row: 4, col: 5 }, { champion: 'Lux', star: 1, row: 4, col: 7 }] }), stunned = {};
+  for (const e of S.units.slice(1)) { e.canMove = false; S.every(S.units[0], S.dt, () => { if (e.stunUntil > S.time) stunned[e.name] ??= S.time; }); } S.run();
+  for (const n of ['Ziggs', 'Teemo']) assert.ok(stunned[n] > 1.2 && stunned[n] < 1.4, `${n} ${stunned[n]}`); assert.ok(!(stunned.Lux < 2));
+});
 test('Verticality III counts allies that share a trait, and only the strongest Janna sends the tornado', () => {
   const S = board({ augments: ['Verticality III'], units: [{ champion: 'Lulu', star: 1, row: 4, col: 1 }, { champion: 'Ziggs', star: 1, row: 4, col: 2 }, { champion: 'Leona', star: 1, row: 1, col: 4 }] }, { units: [{ champion: 'Olaf', star: 1, row: 1, col: 4 }] });
   const plain = board({ units: [{ champion: 'Lulu', star: 1, row: 4, col: 1 }, { champion: 'Ziggs', star: 1, row: 4, col: 2 }, { champion: 'Leona', star: 1, row: 1, col: 4 }] }, { units: [{ champion: 'Olaf', star: 1, row: 1, col: 4 }] });

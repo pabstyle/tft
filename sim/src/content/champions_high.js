@@ -347,10 +347,13 @@ export const HIGH = {
     } },
   },
   DA_Janna19: {
-    status: 'built', notes: ['Her opening tornado goes straight up her own column, 1 hex wide'], ownTrait: true,
+    status: 'built', notes: ['Her opening tornado catches enemies up to 1.25 hexes to the side: one a hex away is hit and one about 2 away is not (one fight)'], ownTrait: true,
     init(S, u, v) { S.on(u, 'start', () => { // only the strongest Janna sends the tornado
       if (S.units.filter(k => k.team === u.team && k.name === u.name).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0] !== u) return;
-      const x = u.x; later(S, u, 0.6, () => { for (const e of S.enemies(u)) if (Math.abs(e.x - x) <= 0.6) knock(S, u, e, v('UniqueKnockupDuration')); }); }); },
+      // 5-3 of the sixth recording: it sets off up her column at 0.45s and reaches the enemy back row 0.85s later, 5.2 hexes away. Swain, Ziggs and Teemo were hit as it got to them.
+      const { x, y } = u, up = Math.sign(S.enemies(u)[0]?.y - y), hit = new Set(); later(S, u, 0.45, () => S.every(u, S.dt, k => {
+        for (const e of S.enemies(u)) if (!hit.has(e) && Math.abs(e.x - x) <= 1.25 && (e.y - y) * up >= 0 && (e.y - y) * up <= 6.1 * k * S.dt) { hit.add(e); knock(S, u, e, v('UniqueKnockupDuration')); }
+      }, Math.ceil(1.3 / S.dt))); }); },
     // Sixth recording: the dragons leave at 0.15, 0.37 and 0.6s, and her Mana moves again from 1.25s.
     cast: { time: 1.25, at: 0.12, run(S, u, _t, v) {
       S.nearest(u, open(S, u), v('NumMissiles')).forEach((e, k) => { const go = () => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('MissileDamageAP')), 'magic')); if (k) later(S, u, 0.22 * k, go); else go(); });

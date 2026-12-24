@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Janna's opening tornado is about 3 hexes wide, not 1** (agrim asked whether it knocked up Teemo in 5-3 of the Gu Feng game)
+- It did, along with Swain and Ziggs, each as the tornado reached them. The sim now knocks up exactly those three, in all 40 runs. Whether it is as wide on both sides is from this one fight. The recorded games score the same on winners.
+
 **Kayle attacks while her swords fall** (agrim: "i think kayle does attack while her swords go, its just she has a cast time")
 - Two recorded casts agree: about 0.75s without attacks after her 4.5 seconds, then the swords land one by one, about 0.1s apart, with attacks between them. The sim dropped all swords at once. Her total damage hardly changes. To be checked on agrim's Kayle game, once the fair test's predictions are saved.
 
