@@ -8,6 +8,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - The K/DA run had been scored: the sim favoured agrim in 15 of 18 fights. That is not a valid test, so it doesn't count towards the sim's accuracy. The scoring, and the idea that Tocker's enemies have other Health, were dropped, and the Lulu run's predictions won't be scored.
 - Kept, because she is agrim's unit: Evelynn takes the hex behind a standing target before anyone else can. The idea for walking targets failed and was dropped ([landings](sim/predictions/2026-12-24b_evelynn.md)).
 
+**How K/DA Akali, Vladimir, Lulu, Thresh, Smeech and Jhin cast** (agrim recorded three Tocker's runs for them)
+- Read for the first time: the paint does burn off after K/DA Akali's 3rd cast, Vladimir's chandelier falls on the middle of the board 1.5s after his 5th cast, Lulu's Whimsy comes first, Wild Growth doesn't go to the ally with the lowest share of Health, and Smeech's four strikes are 0.5s apart ([readings](vod-fights/own_casts_2026-12-24.md)). Whom Rakan's feathers hit can't be seen.
+- The sim now does all of it: the chandelier's time and place, Thresh draining 75 a second instead of 75 in all, Smeech's strikes and his jump, K/DA Akali riding past the last enemy and her burning paint, and Lulu's Wild Growth going to the Tank with the most items (a guess that fits all 6 casts). In the recorded normal games the sim is as good as before: 68 of 76 winners. Few of those fights have these champions, so that hardly tests them.
+- agrim: these runs are only footage of their own units. The winners, lengths and enemy readings already taken were removed again, and the sim isn't scored on them.
+
 **Two of agrim's Tocker's runs predicted before their results** (agrim: "new vod is in. got a bunch of kda, rakan, vlad")
 - 18 fights, 2-2 to 3-9, with where units walk and where Evelynn lands. Saved with the code that made them ([predictions](sim/predictions/2026-12-24b_tockers_18_fights.md)). 3-10 is left out, because agrim adds items during the fight.
 - Then 9 fights of a second run, 1-6 to 2-5, with what Lulu casts and on whom ([predictions](sim/predictions/2026-12-24c_tockers_9_fights.md)).
