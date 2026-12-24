@@ -17,18 +17,18 @@ function icon(kind, x) {
 function stamp(kind, x, px, py, size) { const s = ICONS[kind], i = s.at.get(x.id), im = sheets[kind]; if (i === undefined || !im.complete || !im.naturalWidth) return false; g.drawImage(im, i % s.cols * s.size, Math.floor(i / s.cols) * s.size, s.size, s.size, px, py, size, size); return true; }
 
 // ---- the board being edited ----------------------------------------------------------------------
-// board = { name, stage, arena ('home' or 'visitor': where team A is, or nothing for either), a: { level, options }, b: { ... }, units: [{ champion, star, items, hex }] }
+// board = { name, stage, arena ('home' or 'visitor': whether team A plays on its own board), a: { level, options }, b: { ... }, units: [{ champion, star, items, hex }] }
 const seat = h => { const t = h < N / 2 ? 0 : 1, k = t ? N - 1 - h : h; return { t, row: 4 - Math.floor(k / 7), col: k % 7 + 1 }; };
 const BANDS = patch.traits.filter(t => t.type === 'band').map(t => t.name).sort();
 const AUGS = [...(patch.augments ?? []).map(a => a.name), ...Object.values(m_setup.HERO_NAMES)].sort(); // the augments the sim knows
 const teamOf = u => (u.hex < N / 2 ? 0 : 1);
 function toSpec(b = board) {
-  const o = { ...(b.name ? { name: b.name } : {}), patch: patch.patch, stage: b.stage, ...(b.arena ? { arena: b.arena } : {}) };
+  const o = { ...(b.name ? { name: b.name } : {}), patch: patch.patch, stage: b.stage, arena: b.arena };
   for (const [i, k] of ['a', 'b'].entries()) o[k] = { ...(b[k].level ? { level: b[k].level } : {}), ...(b[k].augments?.length ? { augments: b[k].augments } : {}), ...(Object.keys(b[k].options).length ? { options: b[k].options } : {}), ...(b[k].others?.length ? { others: b[k].others } : {}), units: b.units.filter(u => teamOf(u) === i).map(u => { const s = seat(u.hex); return { champion: u.champion, star: u.star, row: s.row, col: s.col, items: u.items }; }) };
   return o;
 }
 function fromSpec(s) {
-  const b = { name: typeof s.name === 'string' ? s.name.slice(0, 60) : '', stage: Math.min(7, Math.max(1, Math.round(+s.stage) || 4)), ...(['home', 'visitor'].includes(s.arena) ? { arena: s.arena } : {}), units: [] }, used = new Set();
+  const b = { name: typeof s.name === 'string' ? s.name.slice(0, 60) : '', stage: Math.min(7, Math.max(1, Math.round(+s.stage) || 4)), arena: s.arena === 'visitor' ? 'visitor' : 'home', units: [] }, used = new Set();
   if (!s.a && !s.b) throw new Error('That text isn\'t a board');
   for (const [i, k] of ['a', 'b'].entries()) {
     const T = s[k] ?? {}, op = T.options ?? {}; b[k] = { level: Math.min(11, Math.max(0, Math.round(+T.level) || 0)), options: {} }; const aug = Array.isArray(T.augments) ? [...new Set(T.augments)].filter(n => AUGS.includes(n)).slice(0, 3) : []; if (aug.length) b[k].augments = aug; if (['Rising Star', 'Superstar'].includes(op.seraphineForm)) b[k].options.seraphineForm = op.seraphineForm; if (+op.bling > 0) b[k].options.bling = Math.min(9999, Math.round(+op.bling));
@@ -294,8 +294,9 @@ function teams() {
     const row = el('div', 'row'), names = tr.filter(x => x.tier).map(x => x.t.name), o = board[T].options;
     if (i === 0) row.append(num('Stage', 'stageNo', board.stage, 1, 7, v => change(b => { b.stage = v || 4; })));
     if (i === 0) { // units walk the other way round equal paths for the visitor
-      const l = el('label', '', 'Fight on'), q = el('select'); q.id = 'arena'; for (const [v, n] of [['', 'Either arena'], ['home', 'Team A\'s arena'], ['visitor', 'Team B\'s arena']]) { const x = el('option', '', n); x.value = v; q.append(x); }
-      q.value = board.arena ?? ''; q.onchange = () => change(b => { if (q.value) b.arena = q.value; else delete b.arena; }); l.append(q); row.append(l);
+      const g = el('div', 'seg two'); g.role = 'group'; g.setAttribute('aria-label', 'Team A\'s board'); g.title = 'Home board: the fight is on team A\'s board. Away board: team A was sent to team B\'s.';
+      for (const [v, n] of [['home', 'Home board'], ['visitor', 'Away board']]) { const x = el('button', '', n); x.id = v; x.setAttribute('aria-pressed', board.arena === v); x.onclick = () => { change(b => { b.arena = v; }); $(v).focus(); }; g.append(x); }
+      row.append(g);
     }
     row.append(num('Player level', 'level' + T, board[T].level, 1, 11, v => change(b => { b[T].level = v; }), String(us.length || 1)));
     if (names.includes('Hyperpop')) row.append(num('Hype', 'hype' + T, o.hype, 0, 9999, v => change(b => { if (v) b[T].options.hype = v; else delete b[T].options.hype; }), '0')); // only Kobuko uses it
@@ -319,7 +320,7 @@ function teams() {
 [0, 1].forEach(i => { $('to' + 'AB'[i]).onclick = () => { side = i; sel = -1; refresh(); }; });
 $('uRemove').onclick = () => remove(sel); $('undo').onclick = () => travel(past, future); $('redo').onclick = () => travel(future, past);
 $('clear').onclick = () => { change(b => { b.units = []; b.a.options = {}; b.b.options = {}; delete b.a.augments; delete b.b.augments; delete b.a.others; delete b.b.others; }); say('Board cleared. Undo brings it back.'); };
-$('swap').onclick = () => change(b => { for (const u of b.units) u.hex = N - 1 - u.hex; [b.a, b.b] = [b.b, b.a]; if (b.arena) b.arena = b.arena === 'home' ? 'visitor' : 'home'; });
+$('swap').onclick = () => change(b => { for (const u of b.units) u.hex = N - 1 - u.hex; [b.a, b.b] = [b.b, b.a]; b.arena = b.arena === 'home' ? 'visitor' : 'home'; });
 $('mirror').onclick = () => { change(b => { const a = b.units.filter(u => teamOf(u) === 0); b.units = [...a, ...a.map(u => ({ ...u, items: [...u.items], hex: N - 1 - u.hex }))]; b.b = JSON.parse(JSON.stringify(b.a)); }); say('Team B is now a copy of team A.'); };
 function loadBoard(spec, note) { try { const b = fromSpec(spec); if (mode !== 'edit') show('edit'); change(d => { for (const q of Object.keys(d)) delete d[q]; Object.assign(d, b); }); sel = -1; refresh(); say(note); return true; } catch (e) { say(e.message); return false; } }
 function savedList() { const l = store.get(SAVED); return Array.isArray(l) ? l : []; }
