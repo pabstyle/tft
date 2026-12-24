@@ -19,7 +19,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim won 16 of 23 fights, and the game ([results](vod-fights/blind_2026-12-24b/RESULTS.md)). Winners, lengths, deaths, casts, damage and every unit's first 5 seconds are read, so the sim can be scored. The fights are also in the app.
 
 **Kayle and Alistar read from the new game**
-- Kayle, over 24 casts: she stops attacking about 4.2 to 4.4s after her Mana empties and attacks again at 5.2 to 5.8. Alistar slams about 0.4s after his does, from one cast ([readings](vod-fights/ability_readings_2026-12-24.md)). Seraphine still needs footage.
+- Kayle, over 24 casts: she stops attacking about 4.2 to 4.4s after her Mana empties and attacks again at 5.2 to 5.8. Alistar slams about 0.4s after his does, from one cast ([readings](vod-fights/ability_readings_2026-12-24.md)).
+
+**Seraphine read from older recordings** (agrim pointed to round 5-1 of the December 23 game, after Claude said she needed footage)
+- Her stream is 30 notes, not the 10 the sim guessed, and Superstar's high notes all fly about 0.3 to 0.4s after her Mana empties, one for each enemy. About 6 bonus notes a cast fits ([readings](vod-fights/ability_readings_2026-12-24.md)). The sim doesn't use this yet.
 
 **Recorded fights that didn't open** (agrim noticed)
 - 5 of the 97 recorded fights couldn't be opened in the app, because the board editor was strict about capitals in item names ("Hand of Justice") and the engine isn't. All 97 open now, and a test checks each one against the engine.
