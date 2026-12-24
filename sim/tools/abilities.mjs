@@ -6,7 +6,7 @@ import { CHAMPIONS } from '../src/content/champions.js';
 import { loadPatch } from '../src/load.js';
 
 const here = p => new URL(`../${p}`, import.meta.url), patch = loadPatch('19.2b');
-const RECORDINGS = [['1st', 'fights/real'], ['2nd', '../vod-fights/blind_2026-12-23'], ['Sona', '../vod-fights/blind_2026-12-23b'], ['Ionic Spark', '../vod-fights/blind_2026-12-23c'], ['Baron Nashor', '../vod-fights/blind_2026-12-23d'], ['Gu Feng', '../vod-fights/blind_2026-12-24'],
+const RECORDINGS = [['1st', 'fights/real'], ['2nd', '../vod-fights/blind_2026-12-23'], ['Sona', '../vod-fights/blind_2026-12-23b'], ['Ionic Spark', '../vod-fights/blind_2026-12-23c'], ['Baron Nashor', '../vod-fights/blind_2026-12-23d'], ['Gu Feng', '../vod-fights/blind_2026-12-24'], ['Kayle', '../vod-fights/blind_2026-12-24b'],
   // agrim's Tocker's runs are footage of agrim's own units only.
   ...['b', 'c', 'd'].map(x => ['Tocker\'s', `../vod-fights/tockers_2026-12-24${x}`, ['a']])];
 // Seen in the first two recordings outside agrim's saved boards (vod-fights/cast_sweep_2026-12-23.md).

@@ -69,11 +69,12 @@ export const HIGH = {
     } },
   },
   DA_Alistar19: {
-    status: 'built', notes: [], ownTrait: true,
+    status: 'built', notes: ['His cast times come from one cast in a crowd, and his next attack after it wasn\'t clear'], ownTrait: true,
     init(S, u, v) { S.on(u, 'start', () => { if (u.maxHp - u.base.hp > v('Country_HealthThreshold')) S.durability(u, v('Country_Durability')); }); },
-    cast: { run(S, u, t, v) {
+    // 6-2 of agrim's Kayle game: he heals as his Mana fills, slams 0.4 to 0.45s after the bar empties, and gains Mana again at 1.33s.
+    cast: { time: 1.33, at: 0, run(S, u, t, v) {
       S.heal(u, u, S.ap(u, v('HealAP')) * (1 + v('HealingIncreaseBasedOnMissingHealthMax') * (1 - S.frac(u))));
-      for (const e of S.enemiesNear(u, v('HexRange'), t.hex)) { knock(S, u, e, v('StunDuration')); S.damage(u, e, S.ap(u, v('Damage')), 'magic'); }
+      later(S, u, 0.42, () => { for (const e of S.enemiesNear(u, v('HexRange'), t.hex)) { knock(S, u, e, v('StunDuration')); S.damage(u, e, S.ap(u, v('Damage')), 'magic'); } });
     } },
   },
   DA_Alune19: {
@@ -172,16 +173,17 @@ export const HIGH = {
   DA_Kayle19: {
     status: 'built', notes: ['Swords left over when the target dies go to her next target. Really they go to someone else, but whom is a guess'],
     init(S, u, v) { S.on(u, 'attack', () => { if (u.swords !== undefined) u.swords++; }); S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('APDamage')), 'magic', 'ability', { by: 'passive' })); },
-    // Afterwards comes a cast time (agrim). Two casts read from stills, 5-3 and 5-5 of the fourth recording: she lifts off right at 4.5s, the area hit lands 0.45 to 0.5s later
-    // where the target stood, even if it has died, and her next attack leaves 1.0s after the 4.5s. The swords fall one by one, about 0.1s apart, so she attacks while about half are still to land.
+    // Afterwards comes a cast time (agrim). Her 4.5s run from the moment her Mana is full, about 0.25s before the bar empties, which is 0 here. In 24 casts of agrim's Kayle game
+    // no attack leaves between 4.23 and 5.2, and the next one leaves at 5.55 to 5.8 (first cast) or 5.2 to 5.4 (second); why they differ isn't known, so this is the middle.
+    // The area hit lands at 4.93 to 5.1, where the target stood, even if it has died. The swords fall one by one, about 0.1s apart, so she attacks while about half are still to land.
     // If the target dies, the rest go to someone else.
     cast: { noTarget: true, time: 0, at: 0, lock: 5.35, run(S, u, _t, v) {
-      const d = v('Duration'); u.swords = 0; S.mod(u, 'as', v('BonusAttackSpeed'), d); S.mod(u, 'range', 99, d);
+      const d = v('Duration') - 0.25; u.swords = 0; S.mod(u, 'as', v('BonusAttackSpeed'), d); S.mod(u, 'range', 99, d);
       later(S, u, d, () => {
-        if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 0.85);
+        if (u.attack) { u.attack = null; u.ready = 1; } S.keepCasting(u, 1.1);
         const n = u.swords, aim = u.target ?? u; u.swords = undefined; let e = null;
-        later(S, u, 0.5, () => { e = live(S, u, aim); for (const k of S.enemiesNear(u, v('AOEHexRange'), aim.hex)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
-        if (n) later(S, u, 0.6, () => repeat(S, u, n, 0.1, () => { const k = live(S, u, e ?? aim); if (k) S.damage(u, k, S.ap(u, v('SwordAPDamage')), 'magic'); }));
+        later(S, u, 0.75, () => { e = live(S, u, aim); for (const k of S.enemiesNear(u, v('AOEHexRange'), aim.hex)) S.damage(u, k, S.ap(u, v('AOEDamageAP')), 'magic'); });
+        if (n) later(S, u, 0.85, () => repeat(S, u, n, 0.1, () => { const k = live(S, u, e ?? aim); if (k) S.damage(u, k, S.ap(u, v('SwordAPDamage')), 'magic'); }));
       });
     } },
   },

@@ -21,6 +21,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - The app ran the second to fifth recordings without the charms, Record Contracts, spotlights, Mystical Instruments, Mixer settings, Hype, Thief's Gloves items and some Infernal Idols, because only the prediction script knew them. Both now take them from [one file](sim/predictions/extras.mjs), and the prediction script gives the same numbers as before.
 - agrim's odds in the app move a lot in some rounds: 5-6 of the third recording from 45 to 93% (won), 3-2 of the fifth from 89 to 9% (lost). Not every change helps: 5-3, 5-5 and 5-6 of the fifth, all lost, went up to 50 to 85%. 150 runs each, and not a blind test.
 
+**Kayle and Alistar timed from the Kayle game**
+- Kayle's 4.5 seconds start when her Mana is full, about 0.25s before the bar empties. The sim now stops her attacks at 4.25s, as in all 24 casts read, and she attacks again at about 5.5 (really 5.2 to 5.8). Her attacks by the end of her first and second cast are now about 16 and 38 (really 14 to 16 and 34 to 37).
+- Alistar's slam comes 0.42s after the bar empties and his Mana returns at 1.33s, from one cast. Winners in the third to sixth recording don't change (69 of 76).
+
 ## December 24, 2026
 
 **5-1 of the second recording: an item was missing** (agrim: "sim seems very wrong on this one")
