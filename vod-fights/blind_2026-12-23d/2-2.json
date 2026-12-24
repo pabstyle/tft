@@ -3,6 +3,7 @@
  "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. b's Senna is named from the model alone.",
  "patch": "19.2b",
  "stage": 2,
+ "arena": "visitor",
  "a": {
   "level": 4,
   "augments": [

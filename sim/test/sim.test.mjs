@@ -589,14 +589,22 @@ test('walking: a unit stops on the middle of a hex', () => {
   }
 });
 
-test('walking: rows nearest the middle go first, both teams alike, and right to left within a row', () => {
-  // Braum and Sett stand side by side and both want Zac: the one further right on agrim's screen picks first.
+test('walking: rows nearest the middle go first, both teams alike, and right to left on the own screen within a row', () => {
   const P = prepare(spec([one('Braum', { row: 1, col: 4 }), one('Sett', { row: 1, col: 5 })], [one('Zac', { row: 2, col: 3 }), one('Nidalee', { row: 2, col: 1 })]), patch, files);
-  for (let seed = 1; seed <= 10; seed++) {
-    const S = build(P, seed, true); S.run(); const moves = S.log.filter(e => e.type === 'move' && e.t < 0.05).map(e => S.units[e.u]), place = u => [u.team ? Math.floor(u.startHex / 7) : 7 - Math.floor(u.startHex / 7), -(u.startHex % 7)];
-    assert.ok(moves.length >= 2);
-    for (let k = 1; k < moves.length; k++) { const [r1, c1] = place(moves[k - 1]), [r2, c2] = place(moves[k]); assert.ok(r1 < r2 || (r1 === r2 && c1 <= c2), moves.map(u => u.name).join()); }
+  for (let seed = 1; seed <= 10; seed++) assert.deepEqual(build(P, seed).turnOrder().map(u => u.name), ['Sett', 'Braum', 'Zac', 'Nidalee']);
+});
+
+// agrim's Tocker's Trials test runs, December 24: who got the hex two neighbours both needed, and when the other one set off.
+const race = (left, right, arena) => { const S = build(prepare({ ...spec([one(left, { row: 3, col: 5 }), one(right, { row: 3, col: 6 }), one('Elise', { row: 2, col: 4 })], [one('Kobuko', { row: 1, col: 4 })]), arena }, patch, files), 1, true); S.run(); return S.log.filter(e => e.type === 'move' && e.u < 2 && e.t < 0.2).map(e => [S.units[e.u].name, e.to, Math.round(e.t * 30)]); };
+test('walking: two neighbours want one hex: the one further right gets it, whoever it is, and the other sets off a tick later', () => {
+  for (const [left, right] of [['Kayn', 'Olaf'], ['Olaf', 'Kayn']]) {
+    const [first, second] = race(left, right, 'home');
+    assert.deepEqual(first, [right, fromSeat(0, 2, 5), 1]); assert.equal(second[0], left); assert.equal(second[2], 2);
   }
+});
+test('walking: of two equally short ways a unit takes the one further left at home and the one further right as a visitor', () => {
+  const step = arena => { const S = build(prepare({ ...spec([one('Leona', { row: 3, col: 4 })], [one('Lux', { row: 2, col: 4 })]), arena }, patch, files), 1, true); S.run(); return S.log.find(e => e.type === 'move' && e.u === 0).to; };
+  assert.equal(step('home'), fromSeat(0, 2, 3)); assert.equal(step('visitor'), fromSeat(0, 2, 4));
 });
 
 test('walking: the front row takes a contested hex before the row behind it, and equal paths follow the set order', () => {
@@ -703,8 +711,8 @@ test("Each of Zeri's 6 lasers crosses the whole board through her target, from 2
   const l = timed('Zeri', { row: 4 }).run().hits(0); assert.equal(l.length, 6); near(l[0].t, 2.1, 0.06); near(l[5].t, 2.55, 0.08);
 });
 test("K'Sante's taunt gets who can already hit him, not everyone near him", () => {
-  const S = build(prepare(spec([one("K'Sante", { row: 1, col: 4 })], [one('Leona', { row: 1, col: 4, star: 3 }), one('Neeko', { row: 3, col: 4 }), one('Sett', { row: 2, col: 1 })]), patch, files), 1, true), caught = [];
-  const taunt = S.taunt.bind(S); S.taunt = (s, e, d) => { caught.push([e.name, S.inRange(e, s)]); taunt(s, e, d); }; S.run();
+  const caught = [], P = prepare(spec([one("K'Sante", { row: 1, col: 4 })], [one('Leona', { row: 1, col: 4, star: 3 }), one('Neeko', { row: 3, col: 4 }), one('Sett', { row: 2, col: 1 })]), patch, files);
+  for (let seed = 1; seed <= 10; seed++) { const S = build(P, seed, true), taunt = S.taunt.bind(S); S.taunt = (s, e, d) => { caught.push([e.name, S.inRange(e, s)]); taunt(s, e, d); }; S.run(); } // he doesn't live long enough in every run
   assert.ok(caught.length > 0); assert.ok(caught.every(([, reach]) => reach)); assert.ok(caught.some(([n]) => n === 'Neeko'));
 });
 

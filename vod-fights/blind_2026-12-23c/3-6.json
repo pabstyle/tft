@@ -3,6 +3,7 @@
  "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. b's Sett is partly behind Olaf at the start.",
  "patch": "19.2b",
  "stage": 3,
+ "arena": "visitor",
  "a": {
   "level": 7,
   "augments": [

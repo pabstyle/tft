@@ -3,6 +3,7 @@
  "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. b has a pink turntable (True Damage) with a \"45/60\" counter; which side pink means is not confirmed.",
  "patch": "19.2b",
  "stage": 4,
+ "arena": "home",
  "a": {
   "level": 8,
   "augments": [

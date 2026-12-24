@@ -3,6 +3,7 @@
  "about": "Board only, read from the fourth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 7. Not confirmed by agrim. b's contract (Record Mogul) isn't read.",
  "patch": "19.2b",
  "stage": 5,
+ "arena": "home",
  "a": {
   "level": 8,
   "augments": [

@@ -3,6 +3,7 @@
  "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim. The guitar hex was measured between 4.2 and 3.3, and the bongos between 4.1 and 4.2, but those hexes hold units, so 3.3 and 3.2 are taken from 3-6 and 5-5.",
  "patch": "19.2b",
  "stage": 4,
+ "arena": "visitor",
  "a": {
   "level": 8,
   "augments": [

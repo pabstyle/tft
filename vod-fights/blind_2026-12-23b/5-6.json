@@ -3,6 +3,7 @@
  "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 6. Not confirmed by agrim. b shows a Hype counter \"327/350\". a's contract (Record Mogul) isn't read. Zeri stands on the Manager spotlight hex, 4.7. Corrected after the predictions were saved: a's Bard is 2 star. Corrected after the predictions were saved: b's Jax is 2 star.",
  "patch": "19.2b",
  "stage": 5,
+ "arena": "home",
  "a": {
   "level": 9,
   "augments": [

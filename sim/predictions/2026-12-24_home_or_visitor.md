@@ -8,6 +8,8 @@
 
 **Pass marks.** Fights with a margin of 2 or more: at least 85% right. All fights with a margin: at least 75%. A coin flip gives 50%.
 
+**Result (December 24).** Read from the recordings by a thread that hadn't seen this page: **59 of 69 right (86%), and 32 of 32 with a margin of 2 or more. Both marks passed.** One correction to the idea: the same-row races do not turn around. They go to the unit further right on its own player's screen, for both teams, which only looked like turning because the races won "further left" were all between enemies.
+
 | Recording | Round | Fit home | Fit visitor | Prediction |
 |---|---|---|---|---|
 | blind_2026-12-23 | 2-2 | 2 | 1 | home |

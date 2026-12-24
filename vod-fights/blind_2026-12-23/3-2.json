@@ -3,6 +3,7 @@
  "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Level of b is its unit count. Stand-ins: Draven, Samira. Least fair fight. Rock (3) gives b an Infernal Idol (1-star, row 1 col 5). Camille also gets a Guinsoo's Rageblade about 1s in, and Kayn an Edge of Night by 2.5s and a Tear of the Goddess or Blue Buff by 4.5s; why isn't known (perhaps an augment). Illbeats (2) is on for a: the game set the mixer by itself (Health first, as the mixer rule says).",
  "patch": "19.2b",
  "stage": 3,
+ "arena": "visitor",
  "a": {
   "level": 5,
   "augments": [

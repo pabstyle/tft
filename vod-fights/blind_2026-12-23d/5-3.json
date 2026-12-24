@@ -3,6 +3,7 @@
  "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 4. Not confirmed by agrim.",
  "patch": "19.2b",
  "stage": 5,
+ "arena": "home",
  "a": {
   "level": 8,
   "augments": [

@@ -9,7 +9,7 @@ const STATS = ['ad', 'ap', 'as', 'armor', 'mr', 'crit', 'critDmg', 'amp', 'omniv
   'flatHp', 'pctHp', 'healMult', 'moveSpeed', 'precision', 'attackReduction', 'manaPerAttack', 'range'];
 
 export class Fight {
-  constructor({ rules, seed = 1, stage = 4, record = false }) {
+  constructor({ rules, seed = 1, stage = 4, record = false, arena }) {
     this.R = rules; this.rand = rng(seed); this.stage = stage; this.record = record;
     this.dt = 1 / rules.tick_rate; this.tick = 0; this.time = 0;
     this.units = []; this.grid = new Int16Array(N).fill(-1);
@@ -18,6 +18,8 @@ export class Fight {
     this.pick = TARGETING[rules.targeting];
     if (!this.pick) throw new Error(`Unknown targeting rule "${rules.targeting}"`);
     this._dist = new Int16Array(N); this._q = new Int16Array(N);
+    // The visitor sees the board turned by 180 degrees, so the board's own left is agrim's right there. Unknown: a coin flip per fight.
+    this.turned = arena === 'visitor' || (arena !== 'home' && this.rand() < 0.5);
   }
 
   // ---- setup ---------------------------------------------------------------------------------
@@ -370,15 +372,6 @@ export class Fight {
     if (u.target && u.target !== was) this.ev('target', { u: u.i, v: u.target.i });
     return p ? p.steps : Infinity;
   }
-  /** On its first step a unit still goes for the target it picked before anyone moved, if it can get there
-   *  and no enemy has come into reach meanwhile. */
-  openingTarget(u) {
-    if (!this.R.keep_opening_target || !u.opening) return false; u.opening = false;
-    if (this.units.some(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e))) return false;
-    if (!u.target || !this.targetable(u.target) || u.taunt) return false;
-    const D = this.flood(u), r = this.reach(u), steps = this.stepsTo(D, u.target, r); if (steps === Infinity) return false;
-    return this.R.keep_opening_target !== 'unless_closer' || !this.units.some(e => e.team !== u.team && this.targetable(e) && this.stepsTo(D, e, r) < steps);
-  }
   /** Still on its way into range: its hex counts already, but it isn't standing there yet. */
   walking(u, e) { return !!e.move && Math.hypot(u.x - e.x, u.y - e.y) > (this.range(u) > 1 ? this.reach(u) : 1) + this.R.target_leash; }
   canHit(u, e) {
@@ -387,12 +380,14 @@ export class Fight {
     // A target already being attacked may step a little out of range.
     return u.lastHit === e && Math.hypot(u.x - e.x, u.y - e.y) <= this.reach(u) + this.R.target_leash;
   }
-  step(u) {
+  /** One step towards the target. `plan`: only say which hex it would be. */
+  step(u, plan = false) {
     const r = this.reach(u);
     if (u.target) {
       // A spot a teammate is already walking to is left alone while there is another one.
       const spots = inReach(u.target.hex, r), taken = this.R.reserve_end_hex ? this.units.filter(k => k !== u && !k.dead && k.team === u.team && k.goal >= 0).map(k => k.goal) : [];
       const way = this.route(u, spots.filter(h => !taken.includes(h)), u.target.hex) ?? this.route(u, spots, u.target.hex);
+      if (plan) return way ? way.step : -1;
       if (way) { u.goal = way.end; this.stepTo(u, way.step); }
       return;
     }
@@ -400,20 +395,18 @@ export class Fight {
     const e = this.nearest(u, this.enemies(u).filter(k => this.targetable(k)))[0]; if (!e) return;
     const goalD = this._back(u, inReach(e.hex, r), true), here = goalD[u.hex] < 0 ? 999 : goalD[u.hex]; let best = -1, bs = Infinity;
     for (const n of this.hexesNextTo()[u.hex]) if (this.grid[n] === -1 && goalD[n] >= 0 && goalD[n] < here && goalD[n] < bs) { bs = goalD[n]; best = n; }
+    if (plan) return best;
     if (best >= 0) this.stepTo(u, best);
   }
   /** The hexes next to each hex, in the order a unit tries them. */
-  hexesNextTo(directions = this.R.path_direction_order) {
-    const key = directions.join(); this._next ??= new Map();
-    if (!this._next.has(key)) this._next.set(key, NEIGHBOURS.map((ns, a) => ns.slice().sort((p, q) => directions.indexOf(direction(a, p)) - directions.indexOf(direction(a, q)))));
-    return this._next.get(key);
+  hexesNextTo() {
+    const order = this.R.path_direction_order, at = (a, n) => order.indexOf(this.turned ? direction(n, a) : direction(a, n)); // for a visitor each direction is the opposite one
+    return this._next ??= NEIGHBOURS.map((ns, a) => ns.slice().sort((p, q) => at(a, p) - at(a, q)));
   }
   /** Shortest way to a free hex among `goals`: its first step and where it ends. Null if there is none.
    *  Hexes that look closest to `to` are tried first, and path_direction_order settles equal ways. */
   route(u, goals, to) {
-    // Which of several equally short ways a unit takes isn't fully known, so now and then the order is a random one.
-    const { path_direction_order: set, path_random_order: p } = this.R;
-    const next = this.hexesNextTo(p && this.rand() < p ? set.map(d => [this.rand(), d]).sort((a, b) => a[0] - b[0]).map(a => a[1]) : set);
+    const next = this.hexesNextTo();
     const from = this._dist, steps = this._q, open = []; from.fill(-1); from[u.hex] = u.hex; steps[u.hex] = 0; open.push(u.hex);
     while (open.length) {
       let k = 0; for (let j = 1; j < open.length; j++) if (steps[open[j]] + DIST[open[j]][to] < steps[open[k]] + DIST[open[k]][to]) k = j;
@@ -463,7 +456,11 @@ export class Fight {
     }
     if (u.roll) { this.tryCast(u); u.roll(); return; } // never stops to attack (Nunu)
     if (u.taunt && u.taunt.until > t && this.targetable(u.taunt.by)) u.target = u.taunt.by;
-    if (!this.canHit(u, u.target)) { u.lastHit = null; if (this.openingTarget(u) || this.chooseTarget(u) > 0 || !u.target) { if (u.canAttack || u.canMove) { u.ready = Math.min(1, u.ready); this.step(u); } if (!(u.usesMana && u.castAnywhere)) return; } }
+    if (u.plan >= 0 && this.tick === 1) { // the first step, planned before anyone moved. If another unit has the hex, try again a tick later on the new board
+      const to = u.plan;
+      if (!this.units.some(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e))) { if (this.grid[to] === -1) this.stepTo(u, to); return; }
+    }
+    if (!this.canHit(u, u.target)) { u.lastHit = null; if (this.chooseTarget(u) > 0 || !u.target) { if (u.canAttack || u.canMove) { u.ready = Math.min(1, u.ready); this.step(u); } if (!(u.usesMana && u.castAnywhere)) return; } }
     if (this.tryCast(u)) return;
     if (u.canAttack && u.target && u.ready >= 1 - EPS && !(t < u.castFrom - EPS && this.aboutToCast(u)) && !(R.attack_waits_for_walker && this.walking(u, u.target))) {
       u.ready = Math.max(0, u.ready - 1);
@@ -532,8 +529,8 @@ export class Fight {
   turnOrder() {
     const order = this.units.slice(); for (let k = order.length - 1; k > 0; k--) { const j = (this.rand() * (k + 1)) | 0; [order[k], order[j]] = [order[j], order[k]]; }
     if (this.R.move_order === 'front_row_first') { const row = u => { const r = (u.hex / 7) | 0; return u.team ? r : 7 - r; }, front = [0, 1].map(t => Math.min(...order.filter(u => u.team === t).map(row))); order.sort((a, b) => row(a) - front[a.team] - row(b) + front[b.team]); }
-    // Rows nearest the middle of the board first, both teams alike, and from right to left on agrim's screen within a row.
-    if (this.R.move_order === 'middle_first') { const row = u => u.team ? ROW(u.hex) : 7 - ROW(u.hex); order.sort((a, b) => row(a) - row(b) || COL(b.hex) - COL(a.hex) || a.team - b.team); }
+    // Rows nearest the middle of the board first, both teams alike, and within a row from right to left on each player's own screen.
+    if (this.R.move_order === 'middle_first') { const row = u => u.team ? ROW(u.hex) : 7 - ROW(u.hex), right = u => u.team ? -X[u.hex] : X[u.hex] - 6.5; order.sort((a, b) => row(a) - row(b) || right(b) - right(a)); }
     return order;
   }
   run() {
@@ -546,7 +543,8 @@ export class Fight {
     const pairs = this.luck?.first ?? [], wrong = () => pairs.find(([a, b]) => order.findIndex(u => u.i === a) > order.findIndex(u => u.i === b));
     for (let p, k = 0; (p = wrong()); k++) { if (k > 50) throw new Error('first_to_hex contradicts itself'); const i = order.findIndex(u => u.i === p[0]), j = order.findIndex(u => u.i === p[1]); [order[i], order[j]] = [order[j], order[i]]; }
     const end = Math.round((this.R.overtime_start + this.R.overtime_length) * this.R.tick_rate), every = Math.round(this.R.tick_rate / 10);
-    if (this.R.first_target_before_moving) for (const u of order) { this.chooseTarget(u); u.opening = true; }
+    if (this.R.first_target_before_moving) for (const u of order) this.chooseTarget(u);
+    for (const u of order) u.plan = u.target && (u.canAttack || u.canMove) && !this.inRange(u, u.target) ? this.step(u, true) : -1; // everyone plans on the same board
     if (this.record) this.frame();
     while (!this.over && this.tick < end) {
       this.tick++; this.time = this.tick * this.dt; this._overtime();

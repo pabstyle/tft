@@ -3,6 +3,7 @@
  "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b's Alune is behind an effect at the start. b's Aphelios and Yone stand on Heartsteel pads (orange and blue); which Bias each has isn't read.",
  "patch": "19.2b",
  "stage": 4,
+ "arena": "home",
  "a": {
   "level": 7,
   "augments": [

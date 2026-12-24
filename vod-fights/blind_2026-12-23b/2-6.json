@@ -3,6 +3,7 @@
  "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 5. Not confirmed by agrim. b's dummy is listed under others, not units.",
  "patch": "19.2b",
  "stage": 2,
+ "arena": "visitor",
  "a": {
   "level": 4,
   "augments": [
