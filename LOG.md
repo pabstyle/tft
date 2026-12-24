@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**The Kayle game scored: 21 of 23 winners, blind**
+- The best blind result so far. After 1 second 91% of units stand in the right place (82% in the last blind test), and of those that really walk 78%. Waiting for a teammate, the rule from agrim's Tocker's test runs, is worth 8 units here. Lengths and damage are not better than before ([scores](sim/predictions/2026-12-24d_scores.md)).
+- Thresh dealt 2 to 5 times too much, because a reading from the day before was understood wrongly. His three drains go to the same enemy when only one is near. Fixed.
+- Jhin deals about 0.7 of his real damage. Letting Encore repeat his violins helps but doesn't fit all five fights, so it was not added.
+
 **Blind test on a normal game** (agrim: "vod is ready")
 - 23 fights of agrim's Kayle game, 2-1 to 7-1, predicted before any result was known ([predictions](sim/predictions/2026-12-24d_normal_23_fights.md)). It is the first unused normal game since the movement rules and the ability readings went in. 5-1, 5-5 and 5-6 are left out, because items go on during the fight.
 
