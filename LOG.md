@@ -25,7 +25,13 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim won 16 of 23 fights, and the game ([results](vod-fights/blind_2026-12-24b/RESULTS.md)). Winners, lengths, deaths, casts, damage and every unit's first 5 seconds are read, so the sim can be scored. The fights are also in the app.
 
 **Kayle and Alistar read from the new game**
-- Kayle, over 24 casts: she stops attacking about 4.2 to 4.4s after her Mana empties and attacks again at 5.2 to 5.8. Alistar slams about 0.4s after his does, from one cast ([readings](vod-fights/ability_readings_2026-12-24.md)). Seraphine still needs footage.
+- Kayle, over 24 casts: she stops attacking about 4.2 to 4.4s after her Mana empties and attacks again at 5.2 to 5.8. Alistar slams about 0.4s after his does, from one cast ([readings](vod-fights/ability_readings_2026-12-24.md)).
+
+**Seraphine read from older recordings** (agrim pointed to round 5-1 of the December 23 game, after Claude said she needed footage)
+- Her stream is 30 notes, not the 10 the sim guessed, and Superstar's high notes all fly about 0.3 to 0.4s after her Mana empties, one for each enemy. About 6 bonus notes a cast fits ([readings](vod-fights/ability_readings_2026-12-24.md)). The sim uses all of it now, and the real winners stay the same.
+
+**Player 5's damage in the Kayle game, hit by hit**
+- Encore makes Jhin's violins and both of Lucian's shots hit a second time for a quarter of the damage. Nasus's damage is split into attacks and field for five rounds ([readings](vod-fights/ability_readings_2026-12-24.md)). Live panel files exist for 6-1, 6-2 and 6-6 only, because the enemy's damage was opened at the end in the others.
 
 **Recorded fights that didn't open** (agrim noticed)
 - 5 of the 97 recorded fights couldn't be opened in the app, because the board editor was strict about capitals in item names ("Hand of Justice") and the engine isn't. All 97 open now, and a test checks each one against the engine.
@@ -34,6 +40,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **Recorded fights in the app now have everything that was read about them**
 - The app ran the second to fifth recordings without the charms, Record Contracts, spotlights, Mystical Instruments, Mixer settings, Hype, Thief's Gloves items and some Infernal Idols, because only the prediction script knew them. Both now take them from [one file](sim/predictions/extras.mjs), and the prediction script gives the same numbers as before.
 - agrim's odds in the app move a lot in some rounds: 5-6 of the third recording from 45 to 93% (won), 3-2 of the fifth from 89 to 9% (lost). Not every change helps: 5-3, 5-5 and 5-6 of the fifth, all lost, went up to 50 to 85%. 150 runs each, and not a blind test.
+
+**Kayle and Alistar timed from the Kayle game**
+- Kayle's 4.5 seconds start when her Mana is full, about 0.25s before the bar empties. The sim now stops her attacks at 4.25s, as in all 24 casts read, and she attacks again at about 5.5 (really 5.2 to 5.8). Her attacks by the end of her first and second cast are now about 16 and 38 (really 14 to 16 and 34 to 37).
+- Alistar's slam comes 0.42s after the bar empties and his Mana returns at 1.33s, from one cast. Winners in the third to sixth recording don't change (69 of 76).
 
 ## December 24, 2026
 
