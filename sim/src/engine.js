@@ -19,6 +19,7 @@ export class Fight {
     if (!this.pick) throw new Error(`Unknown targeting rule "${rules.targeting}"`);
     this._dist = new Int16Array(N); this._q = new Int16Array(N);
     // The visitor sees the board turned by 180 degrees, so the board's own left is agrim's right there. Unknown: a coin flip per fight.
+    this.tockers = arena === 'tockers'; if (this.tockers) arena = 'home';
     this.turned = arena === 'visitor' || (arena !== 'home' && this.rand() < 0.5);
   }
 
@@ -394,19 +395,25 @@ export class Fight {
     // Nobody can be reached: close the gap as far as the crowd allows.
     const e = this.nearest(u, this.enemies(u).filter(k => this.targetable(k)))[0]; if (!e) return;
     const goalD = this._back(u, inReach(e.hex, r), true), here = goalD[u.hex] < 0 ? 999 : goalD[u.hex]; let best = -1, bs = Infinity;
-    for (const n of this.hexesNextTo()[u.hex]) if (this.grid[n] === -1 && goalD[n] >= 0 && goalD[n] < here && goalD[n] < bs) { bs = goalD[n]; best = n; }
+    for (const n of this.hexesNextTo(u)[u.hex]) if (this.grid[n] === -1 && goalD[n] >= 0 && goalD[n] < here && goalD[n] < bs) { bs = goalD[n]; best = n; }
     if (plan) return best;
     if (best >= 0) this.stepTo(u, best);
   }
+  /** Whether units that already set off this tick made `to` a detour. */
+  shorterWayOpened(u, to) {
+    const D = this._back(u, this.hexesInReach(u, u.target), false);
+    return D[to] < 0 || this.hexesNextTo(u)[u.hex].some(n => this.grid[n] === -1 && D[n] >= 0 && D[n] < D[to]);
+  }
   /** The hexes next to each hex, in the order a unit tries them. */
-  hexesNextTo() {
-    const order = this.R.path_direction_order, at = (a, n) => order.indexOf(this.turned ? direction(n, a) : direction(a, n)); // for a visitor each direction is the opposite one
-    return this._next ??= NEIGHBOURS.map((ns, a) => ns.slice().sort((p, q) => at(a, p) - at(a, q)));
+  hexesNextTo(u) {
+    const turn = this.turned || (this.tockers && u.team === 1); // Tocker's own units take the way further right on agrim's screen
+    const order = this.R.path_direction_order, at = (a, n) => order.indexOf(turn ? direction(n, a) : direction(a, n)); // for a visitor each direction is the opposite one
+    return (this._next ??= [])[u.team] ??= NEIGHBOURS.map((ns, a) => ns.slice().sort((p, q) => at(a, p) - at(a, q)));
   }
   /** Shortest way to a free hex among `goals`: its first step and where it ends. Null if there is none.
    *  Hexes that look closest to `to` are tried first, and path_direction_order settles equal ways. */
   route(u, goals, to) {
-    const next = this.hexesNextTo();
+    const next = this.hexesNextTo(u);
     const from = this._dist, steps = this._q, open = []; from.fill(-1); from[u.hex] = u.hex; steps[u.hex] = 0; open.push(u.hex);
     while (open.length) {
       let k = 0; for (let j = 1; j < open.length; j++) if (steps[open[j]] + DIST[open[j]][to] < steps[open[k]] + DIST[open[k]][to]) k = j;
@@ -456,9 +463,10 @@ export class Fight {
     }
     if (u.roll) { this.tryCast(u); u.roll(); return; } // never stops to attack (Nunu)
     if (u.taunt && u.taunt.until > t && this.targetable(u.taunt.by)) u.target = u.taunt.by;
-    if (u.plan >= 0 && this.tick === 1) { // the first step, planned before anyone moved. If another unit has the hex, try again a tick later on the new board
+    if (u.plan >= 0) { // the first step, planned before anyone moved. If another unit has the hex, try again a tick later on the new board
       const to = u.plan;
-      if (!this.units.some(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e))) { if (this.grid[to] === -1) this.stepTo(u, to); return; }
+      if (!this.units.some(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e))) { if (this.grid[to] === -1 && !(R.first_step_waits_for_shorter_way && this.shorterWayOpened(u, to))) { this.stepTo(u, to); u.plan = -1; } return; }
+      u.plan = -1;
     }
     if (!this.canHit(u, u.target)) { u.lastHit = null; if (this.chooseTarget(u) > 0 || !u.target) { if (u.canAttack || u.canMove) { u.ready = Math.min(1, u.ready); this.step(u); } if (!(u.usesMana && u.castAnywhere)) return; } }
     if (this.tryCast(u)) return;
@@ -550,6 +558,8 @@ export class Fight {
       this.tick++; this.time = this.tick * this.dt; this._overtime();
       const q = this.queue.get(this.tick);
       if (q) { this.queue.delete(this.tick); for (const fn of q) { fn(); if (this.over) break; } }
+      // Units that couldn't start plan again, all on the board as this tick begins.
+      if (this.tick > 1 && this.R.first_step_waits_for_shorter_way) for (const u of order) if (u.plan >= 0) { if (u.dead || u.move) { u.plan = -1; continue; } this.chooseTarget(u); u.plan = u.target && !this.inRange(u, u.target) ? this.step(u, true) : -1; }
       for (let k = 0; k < this.units.length && !this.over; k++) { const u = order[k] ?? this.units[k]; if (!u.dead) this.act(u); }
       if (this.record && (this.tick % every === 0 || this.over)) this.frame();
     }

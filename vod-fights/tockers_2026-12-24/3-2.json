@@ -3,7 +3,7 @@
  "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
  "patch": "19.2b",
  "stage": 3,
- "arena": "home",
+ "arena": "tockers",
  "a": {
   "level": 9,
   "augments": [

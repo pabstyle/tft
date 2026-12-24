@@ -1,4 +1,5 @@
 // The first step of every unit on the planned boards, under each idea.   node predict.mjs > predictions.md
+// PLAN.md was made by the sim of pull request 26, so the 'Sim today' column comes out differently now.
 // Boards are in boards.json by run and round (the last hex of 1-4 is the one to leave out with four units). Run 5 mirrors 4, run 7 mirrors 6.
 import { readFileSync } from 'node:fs';
 import { NEIGHBOURS, X, Y } from '../../../sim/src/hex.js';
@@ -8,7 +9,7 @@ const boards = JSON.parse(readFileSync(new URL('boards.json', import.meta.url)))
 const name = h => { const r = 4 - Math.round(Y[h] / (Math.sqrt(3) / 2)); return `${r}.${Math.round(r % 2 ? X[h] + 1 : X[h] + 0.5)}`; };
 for (const run in boards) for (const round in boards[run]) {
   const spec = JSON.parse(readFileSync(new URL(`../${round}.json`, import.meta.url)));
-  spec.arena = 'home'; spec.a = { level: 5, units: boards[run][round].map((h, i) => ({ champion: names[i], star: 1, items: [], row: +h[0], col: +h[2] })) };
+  spec.arena = 'tockers'; spec.a = { level: 5, units: boards[run][round].map((h, i) => ({ champion: names[i], star: 1, items: [], row: +h[0], col: +h[2] })) };
   const S = build(prepare(spec, patch, rules), 1, true), order = S.turnOrder.bind(S), rows = [];
   S.turnOrder = () => {
     const o = order(), home = new Map(S.units.map(u => [u, u.hex])), ways = new Map();

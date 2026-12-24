@@ -4,6 +4,14 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**Units wait for a teammate to get out of the way** (agrim played Tocker's runs 4 to 7)
+- The saved predictions settled one of two questions. All 8 units stuck behind teammates waited one or two ticks and took a hex a teammate had left, so the sim now does that. First steps in the test runs went from 71 to 83 of 95 for agrim's units. Normal recordings are level: 990 of 1,125 units right, 67 of 76 winners.
+- Which of two equally short ways a unit takes is still unknown: "further left" got 9 of 19 and "nearest the target" 10, so nothing was changed there. The teammates' places matter. Tocker's own enemies go right instead of left, in that mode only ([results](vod-fights/tockers_2026-12-24/plan2/RESULTS.md)).
+
+**Test runs 4 to 7 and the Tocker's loot table** (agrim played all four, and asked for "an accurate tockers loot table")
+- In runs 6 and 7 every unit whose hexes in front were full of teammates (8 of 8) waited one or two steps of 1/30s until a teammate set off, then took the hex that teammate left. None stepped aside at once ([readings](vod-fights/tockers_2026-12-24/tests/README.md)).
+- The gold, free rerolls, XP and items of each round are read ([loot table](vod-fights/tockers_2026-12-24/loot_table.md)). Gold and kinds of item were the same in every run checked. Stages 2 and 3 were seen once, and agrim's Ionic Spark gold is mixed into some of them.
+
 **Four more Tocker's test runs planned** (agrim: "i can pump out the runs fairly quickly, so dont hesitate")
 - They test which of two equal ways a unit takes and what a unit does behind a teammate, each board played as it is and flipped left to right. Any five melee units will do. The predictions and how to judge them were saved before playing ([plan](vod-fights/tockers_2026-12-24/plan2/PLAN.md)).
 
