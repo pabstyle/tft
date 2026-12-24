@@ -21,6 +21,7 @@ The engine, the fights and the game data stay in `sim/`, `vod-fights/` and `game
 
 - **A new engine file** in `sim/src/` goes in `ORDER`, after the files it imports.
 - **A new recording** is one more line in `RECORDINGS`. Real results come from `vod` in the fight file, or from headings like `## 3-6, a wins, ~17.5s` in the folder's `RESULTS.md`. Without either, the app says "No result yet".
+- **What was read after a board was saved**, such as charms and contracts, is in `sim/predictions/extras.mjs`. The app adds it to the recorded fights. From the sixth recording on, put it in the fight file itself.
 - **A new tab** is a link and a `<main>` in `template.html`, a script, and a line in `shell.js`. Ids are shared by the whole page, so the test fails if two match.
 
 ## Which version is this?

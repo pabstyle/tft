@@ -13,7 +13,7 @@ const sum = hash.digest('hex').slice(0, 8), rounds = readdirSync(`${sim}../vod-f
 const text = {}, todo = rounds.slice();
 await Promise.all(cpus().map(async () => { for (let r; (r = todo.shift());) text[r] = await new Promise((ok, no) => execFile('node', ['predictions/predict.mjs', r, 'x', folder], { cwd: sim, env: { ...process.env, RUNS: runs }, maxBuffer: 1e8 }, (e, o) => e ? no(e) : ok(o))); }));
 const frozen = `frozen/${rounds.length}_fights_${sum}.tgz`, commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: sim }).toString().trim();
-if (!process.argv.includes('--trial')) execFileSync('tar', ['czf', `predictions/${frozen}`, 'src', 'rules', 'patches', 'tools', 'predictions/predict.mjs', 'predictions/evelynn.mjs'], { cwd: sim });
+if (!process.argv.includes('--trial')) execFileSync('tar', ['czf', `predictions/${frozen}`, 'src', 'rules', 'patches', 'tools', 'predictions/predict.mjs', 'predictions/extras.mjs', 'predictions/evelynn.mjs'], { cwd: sim });
 const row = r => { const m = text[r].match(/a (\S+), b .*?Length (.*?)s\.\n/s); return `| ${r} | ${m[1]} | ${m[2]} |`; };
 const eve = execFileSync('node', ['predictions/evelynn.mjs', folder, rounds.join()], { cwd: sim }).toString();
 writeFileSync(out, `# ${title}
