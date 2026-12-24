@@ -1,0 +1,76 @@
+{
+ "name": "agrim's movement test run 6, December 24, round 1-7",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "patch": "19.2b",
+ "stage": 1,
+ "a": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Sett",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   }
+  ]
+ },
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Kobuko",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Rabadon's Deathcap"
+    ]
+   },
+   {
+    "champion": "Tristana",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   }
+  ]
+ }
+}

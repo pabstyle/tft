@@ -44,7 +44,7 @@ MetaTFT's file, Riot's notes, agrim's reference          agrim's recordings
 | [`game-data/`](game-data/README.md) | MetaTFT's file, corrections from patch notes, agrim's reference | `data/*.json` for the current patch | Python |
 | [`calculators/`](calculators/README.md) | `game-data/data/` | Exact odds, for Claude to call | Python |
 | [`sim/`](sim/README.md) | A frozen patch file made from `game-data`, and a fight file | Win odds, lengths, deaths, damage and casts over many runs | JavaScript (Node) |
-| [`vod-fights/`](vod-fights/README.md) | Recordings on agrim's computer (not in the repo) | Fight files (boards), `RESULTS.md` (what really happened) and `routes_first_5s.csv` (where units walked, which `sim/tools/paths.mjs` compares with the sim). `target_ties/` has who units attacked next, `walk_after_kill/` how long they wait when a target dies, `home_or_visitor.csv` whose arena each fight was on, and `tockers_2026-12-24/` agrim's Tocker's Trials run and the three movement test runs | Python |
+| [`vod-fights/`](vod-fights/README.md) | Recordings on agrim's computer (not in the repo) | Fight files (boards), `RESULTS.md` (what really happened) and `routes_first_5s.csv` (where units walked, which `sim/tools/paths.mjs` compares with the sim). `target_ties/` has who units attacked next, `walk_after_kill/` how long they wait when a target dies, `home_or_visitor.csv` whose arena each fight was on, and `tockers_2026-12-24/` agrim's Tocker's Trials run, the seven movement test runs and the loot table | Python |
 | [`app/`](app/README.md) | The sim engine, fight files and game data | `app/tft.html`, one page that runs in the browser with no server and shows the version it was built from | JavaScript |
 
 ## Inside the simulator

@@ -7,6 +7,7 @@ Recorded December 24, 2026 (seventh recording, patch 19.2b), to see what each ro
 | `ROUND.json` | Both boards at the start of the fight, in the usual fight file form |
 | `enemy_boards.csv`, `own_boards.csv` | The same boards as tables. `sure` = no marks an enemy hex or name that was partly hidden |
 | `economy.csv` | agrim's level, XP, gold, free rerolls, first shop and bench by round (the last three columns only for the early rounds) |
+| [`loot_table.csv`](loot_table.md) | What each round gives: gold, free rerolls, XP and items, from this run and the test runs |
 | `set_off.csv` | When each unit sets off, from every frame of the 60 fps video ([set_off.py](../reader/set_off.py)) |
 | `routes_first_5s.csv`, `paths_first_5s.csv` | Where each unit walks in the first 5s, as for the other recordings |
 | [`ionic_spark_prismatic.md`](ionic_spark_prismatic.md), `ionic_spark_fans.csv` | What 10 Ionic Spark does: fans run over the enemies |

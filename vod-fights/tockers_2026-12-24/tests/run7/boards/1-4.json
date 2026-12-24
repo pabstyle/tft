@@ -1,0 +1,69 @@
+{
+ "patch": "19.2b",
+ "stage": 1,
+ "b": {
+  "augments": [],
+  "units": [
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   }
+  ]
+ },
+ "name": "agrim's movement test run 7, December 24, round 1-4",
+ "a": {
+  "level": 5,
+  "units": [
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Katarina",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ }
+}
