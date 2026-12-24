@@ -24,6 +24,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **Seraphine read from older recordings** (agrim pointed to round 5-1 of the December 23 game, after Claude said she needed footage)
 - Her stream is 30 notes, not the 10 the sim guessed, and Superstar's high notes all fly about 0.3 to 0.4s after her Mana empties, one for each enemy. About 6 bonus notes a cast fits ([readings](vod-fights/ability_readings_2026-12-24.md)). The sim uses all of it now, and the real winners stay the same.
 
+**Player 5's damage in the Kayle game, hit by hit**
+- Encore makes Jhin's violins and both of Lucian's shots hit a second time for a quarter of the damage. Nasus's damage is split into attacks and field for five rounds ([readings](vod-fights/ability_readings_2026-12-24.md)). Live panel files exist for 6-1, 6-2 and 6-6 only, because the enemy's damage was opened at the end in the others.
+
 **Recorded fights that didn't open** (agrim noticed)
 - 5 of the 97 recorded fights couldn't be opened in the app, because the board editor was strict about capitals in item names ("Hand of Justice") and the engine isn't. All 97 open now, and a test checks each one against the engine.
 - Picking a fight while odds were still running did nothing either. It now stops that run and opens the fight. If a board ever can't be opened, the reason stays in view while scrolling.

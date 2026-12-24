@@ -134,3 +134,38 @@ From two fights where the damage panel was open: the Sona game's 3-1 (1 star, fi
 - **High notes:** one for each enemy, all thrown together, once a cast, near the start. In 5-1 all seven of agrim's units get one, and there is no second volley. Good.
 - **Bonus notes:** 6 a cast in total fits, not 6 for each enemy. In 5-1 a cast deals about 2,000 to 2,400 magic damage (from the colours of her panel bar, within about 100). The second cast's stream notes hit for 36, so 30 of them and 7 high notes make about 1,740 of its 2,000, which leaves room for about 6 bonus notes of 42. Whom they hit and when wasn't read, because a bonus note is nearly the same size as a stream note there. Fair for the count.
 - In 5-1 the white part of her bar is Morellonomicon's burn, so don't count it as notes.
+
+## Player 5's damage in the Kayle game (read December 25)
+
+From the live damage panel in 6-1 and 6-6 ([files](panels/README.md)) and the colours of the damage bars at the end of each fight. Orange is physical, blue is magic, white is true damage. The bars are short, so a split is good to about 50 damage for the small totals.
+
+**Jhin's violins fire a second time, at a quarter of the damage** (Encore with two members). In 6-1, one run of four attacks from 10.57:
+
+| Attack | His own hit | Violins | Second hit, 0.4 to 0.55s later | A quarter of the violins |
+|---|---|---|---|---|
+| 1st (one violin) | 130 | 104 | 26 | 26 |
+| 2nd (two) | 131 | 208 | 52 | 52 |
+| 3rd (three) | 132 | 314 | 79 | 79 |
+| 4th | 1,063 with four violins | | 96 and 89 | |
+
+- The second hit is a quarter of the violins only, not of his own shot. Good.
+- His attacks land 1.1 to 1.4s apart from 6s on. His four violins stay out from about 15.8 in 6-1, right after his third run of four, as the ability says. From there each attack hits several of agrim's units within about 0.5s.
+- About a tenth of his damage in 6-1, a quarter in 6-5 and a sixth in 6-6 is true damage. Gold Collector is the likely source, because it kills anyone under 12% Health. Fair.
+
+**Lucian:** both shots repeat at a quarter too. 6-1, cast at 11.2: 53, 53, then 13 and 13. Cast at 15.2: 110, 110, then 55 for the two together. The shots land 0.45 to 0.85s after his Mana empties, 0.03 to 0.2s apart, and the repeats 0.05 to 0.3s after the second shot. Good.
+
+**Nasus** is 2 star with no items in 6-1, 6-3, 6-5 and 6-6. His damage by type:
+
+| Round | Total | Attacks (physical) | Field (magic) | True |
+|---|---|---|---|---|
+| 4-6 | 785 | about 510 | about 275 | |
+| 6-1 | 630 | 315 | 290 | 22 |
+| 6-3 | 1,048 | about 585 | about 465 | |
+| 6-5 | 1,012 | about 330 | about 680 | |
+| 6-6 | 804 | about 390 | about 280 | about 130 |
+
+- In 6-1 the field hits at 12.73, 13.23 and 13.73, for 94, 98 and 98 in all, from a cast at 12.0. He dies at about 14.2, and no field hit comes after that. How many units stood in it wasn't readable.
+
+**Small true damage, source unknown.** In 6-1 and 6-6 most of player 5's units gain 1 to 10 damage about every 0.25s, also after they die (Nasus 2 a tick, Smeech 4 to 5, Lucian 1). It adds up to little.
+
+**Mel in 4-6:** the panel was opened only after the fight, so her jumps aren't known. Her 8,317 is about 250 physical and the rest magic. She casts at 4.4, 9.4 and 20.4.
