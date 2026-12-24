@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 24, 2026
 
+**The three Tocker's Trials test runs** (agrim played all three)
+- agrim played the same boards against the same enemies in runs 1 and 2, and every unit walked the same hexes at the same times. In run 3 two pairs swapped places and took over each other's routes, so the starting place decides who gets a hex, not the champion ([readings](vod-fights/tockers_2026-12-24/tests/README.md)).
+- The right-hand unit of the two got the hex each time. The runs only cover pairs side by side in one row on agrim's side.
+
 **agrim's first Tocker's Trials run** (agrim: "the best way to go is for me to just play a tockers game, send it to you, and then you can gauge what each level looks like")
 - Read both boards of all 30 rounds, agrim's gold and levels, and the first 5 seconds of every fight ([tockers_2026-12-24](vod-fights/tockers_2026-12-24/README.md)), so the test boards only ask for what agrim can get.
 - The moment each unit sets off can now be read to a few thousandths of a second. Units go in steps of 1/30 s, most together and a few one step later.
