@@ -1,6 +1,6 @@
 import{readFileSync}from'fs';import{loadPatch,loadRules}from'../src/load.js';import{build,prepare}from'../src/setup.js';import{X,Y}from'../src/hex.js';
 // node predictions/predict.mjs <round> [A|B] [folder in vod-fights, default blind_2026-12-23]
-const [,,r,side,dir='blind_2026-12-23']=process.argv,third=dir.endsWith('b'),fourth=dir.endsWith('c'),fifth=dir.endsWith('d'),sp=JSON.parse(readFileSync(new URL(`../../vod-fights/${dir}/${r}.json`, import.meta.url)));
+const [,,r,side,dir='blind_2026-12-23']=process.argv,third=dir==='blind_2026-12-23b',fourth=dir==='blind_2026-12-23c',fifth=dir==='blind_2026-12-23d',sp=JSON.parse(readFileSync(new URL(`../../vod-fights/${dir}/${r}.json`, import.meta.url)));
 if(side==='A'||side==='B')sp.b.options={...(sp.b.options??{}),trueDamageSide:side};
 // What the board files say in words: agrim's Illbeats mix, and where the Infernal Idol stands.
 const FIRST={'3-2':{b:{idol:{row:1,col:5}}},'3-5':{a:{mixer:{health:5,ad:5}}},'4-2':{b:{idol:{row:2,col:5}}},'4-1':{b:{bling:408}},'4-5':{b:{bling:560}},'5-2':{b:{bling:560}},'5-1':{b:{seraphineForm:'Superstar'}}}; // Bling read off the record player; hidden in 5-2, so 4-5's number
@@ -20,8 +20,8 @@ const FIFTH={},INSTRUMENTS={'4-2':3,'4-3':3,'4-5':3,'4-6':3,'5-1':3,'5-2':3,'5-3
 for(const x in INSTRUMENTS)(FIFTH[x]??={}).a={mysticalInstruments:INSTRUMENTS[x]};
 for(const x in GIFTS)(FIFTH[x]??={}).b={fanGifts:GIFTS[x]};
 const GLOVES=[['3-2','b','Renekton',['Tear Of The Goddess',"Nashor's Tooth"]],['4-5','b','Swain',["Striker's Flail","Protector's Vow"]],['5-2','b','Swain',['Hand Of Justice',"Nashor's Tooth"]]];
-// The sixth recording's fight files hold everything themselves, so nothing is added.
-const sixth=dir==='blind_2026-12-24',EXTRA=sixth?{}:fifth?FIFTH:fourth?FOURTH:third?THIRD:FIRST;
+// Fight files from the sixth recording on hold everything themselves, so nothing is added.
+const later=dir>='blind_2026-12-24',EXTRA=later?{}:fifth?FIFTH:fourth?FOURTH:third?THIRD:FIRST;
 if(third||fourth||fifth){
   const put=(k,n,l)=>{const u=sp[k].units.find(u=>u.champion===n);if(!u)throw new Error(n);return (u[l]??=[])};
   for(const [x,k,n,items] of fifth?GLOVES:fourth?[['5-3','b','Locke',['Sunfire Cape','Giant Slayer']],['6-1','a',"K'Sante",["Titan's Resolve",'Edge of Night']],['6-2','a',"K'Sante",['Void Staff',"Nashor's Tooth"]]]:[['4-5','b',"K'Sante",['Last Whisper','Void Staff']],['5-5','b','Syndra',['Spirit Visage',"Titan's Resolve"]]])if(r===x)put(k,n,'items').push(...items); // what Thief's Gloves held
