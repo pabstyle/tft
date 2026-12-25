@@ -42,3 +42,25 @@ Marksmen don't regenerate, so their two parts can't be seen apart. Jinx's and Zi
 ## Some cast lengths are wrong
 
 With the reading corrected, 9 of 33 champions with 5 casts or more still attack at least 0.1s too late after a cast in the sim, and 5 too early. Too late: Bard, Ezreal, Gwen, Jinx, Lee Sin, Lucian, Lux, Tristana and Ziggs. Several of these lengths had been read as "Mana back", which for a champion without regeneration is the next attack, so its wind-up counted twice.
+
+## Nine cast lengths corrected
+
+Length is the time from the empty bar to the next attack, less the champion's wind-up. Held out: the length is set from the other recordings only, then checked on this one.
+
+| Champion | Casts | Before | Now | Mana back, read | Held out: closer / further |
+|---|---|---|---|---|---|
+| Jinx | 19 | 2.25 | 2.07 | 2.03 (1) | 19 / 0 |
+| Lux | 19 | 1.5 | 1.34 | 1.33 (16) | 16 / 2 |
+| Ziggs | 23 | 0.53 | 0.29 | 0.22 (6) | 20 / 3 |
+| Xayah | 12 | 1.55 | 1.88 | 1.90 (8) | 12 / 0 |
+| Bard | 11 | 1 | 0.67 | 0.83 (2) | 10 / 1 |
+| Malzahar | 10 | 2.45 | 2.22 | 2.23 (8) | 10 / 0 |
+| Tristana | 6 | 2.35 | 2.05 | 2.10 (3) | 6 / 0 |
+| Gwen | 5 | 2.07 | 1.77 | 1.73 (3) | 5 / 0 |
+| Lucian | 5 | 1.15 | 0.81 | | 5 / 0 |
+
+When the ability itself lands didn't change. Ziggs's bomb leaves at 0.29s, so his cast can't be shorter. Xayah's next attack is still 0.13s off, now too late.
+
+Left alone: Ezreal's reading didn't hold up on other recordings (2 closer, 2 further), Lee Sin's gaps run from 1.6 to 2.7s, and Qiyana, Evelynn, Vladimir and Zoe attack too early, but their Mana comes back when the sim says, so what's wrong isn't the cast length.
+
+With these and the champion wind-ups in, 3 of 33 champions attack at least 0.1s too late after a cast (9 before) and 4 too early (5).
