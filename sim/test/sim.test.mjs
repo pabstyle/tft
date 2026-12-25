@@ -889,6 +889,12 @@ test("Encore repeats each of Lucian's shots, and Jhin's violins but not his own 
   const l = timed('Lucian'); l.u.encore = 0.25; const h = l.run().hits(0).slice(0, 4).map(e => e.amt); assert.equal(h.length, 4); near(h[0], h[1], 0.2); near(h[2], h[0] / 4, 0.2); near(h[3], h[0] / 4, 0.2);
   const j = timed('Jhin'); j.u.encore = 0.25; j.S.run(); const e = j.S.log.filter(e => e.type === 'damage' && e.u === 0), v = e.filter(x => x.by === 'violin'); near(v[1].amt, v[0].amt / 4, 0.2); near(v[1].t - v[0].t, 0.45, 0.07); assert.equal(e.filter(x => x.by !== 'violin' && x.t < v[1].t + 0.3).length, 1);
 });
+test("wind-ups are each champion's own, taking turns where there are two, and Fighters attack 30% faster in stage 5", () => { // vod-fights/recheck_2026-12-25.md
+  const starts = (champion, stage) => { const S = build(prepare({ ...spec([one(champion, { star: 1, row: 1 })], [one('Leona', { row: 1 })]), stage }, patch, files, {}), 1, true), u = S.units[0], l = [], every = 1 / S.attackSpeed(u); u.usesMana = false; const launch = S.launch; S.launch = function (x, t) { if (x === u) l.push(S.time); return launch.call(this, x, t); }; S.run(); return { u, l, every }; };
+  const x = starts('Xayah', 3), gap = x.every; near(x.l[1] - x.l[0], gap * 1.15, 0.05); near(x.l[2] - x.l[1], gap * 0.85, 0.05); // she really alternates 1.43 and 1.07s
+  assert.deepEqual(x.u.windups, [0.31, 0.46]); assert.deepEqual(starts('Neeko', 3).u.windups, [0.33]); assert.equal(starts('Zoe', 3).u.windups, undefined);
+  const g = starts('Gwen', 5); near(g.every, 0.96, 0.01); // 0.97s in five recorded fights
+});
 test('the event log, the counters and the board agree after every tick of every recorded fight', () => { // each time one of them differed, it hid a bug or looked like a wrong rule
   for (const d of ['23', '23b', '23c', '23d', '24', '24b']) { const dir = new URL(`../../vod-fights/blind_2026-12-${d}/`, import.meta.url);
     for (const f of readdirSync(dir).filter(f => /^\d-\d\.json$/.test(f))) for (const seed of [1, 2]) {

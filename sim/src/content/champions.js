@@ -193,7 +193,7 @@ export const CHAMPIONS = {
   },
   DA_Neeko19: {
     // From round 2-6: she launches 0.61s into the fight, then every 1.43 to 1.47s. Her streams hit 0.53, 0.74 and 0.94s after her Mana empties.
-    status: 'built', notes: ['Ability Power from kills in earlier rounds only counts if the fight gives it (options.stacks: { Neeko: 5 })'], windups: [0.43],
+    status: 'built', notes: ['Ability Power from kills in earlier rounds only counts if the fight gives it (options.stacks: { Neeko: 5 })'], windups: [0.33],
     init(S, u, v) { if (stacks(S, u)) S.mod(u, 'ap', stacks(S, u) * v('APGain')); },
     cast: { time: 0.46, lock: 0.95, at: 0, run(S, u, t, v) { // no Mana until the last stream has hit
       volley(S, u, v('NumProjectiles'), 0.2, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => { S.damage(u, k, m * S.ap(u, v('DamageAP')), 'magic', 'ability', { by: 'Neeko' }); if (k.dead && k.neekoed !== u) { k.neekoed = u; S.mod(u, 'ap', v('APGain')); } }); });
