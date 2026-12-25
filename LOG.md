@@ -17,6 +17,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Dropped: every unit picking its target again after a cast. Deaths fit worse in all but one of the five games.
 - Right winner favoured in 91 of 99 fights, as before. Not blind.
 
+**Abilities interrupted by a stun** (from a review of the repo by Codex that agrim passed on)
+- Codex was right: Mordekaiser, stunned before his ability took effect, never transformed. He now tries again after the stun. No other champion had this fault, because everything else that lasts starts when the ability takes effect.
+- The event log calls an interrupted ability "interrupted", not "cast", so cast times and the replay no longer count it.
+- No recorded fight changes: all 114 boards, 30 runs each, give the same result as before. Mordekaiser is on 3 of them.
+- Left as it is: Frontman's bigger Health bonus and Manazane start with the first cast and stay if a stun interrupts it.
+
 **The fights the sim still gets wrong** (agrim: "did we ever get to the bottom of that lightshield crest sett round?")
 - Stunned units gain Mana. A website said they don't, but the casts in 99 recorded fights fit better when they do. That was the shared cause of three missed Baron Nashor fights (5-3, 5-5, 5-6), which now go to the right winner.
 - The Infernal Idol's hits ignore Armor, and Bard's wave goes through the most enemies and weakens by 30% each time. Both dealt too little in nearly every fight they were in.
