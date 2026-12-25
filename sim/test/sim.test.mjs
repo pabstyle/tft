@@ -907,6 +907,11 @@ test('a swing takes the same time at any Attack Speed up to 1.2 and less above i
   const { S, u } = timed('Jax'); assert.equal(S.windup(u, 0, 0.7), 0.33); assert.equal(S.windup(u, 0, 1.2), 0.33); near(S.windup(u, 0, 2.4), 0.165, 1e-9); assert.equal(S.windup(timed('Sett').u, 0, 0.7), 0.4);
   const l = timed('Lux'); let first; const launch = l.S.launch; l.S.launch = function (x, t) { if (x === l.u) first ??= this.time; return launch.call(this, x, t); }; l.S.run(); near(first, 2 / 30 + 0.35, 0.034);
 });
+test('Locke lands on the free hex behind the farthest enemy within 4 hexes, not on the near side', () => { // 12 of 14 recorded jumps, vod-fights/locke_landing_2026-12-26.md
+  const S = build(prepare(spec([one('Locke', { row: 1, col: 4 })], [one('Leona', { row: 1, col: 4 }), one('Lux', { row: 3, col: 4 })]), patch, files, {}), 1, true), u = S.units.find(x => x.name === 'Locke'); let jump, lux;
+  const dash = S.dash; S.dash = function (x, h, d) { if (x === u && !jump) { lux = this.units.find(e => e.name === 'Lux'); jump = { h, from: [u.x, u.y], to: lux.hex, free: Array.from(this.grid, (g, k) => g === -1 && DIST[k][lux.hex] === 1 ? k : -1).filter(k => k >= 0) }; } return dash.call(this, x, h, d); };
+  S.run(); const far = h => Math.hypot(X[h] - jump.from[0], Y[h] - jump.from[1]); assert.ok(jump, 'he jumped'); assert.equal(DIST[jump.h][jump.to], 1); assert.ok(jump.free.length > 2); near(far(jump.h), Math.max(...jump.free.map(far))); assert.ok(far(jump.h) > far(jump.to));
+});
 test('the event log, the counters and the board agree after every tick of every recorded fight', () => { // each time one of them differed, it hid a bug or looked like a wrong rule
   for (const d of ['23', '23b', '23c', '23d', '24', '24b']) { const dir = new URL(`../../vod-fights/blind_2026-12-${d}/`, import.meta.url);
     for (const f of readdirSync(dir).filter(f => /^\d-\d\.json$/.test(f))) for (const seed of [1, 2]) {

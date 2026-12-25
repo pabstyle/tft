@@ -53,6 +53,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | `reserve_end_hex` off | Places at 1.0, 2.5 and 4.5s: 14 worse with it, none better | 2, 3 |
 | `keep_target_reached` | One case (Swain). Scoring all fights without it moves no more than luck does, so nothing else supports it | 2, weak |
 | Gwen's opening dash | 9 of 13 landings | 2 |
+| Locke lands behind the farthest enemy, not in front | 12 of 14 landings, 10 of 12 in normal games, none held back ([readings](../vod-fights/locke_landing_2026-12-26.md)) | 2 |
 | A full targeting tie goes to less Health | 2 cases for, 2 against, then 5 of 6. A tendency, not settled | 2, weak |
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |

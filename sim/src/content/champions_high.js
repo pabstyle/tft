@@ -199,7 +199,7 @@ export const HIGH = {
     } },
   },
   DA_Locke19: {
-    status: 'built', notes: ['His nails hit everyone in line up to the farthest enemy, and he then lands beside that enemy'],
+    status: 'built', notes: ['His nails hit everyone in line up to the farthest enemy, and he then lands behind that enemy'],
     init(S, u, v) {
       u.nails = new Map(); S.on(u, 'ampAgainst', e => v('BonusPercentPerNail') * (u.nails.get(e) ?? 0));
       S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('AP_DamageOnAttack')), 'magic', 'ability', { by: 'passive' }));
@@ -207,7 +207,7 @@ export const HIGH = {
     cast: { time: 1.63, at: 0.45 / 1.63, run(S, u, t, v) { // fourth recording: nails at 0.45, 0.78 and 1.12, beside the target at 1.13, his hit at 1.27
       const l = S.enemiesNear(u, v('SearchHexRange')).filter(e => S.targetable(e)), far = l.length ? S.farthest(u, l) : t, line = S.onLine(u, far, S.dist(u, far)); if (!line.includes(far)) line.push(far);
       repeat(S, u, 3, 0.335, () => { for (const e of line) if (!e.dead) { S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); u.nails.set(e, (u.nails.get(e) ?? 0) + 1); } });
-      later(S, u, 0.68, () => { const e = live(S, u, far); if (!e) return; jumpTo(S, u, e, 0.1); later(S, u, 0.14, () => { if (!e.dead) S.damage(u, e, S.ap(u, v('FinalAPDamage')), 'magic'); }); });
+      later(S, u, 0.68, () => { const e = live(S, u, far); if (!e) return; const h = S.freeHexBehind(u, e); if (h >= 0) S.dash(u, h, 0.1); later(S, u, 0.14, () => { if (!e.dead) S.damage(u, e, S.ap(u, v('FinalAPDamage')), 'magic'); }); });
     } },
   },
   DA_Mel19: {

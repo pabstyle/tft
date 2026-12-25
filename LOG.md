@@ -2,6 +2,11 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 26, 2026
+
+**Locke lands behind his target**
+- The sim put him on the near side of the farthest enemy. In 12 of 14 recorded jumps he lands on the farthest free hex beside that enemy, so the sim does that now ([readings](vod-fights/locke_landing_2026-12-26.md)). Places at 4.5s get slightly better (5 against 1), too few to tell from luck. Not blind.
+
 ## December 25, 2026
 
 **Codex's readings 0006, 0008 and 0009: wrong deaths, cast lengths, and burns** (blind)
