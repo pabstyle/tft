@@ -17,6 +17,8 @@ The guessed inputs:
 - Who holds agrim's Record Contract from 5-5 on: not found.
 - Seraphine's form: not found. Her casts fall at about 5.4, 13.3 and 21.2 in 4-3, 4-5 and 5-6.
 
+Corrected on December 25 from Codex's blind reading [0006](../../research/findings/0006-when-units-leave.md): seven deaths and the casts after them (Ashe in 5-5; K'Sante in 5-6; Jax, Nunu and Dr. Mundo in 6-2; Nunu and Ekko in 6-5), and two casts of Syndra in 5-5. The reader had lost those bars behind others. Deaths of seven more units (2-6, 3-1, 3-5, 3-6, 5-6, 6-1) got a ? because their bars were lost in the same way and nobody has looked again.
+
 ## 2-1, a wins, 19.1s
 
 | Unit | Dies | Casts | Damage |
@@ -84,7 +86,7 @@ The Training Dummy falls at 5.8.
 | a Yunara | alive | 2.7, 9.6, 15.5 | 2776 |
 | b Gragas | 11.2 | 8.5 | 290 |
 | b Lillia | 16.9 | 12.2 | 454 |
-| b Evelynn | 18.0 | 4.8, 9.4 | 1632 |
+| b Evelynn | 18.0? | 4.8, 9.4 | 1632 |
 | b Qiyana | 19.6 | 4.4, 7.9, 12.2, 16.1 | 3111 |
 
 ## 3-1, a wins, 18.6s
@@ -98,7 +100,7 @@ The Training Dummy falls at 5.8.
 | a Yunara | alive | 2.7, 9.6, 15.9 | 2362 |
 | a Idol | alive (29%) | - | 449 |
 | b Kobuko | 7.3 | 5.4 | 206 |
-| b Swain | 13.0 | 5.6 | 2006 |
+| b Swain | 13.0? | 5.6 | 2006 |
 | b Ziggs | 18.0 | 5.1, 9.6, 13.4, 16.9 | 4641 |
 | b Seraphine | 18.6 | 7.2, 15.7 | 1062 |
 
@@ -155,7 +157,7 @@ All of a survive. The Training Dummy falls at 18.3.
 | a Yunara | alive | 2.7, 9.5, 15.0, 19.7, 23.8 | 3895 |
 | a Idol | 7.1 | 4.3 | 216 |
 | b Lillia | 9.7 | 6.0 | 576 |
-| b Jax | 18.8 | 3.4, 6.4, 9.1, 11.7, 13.7, 16.0, 18.2 | 4481 |
+| b Jax | 18.8? | 3.4, 6.4, 9.1, 11.7, 13.7, 16.0, 18.2 | 4481 |
 | b Nasus | 21.2 | 8.0, 18.8, 20.7 | 935 |
 | b Kennen | 25.1 | - | 1159 |
 | b Seraphine | 26.8 | 7.2, 15.6, 24.5 | 1045 |
@@ -177,7 +179,7 @@ Both lists are from agrim's screenshots of the panels, added December 24. By the
 | a Zoe | 19.0 | 11.8 | 594 |
 | a Swain | 22.1 | 7.7 | 1073 |
 | a Olaf | 22.1 | - | 696 |
-| a Camille | 25.6 | 5.4, 11.5, 17.0, 22.6 | 1237 |
+| a Camille | 25.6? | 5.4, 11.5, 17.0, 22.6 | 1237 |
 | a Sett | 32.5 | 12.1, 27.2 | 3075 |
 | a Yunara | alive | 2.7, 11.0, 16.2, 22.3, 26.2, 30.2 | 7123 |
 | b Taric | 13.4 (by eye) | 6.3 | 519 |
@@ -297,10 +299,10 @@ The end is between 28.6 and 29.4. The last enemy up at 28.6 carries Zac's items,
 | b Taric | 8.7 | 5.3 |  |
 | b Zoe | 12.5 | 6.6 |  |
 | b Renekton | 13.3 | 3.2 |  |
-| b Syndra | 16.9 | 2.3, 6.1, 9.2 |  |
+| b Syndra | 16.9 | 2.3, 6.1, 9.2, 11.3, 14.5 |  |
 | b Taliyah | 19.9 | 3.2, 7.9, 10.9 |  |
 | b Nidalee | 26.2 | 1.5, 5.7, 10.6, 13.7, 17.7, 21.9, 25.3 |  |
-| b Ashe | 26.7 | 3.0, 10.0, 15.0 |  |
+| b Ashe | 16.6 | 3.0, 10.0, 15.0 |  |
 | b Zac | 28.6 to 29.4 | 4.1 |  |
 
 ## 5-6, a wins, 27.3s
@@ -318,8 +320,8 @@ Stars corrected (Bard 2, enemy Jax 2).
 | a Vi | 26.6 | 6.6, 14.5, 22.2 | 3236 |
 | a Bard | alive | 6.3, 15.8, 26.8 | 2025 |
 | a Zeri | alive | 13.2, 25.0 | 13941 |
-| b K'Sante | 14.4 | 11.2 | 479 |
-| b Jax | 15.7 | 11.1 | 2434 |
+| b K'Sante | 15.6 | 11.2 | 479 |
+| b Jax | 15.7? | 11.1 | 2434 |
 | b Kobuko | 15.7 | 6.8 | 538 |
 | b Amumu | 20.8 | 3.9, 11.3, 15.9 | 5467 |
 | b Swain | 27.2 | 7.4, 20.0, 23.5 | 4189 |
@@ -335,7 +337,7 @@ Star corrected (Bard 2). The Training Dummy falls at about 5.4. The last enemies
 | a Jax | 6.1 | 4.4 | 298 |
 | a Rell | 6.9 | 6.2 | ≤164 |
 | a Galio | 9.1 | 5.7 | 219 |
-| a Nunu & Willump | 12.3 | 3.9, 9.4 | 3602 |
+| a Nunu & Willump | 12.3? | 3.9, 9.4 | 3602 |
 | a Vi | 18.0 | 4.3, 14.9 | 164 |
 | a Leona | 19.8 | 3.0, 16.6 | 3329 |
 | a Gragas | 22.2 | 12.2, 22.1 | 315 |
@@ -344,7 +346,7 @@ Star corrected (Bard 2). The Training Dummy falls at about 5.4. The last enemies
 | a Zeri | alive | 12.0, 22.5 | 15660 |
 | b Graves | 11.8 | 2.4, 5.4, 8.6, 11.6 | 4000 |
 | b Kennen | 14.3 | - | 549 |
-| b K'Sante | 14.4 | 11.8 | 456 |
+| b K'Sante | 14.4? | 11.8 | 456 |
 | b Gragas | 24.9 | 7.9, 14.6 | 1570 |
 | b Ekko | 24.8 | 10.4, 14.6, 19.4 | 3045 |
 | b Qiyana | 24.9 | 4.0, 9.1, 13.7, 17.8, 22.3 | 9340 |
@@ -356,9 +358,9 @@ The enemy Annie's bar couldn't be followed. Seven or so of a are up at 21.3.
 
 | Unit | Dies | Casts | Damage |
 |---|---|---|---|
-| a Nunu & Willump | ? (lost at 6.1) | 4.2 | 4424 |
-| a Jax | 6.1 | - | 1796 |
-| a Dr. Mundo | 16.2 | 2.2, 10.2, 16.2 | 2528 |
+| a Nunu & Willump | alive | 4.2, 9.5, 15.7, 21.2 | 4424 |
+| a Jax | alive | 4.1, 6.7, 8.9, 11.4, 13.7, 17.2, 19.0 | 1796 |
+| a Dr. Mundo | 16.4 | 2.2, 10.2 | 2528 |
 | a Leona | 17.1 | 3.7, 8.0, 14.6 | 2743 |
 | a Galio | 21.1? | 9.9, 20.3 |  |
 | a Vi | alive | 4.0, 10.2, 20.1 | 3102 |
@@ -385,7 +387,7 @@ Star corrected (Vi 2). The Training Dummy falls at 7.8. Evelynn and Gragas are t
 | a Vi | 4.2 | - | 335 |
 | a Smeech | 6.7? | - | 848 |
 | a Rakan | 14.4? | 4.2, 8.7 | 3858 |
-| a Nunu & Willump | 17.0 | 5.7, 13.7 | 3151 |
+| a Nunu & Willump | alive | 5.7, 13.7, 21.8 | 3151 |
 | a Galio | 18.0 | 14.4 |  |
 | a Leona | 18.8 | 7.3, 14.6 | 2567 |
 | a Dr. Mundo | alive | 2.2, 21.7 | 2204 |
@@ -395,7 +397,7 @@ Star corrected (Vi 2). The Training Dummy falls at 7.8. Evelynn and Gragas are t
 | b Graves | 14.4 | 2.4, 5.7, 8.8, 13.2 | 4967 |
 | b Kennen | 16.0 | - | 772 |
 | b K'Sante | 17.9 | 10.7 | 533 |
-| b Ekko | 19.0 | 5.0, 11.3 | 3638 |
+| b Ekko | 25.8 | 5.0, 11.3, 21.2, 25.3 | 3638 |
 | b Kai'Sa | 21.1 | 2.6, 5.6, 8.4, 10.7, 12.8, 15.0, 17.0, 20.0 | 982 |
 | b Qiyana | 22.9 | 3.7, 8.1, 14.0, 18.1 | 9741 |
 | b Gragas | 25.9 | 5.9, 16.0, 24.9 | 1235 |

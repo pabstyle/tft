@@ -10,6 +10,8 @@ The panel also has rows that aren't units: "Ionic Spark (trait)" is the damage o
 
 agrim's Aurora has no blocked damage in 5-1, so nobody touched her in that fight.
 
+Corrected on December 25 from Codex's blind reading [0006](../../research/findings/0006-when-units-leave.md): Leona and Nunu in 5-1 and Renekton in 5-6, with their casts. Renekton had been lost at 3.1 and lives to the end.
+
 ## 2-2, b wins, 21.5s
 
 Only agrim's damage was open.
@@ -252,7 +254,7 @@ The Blocked panel was still sorting itself, so only the clear rows are given. Ol
 
 ## 5-1, a wins, 20.4s
 
-Elise's and Leona's early deaths come from the reader alone.
+Elise's early death comes from the reader, and Codex agrees.
 
 | Unit | Dies | Casts | Damage | Blocked | Shields and healing |
 |---|---|---|---|---|---|
@@ -265,12 +267,12 @@ Elise's and Leona's early deaths come from the reader alone.
 | a Aurora | alive | 8.5, 16.9 | 1352 | 0 | 0 |
 | a Jinx | alive | 4.7, 11.4, 18.3 | 8019 | 109 | 81 |
 | a Ionic Spark (trait) | | | 1952 |  |  |
-| b Leona | 3.4 | - | 577 | 1908 | 625 |
+| b Leona | 13.7 | 9.9 | 577 | 1908 | 625 |
 | b Swain | 6.5 | 3.5 | 271 | 2214 | 0 |
 | b Vi | 9.2 | 4.5 | 1230 | 1355 | 609 |
 | b Dr. Mundo | 10.0? | 7.2 | 601 | 1425 | 401 |
 | b Jax | 11.7? | 2.8, 5.3, 7.6 | 1051 | 1403 | 97 |
-| b Nunu & Willump | 13.7 | 9.8 | 1688 | 2226 | 0 |
+| b Nunu & Willump | 13.3 | 5.2, 12.7 | 1688 | 2226 | 0 |
 | b Bard | 16.4 | 12.1 | 331 | 642 | 0 |
 | b Zeri | 18.0 | 9.6, 12.7 | 6611 | 618 | 0 |
 | b Galio | 20.4 | 11.7, 18.7 | 784 | 10812 | 1785 |
@@ -365,7 +367,7 @@ Mordekaiser wins alone, with a lot of Health left. The reader lost him at 18.7 a
 | a Aurora | alive | 8.5, 16.8 | 3448 | 387 | 121 |
 | a Miss Fortune | alive | 5.2, 7.7, 10.2, 12.7, 17.3 | 7005 | 93 | 0 |
 | a Ionic Spark (trait) | | | 2966 |  |  |
-| b Renekton | 3.1 | - | 9144 | 4921 | 4186 |
+| b Renekton | 21.0 | 7.6, 12.3, 15.6, 18.4 | 9144 | 4921 | 4186 |
 | b K'Sante | 11.6? | 3.7, 8.3 | 440 | 9810 | 1177 |
 | b Taric | 12.9? | 7.5 | 703 | 1885 | 640 |
 | b Galio | 16.3? | 4.0, 12.6 | 1518 | 6266 | 2465 |

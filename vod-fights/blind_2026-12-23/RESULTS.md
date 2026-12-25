@@ -240,7 +240,7 @@ The reader mixed up Akali and Yone when she dashed. Survivors and Akali's items 
 | a Kai'Sa | - (80%) | 2.2, 4.4, 6.2, 7.8, 9.3, 10.6, 11.8, 12.9, 14.0, 15.0, 15.8, 16.8, 17.7, 19.0, 19.7, 20.6 | 6,484 |
 | b Vayne | ~21 | 4.8, 14.7 | 6,062 |
 | b Varus | ~20.4 | ? | 928 |
-| b Camille | 10.9 | 3.1 | 3,462 |
+| b Camille | 15.9 | 3.1, 8.3, 12.6 | 3,462 |
 | b Yorick | 6.3 | 3.2 | 381 |
 | b Braum | 8.1 | 7.7 | 237 |
 | b Olaf | 18.2 | no Mana | 1,531 |
@@ -424,3 +424,5 @@ Added December 24, 2026: `paths_first_5s.csv` and `routes_first_5s.csv` hold eve
 - Gnar in 2-2 to 3-3, who hops.
 - Olaf in 4-2, 4-3, 4-5, 5-1 and 5-2, and Yorick in 3-6. Where looked at, they read about 0.15 hexes to one side but their hexes are right.
 - Varus and the enemy Olaf in 4-2. Varus is read off the board from 0.4s, so leave him out.
+
+4-2 corrected on December 25 from Codex's blind reading [0006](../../research/findings/0006-when-units-leave.md): Camille in 4-2 dies at 15.9, not 10.9, and casts twice more.

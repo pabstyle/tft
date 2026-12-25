@@ -8,6 +8,8 @@ Deaths and casts come from the reader, which follows each Health and Mana bar. A
 
 The numbers are also in totals.json, for scripts.
 
+Corrected on December 25 from Codex's blind reading [0006](../../research/findings/0006-when-units-leave.md): the enemy Smeech in 6-6 dies at 15.2 and his four casts are added, as is one of Locke's. Nasus in 6-1 and Miss Fortune in 6-2 got a ? because the damage panel still rises after their deaths and nobody has looked again.
+
 ## 2-1, a wins, 21.1s
 
 Only agrim's damage was open.
@@ -362,7 +364,7 @@ agrim opened all three tabs.
 | a Kayle | 22.1 | 3.6, 12.3, 18.8 | 10909 | 619 | 0 |
 | b Dummy | 8.7 | - | ≤384 | 1478 | 0 |
 | b K'Sante | 11.8 | 7.6 | 384 | 2329 | 784 |
-| b Nasus | 14.2 | 12.0 | 630 | 1789 | 244 |
+| b Nasus | 14.2? | 12.0 | 630 | 1789 | 244 |
 | b Smeech | 17.1 | - | 5703 | 2173 | 1288 |
 | b Galio | 18.2? | 9.0 | 522 | 1589 | 676 |
 | b Thresh | 18.4 | 3.4, 9.0 | 1232 | 12849 | 4730 |
@@ -390,7 +392,7 @@ agrim opened all three tabs.
 | b Alistar | 13.3 | 8.1 | 529 |  |  |
 | b Lee Sin | 13.8? | 4.0, 8.6 | 6357 |  |  |
 | b Wukong | 13.9 | 4.0, 8.9, 12.4 | 738 |  |  |
-| b Miss Fortune | 15.5 | 3.6, 7.7, 11.2, 14.6 | 8248 |  |  |
+| b Miss Fortune | 15.5? | 3.6, 7.7, 11.2, 14.6 | 8248 |  |  |
 | b Lucian | 15.8 | 2.0, 5.3, 8.6, 11.9, 15.0 | 784 |  |  |
 | b Xayah | 16.4 | 4.8, 11.3 | 5372 |  |  |
 | b Janna | 17.1? | 4.9, 9.8, 15.3 | 1779 |  |  |
@@ -458,7 +460,7 @@ agrim's Olaf and the enemy Thresh were lost in the crowd with most of their Heal
 | a Galio | 6.3? | 5.0 | ≤283 |  |  |
 | a Yorick | 14.3 | 3.5, 12.8 | 1018 |  |  |
 | a Swain | 14.6 | 4.1, 12.0 | 1213 |  |  |
-| a Locke | 16.5 | 2.4, 9.6, 13.4 | 2174 |  |  |
+| a Locke | 16.5 | 2.4, 5.4, 9.6, 13.4 | 2174 |  |  |
 | a Idol | alive | - | 471 |  |  |
 | a Smeech | alive | - | 8124 |  |  |
 | a Mel | alive | 2.1, 6.0, 10.0, 13.3, 18.3 | 7726 |  |  |
@@ -470,7 +472,7 @@ agrim's Olaf and the enemy Thresh were lost in the crowd with most of their Heal
 | b Nasus | 12.9 | 9.0 | 804 |  |  |
 | b K'Sante | 15.0 | 11.4 | 693 |  |  |
 | b Vladimir | 15.3 | 3.4, 7.4, 11.5, 14.4 | 4281 |  |  |
-| b Smeech | 16.7 | - | 6645 |  |  |
+| b Smeech | 15.2 | 3.4, 7.4, 11.6, 14.5 | 6645 |  |  |
 | b Galio | 16.8 | 8.3 | 751 |  |  |
 | b Lucian | 18.5 | 3.2, 5.9, 8.6, 12.5, 16.5 | 1755 |  |  |
 | b Jhin | 19.7? | - | 8231 |  |  |

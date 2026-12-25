@@ -8,6 +8,8 @@ Deaths and casts come from the reader, which follows each Health and Mana bar. A
 
 "Ionic Spark (trait)" is the damage of player 4's Ionic Spark effect, not a unit. The numbers are also in totals.json, for scripts.
 
+Corrected on December 25 from Codex's blind reading [0006](../../research/findings/0006-when-units-leave.md): Jinx in 6-3 dies at 16.9, not 12.6, and casts once more.
+
 ## 2-1, a wins, 28.7s
 
 | Unit | Dies | Casts | Damage | Blocked | Shields and healing |
@@ -379,7 +381,7 @@ The fight with Baron Nashor. Lux and Malzahar are left. The screen goes white as
 | b Annie | 11.1 | 6.4 | 494 |  |  |
 | b Tibbers | 11.4 | 5.0 | 479 |  |  |
 | b Gwen | 11.7 | 9.8 | 3885 |  |  |
-| b Jinx | 12.6 | 5.4 | 6173 |  |  |
+| b Jinx | 16.9 | 5.4, 12.5 | 6173 |  |  |
 | b Shyvana | 13.4 | 3.0, 5.4, 8.5, 11.7 | 1478 |  |  |
 | b Miss Fortune | 13.7 | 7.5 | 723 |  |  |
 | b Elise | 14.0? | 10.0 | ≤479 |  |  |
