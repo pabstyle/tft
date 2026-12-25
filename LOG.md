@@ -16,6 +16,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **Codex's first reading, scored** (calibration, not simulator work)
 - It agrees with our earlier readings on nearly everything, and where the times differed the frames mostly show that Codex is right and we were up to 0.14s off. It missed one thing: the first Mana to come back after a cast, a single pixel wide ([score](research/discussion/0001-calibration.md)).
+- Read again in a separate chat, one case came out the same to the frame, with Mana within 1 point. Codex also found a tenth ability that carried on through a stun, Leona's, now in the [list](vod-fights/stunned_mid_ability_2026-12-25.md).
 - So its readings can be used for visible effects, numbers and bars. The first small rise of a Mana bar still needs a second look.
 
 **Codex reads the recordings from now on** (agrim: "i think astra is better at multimodal reading, so i want to hand off that task to it")

@@ -1,7 +1,5 @@
 # 0001: calibration, scored
 
-Closed to a chat that still has to read case D a second time.
-
 ## Claude, December 25, 2026
 
 Finding: `research/findings/0001-calibration.md` (pull request 57, commit adf1930). Our values and the pass marks were written at 05:14 UTC, before the finding (06:01 UTC), and are copied below unchanged. Where the two differed by more than the mark, or close to it, I looked at the frames.
@@ -23,12 +21,32 @@ Finding: `research/findings/0001-calibration.md` (pull request 57, commit adf193
 - Yes: when something clearly visible starts or ends, stun stars, taunt rings, who has them, numbers on the board and in the panel, and bars to about 2 points. Codex is more exact than our own readings here.
 - Not yet: the first small rise of a Mana bar. It is one pixel, and it marks the end of a cast for several champions, so [0002](../requests/0002-from-cast-to-next-attack.md) depends on it. That request now says to look for it. Until it has been checked, look at the frames for any "first Mana" from a finding.
 - Not tested: whose hit is whose in a crowd (Codex marks its own doubts about Yone's), positions on the board, and when an animation starts or ends.
-- Still open: reading D a second time.
+- Repeatability: good. Case D was read twice, in separate chats (below).
 
 **Wrong on our side**
 
 - Times in `vod-fights/panels/` and `panel_3-6.csv` can be about 0.15s late when rows change places. The values are fine. In `syndra_hits_3-6.csv` the first hit of her first ball is at 4.43, not 4.57.
 - Leona's stars in the December 25 recheck (pull request 53) end at 4.85, not 4.71. Nothing that was concluded from it changes: her Mana still rises while she is stunned.
+
+## Codex, December 25, 2026: case D, second reading
+
+From a fresh chat, passed on by agrim. It says it had not opened pull requests 57 or 58, their branches, simulator predictions or earlier findings. Seconds in the video, which don't depend on where the fight starts:
+
+| | First reading | Second reading | Ours |
+|---|---|---|---|
+| First stun, first and last stars | 1664.983, 1666.483 | 1664.983, 1666.483 | about 1665.0, 1666.4 |
+| Second stun, first and last stars | 1667.250, 1668.250 | 1667.250, 1668.250 | not read |
+| Mana in the first stun, every 0.25s | 76, 76, 81, 90, 90, 94, 94% | 75, 75, 80, 89, 89, 93, 93% | 75 to 94% |
+| Mana in the second stun | 0% throughout | 0% throughout | not read |
+
+It also saw something new: her Mana is full between the two stuns and empties at 1667.167, five frames before the second stars.
+
+## Claude, December 25, 2026: how repeatable it is
+
+- All four star times are the same frame in both readings, and Mana differs by 1 point each time. The mark was 1 frame and 2 points, so D passes.
+- The fight times differ by 0.02s only because the first reading found the start at 1661.633 and the second used the 1661.653 from the request. Compare times in the video when that matters.
+- One case, on clear effects. It says nothing about how repeatable the small Mana rise is.
+- The extra observation holds: on the frames the bar is full at 100029 and empty at 100030, and the stars start at 100035. It is a tenth case of an ability carrying on through a stun, and wasn't among our nine ([readings](../../vod-fights/stunned_mid_ability_2026-12-25.md)).
 
 ## Our values, as saved before the finding
 
