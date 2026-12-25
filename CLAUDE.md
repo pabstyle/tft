@@ -9,6 +9,10 @@ agrim wants a record of the work, so in the same commit or push as any finished 
 
 Dates are agrim's, in Sydney time. Commit rules and test commands are in `README.md`.
 
+## What counts as evidence for a rule
+
+Never keep, drop, rank or leave alone a sim rule because of who wins or what the sim's odds are (agrim, December 25, 2026). Read what the rule is about from a recording, then compare with `node tools/mechanics.mjs --before origin/main` in `sim/`, which reports hits, attack times, targets, steps and casts first and winners last. If the recordings can't settle it, say so. The levels and every rule's grade are in `sim/EVIDENCE.md`: update it when a rule changes. Don't use the sim's odds to call a real result lucky or unlikely.
+
 ## Branch names
 
 Name each new branch after the change it holds, such as `sim/shyvana-dragon-attacks`, never the default `claude/project-thread-xxxx` (agrim, December 25, 2026). Leave merged branches alone.

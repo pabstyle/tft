@@ -4,6 +4,14 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**Rules that had been judged by winners, rechecked on the recordings** (agrim: "we have both been negligent. i allowed you to use fights won as a ground truth for rules")
+- Every rule, kept or dropped, now has a grade for what it rests on, from single hits down to winners ([sim/EVIDENCE.md](sim/EVIDENCE.md)). The levels come from a review by Astra that agrim passed on. agrim would accept a change that improves targets, first steps and death times even if fewer winners come out right.
+- Two guesses had been left alone because they barely moved win odds, and both were wrong. Fighters attack faster from stage 4 on (20, 30 and 30%, not 15, 20 and 25%), and wind-ups differ by champion, from 22 to 55% of an attack. The sim now has the right time between attacks for 256 of 308 units, 216 of 309 before ([readings](vod-fights/recheck_2026-12-25.md)).
+- Confirmed directly: stunned units gain Mana, and Hype gives no Attack Speed. Still out: a new target after every cast. Whom a unit attacks after a taunt can't be settled from these recordings.
+- New [tools/mechanics.mjs](sim/tools/mechanics.mjs) compares two versions from the mechanics down, and lists the first difference in each fight. That list replaces "fights favoured wrongly" as what to work on next. The first difference is a wrong first step in 53 of 113 fights.
+- Correction: the entry below that calls agrim's win in 3-6 unlikely was circular, because it used the sim's own odds. The same goes for "close enough to be luck". Both are out of [sim/STATUS.md](sim/STATUS.md).
+- Over 113 fights, not blind: first casts fit better (114 closer, 57 further), death times and damage are level, and fight length is worse (46 within a second, 52 before).
+
 **A stun doesn't stop an ability that has started** (follows the audit of when decisions become final)
 - Read from agrim's recordings: nine abilities whose caster was stunned part-way, and all nine carried on. None gave its Mana back, and a search of 2,354 Mana bars that emptied found no refund ([readings](vod-fights/stunned_mid_ability_2026-12-25.md)). The sim interrupted Kayn's and Ezreal's and dropped part of Seraphine's notes.
 - The sim now has this one rule for every champion, in place of three treatments that depended on how the champion was written. Giving every ability stages, proposed earlier the same day, is no longer needed ([sim/DECISIONS.md](sim/DECISIONS.md)).

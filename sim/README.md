@@ -12,7 +12,10 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node sim.mjs fights/example.json --json                # for other code to read
     node ../app/build.mjs                                  # the app, with the board editor (--patch, --fight)
     npm test                                               # all tests, about 20 seconds
-    node tools/sensitivity.mjs                             # which guessed rules matter most
+    node tools/mechanics.mjs --before origin/main          # before and after a change, from single hits down to winners: use this to accept or drop a rule
+    node tools/mechanics.mjs --first                       # the first thing that goes wrong in every recorded fight
+    node tools/attack_gaps.mjs OUT.csv FOLDER=BARS         # time between attacks, from Mana bars
+    node tools/sensitivity.mjs                             # how far each guess moves win odds. Not a measure of what to check first
     node tools/contested.mjs                               # who wins a hex two units both need, in the recordings
     node tools/later_races.mjs                             # the same for later steps, once both are walking
     node tools/reaction.mjs                                # how old is the board a unit decides on, and how long it waits
@@ -138,7 +141,7 @@ Sim damage counts overkill (`panel_counts_overkill`), as the in-game panel does:
 
 ## What's known and what isn't
 
-This table was made before the changes above. Changing one guess at a time on 8 close one-cost boards (600 runs each) moved win odds by, on average:
+**Don't use this table to decide what to check.** It ranks guesses by win odds, and two that it ranks low, Fighter Attack Speed and wind-up, turned out to be wrong when they were measured ([EVIDENCE.md](EVIDENCE.md)). It was also made before the changes above. Changing one guess at a time on 8 close one-cost boards (600 runs each) moved win odds by, on average:
 
 | Guess | Tried | Points |
 |---|---|---|
