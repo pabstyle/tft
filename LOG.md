@@ -4,17 +4,17 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
-**Abilities interrupted by a stun** (from a review of the repo by Codex that agrim passed on)
-- Codex was right: Mordekaiser, stunned before his ability took effect, never transformed. He now tries again after the stun. No other champion had this fault, because everything else that lasts starts when the ability takes effect.
-- The event log calls an interrupted ability "interrupted", not "cast", so cast times and the replay no longer count it.
-- No recorded fight changes: all 114 boards, 30 runs each, give the same result as before. Mordekaiser is on 3 of them.
-- Left as it is: Frontman's bigger Health bonus and Manazane start with the first cast and stay if a stun interrupts it.
-
 **Rell, Jinx and Shyvana** (agrim: "yes", to fixing the three next)
 - Shyvana keeps attacking while she casts as a dragon. The sim stopped her for 1.25s each time, which cost her about a quarter of her damage. She now deals 1.02 of her real damage per second over 14 fights, 0.78 before.
 - Jinx and Rell have no fault in their abilities: their hits are the right size on the same enemy. In the sim Jinx shoots Tanks for longer, and more enemies stand around Rell and attack her. That is about whom units attack, and is still open ([sim/STATUS.md](sim/STATUS.md), item 8).
 - Dropped: every unit picking its target again after a cast. Deaths fit worse in all but one of the five games.
 - Right winner favoured in 91 of 99 fights, as before. Not blind.
+
+**Abilities interrupted by a stun** (from a review of the repo by Codex that agrim passed on)
+- Codex was right: Mordekaiser, stunned before his ability took effect, never transformed. He now tries again after the stun. No other champion had this fault, because everything else that lasts starts when the ability takes effect.
+- The event log calls an interrupted ability "interrupted", not "cast", so cast times and the replay no longer count it.
+- No recorded fight changes: all 114 boards, 30 runs each, give the same result as before. Mordekaiser is on 3 of them.
+- Left as it is: Frontman's bigger Health bonus and Manazane start with the first cast and stay if a stun interrupts it.
 
 **The fights the sim still gets wrong** (agrim: "did we ever get to the bottom of that lightshield crest sett round?")
 - Stunned units gain Mana. A website said they don't, but the casts in 99 recorded fights fit better when they do. That was the shared cause of three missed Baron Nashor fights (5-3, 5-5, 5-6), which now go to the right winner.
