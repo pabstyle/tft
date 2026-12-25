@@ -17,6 +17,10 @@ test("reads when a cast ended and when the next attack left off the sim's own ba
   }
   assert.ok(seen >= 6 && ended >= 3, `${seen} ${ended}`);
 });
+test("Mana from elsewhere between two attacks doesn't hide the first one", () => { // Zoe in 4-6 of the third recording: attacks at 1.98 and 2.97, other Mana at 2.38 (research 0002)
+  const rows = []; for (let i = 0; i < 180; i++) { const t = i / 30; rows.push([t, t < 0.5 ? 84 : t < 2.1 ? 0 : t < 2.48 ? 3 : t < 2.88 ? 10 : t < 3.47 ? 19 : t < 4.47 ? 26 : 33]); }
+  const [c] = readCasts(rows, 7, () => 1.015); assert.ok(Math.abs(c.attack - 1.98) < 0.04, c.attack);
+});
 test('a step that comes back when the cast ends is not taken for the attack', () => {
   const rows = []; for (let i = 0; i < 150; i++) { const t = i / 30; rows.push([t, t < 0.5 ? 84 : t < 1.5 ? 0 : t < 1.9 ? 12 : t < 2.9 ? 24 : t < 3.9 ? 36 : 48]); }
   const [c] = readCasts(rows, 12, () => 1); assert.ok(Math.abs(c.ends - 1) < 0.04, c.ends); assert.ok(Math.abs(c.attack - 1.4) < 0.04, c.attack);
