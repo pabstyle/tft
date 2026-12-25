@@ -32,7 +32,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Rule | Best evidence | Level |
 |---|---|---|
 | Mana timing: `cast_after_attack`, `cast_after_full`, `mana_lock`, `mana_grants_ignore_lock`, `shield_blocks_mana`, `tank_mana_rounded` | Mana bars, 4 to 17 cases each | 1 |
-| `tank_mana_from_damage_over_time` off | Mana bars of two Tanks in three fights, 15 burn ticks with nothing else landing, read blind by Codex ([0009](../research/discussion/0009-tank-mana.md)). Poisons are assumed to be the same | 1 |
+| `tank_mana_from_damage_over_time` off | Mana bars of two Tanks in three fights, 9 burn ticks big enough to count with nothing else landing (6 more at the edge of rounding), read blind by Codex ([0009](../research/discussion/0009-tank-mana.md)). Toxin and Viral are untested: their ticks round to 0 either way | 1 |
 | `mana_while_stunned`, `fighter_attack_speed_by_stage` | Mana bars (above) | 1 |
 | `attack_windup_by_champion`, `first_swing_start` | First attacks. For 16 champions the time from the end of a cast to the next attack agrees, to 0.03s, and Codex's blind readings of the swing agree for 8. Olaf and Swain: damage panel, 6 and 8 fights. Amumu and Wukong: Codex, two fights each ([readings](../vod-fights/windups_in_seconds_2026-12-25.md)) | 1 |
 | `attack_windup_full_speed` (1.2) | First attacks at different Attack Speeds, held out: usual error 0.031s, 0.044s if a swing always shrinks with Attack Speed. Attacks after casts agree weakly. One value for everyone is assumed | 1 |

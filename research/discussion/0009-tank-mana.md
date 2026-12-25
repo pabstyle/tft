@@ -4,9 +4,11 @@
 
 Finding: pull request 71. **Blind:** yes.
 
-**Burns give a Tank no Mana.** 15 burn ticks landed with nothing else on the enemy Elise (2-5 and 3-3) and Illaoi (3-2) of recording 5. By their size each would give 1 Mana, about 8.5 pixels of the bar in all, and the bar never rises. The sim gave Mana for them (a guess), and now doesn't. Annie's ticks are too small to tell. Poisons such as Teemo's follow the same rule in the sim, which is assumed.
+**Burns give a Tank no Mana.** 9 burn ticks landed with nothing else on the enemy Elise (2-5, 17 damage) and Illaoi (3-2, 30 damage) of recording 5. By their size each would give 1 Mana, and the bar never rises. The sim gave Mana for them (a guess), and now doesn't. Six more on Elise in 3-3 show none either, but at 16 damage they are at the edge of rounding to 0, and Annie's ticks of 11 and 15 are below it, so those say nothing.
 
-**Malzahar's beam does give Mana:** steps of 33 damage give about 1 Mana each, as in the sim.
+**Toxin and Viral are untested.** Their ticks are under 7 damage in the sim, and a tick needs about 17 to give 1 Mana, so they give none under either rule.
+
+**Malzahar's beam does give Mana:** steps of 33 damage give about 1 Mana each, as in the sim. So damage over time from an ability isn't left out as such. Other abilities that hit again and again (Yorick, Swain, Dr. Mundo, Janna, Lulu) count as ordinary hits in the sim, which nobody has checked. They make up about 1% of the Mana that hits give Tanks there.
 
 **The size of the Mana from a hit holds.** What is wrong is which hits land. In 3-3 of the Kayle game the enemy Galio is hit by Taric, Gnar and Olaf, where the sim sends Taric and Gnar to Sett. In 2-2 the enemy Olaf hits Taric first, where the sim has him hit Braum. Olaf stands equally close to both. In those cases the sim picks the enemy with less Health, a guess that these fights don't support. Earlier readings of such ties don't settle a rule, so the openings need reading.
 
