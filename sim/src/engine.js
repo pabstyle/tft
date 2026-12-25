@@ -37,7 +37,7 @@ export class Fight {
       maxHp: 0, hp: 0, shields: [], dura: [], duraMul: 1,
       debuffs: {}, // sunder, shred, wound, slow, weaken, vulnerable, burn: [{ value, until, src }]
       stunUntil: -1, untargetableUntil: -1, unstoppableUntil: -1, taunt: null, captivatedUntil: -1,
-      target: null, move: null, attack: null, cast: null, ready: 1, abilityBusyUntil: -1, castFrom: -1,
+      target: null, move: null, attack: null, cast: null, ready: 1, swing: 0, abilityBusyUntil: -1, castFrom: -1,
       dead: false, canAttack: o.canAttack ?? true, summoned: !!o.summoned, ability: o.ability ?? null, hooks: {},
       stats: { damage: 0, overkill: 0, physical: 0, magic: 0, true: 0, taken: 0, blocked: 0, blockedMagic: 0, healed: 0, shielded: 0, casts: 0, attacks: 0, kills: 0, diedAt: null },
     };
@@ -476,6 +476,9 @@ export class Fight {
     return D;
   }
 
+  /** Seconds from the start of a swing until it lands or fires. A swing takes the same time at any Attack Speed, up to the speed where it has to go faster. */
+  windup(u, swing = 0, as = this.attackSpeed(u)) { const l = u.windups ?? [u.role === 'Tank' ? this.R.attack_windup_tank : this.R.attack_windup]; return l[swing % l.length] * Math.min(1, this.R.attack_windup_full_speed / as); }
+
   // ---- one unit, one tick --------------------------------------------------------------------
   act(u) {
     const t = this.time, dt = this.dt, R = this.R;
@@ -509,9 +512,9 @@ export class Fight {
     }
     if (!this.canHit(u, u.target)) { u.lastHit = null; if (this.chooseTarget(u) > 0 || !u.target) { if (u.canAttack || u.canMove) { u.ready = Math.min(1, u.ready); this.step(u); } if (!(u.usesMana && u.castAnywhere)) return; } }
     if (this.tryCast(u)) return;
-    if (u.canAttack && u.target && u.ready >= 1 - EPS && !(t < u.castFrom - EPS && this.aboutToCast(u)) && !(R.attack_waits_for_walker && this.walking(u, u.target))) {
+    if (u.canAttack && u.target && u.ready >= 1 - EPS && t >= R.first_swing_start - EPS && !(t < u.castFrom - EPS && this.aboutToCast(u)) && !(R.attack_waits_for_walker && this.walking(u, u.target))) {
       u.ready = Math.max(0, u.ready - 1);
-      const w = u.windups ? u.windups[u.swing++ % u.windups.length] : R.attack_windup; u.attack = { tgt: u.target, land: t + w / as }; u.lastHit = u.target;
+      u.attack = { tgt: u.target, land: t + this.windup(u, u.swing++, as) }; u.lastHit = u.target;
     }
   }
   /** Full Mana, only waiting for the short delay before a cast. */

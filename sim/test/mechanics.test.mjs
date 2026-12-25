@@ -44,7 +44,7 @@ test('a timing error put in on purpose is measured as that error, and only where
   for (const [k, o] of [['first attack', { late: 0.2 }], ['time between attacks', { slower: 1.1 }], ['time between attacks', { swing: 0.15 }], ['first cast', { cast: 0.5 }], ['time of death', { dies: 2 }]]) { const n = made(o).of(k).length; assert.deepEqual(compare([made().rows], [made(o).rows], k).map(l => l.length), [0, n], k); assert.deepEqual(compare([made(o).rows], [made().rows], k).map(l => l.length), [n, 0], k); }
 });
 test("a wind-up error in the engine shows up in Xayah's attacks, and not in her Attack Speed", async () => { // 3-6 of the sixth recording: 1.43, 1.07, 1.47, 1.03s apart
-  const job = pick(['24/3-6']), rows = async o => (await play(job, o))[0].filter(r => r.what.startsWith('a Xayah')), now = await rows({ rules: { attack_windup_by_champion: { Xayah: [0.31, 0.46] } } }), before = await rows({ rules: { attack_windup_by_champion: {} } });
+  const job = pick(['24/3-6']), rows = async o => (await play(job, o))[0].filter(r => r.what.startsWith('a Xayah')), now = await rows({ rules: { attack_windup_by_champion: { Xayah: [0.25, 0.41] } } }), before = await rows({ rules: { attack_windup_by_champion: {} } });
   const l = r => r.filter(x => x.kind === 'time between attacks').slice(0, 4).map(x => x.off); assert.ok(Math.max(...l(now)) <= 0.05, l(now)); assert.ok(Math.min(...l(before)) >= 0.15, l(before));
   const speed = r => r.find(x => x.kind === 'attack speed').off; assert.equal(speed(now), speed(before));
 });
