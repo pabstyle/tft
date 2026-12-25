@@ -13,6 +13,7 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node ../app/build.mjs                                  # the app, with the board editor (--patch, --fight)
     npm test                                               # all tests, about 20 seconds
     node tools/mechanics.mjs --before origin/main          # before and after a change, from single hits down to winners: use this to accept or drop a rule
+    node tools/mechanics.mjs --noise                       # how much moves by luck alone, to read a before and after against
     node tools/mechanics.mjs --first                       # the first thing that goes wrong in every recorded fight
     node tools/attack_gaps.mjs OUT.csv FOLDER=BARS         # time between attacks, from Mana bars
     node tools/sensitivity.mjs                             # how far each guess moves win odds. Not a measure of what to check first

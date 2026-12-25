@@ -11,7 +11,7 @@ Dates are agrim's, in Sydney time. Commit rules and test commands are in `README
 
 ## What counts as evidence for a rule
 
-Never keep, drop, rank or leave alone a sim rule because of who wins or what the sim's odds are (agrim, December 25, 2026). Read what the rule is about from a recording, then compare with `node tools/mechanics.mjs --before origin/main` in `sim/`, which reports hits, attack times, targets, steps and casts first and winners last. If the recordings can't settle it, say so. The levels and every rule's grade are in `sim/EVIDENCE.md`: update it when a rule changes. Don't use the sim's odds to call a real result lucky or unlikely.
+Never keep, drop, rank or leave alone a sim rule because of who wins or what the sim's odds are (agrim, December 25, 2026). Read what the rule is about from a recording, then compare with `node tools/mechanics.mjs --before origin/main` in `sim/`, which reports hits, attack times, targets, steps and casts first and winners last. Run it with `--noise` too: a change no bigger than luck makes says nothing. The tool has its own tests, so add one when you change what it measures. If the recordings can't settle it, say so. The levels and every rule's grade are in `sim/EVIDENCE.md`: update it when a rule changes. Don't use the sim's odds to call a real result lucky or unlikely.
 
 ## Branch names
 

@@ -12,6 +12,8 @@ The further down the list, the more unrelated errors can produce the same number
 
 **To accept or drop a rule**, read the thing it is about from a recording (levels 1 and 2), then run `node tools/mechanics.mjs --before ...`. A clear gain in opening targets, first steps and death times is accepted even if fewer winners come out right (agrim). Level 5 is never a reason, and neither are the sim's own odds: "the sim gives this 12%, so it was an unlikely win" assumes the sim is right. If the recordings can't settle a rule, say so.
 
+**The tool has to be right too** (agrim's review of pull request 53). Its first version reported changes between two identical versions, scored attacks without looking at when they left, and counted opening targets when an enemy hadn't been seen. Its tests (`test/mechanics.test.mjs`) now check that a version against itself shows no change, and that an error of a known size comes out as that size. Before reading a difference, run `--noise`: the same code with other luck moves this much at 40 runs: hit sizes 127 better and 115 worse, first casts 36 and 55, time between casts 64 and 57, deaths 132 and 141, fight length 29 and 18. First steps, places, first attacks and opening targets hardly move. A change no bigger than that says nothing.
+
 Values and sources are in [rules/set19.json](rules/set19.json). The readings behind the December 25 recheck are in [recheck_2026-12-25.md](../vod-fights/recheck_2026-12-25.md).
 
 ## What the recheck changed
@@ -20,9 +22,9 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 |---|---|---|
 | Stunned units gain Mana (`mana_while_stunned`) | Partly winners (16 to 19 of 20) | **Kept**, seen directly on three units (1) |
 | Fighter Attack Speed by stage | A guess, left alone because win odds barely moved | **Changed** to 20, 30 and 30% in stages 4 to 6, from 53 Fighters (1) |
-| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Changed** for 16 champions, plus Neeko (1), checked on first casts (2) |
+| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Changed** for 11 champions, plus Neeko (1), each checked on a recording or first casts it wasn't read from. Four rest on few or uneven readings (below) |
 | No Attack Speed per Hype level | Cast times, Health and winners (11 to 14 of 17) | **Kept**, time between attacks (1). The Health per level rests on totals (4) |
-| No new target after every cast | Deaths and Jinx's damage (4) | **Still out**: hit sizes, first casts and time between casts all get worse (1 to 3) |
+| No new target after every cast | Deaths and Jinx's damage (4) | **Still out**: with it 232 hits come right and 394 go wrong, first casts 73 closer and 93 further, time between casts 120 and 183 (1 to 3) |
 | Staying on the taunter when a taunt ends | Winners (91, 92, 92) and deaths | **Can't be settled**: every readable case fits all three options |
 
 ## Rules in the sim
@@ -30,7 +32,8 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Rule | Best evidence | Level |
 |---|---|---|
 | Mana timing: `cast_after_attack`, `cast_after_full`, `mana_lock`, `mana_grants_ignore_lock`, `shield_blocks_mana`, `tank_mana_rounded` | Mana bars, 4 to 17 cases each | 1 |
-| `mana_while_stunned`, `fighter_attack_speed_by_stage`, `attack_windup`, `attack_windup_by_champion` | Mana bars (above) | 1 |
+| `mana_while_stunned`, `fighter_attack_speed_by_stage`, `attack_windup_by_champion` | Mana bars (above) | 1 |
+| `attack_windup` (27% for everyone else) | Seraphine and Tristana, and 5 champions within one reading step of it. A guess for the rest, Fighters above all: with the right Attack Speed, 14 of their first attacks now come further off and 3 closer | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
 | `stun_interrupts_cast` | 9 of 9 stunned casts carried on | 2 |
@@ -42,12 +45,31 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | `cast_resets_attack`, `full_mana_stops_attack` | 14 casts, and 2 | 2 |
 | Whom a taunt reaches (Olaf, K'Sante) | Rings in 15 taunts | 2 |
 | `first_step_switches` | First steps: 12 fewer right without it, 2 more. Level by 1.0s | 2 |
-| `reserve_end_hex` off | Places at 1.0 and 2.5s: 9 worse with it, none better | 2, 3 |
-| `keep_target_reached` | One case. Without it 3 opening targets, 29 first casts and 151 hits get worse, and 0, 16 and 120 better | 2 |
+| `reserve_end_hex` off | Places at 1.0, 2.5 and 4.5s: 14 worse with it, none better | 2, 3 |
+| `keep_target_reached` | One case (Swain). Scoring all fights without it moves no more than luck does, so nothing else supports it | 2, weak |
 | Gwen's opening dash | 9 of 13 landings | 2 |
 | A full targeting tie goes to less Health | 2 cases for, 2 against, then 5 of 6. A tendency, not settled | 2, weak |
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
+
+**How sure each wind-up is.** Held out means: set from the other recordings only, then checked on this one.
+
+| Champion | Fights read | Recordings | Held out: closer / further than 27% | First casts in unread fights | |
+|---|---|---|---|---|---|
+| Kayle | 7 | 2 | 7 / 0 | 9 of 9 closer | Solid |
+| Kai'Sa | 19 | 4 | 16 / 1 | 1 closer, 2 further | Solid |
+| Bard | 10 | 3 | 9 / 0 | 1 of 10 closer, none further | Solid |
+| Jinx | 9 | 3 | 9 / 0 | 4 closer, 1 further | Solid |
+| Lucian | 12 | 3 | 9 / 0 | no change | Solid |
+| Mel | 7 | 4 | 7 / 0 | 10 closer, 1 further | Solid |
+| Malzahar | 5 | 2 | 5 / 0 | 6 closer, 3 further | Solid |
+| Neeko | 8 | 2 | 7 / 1 (than 43%) | not checked | Solid |
+| Alune | 6 | 4 | 5 / 1 | 1 closer, 1 further | **Needs more**: first casts don't back it |
+| Aurora | 7 | 2 | 1 / 3 | 4 closer, none further | **Needs more**: only two players |
+| Ziggs | 8 | 3 | 4 / 3 | 9 of 9 closer | **Needs more**: readings from 15 to 71%. That it is late is sure, the number isn't |
+| Xayah | 11 | 3 | 1 / 2 | 1 further | **Needs more** for the first number. That her two attacks take turns is sure, over 60 attacks |
+
+Taken back out after the review: Draven, Samira, Lux, Miss Fortune and Yunara. Their readings differ from 27% by at most one step of the bar reading (0.03s). Out from the start: Zoe, Ezreal and Lulu. Zoe and Ezreal do attack late when held out, but their first casts then come out wrong, which isn't explained.
 
 **From Riot or agrim**, and not measured: role Mana, `caster_mana_regen`, `assassin_reduction`, `extra_precision_crit_damage`, `three_star_5_cost_bonus`, `retarget_after_cc`, `untargetable_blocks_damage`.
 
