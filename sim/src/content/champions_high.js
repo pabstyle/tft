@@ -556,7 +556,7 @@ export const HIGH = {
       S.mod(u, 'omnivamp', v('PassiveOmnivamp')); const bad = ['burn', 'wound', 'shred', 'sunder', 'weaken', 'slow', 'vulnerable'];
       S.every(u, 0.25, () => { for (const e of S.enemies(u)) if (!(e.captivatedUntil > S.time + 0.3) && bad.some(k => S.debuff(e, k) > 0)) S.captivate(u, e, v('CaptivateDuration')); });
     },
-    cast: { time: 0.75, at: 0.33, run(S, u, t, v) { // hits three enemies at 0.2 to 0.3 (two casts, read December 24)
+    cast: { time: 0.9, lock: 0.75, at: 0.25 / 0.9, run(S, u, t, v) { // hits three enemies at 0.2 to 0.3 (two casts, read December 24). His Mana is back at 0.73, and his next swing starts later (12 casts, research 0002)
       for (const e of S.nearest(u, open(S, u), v('NumEnemiesMainCast'))) { S.captivate(u, e, v('CaptivateSpellDuration')); S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }
       if (u.stats.casts % v('NumCastsForChandelier') === 0) later(S, u, 1.29, () => { // own casts: 1.51 to 1.57s after his Mana empties, always on the middle of the board
         const middle = [fromSeat(0, 1, 4), fromSeat(1, 1, 4)]; for (const e of S.enemies(u)) S.damage(u, e, S.ap(u, v('ChandelierDamage')) * Math.max(v('DamageMinimumPercent'), 1 - v('DamageReductionPerHexFromCenter') * Math.min(...middle.map(h => DIST[h][e.hex]))), 'magic');

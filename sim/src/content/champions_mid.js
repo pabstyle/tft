@@ -147,7 +147,7 @@ export const MID = {
   DA_Qiyana19: {
     status: 'built', notes: ['Her ring color when she casts is random', 'The width of her wave, 2 hexes, is by eye'],
     // The wave starts at her target, is about 2 hexes wide and hits the target at 0.2 and the ones behind up to 0.5 (four casts, read December 24).
-    cast: { time: 0.75, at: 0.27, run(S, u, t, v) {
+    cast: { time: 0.94, lock: 0.63, at: 0.2 / 0.94, run(S, u, t, v) { // her Mana is back at 0.63, and she stands until 0.94 before she swings (9 casts, research 0002)
       const pick = () => ['red', 'green', 'blue'][(S.rand() * 3) | 0], ring = pick(), x = S.ad(u, v('DamageAD')) + S.ap(u, v('DamageAP')), m = ring === 'red' ? 1 + v('RedBonusDamagePercent') : 1;
       const far = e => Math.hypot(e.x - u.x, e.y - u.y), ahead = e => ((e.x - u.x) * (t.x - u.x) + (e.y - u.y) * (t.y - u.y)) / (far(t) || 1), hit = (e, y) => { if (e.dead) return; const dealt = S.damage(u, e, y, 'physical'); if (ring === 'green') S.heal(u, u, dealt * v('GreenHealPercent')); };
       const line = S.onLine(u, t, far(t) + v('WaveNumHexesBehindTarget'), 1).filter(e => e !== t && ahead(e) > far(t) - 0.25); hit(t, x * m);
