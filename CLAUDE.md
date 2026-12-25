@@ -9,6 +9,10 @@ agrim wants a record of the work, so in the same commit or push as any finished 
 
 Dates are agrim's, in Sydney time. Commit rules and test commands are in `README.md`.
 
+## Branch names
+
+Name each new branch after the change it holds, such as `sim/shyvana-dragon-attacks`, never the default `claude/project-thread-xxxx` (agrim, December 25, 2026). Leave merged branches alone.
+
 ## Commit author
 
 agrim directs this project, so commits list them as the author and Claude as the co-author (agrim's choice, December 23, 2026). Run this once in each clone:
