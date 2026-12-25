@@ -1,5 +1,7 @@
 # Fighters' wind-ups, and a second test of the other champions'
 
+> **Replaced in part** by [windups_in_seconds_2026-12-25.md](windups_in_seconds_2026-12-25.md): Fighters do have longer wind-ups, hidden here by a wrong Move Speed, and a wind-up is a time and not a share of an attack. The pauses of Evelynn, Jax and Vladimir went with it. The readings after casts still hold.
+
 Asked: do Fighters need wind-ups of their own, as the [recheck](recheck_2026-12-25.md) read for eleven champions? No sim rule changed here. Not blind.
 
 ## Fighters: no

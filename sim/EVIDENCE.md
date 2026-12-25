@@ -22,7 +22,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 |---|---|---|
 | Stunned units gain Mana (`mana_while_stunned`) | Partly winners (16 to 19 of 20) | **Kept**, seen directly on three units (1) |
 | Fighter Attack Speed by stage | A guess, left alone because win odds barely moved | **Changed** to 20, 30 and 30% in stages 4 to 6, from 53 Fighters (1) |
-| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Changed** for 11 champions, plus Neeko (1). First attacks and attacks after casts agree ([readings](../vod-fights/fighter_windups_2026-12-25.md)) |
+| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Changed**: a time per champion, not a share of an attack (1, [readings](../vod-fights/windups_in_seconds_2026-12-25.md)) |
 | No Attack Speed per Hype level | Cast times, Health and winners (11 to 14 of 17) | **Kept**, time between attacks (1). The Health per level rests on totals (4) |
 | No new target after every cast | Deaths and Jinx's damage (4) | **Still out**: with it 232 hits come right and 394 go wrong, first casts 73 closer and 93 further, time between casts 120 and 183 (1 to 3) |
 | Staying on the taunter when a taunt ends | Winners (91, 92, 92) and deaths | **Can't be settled**: every readable case fits all three options |
@@ -33,9 +33,11 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 |---|---|---|
 | Mana timing: `cast_after_attack`, `cast_after_full`, `mana_lock`, `mana_grants_ignore_lock`, `shield_blocks_mana`, `tank_mana_rounded` | Mana bars, 4 to 17 cases each | 1 |
 | `mana_while_stunned`, `fighter_attack_speed_by_stage` | Mana bars (above) | 1 |
-| `attack_windup_by_champion` | First attacks, confirmed after casts for Alune, Aurora, Malzahar, Mel and Xayah. Jinx's and Ziggs's fit their casts better than 27% does. Bard, Kai'Sa, Kayle and Lucian: first attacks only (below) | 1 |
-| Cast lengths, and the pause after some casts | When Mana comes back and when the next attack leaves, 556 casts. Thirteen champions corrected, each checked on recordings it wasn't read from ([readings](../vod-fights/fighter_windups_2026-12-25.md)). Lux's and Malzahar's also hold in a blind reading by Codex, which showed the pause for Evelynn, Qiyana and Vladimir ([comparison](../research/discussion/0002-from-cast-to-next-attack.md)) | 1 |
-| `attack_windup` (27%, except for champions with their own) | Seraphine and Tristana, and 5 champions within one reading step of it. Melee units fit it when they walk up first (9 readings, 0.00s off) and are 0.1s late when they start in reach (14), so Fighters need no wind-up of their own | 1, weak |
+| `attack_windup_by_champion`, `first_swing_start` | First attacks. For 16 champions the time from the end of a cast to the next attack agrees, to 0.03s, and Codex's blind readings of the swing agree for 8. Olaf and Swain: damage panel, 6 and 8 fights. Amumu and Wukong: Codex, two fights each ([readings](../vod-fights/windups_in_seconds_2026-12-25.md)) | 1 |
+| `attack_windup_full_speed` (1.2) | First attacks at different Attack Speeds, held out: usual error 0.031s, 0.044s if a swing always shrinks with Attack Speed. Attacks after casts agree weakly. One value for everyone is assumed | 1 |
+| `move_speed_bonus_fighter_assassin` (180) | Places every 0.1s: 132 Fighters and Assassins against 450 Tanks, six recordings, good to about 30 | 1 |
+| Cast lengths, and the pause after some casts | When Mana comes back and when the next attack leaves, 556 casts. Thirteen champions corrected, each checked on recordings it wasn't read from ([readings](../vod-fights/fighter_windups_2026-12-25.md)). Lux's and Malzahar's also hold in a blind reading by Codex, which showed Qiyana's pause ([comparison](../research/discussion/0002-from-cast-to-next-attack.md)) | 1 |
+| `attack_windup` (0.33s) and `attack_windup_tank` (0.40s), for the rest | The middle of the champions with a few readings each | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
 | `stun_interrupts_cast` | 9 of 9 stunned casts carried on | 2 |
@@ -54,30 +56,13 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
 
-**How sure each wind-up is.** For Malzahar, Mel, Alune, Aurora, Neeko and Xayah, and 8 champions near 27%, the attack after a cast gives the same wind-up as the first attack to within 5 points ([readings](../vod-fights/fighter_windups_2026-12-25.md)). The table is about first attacks. Held out means: set from the other recordings only, then checked on this one.
-
-| Champion | Fights read | Recordings | Held out: closer / further than 27% | First casts in unread fights | |
-|---|---|---|---|---|---|
-| Kayle | 7 | 2 | 7 / 0 | 9 of 9 closer | Solid |
-| Kai'Sa | 19 | 4 | 16 / 1 | 1 closer, 2 further | Solid |
-| Bard | 10 | 3 | 9 / 0 | 1 of 10 closer, none further | Solid |
-| Jinx | 9 | 3 | 9 / 0 | 4 closer, 1 further | Solid |
-| Lucian | 12 | 3 | 9 / 0 | no change | Solid |
-| Mel | 7 | 4 | 7 / 0 | 10 closer, 1 further | Solid |
-| Malzahar | 5 | 2 | 5 / 0 | 6 closer, 3 further | Solid |
-| Neeko | 8 | 2 | 7 / 1 (than 43%) | not checked | Solid |
-| Alune | 6 | 4 | 5 / 1 | 1 closer, 1 further | **Needs more**: first casts don't back it |
-| Aurora | 7 | 2 | 1 / 3 | 4 closer, none further | **Needs more**: only two players |
-| Ziggs | 8 | 3 | 4 / 3 | 9 of 9 closer | **Needs more**: readings from 15 to 71%. That it is late is sure, the number isn't |
-| Xayah | 11 | 3 | 1 / 2 | 1 further | **Needs more** for the first number. That her two attacks take turns is sure, over 60 attacks |
-
-Taken back out after the review: Draven, Samira, Lux, Miss Fortune and Yunara. Their readings differ from 27% by at most one step of the bar reading (0.03s). Out from the start: Zoe, Ezreal and Lulu. Zoe and Ezreal do attack late when held out, but their first casts then come out wrong, which isn't explained.
+**How sure each wind-up is.** The number of fights behind each, and what isn't explained, are in the [readings](../vod-fights/windups_in_seconds_2026-12-25.md). An earlier table here held them as shares of an attack. Fighters turned out to need longer ones after all: their Move Speed was wrong, which hid it.
 
 **From Riot or agrim**, and not measured: role Mana, `caster_mana_regen`, `assassin_reduction`, `extra_precision_crit_damage`, `three_star_5_cost_bonus`, `retarget_after_cc`, `untargetable_blocks_damage`.
 
 **From a guide or wiki**, and not measured: `move_speed`, `targeting` and its tolerance, Tank Mana from hits (its rounding is measured), `tank_mana_cap`, `mana_overflow`, `attack_speed_cap`, `crit_overflow`, `flat_health_3_star`, everything on overtime.
 
-**Guesses never measured**, some of them only because they hardly moved win odds: `projectile_speed`, `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `move_speed_bonus_fighter_assassin`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. Fighter Attack Speed was a guess of this kind and turned out wrong, so expect errors here.
+**Guesses never measured**, some of them only because they hardly moved win odds: `projectile_speed`, `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. Fighter Attack Speed and the extra Move Speed of Fighters were guesses of this kind and turned out wrong, so expect errors here.
 
 ## Dropped rules
 

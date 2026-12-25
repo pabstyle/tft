@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**Fighters walk faster, and wind-ups are a time instead of a share of an attack** (follows Codex's readings [0004](https://github.com/pabstyle/tft/pull/66) and [0005](https://github.com/pabstyle/tft/pull/64), blind)
+- Codex saw melee champions swing longer than the sim has it, and sooner after walking up. The cause was Move Speed: Fighters and Assassins walk at about 680 in all six recordings, where the sim guessed 550. That error had hidden their wind-ups, so the finding below that Fighters need none was wrong.
+- A swing takes the same time at any Attack Speed up to about 1.2, where the sim shrank it with every bit of Attack Speed. On recordings a champion's time wasn't set from, first attacks come within 0.035s in 142 of 208 cases, 114 before.
+- Olaf, Swain, Amumu and Wukong swing much slower than the other Tanks. Eleven casts were worked out again, and Evelynn, Jax and Vladimir no longer need the pause added earlier today.
+- 190 of 248 first attacks are now within 0.05s, 140 before (not blind). Targets and places stay the same. The order of deaths and fight lengths get slightly worse, cause unknown. [Readings](vod-fights/windups_in_seconds_2026-12-25.md)
+
 **Rules that had been judged by winners, rechecked on the recordings** (agrim: "we have both been negligent. i allowed you to use fights won as a ground truth for rules")
 - Every rule, kept or dropped, now has a grade for what it rests on, from single hits down to winners ([sim/EVIDENCE.md](sim/EVIDENCE.md)). The levels come from a review by Astra that agrim passed on. agrim would accept a change that improves targets, first steps and death times even if fewer winners come out right.
 - Two guesses had been left alone because they barely moved win odds, and Fighter Attack Speed was wrong: they attack faster from stage 4 on (20, 30 and 30%, not 15, 20 and 25%). 1,301 of 2,014 recorded gaps between attacks now come out within 0.05s, 1,172 before. The other, wind-ups, is open: some champions' first attacks come late, but giving eleven of them their own wind-up was taken out again, because attacks after casts fit worse with it and the cast lengths have to be corrected first ([readings](vod-fights/recheck_2026-12-25.md)).
