@@ -162,7 +162,7 @@ export const HIGH = {
   },
   DA_Jinx19: {
     status: 'built', notes: [],
-    cast: { time: 2.25, at: 0, run(S, u, t, v) {
+    cast: { time: 2.07, at: 0, run(S, u, t, v) { // 19 casts, cast_gaps.csv
       const n = v('BaseMissiles') + Math.floor(Math.max(0, u.s.as) / v('BonusASPerBonusMissile') + 1e-6), main = v('PercentMissilesOnCurrentTarget'), close = main + v('PercentMissilesOnNHexWithinTarget');
       // Two casts frame by frame, read December 24: 18 or 19 missiles and then about 20 leave from 0.35s on, one every 0.067s, and land from 0.9 to 2.6s.
       // Every fifth one that leaves counts as an attack: the Flickerblades counter on her bar goes up by 3 to 4 during a cast.
@@ -267,7 +267,7 @@ export const HIGH = {
   },
   DA_Xayah19: {
     status: 'built', notes: [], // December 23: her feathers hit from 1.07 to 1.53s after her Mana empties
-    cast: { time: 1.55, at: 0.69, run(S, u, t, v) { const n = v('NumFeathers'); repeat(S, u, n, 0.46 / n, () => { const e = live(S, u, t); if (!e) return; S.damage(u, e, S.ad(u, v('FeatherDamage')) + S.ap(u, v('FeatherDamageAP')), 'physical'); if (e.s.armor > 0) S.mod(e, 'armor', -Math.min(e.s.armor, v('ArmorReduction'))); }); } },
+    cast: { time: 1.88, at: 1.07 / 1.88, run(S, u, t, v) { const n = v('NumFeathers'); repeat(S, u, n, 0.46 / n, () => { const e = live(S, u, t); if (!e) return; S.damage(u, e, S.ad(u, v('FeatherDamage')) + S.ap(u, v('FeatherDamageAP')), 'physical'); if (e.s.armor > 0) S.mod(e, 'armor', -Math.min(e.s.armor, v('ArmorReduction'))); }); } },
   },
   DA_Yasuo19: {
     // Round 4-1 of December 23: he thrusts from his own hex as his Mana empties. His 3rd cast replaces that: he jumps beside his target within 0.1s and slams at 1.25s.
@@ -350,7 +350,7 @@ export const HIGH = {
       S.on(u, 'start', () => { for (const a of S.allies(u)) if (a !== u) S.on(a, 'reduce', () => (!u.dead && S.time < v('UniqueTraitSeconds') && S.dist(a, u) <= v('UniqueTraitHexRange') ? v('UniqueTraitDR') : 0)); });
       S.onTeam(u.team, 'enemyDeath', e => { if (u.target === e) later(S, u, 0.1, () => { const n = S.nearest(u, open(S, u))[0]; if (n && S.dist(u, n) > S.range(u)) dashInRange(S, u, n); }); });
     },
-    cast: { time: 2.07, at: 1.1 / 2.07, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, over the whole width of the board and 3 rows (four casts, read December 24), Mana is back at 2.07
+    cast: { time: 1.77, at: 1.1 / 1.77, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, over the whole width of the board and 3 rows (four casts, read December 24), her next attack leaves at 2.0 (5 casts, cast_gaps.csv)
       later(S, u, 0.2, () => {
         const e = live(S, u, t); if (!e) return; const row = (e.hex / 7) | 0, l = S.enemies(u).filter(k => Math.abs(((k.hex / 7) | 0) - row) <= 1), few = l.length <= v('RefundManaNumEnemies');
         for (const k of l) S.damage(u, k, S.ap(u, v('RowDamageAP')) + S.ap(u, v('SplitDamageAP')) / l.length, 'magic'); if (few) S.gainMana(u, v('RefundManaAmount'), { grant: true });
