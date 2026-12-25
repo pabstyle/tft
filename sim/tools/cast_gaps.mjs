@@ -1,6 +1,7 @@
 // The time from a cast to the next attack, recorded and in the sim. A cast empties the Mana bar and the next attack fills it by one step.
 //   node tools/cast_gaps.mjs read OUT.csv FOLDER=BARS [...]   reads it from the bars, given as in attack_gaps.mjs
-//   node tools/cast_gaps.mjs                                  compares vod-fights/cast_gaps.csv with the sim, with and without each champion's own wind-up
+//   node tools/cast_gaps.mjs                                  compares vod-fights/cast_gaps.csv with the sim
+//   node tools/cast_gaps.mjs '{"attack_windup_by_champion":{"Mel":[0.4]}}'     and with the sim under that rule setting
 // The gap is the cast's length plus the next attack's wind-up. It says when the two together are wrong, not which one is.
 // Tanks are left out, because hits fill their Mana too, and so are champions a team has two of.
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -45,22 +46,19 @@ function simulated(folder, round, rules) {
   return gaps;
 }
 
-function compare() {
+function compare(trial) {
   const fights = {}, all = {};
   for (const l of readFileSync(path.join(FIGHTS, 'cast_gaps.csv'), 'utf8').trim().split('\n').slice(1)) { const [folder, round, unit, , gap] = l.split(','); ((fights[`${folder} ${round}`] ??= {})[unit] ??= []).push(+gap); }
   for (const [key, units] of Object.entries(fights)) {
-    const same = simulated(...key.split(' '), { attack_windup_by_champion: {} }), own = simulated(...key.split(' '), {});
-    for (const [u, l] of Object.entries(units)) if (same[u] && own[u]) for (const g of l) (all[u.slice(0, -4)] ??= []).push([g, middle(same[u]), middle(own[u])]);
+    const now = simulated(...key.split(' '), {}), tried = trial ? simulated(...key.split(' '), trial) : now;
+    for (const [u, l] of Object.entries(units)) if (now[u] && tried[u]) for (const g of l) (all[u.slice(0, -4)] ??= []).push([g, middle(now[u]), middle(tried[u])]);
   }
-  const has = fight(...Object.keys(fights)[0].split(' ')).rules.values.attack_windup_by_champion, n2 = x => x.toFixed(2);
-  console.log('| Champion | Casts | Recorded | Sim, 27% | Sim, own wind-up |\n|---|---|---|---|---|');
-  for (const [n, l] of Object.entries(all).sort()) if (l.length >= 3) console.log(`| ${n} | ${l.length} | ${n2(middle(l.map(x => x[0])))} | ${n2(middle(l.map(x => x[1])))} | ${has[n] ? n2(middle(l.map(x => x[2]))) : ''} |`);
-  const off = (l, i) => middle(l.map(x => x[i] - x[0])), often = Object.entries(all).filter(([, l]) => l.length >= 5);
-  const with27 = often.map(([n, l]) => [n, off(l, 1)]);
-  console.log(`\nOf ${often.length} champions with 5 casts or more, at 27%: ${with27.filter(x => x[1] >= 0.095).length} attack at least 0.1s too late after a cast, ${with27.filter(x => x[1] <= -0.095).length} at least 0.1s too early.`);
-  const mine = often.filter(([n]) => has[n]), closer = mine.filter(([, l]) => Math.abs(off(l, 2)) < Math.abs(off(l, 1)) - 0.02), further = mine.filter(([, l]) => Math.abs(off(l, 2)) > Math.abs(off(l, 1)) + 0.02);
-  console.log(`Own wind-ups: closer for ${closer.map(x => x[0]).join(', ') || 'none'}; further off for ${further.map(x => x[0]).join(', ') || 'none'}.`);
+  const n2 = x => x.toFixed(2), off = (l, i) => middle(l.map(x => x[i] - x[0]));
+  console.log(`| Champion | Casts | Recorded | Sim |${trial ? ' Sim, trial |' : ''} Too late by |\n|---|---|---|---|---|${trial ? '---|' : ''}`);
+  for (const [n, l] of Object.entries(all).sort()) if (l.length >= 3) console.log(`| ${n} | ${l.length} | ${n2(middle(l.map(x => x[0])))} | ${n2(middle(l.map(x => x[1])))} |${trial ? ` ${n2(middle(l.map(x => x[2])))} |` : ''} ${n2(off(l, 1))}${trial ? `, trial ${n2(off(l, 2))}` : ''} |`);
+  const often = Object.values(all).filter(l => l.length >= 5);
+  for (const i of trial ? [1, 2] : [1]) console.log(`${i === 1 ? '\nNow' : 'Trial'}: of ${often.length} champions with 5 casts or more, ${often.filter(l => off(l, i) >= 0.095).length} attack at least 0.1s too late after a cast, ${often.filter(l => off(l, i) <= -0.095).length} at least 0.1s too early.`);
 }
 
 const [what, out, ...sources] = process.argv.slice(2);
-if (what === 'read') read(out, sources); else compare();
+if (what === 'read') read(out, sources); else compare(what && JSON.parse(what));

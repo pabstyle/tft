@@ -1,6 +1,6 @@
 # Fighters' wind-ups, and a second test of the other champions'
 
-Asked: do Fighters need wind-ups of their own, as eleven champions got in the [recheck](recheck_2026-12-25.md)? No sim rule changed here. Not blind.
+Asked: do Fighters need wind-ups of their own, as the [recheck](recheck_2026-12-25.md) read for eleven champions? No sim rule changed here. Not blind.
 
 ## Fighters: no
 
@@ -17,7 +17,7 @@ Melee units (Fighters and Assassins) are on time at 27% when they walk up first,
 
 ## The other champions' wind-ups rest on first attacks only
 
-The same doubt applies to the wind-ups already added, because most of those units stood still too. A real wind-up also comes back after every cast. `node tools/cast_gaps.mjs` compares the time from a cast to the next attack, for 683 casts ([cast_gaps.csv](cast_gaps.csv)):
+The same doubt applies to the wind-ups read there, because most of those units stood still too. A real wind-up also comes back after every cast. `node tools/cast_gaps.mjs` compares the time from a cast to the next attack, for 683 casts ([cast_gaps.csv](cast_gaps.csv)):
 
 | Champion | Casts | Recorded | Sim, 27% | Sim, own wind-up |
 |---|---|---|---|---|
@@ -45,4 +45,4 @@ What else speaks for or against each one:
 ## What follows
 
 1. The lateness of these first attacks is measured. Calling it a wind-up is an inference, supported separately for Malzahar and Neeko, weakly for Jinx, Ziggs and Aurora.
-2. Read the cast lengths again, so that cast plus wind-up matches the recorded gap. Until then the longer wind-ups make every attack after a cast later than it was.
+2. Read the cast lengths again, so that cast plus wind-up matches the recorded gap. Until then the longer wind-ups would make every attack after a cast later, so they aren't in the sim.
