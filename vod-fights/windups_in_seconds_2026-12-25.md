@@ -73,6 +73,7 @@ The time a cast keeps a champion from swinging had been worked out with the old 
 - Time between attacks 225 / 213 (13 / 15), first casts 93 / 80 (37 / 41), time between casts 152 / 151 (51 / 70).
 - Opening targets, first steps and places: 8 / 11 together.
 - Slightly worse: hit sizes 147 / 181 (84 / 127) and the order of deaths 49 / 70 (19 / 33). Fights that end within a second of the real time went from 54 to 45. These depend on everything else in the sim, so they don't say which rule is wrong.
+- Checked again with two separate sets of 30 runs for each of the 113 fights. Death times are 0.08 and 0.03s further off on average (95% ranges +0.00 to +0.16 and -0.04 to +0.12), fight lengths 0.08 and 0.15s (-0.07 to +0.23 and +0.01 to +0.31). So there may be a small real change, but it is at the edge of what luck does. Putting the old walking speed back doesn't change it by more than luck, so if it is real it comes from the wind-ups and casts.
 
 ## Not explained
 
