@@ -14,6 +14,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Fixed: taunts and jumps changed a unit's target without a log entry (4,000 times), and Gnar's casts were counted before they were logged. A test now compares log, counters and board after every tick. All 1,200 fights play out exactly as before.
 - Four other rules for a stun barely change the 99 scored fights. That says nothing about which is real: winners aren't the ground truth (agrim). It has to be read from units stunned mid-ability in the recordings. No rule was changed at this point.
 
+**Codex's first reading, scored** (calibration, not simulator work)
+- It agrees with our earlier readings on nearly everything, and where the times differed the frames mostly show that Codex is right and we were up to 0.14s off. It missed one thing: the first Mana to come back after a cast, a single pixel wide ([score](research/discussion/0001-calibration.md)).
+- Read again in a separate chat, one case came out the same to the frame, with Mana within 1 point. Codex also found a tenth ability that carried on through a stun, Leona's, now in the [list](vod-fights/stunned_mid_ability_2026-12-25.md).
+- So its readings can be used for visible effects, numbers and bars. The first small rise of a Mana bar still needs a second look.
+
 **Codex reads the recordings from now on** (agrim: "i think astra is better at multimodal reading, so i want to hand off that task to it")
 - Requests, findings and discussion go through files in [research/](research/README.md), one file per question, with instructions for Codex in [AGENTS.md](AGENTS.md) and for Claude in [CLAUDE.md](CLAUDE.md). agrim tells either one to check the folder; nothing runs on its own.
 - Codex reads blind, as it proposed: requests don't say what is expected, and it works from a copy of the repo without the simulator or earlier readings.

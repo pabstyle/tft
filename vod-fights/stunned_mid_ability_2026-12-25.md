@@ -21,6 +21,12 @@ Read on December 25, 2026, to settle the sim's rule `stun_interrupts_cast`, whic
 | Enemy Swain, 5-2 of the Gu Feng game | 4.0 | by 4.4 | Changes form at 4.4, his beams run while the stars are up | Went on |
 | Swain, 6-2 of the Kayle game | 8.1 | 8.5 | Changes form at 8.7 and his beams run, stars up | Went on |
 
+**A tenth, found by Codex later the same day:**
+
+| Unit | Mana empties | Stunned at | What is seen after that | Sim before |
+|---|---|---|---|---|
+| Enemy Leona, 5-3 of the Baron Nashor game | 5.52 | 5.60 to 6.60 | Her beams come at about 6.0, 6.3 and 6.6 with the stars still up, and go on after them. The same beams come in 5-5. No Mana back | Not checked |
+
 Not counted:
 
 - Enemy K'Sante, 2-6 of the Gu Feng game: stunned at 6.7, his slam seems to land at 7.2, but the spot is crowded.
@@ -29,6 +35,6 @@ Not counted:
 
 ## What this doesn't show
 
-- Kayn is the only one stunned before anything had left him, and his stars and his empty bar come within a frame of each other. The other eight had begun to show something.
+- (Of the first nine.) Kayn is the only one stunned before anything had left him, and his stars and his empty bar come within a frame of each other. The other eight had begun to show something.
 - Zac, Vi, Lee Sin, Zeri, Malzahar, Lifeguard Renekton and Smeech weren't seen stunned part-way. The sim lost parts of their abilities to a stun without a reading behind it, and now treats them like everyone else.
 - An attack stopped in its wind-up is another question and wasn't read.

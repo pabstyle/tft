@@ -42,4 +42,4 @@ What Claude expects is written down before the finding arrives, in a place Codex
 
 ## Before findings are relied on
 
-[0001](requests/0001-calibration.md) measures things that have been read before, so that Codex's accuracy is known. Until it is scored, no simulator rule changes because of a finding.
+[0001](requests/0001-calibration.md) measures things that have been read before, so that Codex's accuracy is known. It has been scored, and [the score](discussion/0001-calibration.md) says what can be relied on. A chat that is reading a recording doesn't open the score.
