@@ -17,7 +17,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **Nine cast lengths corrected, and eleven champions have their own wind-up**
 - Each cast length was checked on recordings it wasn't read from, and one that failed was left alone. The wind-ups, taken out of the entry above, were read a second way and hold up. Fighters got none of their own.
 - A first version of the second reading was wrong and said the opposite. The tool is now [tested](sim/test/cast_gaps.test.mjs) on the sim's own bars, where the answer is known.
-- 140 of 248 first attacks come out within 0.05s (85 before), and 1,416 of 2,014 gaps between attacks (1,301). First casts improve by more than luck. Deaths, damage and fight length don't. Not blind. Which champions and by how much is left out here while a research request is open.
+- 140 of 248 first attacks come out within 0.05s (85 before), and 1,416 of 2,014 gaps between attacks (1,301). First casts improve by more than luck. Deaths, damage and fight length don't. Not blind. Cast lengths: Jinx 2.07s, Lux 1.34, Ziggs 0.29, Xayah 1.88, Bard 0.67, Malzahar 2.22, Tristana 2.05, Gwen 1.77 and Lucian 0.81. Wind-ups: Alune, Aurora, Bard, Jinx, Kai'Sa, Kayle, Lucian, Malzahar, Mel, Xayah and Ziggs, 22 to 55% of an attack ([readings](vod-fights/fighter_windups_2026-12-25.md)).
+- Codex's blind reading (next entry) supports the two it covered, Lux and Malzahar. The others weren't in it.
+
+**Codex read what seven champions do between a cast and the next attack** (request 0002, blind; nothing changed in the sim)
+- Its attack times agree with ours on 17 of 19 casts, and it found the first small Mana rise it had missed in the calibration. On the other two, both Zoe's, our tool had taken her second attack for the first, so the sim was right about her all along ([comparison](research/discussion/0002-from-cast-to-next-attack.md)).
+- Evelynn, Qiyana, Vladimir and Jax have an ordinary wind-up. They attack late because 0.06 to 0.19s more passes after the cast than in the sim, whatever their Attack Speed. Proposed as a change, not made yet.
 
 **A stun doesn't stop an ability that has started** (follows the audit of when decisions become final)
 - Read from agrim's recordings: nine abilities whose caster was stunned part-way, and all nine carried on. None gave its Mana back, and a search of 2,354 Mana bars that emptied found no refund ([readings](vod-fights/stunned_mid_ability_2026-12-25.md)). The sim interrupted Kayn's and Ezreal's and dropped part of Seraphine's notes.
@@ -37,7 +42,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **Codex reads the recordings from now on** (agrim: "i think astra is better at multimodal reading, so i want to hand off that task to it")
 - Requests, findings and discussion go through files in [research/](research/README.md), one file per question, with instructions for Codex in [AGENTS.md](AGENTS.md) and for Claude in [CLAUDE.md](CLAUDE.md). agrim tells either one to check the folder; nothing runs on its own.
 - Codex reads blind, as it proposed: requests don't say what is expected, and it works from a copy of the repo without the simulator or earlier readings.
-- Two requests are open: a [calibration](research/requests/0001-calibration.md), which has to be scored before any finding changes the sim, and [what a unit does between its cast and its next attack](research/requests/0002-from-cast-to-next-attack.md).
+- The first two requests: a [calibration](research/requests/0001-calibration.md), which has to be scored before any finding changes the sim, and [what a unit does between its cast and its next attack](research/requests/0002-from-cast-to-next-attack.md).
 
 **Checking another AI's review of the simulator** (agrim pasted a review by Codex)
 - Its 3-6 result holds: keep Zac and Olaf from acting for two ticks and all 14 readable units are in the right place at 2.5s (10 without), and agrim wins 13.5% (5% without, 200 seeds each). Holding only one of them, or both for one tick, gives 0%. It says that late units commit late, not what makes a unit late. No delay was added, and Tocker's runs 8 and 9 stay the test.

@@ -31,7 +31,7 @@ Share of an attack, from two readings that have nothing in common:
 | Neeko | 17 | 31% | 33% | | Syndra | 6 | 20% | 25% |
 | Xayah | 8 | 31% | 31% | | Ezreal | 7 | 31% | 36% |
 
-They agree to within 5 points for all 14. So for these champions the late first attack **is** a wind-up, and reading it from first attacks works. Zoe is the exception: after a cast she waits 139% of an attack, unexplained.
+They agree to within 5 points for all 14. So for these champions the late first attack **is** a wind-up, and reading it from first attacks works. Zoe is the exception: after a cast she waits 139% of an attack, unexplained. **Wrong, corrected later on December 25:** that is her second attack. The first comes about 2.0s after her Mana empties, as in the sim ([Codex's reading compared](../research/discussion/0002-from-cast-to-next-attack.md)).
 
 Marksmen don't regenerate, so their two parts can't be seen apart. Jinx's and Ziggs's casts plus wind-up fit held-out recordings better with their own wind-up than with 27% (18 against 17 of 19 within 0.05s, and 17 against 12 of 23). Bard, Kai'Sa, Kayle and Lucian rest on first attacks only.
 

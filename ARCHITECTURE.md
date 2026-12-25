@@ -15,7 +15,7 @@ An AI system with the game understanding of a 1k LP Challenger player: given wha
 | Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. Open problems in order: [sim/STATUS.md](sim/STATUS.md). What is still guessed about each ability: [sim/ABILITIES.md](sim/ABILITIES.md) |
 | Fight reading | Works on agrim's recordings, partly by script and partly by eye |
 | The app | Built: simulator, recorded fights and roll odds. A replay shows the game's three panels (Damage, Blocked, Shields and healing), beside the real numbers for a recorded fight |
-| Research handoff | Set up: Codex reads recordings on request, Claude writes the sim ([research/](research/README.md)). Codex's accuracy is measured ([score](research/discussion/0001-calibration.md)), and request 0002 is open |
+| Research handoff | Set up: Codex reads recordings on request, Claude writes the sim ([research/](research/README.md)). Codex's accuracy is measured ([score](research/discussion/0001-calibration.md)), and requests 0001 and 0002 are answered |
 | Event logging and tracker, playbook, exam | Not started |
 
 ## How the parts connect
