@@ -8,7 +8,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Its 3-6 result holds: keep Zac and Olaf from acting for two ticks and all 14 readable units are in the right place at 2.5s (10 without), and agrim wins 13.5% (5% without, 200 seeds each). Holding only one of them, or both for one tick, gives 0%. It says that late units commit late, not what makes a unit late. No delay was added, and Tocker's runs 8 and 9 stay the test.
 - Holding every unit measured late in 35 recorded fights for as long as it really was gains little: 409 of 492 units right at 2.5s, 404 without.
 - Fixed: the event log listed targets that units had looked at and turned down on their first step (720 in 1,200 fights, on 54 boards, such as Braum going for Swain in 3-6). Those fights play out exactly as before. No earlier targeting result used those entries.
-- Interrupted casts stay in the log as if they had happened (51 in 570 fights). Not changed yet, agrim is asked.
+- Interrupted casts stay in the log as if they had happened (51 in 570 fights). That is being fixed together with the Mordekaiser bug from the same review, in a separate pull request.
 - Branches are named after the change they hold (agrim), now in [CLAUDE.md](CLAUDE.md).
 
 **Rell, Jinx and Shyvana** (agrim: "yes", to fixing the three next)
