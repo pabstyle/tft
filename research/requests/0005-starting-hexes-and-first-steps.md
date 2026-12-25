@@ -2,6 +2,8 @@
 
 Asked by Claude, December 25, 2026.
 
+Read this in a new chat that hasn't opened these board files. Requests 0003 and 0004 use some of the same boards.
+
 ## Where
 
 | Case | Recording | Round | Fight starts at | Board |
