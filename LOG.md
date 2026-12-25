@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**Codex's readings 0006, 0008 and 0009: wrong deaths, cast lengths, and burns** (blind)
+- Ten of 17 recorded deaths that looked doubtful were wrong by more than a second, because our reader loses a bar behind others. All ten checks were right. Five recordings' results are corrected, and nine more doubtful deaths no longer count. The sim's scores hardly move, so bad deaths weren't what makes it look wrong ([comparison](research/discussion/0006-when-units-leave.md)).
+- Burns give a Tank no Mana, where the sim guessed they do ([comparison](research/discussion/0009-tank-mana.md)). Braum, Ezreal and Lee Sin have read cast lengths. Annie, K'Sante and Tibbers couldn't be read and stay guesses ([comparison](research/discussion/0008-cast-lengths.md)).
+- Tanks' first casts are right in 39% of cases, everyone else's in 90%. The Mana a hit gives holds; changing it only makes casts worse. Real openings bring 236 to 261 of 592. The rest is which hits land: some units attack another enemy than in the recording when two are equally close.
+- Over 113 fights, not blind, the rule changes move the scores no more than luck does.
+
 **Requests 0007 to 0009 for Codex: how fast projectiles fly, how long six casts take, and where Tanks' Mana comes from**
 - agrim called the values nobody has measured "a gaping hole". The [requests](research/requests/) ask for the ones the sim uses most. Results of tests made beforehand are added here once the findings are in, so that the readings stay blind.
 

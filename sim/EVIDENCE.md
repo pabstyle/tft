@@ -32,11 +32,12 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Rule | Best evidence | Level |
 |---|---|---|
 | Mana timing: `cast_after_attack`, `cast_after_full`, `mana_lock`, `mana_grants_ignore_lock`, `shield_blocks_mana`, `tank_mana_rounded` | Mana bars, 4 to 17 cases each | 1 |
+| `tank_mana_from_damage_over_time` off | Mana bars of two Tanks in three fights, 15 burn ticks with nothing else landing, read blind by Codex ([0009](../research/discussion/0009-tank-mana.md)). Poisons are assumed to be the same | 1 |
 | `mana_while_stunned`, `fighter_attack_speed_by_stage` | Mana bars (above) | 1 |
 | `attack_windup_by_champion`, `first_swing_start` | First attacks. For 16 champions the time from the end of a cast to the next attack agrees, to 0.03s, and Codex's blind readings of the swing agree for 8. Olaf and Swain: damage panel, 6 and 8 fights. Amumu and Wukong: Codex, two fights each ([readings](../vod-fights/windups_in_seconds_2026-12-25.md)) | 1 |
 | `attack_windup_full_speed` (1.2) | First attacks at different Attack Speeds, held out: usual error 0.031s, 0.044s if a swing always shrinks with Attack Speed. Attacks after casts agree weakly. One value for everyone is assumed | 1 |
 | `move_speed_bonus_fighter_assassin` (180) | Places every 0.1s: 132 Fighters and Assassins against 450 Tanks, six recordings, good to about 30 | 1 |
-| Cast lengths, and the pause after some casts | When Mana comes back and when the next attack leaves, 556 casts. Thirteen champions corrected, each checked on recordings it wasn't read from ([readings](../vod-fights/fighter_windups_2026-12-25.md)). Lux's and Malzahar's also hold in a blind reading by Codex, which showed Qiyana's pause ([comparison](../research/discussion/0002-from-cast-to-next-attack.md)) | 1 |
+| Cast lengths, and the pause after some casts | When Mana comes back and when the next attack leaves, 556 casts. Thirteen champions corrected, each checked on recordings it wasn't read from ([readings](../vod-fights/fighter_windups_2026-12-25.md)). Ezreal, Lee Sin and Braum are read by Codex ([0008](../research/discussion/0008-cast-lengths.md)); Braum rests on two casts. Lux's and Malzahar's also hold in a blind reading by Codex, which showed Qiyana's pause ([comparison](../research/discussion/0002-from-cast-to-next-attack.md)) | 1 |
 | `attack_windup` (0.33s) and `attack_windup_tank` (0.40s), for the rest | The middle of the champions with a few readings each | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
