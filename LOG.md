@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**Requests 0007 to 0009 for Codex: how fast projectiles fly, how long six casts take, and where Tanks' Mana comes from**
+- agrim called the values nobody has measured "a gaping hole". The [requests](research/requests/) ask for the ones the sim uses most. Results of tests made beforehand are added here once the findings are in, so that the readings stay blind.
+
 **Fighters walk faster, and wind-ups are a time instead of a share of an attack** (follows Codex's readings [0004](research/discussion/0004-first-melee-attack.md) and [0005](research/discussion/0005-starting-hexes-and-first-steps.md), blind)
 - Codex saw melee champions swing longer than the sim has it, and sooner after walking up. The cause was Move Speed: Fighters and Assassins walk at about 680 in all six recordings, where the sim guessed 550. That error had hidden their wind-ups, so the finding below that Fighters need none was wrong.
 - A swing takes the same time at any Attack Speed up to about 1.2, where the sim shrank it with every bit of Attack Speed. On recordings a champion's time wasn't set from, first attacks come within 0.035s in 142 of 208 cases, 114 before.
