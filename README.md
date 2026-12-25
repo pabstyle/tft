@@ -13,8 +13,9 @@ Tools for understanding Teamfight Tactics at a very high level. The first pieces
 | [`calculators/`](calculators/README.md) | Exact odds, starting with rolling for a champion |
 | [`sim/`](sim/README.md) | The combat simulator and its predictions |
 | [`vod-fights/`](vod-fights/README.md) | Fights read from recordings, and the scripts that read them |
+| [`research/`](research/README.md) | Questions about recordings, Codex's findings and the discussion between Codex and Claude |
 
-Keep the five folders side by side, because they read each other's files.
+Keep the first five folders side by side, because they read each other's files.
 
 ## Tests
 

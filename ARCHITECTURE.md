@@ -15,6 +15,7 @@ An AI system with the game understanding of a 1k LP Challenger player: given wha
 | Combat simulator | Built, all 94 champions in it (some partly). Being corrected against real fights. Open problems in order: [sim/STATUS.md](sim/STATUS.md). What is still guessed about each ability: [sim/ABILITIES.md](sim/ABILITIES.md) |
 | Fight reading | Works on agrim's recordings, partly by script and partly by eye |
 | The app | Built: simulator, recorded fights and roll odds. A replay shows the game's three panels (Damage, Blocked, Shields and healing), beside the real numbers for a recorded fight |
+| Research handoff | Set up: Codex reads recordings on request, Claude writes the sim ([research/](research/README.md)). The first two requests are open, and Codex's accuracy isn't measured yet |
 | Event logging and tracker, playbook, exam | Not started |
 
 ## How the parts connect
@@ -80,6 +81,10 @@ Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 | Decisions and why | [LOG.md](LOG.md), under the day they were made. The evidence for each sim rule, and ideas that were tried and dropped, are in [sim/STATUS.md](sim/STATUS.md) |
 | Goals, roadmap, open questions | The [project plan](https://claude.ai/artifact/8cVs3YuvzTo7WXa3SKjWEa) |
 
+## Who does what
+
+Codex reads the recordings and reviews code, Claude writes the simulator, and agrim decides (agrim, December 25, 2026). They work through files in [`research/`](research/README.md): a request, a finding and a discussion for each question. Codex reads from a copy of the repo without the simulator, its predictions or earlier readings, so that its measurements are blind. Its instructions are in [AGENTS.md](AGENTS.md), Claude's in [CLAUDE.md](CLAUDE.md).
+
 ## Which file to change
 
 | To change | Go to |
@@ -89,6 +94,7 @@ Rounds where an item goes on a champion mid-fight are left out (agrim's rule).
 | How all fights work | `sim/rules/set19.json`, and `sim/src/engine.js` if it needs new code |
 | A wrong game number | `game-data/corrections/`, then rebuild and freeze the patch again |
 | Add a recorded fight | `vod-fights/`, plus `RECORDINGS` in `app/build.mjs` for a new recording |
+| Ask for something to be measured in a recording | A new file in `research/requests/` |
 | How recordings are read | `vod-fights/reader/`, starting with its `GUIDE.md`. `kit/` holds the scripts for boards, consumables, damage panels and results |
 | A button, tab or layout | `app/` |
 | Move to a new patch | The "each new patch" steps in `game-data/README.md`, then those in `sim/README.md` |
