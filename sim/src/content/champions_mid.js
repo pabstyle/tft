@@ -23,7 +23,7 @@ export const MID = {
   DA_Bard19: {
     // His Horn is an item: with it he pays 130 more Mana and gains some per attack (src/content/items.js).
     status: 'built', notes: ['The wave goes through the most enemies (inferred: 19 recorded fights fit that better than aiming at his target)'], // the meeps fly 2.5 hexes wide, all the way across the board (read 2.3 to 2.7 in the third recording)
-    cast: { time: 1, at: 0.27, run(S, u, t, v) { // third recording: Mana is back 0.87 to 1.17s after the bar empties, meeps appear at 0.27
+    cast: { time: 0.67, at: 0.27 / 0.67, run(S, u, t, v) { // his next attack leaves 1.03s after the bar empties (11 casts, cast_gaps.csv), less its wind-up. Meeps appear at 0.27
       // The wave goes through the most enemies, at about 4.5 hexes a second. Each enemy takes three hits 0.1s apart, and every
       // enemy costs it 30% of what is left (103 three times, 30 three times, then 56 and 38 three times each in 5-6 of the third recording).
       const count = e => S.onLine(u, e, 99, 1.25).length, aim = S.enemies(u).filter(e => S.targetable(e)).reduce((a, e) => (count(e) > count(a) ? e : a), t);
@@ -106,7 +106,7 @@ export const MID = {
   },
   DA_Lucian19: {
     status: 'built', notes: ['Which way he dashes along his row, and how far (2 to 4 hexes), is random (guess)', 'He goes forward 2 hexes when no enemy is within 3 and no ally is in front of him (guess: seen only late, with his front line gone or enemies far off)'],
-    cast: { time: 1.15, at: 0, run(S, u, t, v) {
+    cast: { time: 0.81, at: 0, run(S, u, t, v) {
       // About 18 casts, read December 24: sideways along his own row, 2 to 4 hexes, or 1.7 to 1.8 forward. The dash is over by 0.07s, shots at 0.20 and 0.33s (December 22).
       const far = (h, e) => Math.hypot(X[h] - X[e.hex], Y[h] - Y[e.hex]), ok = h => S.grid[h] === -1 && far(h, t) <= S.reach(u), side = [], front = [];
       for (let h = 0; h < N; h++) { if (!ok(h)) continue; const d = DIST[u.hex][h]; if (Y[h] === Y[u.hex] && d >= 2 && d <= 4) side.push(h); if (d === 2 && far(h, t) < far(u.hex, t) - 1.4) front.push(h); }
@@ -129,14 +129,14 @@ export const MID = {
   },
   DA_Lux19: {
     status: 'built', notes: ['The second beam goes to the enemy nearest her target'],
-    cast: { time: 1.5, at: 0.6, run(S, u, t, v) {
+    cast: { time: 1.34, at: 0.9 / 1.34, run(S, u, t, v) { // Mana is back at 1.33 (16 casts, cast_gaps.csv)
       const other = S.nearest(t, S.enemies(u).filter(e => e !== t && S.targetable(e)), v('NumSecondaryTargets')), hit = (e, x) => { S.damage(u, e, S.ap(u, x), 'magic'); if (e.dead) S.gainMana(u, v('ManaRefundOnKill'), { grant: true }); };
       if (!t.dead) hit(t, v('PrimaryDamageAP')); for (const o of other) if (!o.dead) hit(o, v('SecondaryDamageAP')); // both beams hit together at about 0.9s (December 23)
     } },
   },
   DA_Malzahar19: {
     status: 'built', notes: [], // Composer, his own trait, is in traits.js
-    cast: { time: 2.45, at: 0.05, run(S, u, t, v) {
+    cast: { time: 2.22, at: 0.12 / 2.22, run(S, u, t, v) { // Mana is back at 2.23 (8 casts, cast_gaps.csv)
       const gap = v('PrimaryTickRate'), sec = v('DamageOverSecondsDONTCHANGE'), n = Math.round(sec / gap);
       for (let k = 1; k <= n; k++) later(S, u, k * gap, () => {
         const e = live(S, u, t); if (!e) return; S.damage(u, e, S.ap(u, v('DamageAP')) / n, 'magic');
@@ -182,7 +182,7 @@ export const MID = {
   },
   DA_Tristana19: {
     status: 'built', notes: ['The nearest enemy gets the final blast, together with the second (guess)'],
-    cast: { time: 2.35, at: 0.73 / 2.35, run(S, u, _t, v) { // fourth recording: the first bomb goes off at 0.73, the others at about 1.1, Mana is back at 2.35
+    cast: { time: 2.05, at: 0.73 / 2.05, run(S, u, _t, v) { // fourth recording: the first bomb goes off at 0.73, the others at about 1.1, Mana is back at 2.1 and her next attack leaves at 2.33 (cast_gaps.csv)
       const l = S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), 3).reverse();
       const go = k => S.damage(u, l[k], (k === l.length - 1 ? v('FinalShotPercentOfNormalShot') : 1) * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical');
       l.forEach((_, k) => (k ? later(S, u, 0.37, () => go(k)) : go(k)));

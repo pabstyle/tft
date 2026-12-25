@@ -14,6 +14,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim reviewed the pull request and found three faults in the new tool, all real: it reported changes between two identical versions, it scored attacks without looking at when they left, and it counted opening targets with an enemy unaccounted for (281, now 217). Fixed, with [tests](sim/test/mechanics.test.mjs) that plant an error of a known size and check it is measured as that. Also found on the way: two recorded hits could share one sim hit, two versions weren't always scored on the same rows, and Akali was left out.
 - What changed after that: no rule switched sides. `keep_target_reached` is back to resting on one case.
 
+**Nine cast lengths corrected, and eleven champions have their own wind-up**
+- Each cast length was checked on recordings it wasn't read from, and one that failed was left alone. The wind-ups, taken out of the entry above, were read a second way and hold up. Fighters got none of their own.
+- A first version of the second reading was wrong and said the opposite. The tool is now [tested](sim/test/cast_gaps.test.mjs) on the sim's own bars, where the answer is known.
+- 140 of 248 first attacks come out within 0.05s (85 before), and 1,416 of 2,014 gaps between attacks (1,301). First casts improve by more than luck. Deaths, damage and fight length don't. Not blind. Which champions and by how much is left out here while a research request is open.
+
 **A stun doesn't stop an ability that has started** (follows the audit of when decisions become final)
 - Read from agrim's recordings: nine abilities whose caster was stunned part-way, and all nine carried on. None gave its Mana back, and a search of 2,354 Mana bars that emptied found no refund ([readings](vod-fights/stunned_mid_ability_2026-12-25.md)). The sim interrupted Kayn's and Ezreal's and dropped part of Seraphine's notes.
 - The sim now has this one rule for every champion, in place of three treatments that depended on how the champion was written. Giving every ability stages, proposed earlier the same day, is no longer needed ([sim/DECISIONS.md](sim/DECISIONS.md)).
