@@ -125,7 +125,7 @@ export class Fight {
   }
 
   // ---- log -----------------------------------------------------------------------------------
-  ev(type, o) { if (this.record) this.log.push({ t: +this.time.toFixed(3), type, ...o }); }
+  ev(type, o) { if (!this.record) return null; const e = { t: +this.time.toFixed(3), type, ...o }; this.log.push(e); return e; }
 
   // ---- who is where --------------------------------------------------------------------------
   enemies(u) { return this.units.filter(e => e.team !== u.team && !e.dead); }
@@ -313,7 +313,7 @@ export class Fight {
     dur *= this._heal; const until = this.time + dur;
     if (until > tgt.stunUntil) tgt.stunUntil = until;
     tgt.attack = null; tgt.wasStunned = true;
-    if (tgt.cast && this.R.stun_interrupts_cast && !tgt.cast.done) { tgt.mana = tgt.cast.manaBefore; tgt.manaLockUntil = -1; tgt.stats.casts--; tgt.cast = null; }
+    if (tgt.cast && this.R.stun_interrupts_cast && !tgt.cast.done) { tgt.mana = tgt.cast.manaBefore; tgt.manaLockUntil = -1; tgt.stats.casts--; tgt.cast.stopped = true; if (tgt.cast.event) tgt.cast.event.type = 'interrupted'; tgt.cast = null; }
     this.ev('cc', { u: src ? src.i : -1, v: tgt.i, kind: label, dur: +dur.toFixed(2) });
     if (src) this.fire(src, 'stunned', tgt);
     return true;
@@ -524,15 +524,14 @@ export class Fight {
     const dur = a.time ?? this.R.cast_time, hitAt = dur * (a.at ?? 0.5);
     u.mana = this.R.mana_overflow ? Math.min(max, u.mana - max) : 0;
     u.manaLockUntil = this.time + (a.lock ?? Math.max(this.R.mana_lock, dur));
-    if (a.busy) u.abilityBusyUntil = this.time + a.busy;
-    const c = u.cast = { end: this.time + dur, manaBefore, done: false };
+    const start = this.time, c = u.cast = { end: start + dur, manaBefore, done: false, stopped: false, event: null };
     u.swing = 0; u.stats.casts++; if (this.R.cast_resets_attack && dur > 0) u.ready = 1; // an ability with no cast time doesn't interrupt the unit's attacks
-    const show = () => this.ev('cast', { u: u.i, v: u.target ? u.target.i : -1, name: a.name });
+    const show = () => { if (!c.stopped) c.event = this.ev('cast', { u: u.i, v: u.target ? u.target.i : -1, name: a.name }); };
     if (a.barEmpties) this.after(a.barEmpties, show); else show(); // on screen a Mana bar can empty after the ability has started
     this.fire(u, 'castStart');
     const land = () => {
       if (u.dead || this.over || u.cast !== c) return;
-      c.done = true;
+      c.done = true; if (a.busy) u.abilityBusyUntil = start + a.busy; // not before: an interrupted cast is tried again
       if (!u.target || !this.targetable(u.target)) this.chooseTarget(u);
       u.critNow = this.R.ability_crit_roll === 'per_cast' ? this.rand() < u.s.crit : undefined;
       if (u.target || a.noTarget) { this._running = u; a.run(this, u, u.target); this._running = null; }

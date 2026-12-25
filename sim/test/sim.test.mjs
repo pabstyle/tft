@@ -471,6 +471,15 @@ test("Kayle stops attacking 4.25s after her Mana empties and starts again at abo
   const c = casts[0], swords = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.by !== 'passive' && e.t > c && e.t < c + 8).map(e => e.t); assert.ok(attacks.some(t => t > c + 5.2 && t < swords.at(-1)));
 });
 
+test('Mordekaiser stunned before his ability takes effect tries again and transforms, and the log does not count the interrupted cast (found by Codex)', () => {
+  for (const stunned of [false, true]) {
+    const S = board({ units: [{ champion: 'Mordekaiser', star: 2, row: 1, col: 4 }] }, wall), [u, sett] = S.units; u.mana = S.maxMana(u); sett.hp = sett.maxHp = u.hp = u.maxHp = 60000; sett.usesMana = false;
+    let once = stunned; S.on(u, 'castStart', () => { if (once) { once = false; S.after(0.3, () => S.stun(null, u, 1)); } }); S.after(8, () => { S.over ??= { winner: -1, time: S.time }; }); S.run();
+    const n = type => S.log.filter(e => e.u === u.i && e.type === type).length;
+    assert.equal(u.stats.casts, 1); assert.equal(n('cast'), 1); assert.equal(n('interrupted'), stunned ? 1 : 0); assert.equal(S.range(u), 2);
+  }
+});
+
 test('Shyvana stops attacking for her cast, but not once she is a dragon', () => {
   const S = board({ units: [{ champion: 'Shyvana', star: 2, row: 1, col: 4 }] }, wall), [u, sett] = S.units, casts = [], attacks = []; sett.hp = sett.maxHp = 60000; sett.base.hp = 60000; sett.usesMana = false;
   S.on(u, 'cast', () => { casts.push([S.time, !!u.dragon]); u.hp = u.maxHp * (u.dragon ? 1 : 0.71); }); S.on(u, 'attack', () => attacks.push(S.time)); S.run();
