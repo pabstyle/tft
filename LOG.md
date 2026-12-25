@@ -14,6 +14,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim reviewed the pull request and found three faults in the new tool, all real: it reported changes between two identical versions, it scored attacks without looking at when they left, and it counted opening targets with an enemy unaccounted for (281, now 217). Fixed, with [tests](sim/test/mechanics.test.mjs) that plant an error of a known size and check it is measured as that. Also found on the way: two recorded hits could share one sim hit, two versions weren't always scored on the same rows, and Akali was left out.
 - What changed after that: no rule switched sides. `keep_target_reached` is back to resting on one case.
 
+**Nine cast lengths corrected, and the champion wind-ups are in**
+- Bard, Gwen, Jinx, Lucian, Lux, Malzahar, Tristana and Ziggs cast too long in the sim, often because the length had been read up to the next attack, and Xayah too short. Each new length was checked on recordings it wasn't read from; Ezreal's failed that and stays ([readings](vod-fights/fighter_windups_2026-12-25.md)).
+- With them and the eleven wind-ups, 140 of 248 first attacks come out within 0.05s (85 before), and 1,416 of 2,014 gaps between attacks (1,301). First casts are closer for 94 units and further for 53, more than luck. Deaths, damage and fight length move no more than luck does. Not blind.
+
 **Fighters need no wind-up of their own, and the other champions' hold up** (nothing changed in the sim)
 - Melee units fit the present wind-up when they walk up first, and are 0.1s late only when an enemy is in reach from the start. That is a delay at the start of the fight, not a wind-up, and there are too few readings to add it ([readings](vod-fights/fighter_windups_2026-12-25.md)).
 - The same doubt was then tested on the other champions' wind-ups. After a cast, a Caster's bar shows when the cast ended and when the next attack left, and the wind-ups read that way agree with those from first attacks to within 5 points for all 14 champions where both can be read. So those wind-ups are real.
