@@ -5,7 +5,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 ## December 25, 2026
 
 **A stun doesn't stop an ability that has started** (follows the audit of when decisions become final)
-- Read from agrim's recordings: nine abilities whose caster was stunned part-way, and all nine carried on. No Mana came back in any of the 2,354 casts whose Mana bar was read ([readings](vod-fights/stunned_mid_ability_2026-12-25.md)). The sim interrupted Kayn's and Ezreal's and dropped part of Seraphine's notes.
+- Read from agrim's recordings: nine abilities whose caster was stunned part-way, and all nine carried on. None gave its Mana back, and a search of 2,354 Mana bars that emptied found no refund ([readings](vod-fights/stunned_mid_ability_2026-12-25.md)). The sim interrupted Kayn's and Ezreal's and dropped part of Seraphine's notes.
 - The sim now has this one rule for every champion, in place of three treatments that depended on how the champion was written. Giving every ability stages, proposed earlier the same day, is no longer needed ([sim/DECISIONS.md](sim/DECISIONS.md)).
 - On the scored fights deaths and cast times fit as well as before (385 of 772 deaths in range, 384 before), damage slightly better (547 of 1,031, 540 before). Not blind.
 
