@@ -25,3 +25,15 @@ agrim directs this project, so commits list them as the author and Claude as the
     git config user.email 319351519+pabstyle@users.noreply.github.com
 
 Use that GitHub address, never agrim's real email, because commit addresses become public if the repo does. End every commit message with the `Co-Authored-By: Claude ...` line, so Claude's part stays on record. Don't rewrite old commits to change their author.
+
+## Recordings are read by Codex
+
+agrim handed the reading of recordings to Codex (GPT-6.3 Astra) on December 25, 2026. You write the sim and interpret the findings independently; Codex measures and reviews; agrim decides. How it works: [research/README.md](research/README.md). `AGENTS.md` is for Codex.
+
+- **Before starting sim work**, fetch, then look in `research/findings/` and `research/discussion/` and at branches called `research/...` for anything new.
+- **When you need something measured**, write a request instead of reading the recording yourself. Give the recording, round, unit, moment and what to measure.
+- **Never let Codex see what is expected** while a request is open: not in the request, a commit message, a pull request or `LOG.md`. That covers sim values, earlier readings, and a reason that gives the answer away.
+- **Write down what you expect before the finding arrives**, in `/mnt/project-files/research-keys/` under the request's file name, which Codex can't reach. Copy it to `research/discussion/` once the finding is pushed.
+- **Don't edit a finding.** Doubts go in `research/discussion/`, with the frame they are about.
+- What Codex's readings can be relied on for is in [research/discussion/0001-calibration.md](research/discussion/0001-calibration.md). Check the frames yourself for the first small rise of a Mana bar, and for anything the calibration didn't test.
+- When a finding is used, add it to `LOG.md`.
