@@ -79,7 +79,8 @@ export const CHAMPIONS = {
       S.on(u, 'reduce', () => (S.time < v('PassiveDuration') && S.allies(u).length - 1 >= v('PassiveNumAllies') ? v('PassiveDurability') : 0));
     },
     // Her burst reaches a body two hexes away, like attacks do: in 2-5 it hit Renekton, straight behind Illaoi, at 4.90, 9.50 and 12.93.
-    cast: { time: 0.4, at: 0, run(S, u, t, v) { const o = { ignoreResist: v('MRPercentIgnore') }, side = S.cone(u, t, v('SemiCircleHex') + 0.5, 90); for (const e of side) S.damage(u, e, S.ap(u, v(e === t ? 'DamageTarget' : 'DamageNonTarget')), 'magic', 'ability', o); } },
+    // Her Mana comes back at about 0.4s, and she stands a moment longer before she swings (14 casts, research 0002)
+    cast: { time: 0.5, lock: 0.4, at: 0, run(S, u, t, v) { const o = { ignoreResist: v('MRPercentIgnore') }, side = S.cone(u, t, v('SemiCircleHex') + 0.5, 90); for (const e of side) S.damage(u, e, S.ap(u, v(e === t ? 'DamageTarget' : 'DamageNonTarget')), 'magic', 'ability', o); } },
   },
   DA_Gnar19: {
     status: 'built', notes: [],
@@ -89,7 +90,7 @@ export const CHAMPIONS = {
   },
   DA_Jax19: {
     status: 'built', notes: ['Each EDM beam goes 3 hexes past the enemy it is aimed at (guess)'],
-    cast: { time: 0.4, run(S, u, t, v) {
+    cast: { time: 0.46, lock: 0.4, at: 0.2 / 0.46, run(S, u, t, v) { // his next swing starts at 0.46 (42 casts, cast_gaps.csv)
       if (u.edm) for (const b of S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), v('EDM_NumBeams'))) S.onLine(u, b, S.dist(u, b) + 3).forEach((e, k) => S.damage(u, e, S.ap(u, v('EDM_APDamage')) * (1 - v('EDM_DamageReductionPerEnemyHit')) ** k, 'magic', 'ability', { by: 'EDM' }));
       S.heal(u, u, v('PercentHeal') * S.damage(u, t, S.ap(u, v('APDamage')), 'magic')); S.mod(u, 'as', v('ASonCast')); } },
   },

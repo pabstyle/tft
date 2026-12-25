@@ -4,7 +4,7 @@
 //   node tools/cast_gaps.mjs '{"attack_windup_by_champion":{"Mel":[0.4]}}'     and with the sim under that rule setting
 // After a cast a bar can go up twice. Mana kept over from before the cast, and regeneration, come back when the cast ends ("ends"), and the first attack follows one
 // wind-up later ("attack"). The two steps can be the same size, so a step only counts as the attack if the next one comes a whole attack after it. An earlier version
-// took the first step for the attack, and made many casts look too long. test/cast_gaps.test.mjs reads the sim's own bars, where the answer is known.
+// took the first step for the attack, and made many casts look too long. The bars miss a first rise one pixel wide, so "ends" can be late by up to 0.15s (Lux, research 0002). test/cast_gaps.test.mjs reads the sim's own bars, where the answer is known.
 // Tanks are left out, because hits fill their Mana too, and so are champions a team has two of.
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { build, prepare } from '../src/setup.js'; import { loadPatch, loadRules } from '../src/load.js'; import { addExtras } from '../predictions/extras.mjs';
@@ -25,7 +25,9 @@ export function readCasts(rows, step, speed) {
       if (ends == null && now >= 1.5) ends = up >= 1.5 && rows[j - 1][1] < 1.5 && (rows[j + 1]?.[1] ?? now) >= 3 ? t - start : -1; // -1: it crept up, so when it began can't be seen
       if (up > step * 0.7 && up < step * 1.6 && (!steps.length || t - start - steps.at(-1) > 0.15)) steps.push(t - start);
     }
-    const one = 1 / speed(start), attack = steps.find((x, i) => i + 1 < steps.length && Math.abs(steps[i + 1] - x - one) < 0.17 * one); if (attack == null || attack > LONGEST) continue;
+    // The attack is the first step with another one a whole attack later. Other Mana can arrive between the two. If a second step soon after it fits better, the first was the cast ending
+    const one = 1 / speed(start), miss = x => Math.min(...steps.filter(y => y > x).map(y => Math.abs(y - x - one))), fits = steps.filter(x => miss(x) < 0.17 * one);
+    const attack = fits[1] - fits[0] < one / 2 && miss(fits[1]) < miss(fits[0]) ? fits[1] : fits[0]; if (attack == null || attack > LONGEST) continue;
     casts.push({ start, ends: ends > 0 && attack - ends > 0.08 ? ends : null, attack });
   }
   return casts;

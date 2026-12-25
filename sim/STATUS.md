@@ -11,7 +11,7 @@ For whoever picks this up next. [README.md](README.md) explains the parts and th
    - The first casts of Yuumi, Ekko and Janna in the first second may only be read differently from how the sim counts them. Check that before looking for a rule.
    - 598 of 2,014 single gaps between attacks are still off by more than 0.05s, and Attack Speed by more than 3% for 83 of 320 units ([readings](../vod-fights/recheck_2026-12-25.md)), such as Mordekaiser in 5-5 of the fourth and Qiyana with Hand of Justice.
    - First attacks: 108 of 248 are more than 0.05s off. Melee units who start in reach are 0.1s late for an unknown reason; their wind-up is fine ([readings](../vod-fights/fighter_windups_2026-12-25.md)).
-   - After a cast, Qiyana, Evelynn, Vladimir and Zoe attack too early, though their Mana comes back on time. Why isn't known (`node tools/cast_gaps.mjs`).
+   - After a cast, Ezreal, Janna, Lee Sin and Xayah attack 0.1 to 0.2s too late (`node tools/cast_gaps.mjs`). Ezreal's casts didn't agree between recordings.
 3. **3-6 of the sixth recording** (Gu Feng game): was 0% for the real winner, now 85%, since K'Sante's taunt gets whoever can already hit him (December 24). The enemy K'Sante dies at 19.1 (20.4) and Samira, Galio, Camille and Briar are most often left, really the first three. Still off: agrim's Xayah and Draven live 3 to 4s too long.
    The same change moves two close fights of the fourth recording: 4-5, which agrim won, from 55 to 31%, and 5-5, which agrim lost, from 32 to 50% for agrim.
 4. **Openings are wrong for about one unit in eight** at 1.0s, down from one in five (below). First check the three fights that got worse: 2-1 and 3-6 of the fifth, 6-2 of the fourth.
