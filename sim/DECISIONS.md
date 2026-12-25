@@ -32,9 +32,9 @@ So what a stun does depends on how a champion was written down, not on anything 
 
 Some of the last group is right: Yorick's zone should stay on the ground. The engine can't tell a zone or a shot in the air from a part the caster still has to do.
 
-## Does it change who wins?
+## Can the scored fights tell which rule is real?
 
-Little. The 99 scored fights, 200 runs each. These fights were used for tuning, so this isn't a blind score, and a few deaths either way is noise.
+No. The winner is not the ground truth: crits and other luck can decide a close fight, and a wrong rule can still give the right winner (agrim). Events are what counts, but deaths and cast times over whole fights don't separate the rules either, because only about 2% of casts are hit by a stun. The table only shows how much the fights depend on the rule, not which rule is right. 99 fights, 200 runs each, all used for tuning before.
 
 | Rule for a stun mid-cast | Right winner favoured | Deaths in range, of 772 |
 |---|---|---|
@@ -44,7 +44,7 @@ Little. The 99 scored fights, 200 runs each. These fights were used for tuning, 
 | The same, and stops what is left of a cast that has begun to land (zones too) | 91 | 394 |
 | As now, but a stunned wind-up gets its timer back | 92 | 391 |
 
-Single fights do move: with the third rule 3-6 of the fifth recording goes from 58 to 94% for the real winner. The recordings can't pick a rule from winners and deaths alone. It takes moments where someone is stunned mid-cast, and `stunned_casts.mjs -v` lists where to look.
+Single fights do move: with the third rule 3-6 of the fifth recording goes from 58 to 94% for the real winner. That is no evidence for it. The evidence has to come from the stunned unit itself: does its Mana bar stay full, do the missing parts of the ability still land, and when does it cast again? `stunned_casts.mjs -v` lists where to look.
 
 ## Proposal (not built)
 
