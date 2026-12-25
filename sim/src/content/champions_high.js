@@ -223,10 +223,11 @@ export const HIGH = {
     // agrim is checking whether transforming drops aggro. Until then it doesn't.
     status: 'built', notes: ['Her 3rd attacks are counted from when she transforms'],
     init(S, u, v) {
-      S.on(u, 'taken', () => { if (u.dragon || !(u.hp > 0) || S.frac(u) > v('TransformHealthThreshold')) return; u.dragon = true; u.dragonAttacks = 0; S.mod(u, 'flatHp', v('DragonHealth')); S.mod(u, 'as', v('DragonAttackSpeed')); S.ev('form', { v: u.i, name: 'Dragon Form' }); });
+      S.on(u, 'taken', () => { if (u.dragon || !(u.hp > 0) || S.frac(u) > v('TransformHealthThreshold')) return; u.dragon = true; u.dragonAttacks = 0; u.ability = { ...u.ability, time: 0 }; S.mod(u, 'flatHp', v('DragonHealth')); S.mod(u, 'as', v('DragonAttackSpeed')); S.ev('form', { v: u.i, name: 'Dragon Form' }); });
       S.on(u, 'hit', e => { if (u.dragon && ++u.dragonAttacks % v('NumAttacksDragon') === 0) for (const k of S.enemiesNear(u, 1, e.hex)) S.damage(u, k, S.ap(u, v('DamageAP')), 'magic', 'ability', { by: 'Dragon Form' }); });
     },
     cast: { noTarget: true, time: 1.25, at: 0, run(S, u, _t, v) { S.shield(u, u, S.ap(u, v('ShieldAP')) + v('ShieldHPPercent') * u.maxHp, v('ShieldDuration')); } }, // next attack at 1.6 to 1.8s (December 23). Her shield broke at 1.3s, the moment her Mana came back
+    // As a dragon she keeps attacking: with the damage panel open (December 25) an attack lands within 0.8s of 9 of 11 casts and the 0.55 to 0.65s rhythm goes on. In the other two, one attack is missing.
   },
   DA_Thresh19: {
     status: 'built', notes: [],
