@@ -80,9 +80,9 @@ test('mana: role amounts, tank mana from damage, lock, and a stunned unit gains 
   const T = fight(), a = unit(T, 0, 1, 4, { maxMana: 1000 }); unit(T, 1, 1, 4, { hp: 1e7, canAttack: false }); T.R.overtime_start = 5; T.R.overtime_length = 0; T.run(); near(a.mana, a.stats.attacks * 10);
 });
 
-test('casting: overflow carries over, and a stun gives the cast back', () => {
+test('casting: overflow carries over, and a stun does not stop an ability that has started', () => {
   const S = ready(fight()); let ran = 0; const u = unit(S, 0, 1, 4, { maxMana: 60, ability: { name: 'x', run: () => ran++ } }), e = unit(S, 1, 1, 4); u.target = e; u.mana = 70;
-  S.cast(u); near(u.mana, 10); S.stun(e, u, 1); near(u.mana, 70); assert.equal(u.stats.casts, 0); S.queue.forEach(q => q.forEach(f => f())); assert.equal(ran, 0);
+  S.cast(u); near(u.mana, 10); S.stun(e, u, 1); near(u.mana, 10); assert.equal(u.stats.casts, 1); S.queue.forEach(q => q.forEach(f => f())); assert.equal(ran, 1);
 });
 
 test('overtime: growth matches the TFTips chart', () => {
@@ -471,13 +471,22 @@ test("Kayle stops attacking 4.25s after her Mana empties and starts again at abo
   const c = casts[0], swords = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.by !== 'passive' && e.t > c && e.t < c + 8).map(e => e.t); assert.ok(attacks.some(t => t > c + 5.2 && t < swords.at(-1)));
 });
 
-test('Mordekaiser stunned before his ability takes effect tries again and transforms, and the log does not count the interrupted cast (found by Codex)', () => {
+test('a stun does not stop an ability that has started: Mordekaiser still transforms, on one cast', () => {
   for (const stunned of [false, true]) {
     const S = board({ units: [{ champion: 'Mordekaiser', star: 2, row: 1, col: 4 }] }, wall), [u, sett] = S.units; u.mana = S.maxMana(u); sett.hp = sett.maxHp = u.hp = u.maxHp = 60000; sett.usesMana = false;
     let once = stunned; S.on(u, 'castStart', () => { if (once) { once = false; S.after(0.3, () => S.stun(null, u, 1)); } }); S.after(8, () => { S.over ??= { winner: -1, time: S.time }; }); S.run();
     const n = type => S.log.filter(e => e.u === u.i && e.type === type).length;
-    assert.equal(u.stats.casts, 1); assert.equal(n('cast'), 1); assert.equal(n('interrupted'), stunned ? 1 : 0); assert.equal(S.range(u), 2);
+    assert.equal(u.stats.casts, 1); assert.equal(n('cast'), 1); assert.equal(n('interrupted'), 0); assert.equal(S.range(u), 2);
   }
+});
+
+test('Seraphine stunned during her notes sends all of them (2-5 of the Gu Feng game)', () => {
+  const notes = [false, true].map(stunned => {
+    const S = board({ units: [{ champion: 'Seraphine', star: 2, row: 4, col: 4 }] }, wall), [u, sett] = S.units; u.mana = S.maxMana(u); sett.hp = sett.maxHp = 60000; sett.usesMana = false;
+    let once = stunned; S.on(u, 'castStart', () => { if (once) { once = false; S.after(1.1, () => S.stun(null, u, 1.2)); } }); S.after(3.5, () => { S.over ??= { winner: -1, time: S.time }; }); S.run();
+    return S.log.filter(e => e.type === 'damage' && e.u === u.i && e.kind === 'ability').length;
+  });
+  assert.ok(notes[0] >= 30); assert.equal(notes[1], notes[0]);
 });
 
 test('Shyvana stops attacking for her cast, but not once she is a dragon', () => {
@@ -879,4 +888,22 @@ test("Death's Defiance puts half of a hit off over 4 seconds and can't kill; Sil
 test("Encore repeats each of Lucian's shots, and Jhin's violins but not his own shot, at its strength", () => { // 6-1 of the Kayle game: 53, 53, 13, 13
   const l = timed('Lucian'); l.u.encore = 0.25; const h = l.run().hits(0).slice(0, 4).map(e => e.amt); assert.equal(h.length, 4); near(h[0], h[1], 0.2); near(h[2], h[0] / 4, 0.2); near(h[3], h[0] / 4, 0.2);
   const j = timed('Jhin'); j.u.encore = 0.25; j.S.run(); const e = j.S.log.filter(e => e.type === 'damage' && e.u === 0), v = e.filter(x => x.by === 'violin'); near(v[1].amt, v[0].amt / 4, 0.2); near(v[1].t - v[0].t, 0.45, 0.07); assert.equal(e.filter(x => x.by !== 'violin' && x.t < v[1].t + 0.3).length, 1);
+});
+test('the event log, the counters and the board agree after every tick of every recorded fight', () => { // each time one of them differed, it hid a bug or looked like a wrong rule
+  for (const d of ['23', '23b', '23c', '23d', '24', '24b']) { const dir = new URL(`../../vod-fights/blind_2026-12-${d}/`, import.meta.url);
+    for (const f of readdirSync(dir).filter(f => /^\d-\d\.json$/.test(f))) for (const seed of [1, 2]) {
+      const S = build(loadFight(new URL(f, dir).pathname), seed, true), target = new Map(), casts = new Map(), tick = S._overtime.bind(S); let read = 0;
+      const check = () => {
+        for (; read < S.log.length; read++) { const e = S.log[read]; if (e.type === 'target') { assert.notEqual(target.get(e.u), e.v, 'a target is listed once'); target.set(e.u, e.v); } }
+        casts.clear(); for (const e of S.log) if (e.type === 'cast') casts.set(e.u, (casts.get(e.u) ?? 0) + 1);
+        for (const u of S.units) {
+          const where = `${d} ${f}, seed ${seed}, ${S.time.toFixed(2)}s, ${u.name}`, unseen = u.cast && u.cast.event === null ? 1 : 0; // Lillia's bar empties a little after she starts
+          assert.equal((casts.get(u.i) ?? 0) + unseen, u.stats.casts, `casts: ${where}`); if (u.dead) continue;
+          if (u.target) assert.equal(target.get(u.i), u.target.i, `target: ${where}`);
+          if (!u.ghost && !u.riding) assert.equal(S.grid[u.hex], u.i, `hex: ${where}`);
+        }
+        S.grid.forEach((i, h) => { if (i >= 0) assert.ok(!S.units[i].dead && (S.units[i].hex === h || S.units[i].name === 'Evelynn'), `hex ${h} is held by ${S.units[i].name}, who isn't on it: ${d} ${f}`); }); // Evelynn keeps her landing hex for the 0.1s before she jumps
+      };
+      S._overtime = () => { if (S.tick > 1) check(); tick(); }; S.run(); check();
+    } }
 });

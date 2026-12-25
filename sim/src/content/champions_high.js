@@ -318,7 +318,7 @@ export const HIGH = {
     status: 'built', notes: ['He leaps to a free hex beside his target'],
     cast: { noTarget: true, time: 3, at: 0, run(S, u, _t, v) { // third recording: the landing hits at 2.45, Mana is back at 3.0
       const d = v('ChargeDuration'); S.durability(u, v('Durability'), d); healOver(S, u, S.ap(u, v('HealAP')) + v('HealHPPercent') * u.maxHp, v('HealPercentInitial'), d, v('HealTickRate'));
-      later(S, u, d, () => { const e = live(S, u, u.target ?? u); if (!e || u.stunUntil > S.time) return; jumpTo(S, u, e, 0.45); later(S, u, 0.45, () => { for (const k of adjacent(S, u, v('HexRangeAOE'))) { knock(S, u, k, v('KnockupDuration')); S.damage(u, k, S.ap(u, v('DamageAP')), 'magic'); } }); });
+      later(S, u, d, () => { const e = live(S, u, u.target ?? u); if (!e) return; jumpTo(S, u, e, 0.45); later(S, u, 0.45, () => { for (const k of adjacent(S, u, v('HexRangeAOE'))) { knock(S, u, k, v('KnockupDuration')); S.damage(u, k, S.ap(u, v('DamageAP')), 'magic'); } }); });
     } },
   },
 
@@ -378,7 +378,7 @@ export const HIGH = {
       const n = Math.min(12, v('BaseComboMoves') + v('ExtraMovesPerCast') * (u.stats.casts - 1)), base = () => S.ad(u, v('SlamDamageAD')) + S.ap(u, v('SlamDamageAP')); u.punched ??= new Set();
       const area = (e, x, r, share) => { for (const k of S.enemiesNear(u, r, e.hex)) if (k !== e) S.damage(u, k, x * share, 'physical'); S.damage(u, e, x, 'physical'); };
       const loop = 2.5, ends = [0.6, 1.55, 2.4]; S.keepCasting(u, loop * Math.floor((n - 1) / 3) + ends[(n - 1) % 3]);
-      const reach = () => { if (u.stunUntil > S.time) return null; const e = live(S, u, t); if (e && S.dist(u, e) > 1) jumpTo(S, u, e, 0.2); return e; };
+      const reach = () => { const e = live(S, u, t); if (e && S.dist(u, e) > 1) jumpTo(S, u, e, 0.2); return e; };
       for (let k = 0; k < n; k++) { const from = loop * Math.floor(k / 3), at = (x, f) => (from + x > 0 ? later(S, u, from + x, f) : f());
         if (k % 3 === 0) at(0, () => { const e = reach(); if (e) area(e, base(), v('SlamHexRange'), v('SlamAOEPercent')); });
         else if (k % 3 === 1) { const hits = v('SpinDamageSplitOverNHits'); for (let h = 0; h < hits; h++) at(0.55 + 0.15 * h, () => { const e = reach(); if (!e) return; if (!h) knock(S, u, e, v('SpinKnockupDuration')); area(e, base() * v('SpinDamagePercent') / hits, v('SpinHexRange'), v('SpinAOEPercent')); }); }
@@ -452,7 +452,7 @@ export const HIGH = {
     init(S, u, v) {
       u.usesMana = true; u.canAttack = false; u.ghost = true; u.ball = 1; u.crushed = new Map(); S.mod(u, 'manaRegen', v('ManaRegen')); S.mod(u, 'moveSpeed', v('MinMovementSpeed') - S.R.move_speed);
       let way = null, past = 0;
-      const pick = () => { const l = open(S, u), other = l.filter(e => e !== u.target), from = other.length ? other : l; u.target = from.length ? from[(S.rand() * from.length) | 0] : null; past = 0; if (u.target) S.ev('target', { u: u.i, v: u.target.i }); };
+      const pick = () => { const l = open(S, u), other = l.filter(e => e !== u.target), from = other.length ? other : l; u.target = from.length ? from[(S.rand() * from.length) | 0] : null; past = 0; S.noteTarget(u); };
       u.roll = () => {
         if (S.grid[u.hex] === u.i) S.grid[u.hex] = -1;
         const step = (S._speed + u.s.moveSpeed) / S.R.hex_size * S.dt; if (past > 0 && (past -= step) <= 0 || !u.target || !past && !S.targetable(u.target)) pick(); if (!u.target) return;
@@ -547,7 +547,7 @@ export const HIGH = {
     cast: { time: 3.1, at: 0, run(S, u, t, v) {
       S.shield(u, u, S.ap(u, v('ShieldAmountAP')), v('ShieldDuration')); for (const a of S.nearest(u, S.allies(u).filter(a => a !== u), v('NumBonusAlliesForShield'))) S.shield(u, a, S.ap(u, v('AllyShieldPercentAP')), v('ShieldDuration'));
       const n = v('BoardSlamsTotal') + (u.edm ? v('EDMExtraSlams') : 0), gap = Math.min(0.45, 2.3 / (n - 1)); let strikes = 0;
-      later(S, u, 0.7, () => repeat(S, u, n, gap, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; let d = 0; for (const k of S.enemiesNear(u, 2, e.hex)) d += S.damage(u, k, S.ad(u, v(k === e ? 'ADDamageOnTarget' : 'ADDamageOnOtherUnits')), 'physical'); if (++strikes % v('NumStrikesForSimulatedAuto') === 0) S.simulateAttack(u, e); if (u.edm) S.heal(u, u, d * v('EDMUpgradeHealPercent')); }));
+      later(S, u, 0.7, () => repeat(S, u, n, gap, () => { const e = live(S, u, t); if (!e) return; let d = 0; for (const k of S.enemiesNear(u, 2, e.hex)) d += S.damage(u, k, S.ad(u, v(k === e ? 'ADDamageOnTarget' : 'ADDamageOnOtherUnits')), 'physical'); if (++strikes % v('NumStrikesForSimulatedAuto') === 0) S.simulateAttack(u, e); if (u.edm) S.heal(u, u, d * v('EDMUpgradeHealPercent')); }));
     } },
   },
   DA_Vladimir19: {
@@ -567,7 +567,7 @@ export const HIGH = {
     status: 'built', notes: ['Each laser comes from a random side of the arena (guess)'], ownTrait: true,
     init(S, u, v) { S.on(u, 'dealt', i => { if (!u.bitten) u.bitten = new Set(); if (i.kind !== 'attack' && i.kind !== 'ability' || u.bitten.has(i.tgt)) return; u.bitten.add(i.tgt); const k = v('UniqueTraitADSteal'); S.mod(i.tgt, 'ad', -k); S.mod(u, 'ad', k); }); },
     // Two casts, read December 24: she leaves at 0.8 and is back by 1.35, the lasers fire from 2.1 to 2.55 from points around the arena, each across the whole board through her target, and her next attack comes at 2.76.
-    cast: { time: 2.6, at: 2.1 / 2.6, run(S, u, t, v) { let strikes = 0; repeat(S, u, v('NumLasers'), 0.09, () => { const e = live(S, u, t); if (!e || u.stunUntil > S.time) return; const a = S.rand() * 2 * Math.PI, l = S.onLine({ team: u.team, x: e.x + 20 * Math.cos(a), y: e.y + 20 * Math.sin(a) }, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); if (++strikes % v('SimulateAutoEveryXLasers') === 0) S.simulateAttack(u, e); }); } },
+    cast: { time: 2.6, at: 2.1 / 2.6, run(S, u, t, v) { let strikes = 0; repeat(S, u, v('NumLasers'), 0.09, () => { const e = live(S, u, t); if (!e) return; const a = S.rand() * 2 * Math.PI, l = S.onLine({ team: u.team, x: e.x + 20 * Math.cos(a), y: e.y + 20 * Math.sin(a) }, e, 99); if (!l.includes(e)) l.push(e); for (const k of l) S.damage(u, k, S.ap(u, v('LaserDamageAP')) + S.ad(u, v('LaserDamageAD')), 'physical', 'ability', { ignoreResist: v('ArmorPen') }); if (++strikes % v('SimulateAutoEveryXLasers') === 0) S.simulateAttack(u, e); }); } },
   },
 
   // ---- 7-costs -------------------------------------------------------------------------------
@@ -611,7 +611,7 @@ export const HIGH = {
         if (ready < v('PassiveDuration') - 1e-6 || u.stunUntil > S.time) return; const t = u.target && S.targetable(u.target) ? u.target : S.nearest(u, open(S, u))[0]; if (!t) return; ready = 0; u.stats.casts++; S.ev('cast', { u: u.i, v: t.i, name: 'Upswing' });
         const b = u.beats; u.beats = 0; own = S.shield(u, u, S.ap(u, v('ShieldAP')), v('ShieldDuration')); S.keepCasting(u, 3); later(S, u, 0.55, () => { for (const e of S.enemiesNear(u, 2)) S.damage(u, e, S.ad(u, v('AoEDamageAD')), 'physical'); });
         // Own casts (3-3): he jumps to a target out of reach at 1.0 to 1.2s and strikes at 1.42, 1.92, 2.42 and 2.92s, all for the same damage.
-        later(S, u, 1.1, () => { const e = live(S, u, t); if (e && u.stunUntil <= S.time) jumpTo(S, u, e, 0.2); });
+        later(S, u, 1.1, () => { const e = live(S, u, t); if (e) jumpTo(S, u, e, 0.2); });
         later(S, u, 1.42, () => repeat(S, u, v('MaxStrikes'), 0.5, () => { const e = live(S, u, t); if (e) S.damage(u, e, S.ad(u, v('BaseDamagePerStrike') + b * v('DamagePerBeat')), 'physical'); }));
       });
     },

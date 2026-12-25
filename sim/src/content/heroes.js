@@ -31,7 +31,7 @@ export const HEROES = {
     },
     cast: { time: 0.1, at: 0, ready: (S, u) => !u.sunbathing, run(S, u, t, v) {
       const n = v('NumSmacks'), gap = 1 / (S.attackSpeed(u) * v('NumSmacksPerSimAuto')); S.keepCasting(u, n * gap);
-      for (let k = 0; k < n; k++) later(S, u, (k + 0.5) * gap, () => { if (u.stunUntil > S.time) return; const e = live(S, u, t); if (e && S.inRange(u, e)) S.damage(u, e, S.ad(u, v('SmackDamageAD')), 'physical'); });
+      for (let k = 0; k < n; k++) later(S, u, (k + 0.5) * gap, () => { const e = live(S, u, t); if (e && S.inRange(u, e)) S.damage(u, e, S.ad(u, v('SmackDamageAD')), 'physical'); });
     } },
   },
   DA_Olaf19_HeroAugment: {

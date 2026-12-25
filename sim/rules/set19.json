@@ -54,7 +54,7 @@
     "full_mana_stops_attack": { "value": true, "status": "inferred", "source": "agrim's game, December 22, round 3-1: twice Syndra's Mana filled just after her next attack should have started, and she cast without that attack leaving her hand" },
     "mana_grants_ignore_lock": { "value": true, "status": "measured", "source": "Same 7 casts: they only fit if Beach Pop's 5 Mana every 3s arrives during a cast, while regeneration waits for the cast to end" },
     "cast_time": { "value": 1.1, "status": "guess", "note": "Used unless a champion has its own. The middle of the cast times read so far. The old 0.5 was too short for every champion it was used for in agrim's game of December 23" },
-    "stun_interrupts_cast": { "value": true, "status": "guess", "note": "The mana is kept and the cast starts again after the stun" },
+    "stun_interrupts_cast": { "value": false, "status": "measured", "source": "Nine abilities whose caster was stunned part-way through, in agrim's recordings, frame by frame (vod-fights/stunned_mid_ability_2026-12-25.md): all nine carried on and none gave the Mana back. Kayn (2-6 of the Gu Feng game) was stunned before anything had left him", "note": "true: a stun before the ability takes effect cancels it and the Mana is kept" },
     "ability_crit_roll": { "value": "per_hit", "status": "measured", "source": "3-6 of the third recording: the first hit and the bounce of one Syndra cast don't always crit together", "note": "per_hit or per_cast" },
 
     "crit_overflow": { "value": 0.5, "status": "reported", "source": "tftips.app/en/specs/stats" },

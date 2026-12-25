@@ -313,7 +313,7 @@ export class Fight {
     dur *= this._heal; const until = this.time + dur;
     if (until > tgt.stunUntil) tgt.stunUntil = until;
     tgt.attack = null; tgt.wasStunned = true;
-    if (tgt.cast && this.R.stun_interrupts_cast && !tgt.cast.done) { tgt.mana = tgt.cast.manaBefore; tgt.manaLockUntil = -1; tgt.stats.casts--; tgt.cast.stopped = true; if (tgt.cast.event) tgt.cast.event.type = 'interrupted'; tgt.cast = null; }
+    if (tgt.cast && this.R.stun_interrupts_cast && !tgt.cast.done) { tgt.mana = tgt.cast.manaBefore; tgt.manaLockUntil = -1; tgt.stats.casts--; tgt.cast.stopped = true; if (tgt.cast.event) tgt.cast.event.type = 'interrupted'; else this.ev('interrupted', { u: tgt.i, v: tgt.target ? tgt.target.i : -1, name: tgt.ability.name }); tgt.cast = null; }
     this.ev('cc', { u: src ? src.i : -1, v: tgt.i, kind: label, dur: +dur.toFixed(2) });
     if (src) this.fire(src, 'stunned', tgt);
     return true;
@@ -384,14 +384,16 @@ export class Fight {
   /** Hexes a unit could hit `e` from. */
   hexesInReach(u, e) { return inReach(e.hex, this.reach(u)); }
   stepsTo(D, e, r) { let best = Infinity; for (const h of inReach(e.hex, r)) if (D[h] >= 0 && D[h] < best) best = D[h]; return best; }
-  /** `trial`: the caller may still turn the new target down, so it writes the event itself once it keeps it. */
+  /** Puts a unit's target in the event log if it isn't the one listed last. Run on everyone after each tick, because taunts and jumps set a target directly. */
+  noteTarget(u) { if (this.record && u.target && u.target !== u.notedTarget) { u.notedTarget = u.target; this.ev('target', { u: u.i, v: u.target.i }); } }
+  /** `trial`: the caller may still turn the new target down, so it notes the target itself once it keeps it. */
   chooseTarget(u, trial = false) {
     if (u.taunt) { if (u.taunt.until > this.time && this.targetable(u.taunt.by)) { u.target = u.taunt.by; return this.inRange(u, u.target) ? 0 : 1; } u.taunt = null; }
     const D = this.flood(u), r = this.reach(u), c = [];
     for (const e of this.units) if (e.team !== u.team && this.targetable(e)) { const s = this.stepsTo(D, e, r); if (s < Infinity) c.push({ e, steps: s }); }
-    const p = c.length ? this.pick(this, u, c) : null, was = u.target;
+    const p = c.length ? this.pick(this, u, c) : null;
     u.target = p ? p.e : null; u.goal = -1;
-    if (u.target && u.target !== was && !trial) this.ev('target', { u: u.i, v: u.target.i });
+    if (!trial) this.noteTarget(u);
     return p ? p.steps : Infinity;
   }
   /** Still on its way into range: its hex counts already, but it isn't standing there yet. */
@@ -425,7 +427,7 @@ export class Fight {
     for (const u of units) {
       if (!(u.plan >= 0) || this.grid[u.plan] !== -1 || !u.target) continue; // a unit whose hex is taken waits a tick anyway
       const { target, prevTarget } = u, steps = this.chooseTarget(u, true);
-      if (u.target !== target && steps < u.planSteps && steps > 0) { this.ev('target', { u: u.i, v: u.target.i }); u.plan = this.step(u, true); u.switched = true; } else { u.target = target; u.prevTarget = prevTarget; }
+      if (u.target !== target && steps < u.planSteps && steps > 0) { this.noteTarget(u); u.plan = this.step(u, true); u.switched = true; } else { u.target = target; u.prevTarget = prevTarget; }
     }
   }
   /** Runs `fn` on the board as it was before the units that switched set off. */
@@ -610,6 +612,7 @@ export class Fight {
         if (this.tick === 1 && this.R.first_step_switches && k < order.length && (k === 0 || fromMiddle.get(u) !== fromMiddle.get(order[k - 1]))) this.switchFirstTargets(order.filter(v => fromMiddle.get(v) === fromMiddle.get(u)));
         if (!u.dead) this.act(u);
       }
+      if (this.record) for (const u of this.units) if (!u.dead) this.noteTarget(u);
       if (this.record && (this.tick % every === 0 || this.over)) this.frame();
     }
     if (!this.over) this.finish(-1);
