@@ -1,6 +1,6 @@
 # Wind-ups are a time, not a share of an attack, and Fighters walk faster
 
-Asked: Codex saw melee champions swing longer than the sim has it when an enemy is next to them at the start, and sooner than the sim after walking up (research 0004). Which rules make both come out right? Not blind: these recordings have all been used before. This replaces the conclusions on Fighters and the table of shares in [fighter_windups_2026-12-25.md](fighter_windups_2026-12-25.md).
+Asked: Codex saw melee champions swing longer than the sim has it when an enemy is next to them at the start, and sooner than the sim after walking up ([research 0004](../research/discussion/0004-first-melee-attack.md)). Which rules make both come out right? Not blind: these recordings have all been used before. This replaces the conclusions on Fighters and the table of shares in [fighter_windups_2026-12-25.md](fighter_windups_2026-12-25.md).
 
 ## 1. Fighters and Assassins walk at about 680, not 550
 
@@ -12,7 +12,7 @@ Asked: Codex saw melee champions swing longer than the sim has it when an enemy 
 | Fighters (550 in the sim before) | 117 | 692 | 682 to 703 |
 | Assassins (550 before) | 15 | 668 | 663 to 697 |
 
-Tanks come out 2% high, so 680 is used. Of extra speeds from 50 to 230, 180 also leaves Fighters and Assassins closest to their recorded places in the first 1.2s. Codex's arrival times (research 0005) give Yone, Kayn and Camille about 0.33s a hex, which is 650. So it is good to about 30.
+Tanks come out 2% high, so 680 is used. Of extra speeds from 50 to 230, 180 also leaves Fighters and Assassins closest to their recorded places in the first 1.2s. Codex's arrival times ([research 0005](../research/discussion/0005-starting-hexes-and-first-steps.md)) give Yone, Kayn and Camille about 0.33s a hex, which is 650. So it is good to about 30.
 
 This was the hidden error. A Fighter who walked first arrived too late in the sim and swung too fast, and the two cancelled. So the earlier finding, that Fighters are on time after walking and late when standing, was wrong. At the right speed both are late by about the same.
 
