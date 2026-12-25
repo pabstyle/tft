@@ -372,17 +372,17 @@ export const HIGH = {
     } },
   },
   DA_LeeSin19: {
-    // Sixth recording: slam by 0.1s, spin hits at 0.65, 0.8 and 0.95s, punch at 2.1s. His Mana moves again at 1.6s after two moves and 2.5s after three.
+    // Sixth recording: slam by 0.1s, spin hits at 0.65, 0.8 and 0.95s. The punch lands at 1.7s, and his next swing starts at about 1.35s after two moves and 2.45s after three (four casts, research 0008).
     status: 'built', notes: ['A combo longer than three moves starts over 2.5s after the last slam (guess)', 'The bonus true damage is 4 times the punch'],
     cast: { time: 0.5, at: 0.2, run(S, u, t, v) {
       const n = Math.min(12, v('BaseComboMoves') + v('ExtraMovesPerCast') * (u.stats.casts - 1)), base = () => S.ad(u, v('SlamDamageAD')) + S.ap(u, v('SlamDamageAP')); u.punched ??= new Set();
       const area = (e, x, r, share) => { for (const k of S.enemiesNear(u, r, e.hex)) if (k !== e) S.damage(u, k, x * share, 'physical'); S.damage(u, e, x, 'physical'); };
-      const loop = 2.5, ends = [0.6, 1.55, 2.4]; S.keepCasting(u, loop * Math.floor((n - 1) / 3) + ends[(n - 1) % 3]);
+      const loop = 2.5, ends = [0.6, 1.25, 2.34]; S.keepCasting(u, loop * Math.floor((n - 1) / 3) + ends[(n - 1) % 3]);
       const reach = () => { const e = live(S, u, t); if (e && S.dist(u, e) > 1) jumpTo(S, u, e, 0.2); return e; };
       for (let k = 0; k < n; k++) { const from = loop * Math.floor(k / 3), at = (x, f) => (from + x > 0 ? later(S, u, from + x, f) : f());
         if (k % 3 === 0) at(0, () => { const e = reach(); if (e) area(e, base(), v('SlamHexRange'), v('SlamAOEPercent')); });
         else if (k % 3 === 1) { const hits = v('SpinDamageSplitOverNHits'); for (let h = 0; h < hits; h++) at(0.55 + 0.15 * h, () => { const e = reach(); if (!e) return; if (!h) knock(S, u, e, v('SpinKnockupDuration')); area(e, base() * v('SpinDamagePercent') / hits, v('SpinHexRange'), v('SpinAOEPercent')); }); }
-        else at(2, () => { const e = reach(); if (!e) return; const x = base() * v('PunchDamagePercent'); S.damage(u, e, x, 'physical'); if (u.punched.has(e)) { u.punched.delete(e); S.damage(u, e, x * v('PunchBonusPercent'), 'true'); } else u.punched.add(e); });
+        else at(1.6, () => { const e = reach(); if (!e) return; const x = base() * v('PunchDamagePercent'); S.damage(u, e, x, 'physical'); if (u.punched.has(e)) { u.punched.delete(e); S.damage(u, e, x * v('PunchBonusPercent'), 'true'); } else u.punched.add(e); });
       }
     } },
   },
