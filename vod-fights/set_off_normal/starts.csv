@@ -16,14 +16,14 @@ blind_2026-12-23b,3-1,Kobuko (b),0.6,1.6,0,3,planned step taken
 blind_2026-12-23b,3-1,Idol (a),2.4,1.4,0.3,1,planned step still best
 blind_2026-12-23b,3-2,Olaf (a),2.5,1.6,-0.4,1,planned step still best
 blind_2026-12-23b,3-2,Swain (a),2.7,2.6,0.2,2,planned step free but no longer best
-blind_2026-12-23b,3-2,Camille (a),3.3,2.2,-0.3,2,planned step free but no longer best
+blind_2026-12-23b,3-2,Camille (a),3.3,2.2,-0.3,2,planned step still best
 blind_2026-12-23b,3-2,Kayn (a),4.2,3.3,4.0,1,waited for a teammate's hex
 blind_2026-12-23b,3-2,Lillia (b),0.3,1.4,0,1,planned step still best
 blind_2026-12-23b,3-3,Swain (a),2.7,1.7,0.1,1,planned step still best
 blind_2026-12-23b,3-3,Lucian (b),-3.1,-3.2,0,2,planned step still best
 blind_2026-12-23b,3-3,Illaoi (b),0.3,1.4,-0.5,1,planned step still best
 blind_2026-12-23b,3-5,Swain (a),2.7,1.7,-0.2,1,planned step still best
-blind_2026-12-23b,3-5,Jax (b),-1.2,0.2,0.1,2,planned step still best
+blind_2026-12-23b,3-5,Jax (b),-1.2,0.2,0.1,2,planned step free but no longer best
 blind_2026-12-23b,3-5,Nasus (b),0.3,1.4,0,1,planned step still best
 blind_2026-12-23b,3-6,Braum (a),1.6,0.5,-0.5,2,planned step taken
 blind_2026-12-23b,3-6,Swain (a),2.7,1.7,0.0,1,planned step still best
@@ -82,7 +82,7 @@ blind_2026-12-23b,6-1,Qiyana (b),-3.6,-2.6,3.8,1,waited for a teammate's hex
 blind_2026-12-23b,6-1,Ekko (b),-2.6,-1.6,0.1,2,planned step still best
 blind_2026-12-23b,6-2,Galio (a),2.3,1.4,0.0,1,planned step still best
 blind_2026-12-23b,6-2,Vi (a),3.7,2.6,-0.3,2,planned step still best
-blind_2026-12-23b,6-2,Jax (a),4.4,3.4,-0.0,1,planned step still best
+blind_2026-12-23b,6-2,Jax (a),4.4,3.4,-0.0,1,planned step free but no longer best
 blind_2026-12-23b,6-2,Smeech (b),-3.2,-2.1,0.2,2,planned step still best
 blind_2026-12-23c,2-2,Annie (a),1.3,0.3,-0.0,1,planned step still best
 blind_2026-12-23c,2-2,Elise (a),1.4,1.5,0.0,2,planned step still best
@@ -227,7 +227,7 @@ blind_2026-12-23d,4-6,K'Sante (b),0.3,1.4,0,1,planned step still best
 blind_2026-12-23d,4-6,Qiyana (b),-1.7,-1.6,0.0,1,waited for a teammate's hex
 blind_2026-12-23d,5-2,Ekko (a),3.7,2.6,-0.6,1,planned step still best
 blind_2026-12-23d,5-2,Braum (a),4.3,3.4,-0.1,2,planned step still best
-blind_2026-12-23d,5-2,Swain (b),-3.3,-2.3,0.3,2,planned step still best
+blind_2026-12-23d,5-2,Swain (b),-3.3,-2.3,0.3,2,planned step taken
 blind_2026-12-23d,5-2,Varus (b),-3.1,-2.1,0.1,1,planned step still best
 blind_2026-12-23d,5-3,Ekko (a),3.7,2.6,-0.0,1,planned step still best
 blind_2026-12-23d,5-3,Braum (a),4.3,3.3,0,2,planned step still best
@@ -379,6 +379,6 @@ blind_2026-12-24b,6-6,Nasus (b),-2.6,-1.7,4.2,2,planned step taken
 blind_2026-12-24b,6-6,Idol (a),4.1,3.1,0.7,2,planned step still best
 blind_2026-12-24b,7-1,Swain (a),1.1,0.1,-0.2,2,planned step free but no longer best
 blind_2026-12-24b,7-1,Galio (a),1.7,0.6,-0.1,2,planned step free but no longer best
-blind_2026-12-24b,7-1,Smeech (a),2.4,2.3,4.9,1,planned step still best
+blind_2026-12-24b,7-1,Smeech (a),2.4,2.3,4.9,1,planned step taken
 blind_2026-12-24b,7-1,K'Sante (b),-2.2,-1.2,0.3,1,planned step still best
 blind_2026-12-24b,7-1,Nasus (b),-2.6,-1.7,5.2,2,planned step taken
