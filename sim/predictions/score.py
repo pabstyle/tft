@@ -69,11 +69,11 @@ def main(files, verbose):
         d = {}
         for k, *_, ok in checks:
             for t in (d, total): t.setdefault(k, [0, 0]); t[k][1] += 1; t[k][0] += ok
-        print(r, 'won by', winner, 'given', odds[winner] + '%', ' '.join(f'{k} {a}/{b}' for k, (a, b) in d.items() if k != 'winner'), f'(real {length:.1f}, sim {g[0]:.1f})', 'team damage real/sim', {t: [round(v) for v in team[r, t]] for t in 'ab' if (r, t) in team})
+        print(r, ' '.join(f'{k} {a}/{b}' for k, (a, b) in d.items() if k != 'winner'), f'(real {length:.1f}, sim {g[0]:.1f})', 'team damage real/sim', {t: [round(v) for v in team[r, t]] for t in 'ab' if (r, t) in team}, 'won by', winner, 'given', odds[winner] + '%')
         if verbose:
             for k, u, x, q, ok in checks:
                 if not ok: print('    ', k, u, x, 'sim', q)
-    print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in total.items()), *(f'median {k} error {100 * sorted(v)[len(v) // 2]:.0f}%,' for k, v in errors.items() if v), ', '.join(f'median {k} time off by {sorted(v)[len(v) // 2]:.2f}s' for k, v in off.items()))
+    print('\nTotal', ', '.join(f'{k} {a} of {b}' for k, (a, b) in sorted(total.items(), key=lambda x: x[0] == 'winner')), *(f'median {k} error {100 * sorted(v)[len(v) // 2]:.0f}%,' for k, v in errors.items() if v), ', '.join(f'median {k} time off by {sorted(v)[len(v) // 2]:.2f}s' for k, v in off.items()))
 
 args = [a for a in sys.argv[1:] if a not in ('-v', '--fourth', '--fifth', '--sixth', '--seventh')]
 main(args or [HERE / f for f in SAVED], '-v' in sys.argv)

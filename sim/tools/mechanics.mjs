@@ -1,0 +1,203 @@
+// Compares the sim with the recordings from the mechanics down, and winners last. This is the tool to accept or drop a rule with (agrim, December 25).
+//   node tools/mechanics.mjs                                      how the code in this folder does now
+//   node tools/mechanics.mjs --before '{"mana_while_stunned":false}'     that rule setting against the code as it is
+//   node tools/mechanics.mjs --before origin/main                 another commit or branch against the code as it is (from December 25, 2026 on)
+//   node tools/mechanics.mjs --before origin/main --after '{"cast_time":1}'
+//   node tools/mechanics.mjs --first                              the earliest difference in every fight, which is where to look next
+// --runs 40   --only 23d/5-3,24b/6-5   --changed: list each measurement that moved
+//
+// The five levels are Astra's, passed on by agrim. The further down, the more unrelated errors can produce or hide the same number:
+// 1 direct observations, 2 single decisions, 3 sequences, 4 totals, 5 outcomes. Don't argue for or against a rule from level 5.
+import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { availableParallelism, tmpdir } from 'node:os';
+import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const SIM = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), FIGHTS = path.join(SIM, '../vod-fights');
+const FOLDERS = ['blind_2026-12-23', 'blind_2026-12-23b', 'blind_2026-12-23c', 'blind_2026-12-23d', 'blind_2026-12-24', 'blind_2026-12-24b'], PANEL = ['R2', 'R3', 'R4', 'R5', 'R6', 'R7'];
+const ZERO = 0.1; // the recording's clock starts this much before the sim's
+const PLACES = [0.4, 1, 2.5, 4.5];
+const middle = l => l.length ? l.slice().sort((a, b) => a - b)[l.length >> 1] : null;
+
+// ---- what the recording shows ----------------------------------------------------------------
+function readResults(folder) {
+  const rounds = {};
+  for (const part of readFileSync(path.join(FIGHTS, folder, 'RESULTS.md'), 'utf8').split(/\n## /).slice(1)) {
+    const m = /^(\d-\d), ([ab]) wins, ~?([\d.]+)s/.exec(part); if (!m) continue;
+    const units = {}, twice = new Set();
+    let heads = null; // the first table with these columns. Older results have more tables below it
+    for (const line of part.split('\n')) {
+      const c = line.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim());
+      if (c[0] === 'Unit') { if (heads) break; heads = c.map(x => x.toLowerCase()); continue; }
+      const name = /^([ab])[ :]\s*(.+)$/.exec(c[0]); if (!heads || !name || c.length < 4) continue;
+      const u = `${name[1]} ${name[2].replace(/ \(.*/, '').replace('Infernal ', '')}`, at = k => c[heads.indexOf(k)] ?? '';
+      if (units[u]) twice.add(u);
+      const dies = at('dies'), casts = at('casts');
+      units[u] = {
+        lives: dies === 'alive', dies: /^~?[\d.]+$/.test(dies) ? +dies.replace('~', '') + ZERO : null,
+        casts: casts.includes('?') ? [] : (casts.match(/\d+\.\d/g) ?? []).map(x => +x + ZERO),
+        damage: /^\d+$/.test(at('damage')) ? +at('damage') : null, blocked: /^\d+$/.test(at('blocked')) ? +at('blocked') : null, healed: /^\d+$/.test(at('shields and healing')) ? +at('shields and healing') : null,
+      };
+    }
+    for (const u of twice) delete units[u]; // two of the same champion on a team can't be told apart
+    rounds[m[1]] = { winner: m[2], length: +m[3] + ZERO, units, places: {}, hits: {}, gaps: {} };
+  }
+  return rounds;
+}
+const csv = file => { const [head, ...l] = readFileSync(file, 'utf8').trim().split(/\r?\n/), names = head.split(','); return l.map(x => Object.fromEntries(x.split(',').map((v, i) => [names[i], v]))); };
+const unitKey = s => { const m = /^(.+) \(([ab])\)$/.exec(s); return m ? `${m[2]} ${m[1].replace('Infernal ', '')}` : null; };
+
+function readRecordings() {
+  const jobs = [], gaps = csv(path.join(FIGHTS, 'attack_gaps.csv')); // from attack_gaps.mjs
+  FOLDERS.forEach((folder, k) => {
+    const rounds = readResults(folder);
+    for (const c of csv(path.join(FIGHTS, folder, 'routes_first_5s.csv'))) {
+      const u = unitKey(c.unit); if (!rounds[c.round] || !u || c.how !== 'seen' || c.fit > 0.12) continue; // a path that doesn't fit the hexes was misread
+      ((rounds[c.round].places[u]) ??= {})[(+c.time).toFixed(1)] = [+c.hx, 4 * Math.sqrt(3) / 2 - c.hy];
+    }
+    for (const f of readdirSync(path.join(FIGHTS, 'panels'))) {
+      const m = new RegExp(`_${PANEL[k]}_(\\d-\\d)\\.csv$`).exec(f); if (!m || !rounds[m[1]]) continue;
+      // A unit's first row holds everything before the panel was opened, and a jump after an unread stretch can hold several hits.
+      const seen = new Set();
+      for (const c of csv(path.join(FIGHTS, 'panels', f))) { const u = unitKey(c.unit); if (seen.has(u) && !(+c.unread > 0.1) && +c.jump >= 15) (rounds[m[1]].hits[u] ??= []).push([+c.seconds + ZERO, +c.jump]); seen.add(u); }
+    }
+    for (const c of gaps) if (c.folder === folder && rounds[c.round]) (rounds[c.round].gaps[unitKey(c.unit)] ??= []).push([+c.time, +c.gap]);
+    for (const r in rounds) if (existsSync(path.join(FIGHTS, folder, `${r}.json`))) jobs.push({ folder, round: r, real: rounds[r] });
+  });
+  return jobs;
+}
+
+// ---- what the sim does ------------------------------------------------------------------------
+async function simulate({ root, rules, runs, jobs }) {
+  const load = f => import(pathToFileURL(path.join(root, f)).href);
+  const [{ prepare, build }, { loadPatch, loadRules }, { X, Y, DIST }, { addExtras, LATE_ITEMS, TRUE_DAMAGE }] = await Promise.all(['src/setup.js', 'src/load.js', 'src/hex.js', 'predictions/extras.mjs'].map(load));
+  const nearestHex = p => { let b = 0, d = 9; for (let h = 0; h < X.length; h++) { const k = Math.hypot(X[h] - p[0], Y[h] - p[1]); if (k < d) { d = k; b = h; } } return b; };
+  for (const { id, folder, round, real } of jobs) {
+    if (LATE_ITEMS?.[folder]?.[round]) { parentPort.postMessage({ id, rows: [] }); continue; } // agrim leaves these rounds out
+    const spec = addExtras(JSON.parse(readFileSync(path.join(FIGHTS, folder, `${round}.json`))), folder, round), side = TRUE_DAMAGE?.[folder]?.[round];
+    if (side) spec.b.options = { ...(spec.b.options ?? {}), trueDamageSide: side };
+    const P = prepare(spec, loadPatch('19.2b'), loadRules(), rules), seen = {}, speeds = {}, lengths = []; let wins = 0;
+    for (let seed = 1; seed <= runs; seed++) {
+      const S = build(P, seed, true), keys = S.units.map(u => `${'ab'[u.team]} ${u.name.replace('Infernal ', '')}`), hits = new Map(), targets = {};
+      const count = (u, x) => { if (u) { const k = keys[u.i], t = S.tick; if (!hits.has(k)) hits.set(k, new Map()); hits.get(k).set(t, (hits.get(k).get(t) ?? 0) + x); } };
+      for (const team of [0, 1]) { S.onTeam(team, 'dealt', i => count(i.src, i.dealt + i.over)); S.onTeam(team, 'credit', i => count(i.src, i.amount)); } // with overkill, as the panel counts it
+      S.after(2.5 + ZERO, () => S.units.forEach((u, i) => { targets[keys[i]] = u.target ? keys[u.target.i] : null; }));
+      for (let k = 0; k < 24; k++) S.after(k / 2 + ZERO, () => keys.forEach((n, i) => { const u = S.units[i]; if (!u.dead) ((speeds[n] ??= [])[k] ??= []).push(S.attackSpeed(u)); }));
+      S.run(); lengths.push(S.over.time); wins += S.over.winner === 'ab'.indexOf(real.winner);
+      S.units.slice(0, keys.length).forEach((u, i) => {
+        const o = seen[keys[i]] ??= { melee: S.range(u) < 2, start: [X[u.startHex], Y[u.startHex]], died: [], casts: [], damage: [], blocked: [], healed: [], places: PLACES.map(() => []), target: [], hits: [] };
+        o.died.push(u.stats.diedAt); o.casts.push(S.log.filter(e => e.type === 'cast' && e.u === i).map(e => e.t));
+        o.damage.push(u.stats.damage + (u.stats.overkill ?? 0)); o.blocked.push(u.stats.blocked); o.healed.push(u.stats.healed + u.stats.shielded); o.target.push(targets[keys[i]]);
+        o.hits.push([...(hits.get(keys[i]) ?? [])].map(([t, x]) => [t * S.dt, x]));
+        PLACES.forEach((t, k) => { const f = S.frames.find(f => f[0] >= t + ZERO - 0.001); if (f?.[1][i]) o.places[k].push(f[1][i]); });
+      });
+    }
+    parentPort.postMessage({ id, rows: measure(real, seen, { speeds, lengths, wins: wins / runs, runs, nearestHex, DIST }) });
+  }
+}
+
+/** One row per measurement: { level, kind, what, t: when, ok: 0 to 1 or null, off: how far or null }. */
+function measure(real, seen, { speeds, lengths, wins, runs, nearestHex, DIST }) {
+  const rows = [], add = (level, kind, what, t, ok, off = null) => rows.push({ level, kind, what, t, ok, off });
+  const share = (l, f) => l.length ? l.filter(f).length / l.length : 0;
+  for (const [u, r] of Object.entries(real.units)) {
+    const s = seen[u]; if (!s) continue;
+    for (const [t, x] of real.hits[u] ?? []) // a hit of the same size, within 2 seconds, in at least one run in ten
+      add(1, 'hit size', `${u} hits for ${x}`, t, share(s.hits, l => l.some(([q, y]) => Math.abs(q - t) <= 2 && Math.abs(y - x) <= Math.max(1, x * 0.01))) >= 0.1 ? 1 : 0);
+    const first = s.casts.map(c => c[0]).filter(x => x != null);
+    if (r.casts.length) { const m = first.length > runs / 2 ? middle(first) : null; add(2, 'first cast', `${u} first cast`, m == null ? r.casts[0] : Math.min(m, r.casts[0]), m != null && Math.abs(m - r.casts[0]) <= 0.35 ? 1 : 0, m == null ? null : Math.abs(m - r.casts[0])); }
+    for (let k = 1; k < r.casts.length; k++) { const g = s.casts.filter(c => c.length > k).map(c => c[k] - c[k - 1]); if (g.length > runs / 5) { const off = Math.abs(middle(g) - (r.casts[k] - r.casts[k - 1])); add(3, 'time between casts', `${u} cast ${k + 1}`, r.casts[k], off <= 0.35 ? 1 : 0, off); } }
+    if (r.dies != null || r.lives) {
+      const died = s.died.filter(x => x != null);
+      add(5, 'lives or dies', u, 99, (died.length < runs / 2) === r.lives ? 1 : 0);
+      if (r.dies != null && died.length >= runs / 2) { const off = Math.abs(middle(died) - r.dies); add(4, 'time of death', `${u} dies`, Math.min(middle(died), r.dies), off <= 1 ? 1 : 0, off); }
+    }
+    for (const [k, name] of [['damage', 'damage total'], ['blocked', 'blocked total'], ['healed', 'healing and shields total']]) if (r[k] >= 150) { const off = Math.abs(middle(s[k]) - r[k]) / r[k]; add(4, name, `${u} ${name}`, 99, off <= 0.1 ? 1 : 0, off); }
+  }
+  for (const [u, l] of Object.entries(real.gaps)) { // the average, because some champions alternate a long and a short gap (Xayah, Vi)
+    const pairs = l.map(([t, gap]) => [gap, 1 / middle(speeds[u]?.[Math.round(t * 2)] ?? [])]).filter(([gap, sim]) => sim > 0 && gap / sim > 0.6 && gap / sim < 1.5); // longer: it walked or was stunned
+    if (pairs.length < 3) continue;
+    const sum = k => pairs.reduce((a, p) => a + p[k], 0), off = Math.abs(sum(1) / sum(0) - 1); add(1, 'time between attacks', `${u} time between attacks`, l[0][0], off <= 0.03 ? 1 : 0, off);
+  }
+  for (const [u, at] of Object.entries(real.places)) {
+    const s = seen[u]; if (!s || !at['0.0'] || Object.keys(real.units).length && !(u in real.units)) continue;
+    PLACES.forEach((t, k) => {
+      const p = at[t.toFixed(1)]; if (!p || !s.places[k].length) return;
+      const walked = Math.hypot(p[0] - s.start[0], p[1] - s.start[1]) > 0.4 || share(s.places[k], q => Math.hypot(q[0] - s.start[0], q[1] - s.start[1]) > 0.4) >= 0.5;
+      if (walked) add(t <= 1 ? 2 : 3, t === 0.4 ? 'first step' : `place at ${t}s`, `${u} ${t === 0.4 ? 'first step' : `place at ${t}s`}`, t, share(s.places[k], q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.5)); // units that stand still both ways are left out
+    });
+    // Whom a melee unit opened on can be told when it stood still from 2 to 3s with a single enemy next to it.
+    const still = ['2.0', '2.5', '3.0'].map(t => at[t] && nearestHex(at[t])); if (still.some(h => h == null) || new Set(still).size > 1) continue;
+    const near = Object.entries(real.places).filter(([e, q]) => e[0] !== u[0] && ['2.0', '2.5', '3.0'].some(t => q[t] && DIST[nearestHex(q[t])][still[0]] === 1)).map(([e]) => e);
+    const everyone = Object.keys(real.units).filter(e => e[0] !== u[0]).every(e => real.places[e]?.['2.5'] || real.units[e].dies < 2.6);
+    if (s.melee && near.length === 1 && everyone) add(2, 'opening target', `${u} on ${near[0]}`, 2.5, share(s.target, e => e === near[0]));
+  }
+  // Order of deaths: pairs that really died at least a second apart.
+  const dead = Object.entries(real.units).filter(([u, r]) => r.dies != null && seen[u]);
+  for (let i = 0; i < dead.length; i++) for (let j = 0; j < dead.length; j++) if (dead[i][1].dies + 1 <= dead[j][1].dies) {
+    const a = seen[dead[i][0]].died, b = seen[dead[j][0]].died; add(3, 'order of deaths', `${dead[i][0]} before ${dead[j][0]}`, 99, a.filter((x, k) => (x ?? 1e9) < (b[k] ?? 1e9)).length / runs);
+  }
+  const off = Math.abs(middle(lengths) - real.length); add(4, 'length', 'length', 99, off <= 1 ? 1 : 0, off);
+  add(5, 'winner', 'real winner favoured', 99, wins > 0.5 ? 1 : 0); return rows;
+}
+
+// ---- running both sides and printing ----------------------------------------------------------
+async function runSide(side, jobs, runs) {
+  const n = Math.max(1, availableParallelism()), todo = jobs.map((j, id) => ({ id, ...j })), out = [];
+  await Promise.all(Array.from({ length: n }, (_, k) => new Promise((done, fail) => {
+    const mine = todo.filter((_, i) => i % n === k); if (!mine.length) return done(); let left = mine.length;
+    const w = new Worker(fileURLToPath(import.meta.url), { workerData: { ...side, runs, jobs: mine } });
+    w.on('message', ({ id, rows }) => { out[id] = rows; if (!--left) done(); }); w.on('error', fail);
+  })));
+  return out;
+}
+const KINDS = [[1, 'time between attacks'], [1, 'hit size'], [2, 'opening target'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [3, 'place at 2.5s'], [3, 'place at 4.5s'], [3, 'time between casts'], [3, 'order of deaths'],
+  [4, 'time of death'], [4, 'damage total'], [4, 'blocked total'], [4, 'healing and shields total'], [4, 'length'], [5, 'lives or dies'], [5, 'winner']];
+const LEVELS = ['', '1. Direct observations', '2. Single decisions', '3. Sequences', '4. Totals', '5. Outcomes (never a reason for a rule)'];
+const UNIT = { 'first cast': 's', 'time between casts': 's', 'time of death': 's', length: 's' };
+const tidy = (kind, x) => x == null ? '' : UNIT[kind] ? `${x.toFixed(2)}s` : `${(100 * x).toFixed(0)}%`;
+
+function table(sides, names) {
+  console.log(`| | ${names.map(n => `${n}: right | usual error`).join(' | ')} |${sides.length > 1 ? ' better / worse |' : ''}\n|---|${names.map(() => '---|---|').join('')}${sides.length > 1 ? '---|' : ''}`);
+  let level = 0;
+  for (const [l, kind] of KINDS) {
+    const lists = sides.map(s => s.flat().filter(r => r.kind === kind)); if (!lists.some(x => x.length)) continue;
+    if (l !== level) { level = l; console.log(`| **${LEVELS[l]}** |${names.map(() => ' | |').join('')}${sides.length > 1 ? ' |' : ''}`); }
+    const cells = lists.map(x => { const n = x.reduce((a, r) => a + r.ok, 0), off = x.filter(r => r.off != null).map(r => r.off); return `${n.toFixed(0)} of ${x.length} (${(100 * n / Math.max(1, x.length)).toFixed(1)}%) | ${tidy(kind, middle(off))}`; });
+    let moved = '';
+    if (sides.length > 1) { const [b, w] = compare(...sides, kind); moved = ` ${b.length} / ${w.length} |`; }
+    console.log(`| ${kind[0].toUpperCase() + kind.slice(1)} | ${cells.join(' | ')} |${moved}`);
+  }
+}
+/** Measurements of one kind that moved clearly closer to the recording, and further away. */
+function compare(before, after, kind) {
+  const better = [], worse = [];
+  before.forEach((rows, i) => { const was = new Map(rows.filter(r => r.kind === kind).map(r => [r.what, r])); for (const r of after[i] ?? []) { const b = was.get(r.what); if (r.kind !== kind || !b) continue; const d = b.off != null && r.off != null ? b.off - r.off : (r.ok - b.ok) / 2, enough = b.off != null && r.off != null ? (UNIT[kind] ? 0.15 : 0.03) : 0.1; if (Math.abs(d) >= enough) (d > 0 ? better : worse).push({ i, was: b, now: r }); } });
+  return [better, worse];
+}
+/** The first decision, cast, gap or death in a fight that isn't as recorded. What comes after it may only follow from it. */
+const earliest = rows => rows.filter(r => r.t < 99 && r.level > 1 && r.ok < 0.5).sort((a, b) => a.t - b.t || a.level - b.level);
+
+async function main() {
+  const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; }, runs = +opt('--runs', 40), only = opt('--only')?.split(',');
+  const jobs = readRecordings().filter(j => !only || only.includes(`${j.folder.slice(14)}/${j.round}`)), temps = [];
+  const side = x => {
+    if (x == null) return { root: SIM, rules: {} }; if (x.startsWith('{')) return { root: SIM, rules: JSON.parse(x) };
+    const dir = mkdtempSync(path.join(tmpdir(), 'sim-')); temps.push(dir); execFileSync('sh', ['-c', 'git -C "$1" archive "$2" sim | tar x -C "$3"', '-', path.join(SIM, '..'), x, dir]); symlinkSync(FIGHTS, path.join(dir, 'vod-fights'));
+    return { root: path.join(dir, 'sim'), rules: {} };
+  };
+  try {
+    const sides = []; if (args.includes('--before')) sides.push(await runSide(side(opt('--before')), jobs, runs)); sides.push(await runSide(side(opt('--after')), jobs, runs));
+    const now = sides.at(-1), name = i => `${jobs[i].folder.slice(14)} ${jobs[i].round}`;
+    if (args.includes('--first')) {
+      console.log('| Fight | From | First difference | Next |\n|---|---|---|---|');
+      for (const [i, l] of now.map((rows, i) => [i, earliest(rows)]).filter(([, l]) => l.length).sort((a, b) => a[1][0].t - b[1][0].t)) console.log(`| ${name(i)} | ${l[0].t.toFixed(1)}s | ${l[0].what} | ${l.slice(1, 4).map(r => `${r.what} (${r.t.toFixed(1)}s)`).join(', ')} |`);
+      console.log(`\nNothing different: ${now.map((rows, i) => rows.length && !earliest(rows).length ? name(i) : null).filter(Boolean).join(', ') || 'no fight'}`); return;
+    }
+    console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. All of them have been used for tuning, so this is no blind result.\n`);
+    table(sides, sides.length > 1 ? ['Before', 'After'] : ['Now']);
+    if (args.includes('--changed') && sides.length > 1) for (const [, kind] of KINDS) { const [b, w] = compare(...sides, kind); for (const [word, l] of [['better', b], ['worse', w]]) for (const { i, was, now: r } of l) console.log(`${word}: ${name(i)} ${r.what}, ${was.off != null ? `off by ${tidy(kind, was.off)}, now ${tidy(kind, r.off)}` : `right in ${(100 * was.ok).toFixed(0)}% of runs, now ${(100 * r.ok).toFixed(0)}%`}`); }
+  } finally { for (const d of temps) rmSync(d, { recursive: true, force: true }); }
+}
+if (isMainThread) await main(); else await simulate(workerData);
