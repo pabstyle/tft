@@ -452,7 +452,7 @@ export const HIGH = {
     init(S, u, v) {
       u.usesMana = true; u.canAttack = false; u.ghost = true; u.ball = 1; u.crushed = new Map(); S.mod(u, 'manaRegen', v('ManaRegen')); S.mod(u, 'moveSpeed', v('MinMovementSpeed') - S.R.move_speed);
       let way = null, past = 0;
-      const pick = () => { const l = open(S, u), other = l.filter(e => e !== u.target), from = other.length ? other : l; u.target = from.length ? from[(S.rand() * from.length) | 0] : null; past = 0; if (u.target) S.ev('target', { u: u.i, v: u.target.i }); };
+      const pick = () => { const l = open(S, u), other = l.filter(e => e !== u.target), from = other.length ? other : l; u.target = from.length ? from[(S.rand() * from.length) | 0] : null; past = 0; S.noteTarget(u); };
       u.roll = () => {
         if (S.grid[u.hex] === u.i) S.grid[u.hex] = -1;
         const step = (S._speed + u.s.moveSpeed) / S.R.hex_size * S.dt; if (past > 0 && (past -= step) <= 0 || !u.target || !past && !S.targetable(u.target)) pick(); if (!u.target) return;

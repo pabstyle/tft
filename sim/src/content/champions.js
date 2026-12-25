@@ -84,7 +84,7 @@ export const CHAMPIONS = {
   DA_Gnar19: {
     status: 'built', notes: [],
     init(S, u, v) {
-      S.on(u, 'attack', a => { if (u.attackCount % 3) return; a.amount = S.ad(u, v('ADDamage')); a.kind = 'ability'; u.stats.casts++; S.mod(u, 'as', S.ap(u, v('AttackSpeedAP'))); S.after(0.35, () => S.ev('cast', { u: u.i, v: a.tgt.i, name: 'Hard Rock' })); }); // his bar empties 0.33 to 0.37s after the rock leaves
+      S.on(u, 'attack', a => { if (u.attackCount % 3) return; a.amount = S.ad(u, v('ADDamage')); a.kind = 'ability'; S.mod(u, 'as', S.ap(u, v('AttackSpeedAP'))); S.after(0.35, () => { u.stats.casts++; S.ev('cast', { u: u.i, v: a.tgt.i, name: 'Hard Rock' }); }); }); // his bar empties 0.33 to 0.37s after the rock leaves
     },
   },
   DA_Jax19: {

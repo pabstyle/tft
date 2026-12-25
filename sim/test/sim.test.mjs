@@ -880,3 +880,21 @@ test("Encore repeats each of Lucian's shots, and Jhin's violins but not his own 
   const l = timed('Lucian'); l.u.encore = 0.25; const h = l.run().hits(0).slice(0, 4).map(e => e.amt); assert.equal(h.length, 4); near(h[0], h[1], 0.2); near(h[2], h[0] / 4, 0.2); near(h[3], h[0] / 4, 0.2);
   const j = timed('Jhin'); j.u.encore = 0.25; j.S.run(); const e = j.S.log.filter(e => e.type === 'damage' && e.u === 0), v = e.filter(x => x.by === 'violin'); near(v[1].amt, v[0].amt / 4, 0.2); near(v[1].t - v[0].t, 0.45, 0.07); assert.equal(e.filter(x => x.by !== 'violin' && x.t < v[1].t + 0.3).length, 1);
 });
+test('the event log, the counters and the board agree after every tick of every recorded fight', () => { // each time one of them differed, it hid a bug or looked like a wrong rule
+  for (const d of ['23', '23b', '23c', '23d', '24', '24b']) { const dir = new URL(`../../vod-fights/blind_2026-12-${d}/`, import.meta.url);
+    for (const f of readdirSync(dir).filter(f => /^\d-\d\.json$/.test(f))) for (const seed of [1, 2]) {
+      const S = build(loadFight(new URL(f, dir).pathname), seed, true), target = new Map(), casts = new Map(), tick = S._overtime.bind(S); let read = 0;
+      const check = () => {
+        for (; read < S.log.length; read++) { const e = S.log[read]; if (e.type === 'target') { assert.notEqual(target.get(e.u), e.v, 'a target is listed once'); target.set(e.u, e.v); } }
+        casts.clear(); for (const e of S.log) if (e.type === 'cast') casts.set(e.u, (casts.get(e.u) ?? 0) + 1);
+        for (const u of S.units) {
+          const where = `${d} ${f}, seed ${seed}, ${S.time.toFixed(2)}s, ${u.name}`, unseen = u.cast && u.cast.event === null ? 1 : 0; // Lillia's bar empties a little after she starts
+          assert.equal((casts.get(u.i) ?? 0) + unseen, u.stats.casts, `casts: ${where}`); if (u.dead) continue;
+          if (u.target) assert.equal(target.get(u.i), u.target.i, `target: ${where}`);
+          if (!u.ghost && !u.riding) assert.equal(S.grid[u.hex], u.i, `hex: ${where}`);
+        }
+        S.grid.forEach((i, h) => { if (i >= 0) assert.ok(!S.units[i].dead && (S.units[i].hex === h || S.units[i].name === 'Evelynn'), `hex ${h} is held by ${S.units[i].name}, who isn't on it: ${d} ${f}`); }); // Evelynn keeps her landing hex for the 0.1s before she jumps
+      };
+      S._overtime = () => { if (S.tick > 1) check(); tick(); }; S.run(); check();
+    } }
+});
