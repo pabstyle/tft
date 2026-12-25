@@ -15,34 +15,30 @@ Asked: do Fighters need wind-ups of their own, as the [recheck](recheck_2026-12-
 
 Melee units (Fighters and Assassins) are on time at 27% when they walk up first, and about 0.1s late when an enemy is in reach from the start. The same champion does both: Camille is 0.13s late standing (2) and 0.03s after walking (1), Jax 0.10 (2) and 0.04 (1), Qiyana 0.10 (1) and 0.03 (1). So this is a delay at the start of the fight, and giving Fighters a longer wind-up would be wrong. What causes it isn't known, and 14 readings are too few to add it as a rule. Vi (2) and Vladimir standing (3) are later still, 0.27 and 0.34s, unexplained.
 
-## The other champions' wind-ups rest on first attacks only
+## The other champions' wind-ups: a second test, after casts
 
-The same doubt applies to the wind-ups read there, because most of those units stood still too. A real wind-up also comes back after every cast. `node tools/cast_gaps.mjs` compares the time from a cast to the next attack, for 683 casts ([cast_gaps.csv](cast_gaps.csv)):
+Most of the other champions stood still too, so the same doubt applied to the wind-ups the recheck read from their first attacks. A real wind-up also comes back after every cast, and there a Caster's bar shows it. Mana kept over from before the cast, and regeneration, come back when the cast ends. The first attack's Mana follows one wind-up later. `node tools/cast_gaps.mjs` reads both steps ([cast_gaps.csv](cast_gaps.csv), 542 casts). Drawn from the sim's own bars, where the answer is known, it is right to within 0.07s (`test/cast_gaps.test.mjs`).
 
-| Champion | Casts | Recorded | Sim, 27% | Sim, own wind-up |
-|---|---|---|---|---|
-| Alune | 23 | 1.40 | 1.43 | 1.53 |
-| Aurora | 12 | 1.83 | 2.13 | 2.20 |
-| Bard | 11 | 0.97 | 1.30 | 1.37 |
-| Jinx | 17 | 2.20 | 2.47 | 2.50 |
-| Kai'Sa | 130 | 0.27 | 0.27 | 0.30 |
-| Lucian | 6 | 1.03 | 1.53 | 1.47 |
-| Malzahar | 12 | 2.77 | 2.83 | 3.10 |
-| Mel | 21 | 1.80 | 2.17 | 2.27 |
-| Xayah | 14 | 2.10 | 1.93 | 1.97 |
-| Ziggs | 27 | 0.60 | 0.77 | 0.93 |
+Share of an attack, from two readings that have nothing in common:
 
-With their own wind-up, eight of the ten come further off after a cast. Kayle has too few readable casts.
+| Champion | Casts | After a cast (median) | First attack | | Champion | Casts | After a cast (median) | First attack |
+|---|---|---|---|---|---|---|---|---|
+| Malzahar | 8 | 48% | 49% | | Lux | 16 | 28% | 29% |
+| Mel | 10 | 39% | 40% | | Miss Fortune | 16 | 28% | 30% |
+| Alune | 12 | 34% | 36% | | Tristana | 3 | 25% | 27% |
+| Aurora | 9 | 34% | 34% | | Seraphine | 8 | 25% | 27% |
+| Lulu | 7 | 32% | 32% | | Draven | 16 | 23% | 25% |
+| Neeko | 17 | 31% | 33% | | Syndra | 6 | 20% | 25% |
+| Xayah | 8 | 31% | 31% | | Ezreal | 7 | 31% | 36% |
 
-**That doesn't refute them, because the sim's casts look too long.** Of 36 champions with 5 casts or more, 19 attack at least 0.1s too late after a cast at 27%, and 3 too early. Champions whose wind-up was never changed are late too (Ezreal 0.26s, Tristana and Seraphine 0.40s). The likely reason: a cast's length was often read as "Mana back", which for many champions is the next attack, so it already held that attack's wind-up and the sim adds it again. The [sweep](cast_sweep_2026-12-23.md) has Jinx at 2.2 to 2.4s, Mel at 1.8 to 1.9 and Ziggs at 0.53, which are the times to the next attack above. Checked for those three only. The gap is cast plus wind-up, so it can't say by itself which part is wrong.
+They agree to within 5 points for all 14. So for these champions the late first attack **is** a wind-up, and reading it from first attacks works. Zoe is the exception: after a cast she waits 139% of an attack, unexplained.
 
-What else speaks for or against each one:
+Marksmen don't regenerate, so their two parts can't be seen apart. Jinx's and Ziggs's casts plus wind-up fit held-out recordings better with their own wind-up than with 27% (18 against 17 of 19 within 0.05s, and 17 against 12 of 23). Bard, Kai'Sa, Kayle and Lucian rest on first attacks only.
 
-- **After a cast, from regeneration.** Casters gain Mana between attacks, which shows when a cast ended. Malzahar's next attack leaves 61% of an attack later (11 casts, middle half 58 to 67%) and Neeko's 31% (21 casts, 26 to 37%). So Malzahar's is long and Neeko's 33% fits. Alune's, Aurora's and Mel's spread too widely to use (10 to 83%).
-- **After walking.** Jinx (3), Ziggs (1) and Aurora (2) are still late when they walked first, by 0.04, 0.17 and 0.07s. Bard isn't (1).
-- **Kai'Sa, Kayle, Lucian, Mel, Alune, Xayah and Bard** have nothing besides first attacks, and first casts for some. That Xayah's and Bard's two attacks take turns was seen in the gaps between attacks and still stands.
+**Not settled:** Fighters and Assassins. Jax (13), Evelynn (10), Vladimir (8) and Qiyana (7) attack 43 to 56% of an attack after their Mana first comes back, though Fighters who walk to their first target fit 27%. For them the first Mana may not mark the end of the cast.
 
-## What follows
+**A mistake on the way.** The first version of `cast_gaps.mjs` took the first step of the bar for the attack. It said that the wind-ups fit worse after casts for 8 of 10 champions, and that 19 of 36 champions attack too late after a cast. Both are wrong, and the champion wind-ups were taken out of pull request 53 because of it.
 
-1. The lateness of these first attacks is measured. Calling it a wind-up is an inference, supported separately for Malzahar and Neeko, weakly for Jinx, Ziggs and Aurora.
-2. Read the cast lengths again, so that cast plus wind-up matches the recorded gap. Until then the longer wind-ups would make every attack after a cast later, so they aren't in the sim.
+## Some cast lengths are wrong
+
+With the reading corrected, 9 of 33 champions with 5 casts or more still attack at least 0.1s too late after a cast in the sim, and 5 too early. Too late: Bard, Ezreal, Gwen, Jinx, Lee Sin, Lucian, Lux, Tristana and Ziggs. Several of these lengths had been read as "Mana back", which for a champion without regeneration is the next attack, so its wind-up counted twice.

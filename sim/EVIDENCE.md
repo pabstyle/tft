@@ -22,7 +22,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 |---|---|---|
 | Stunned units gain Mana (`mana_while_stunned`) | Partly winners (16 to 19 of 20) | **Kept**, seen directly on three units (1) |
 | Fighter Attack Speed by stage | A guess, left alone because win odds barely moved | **Changed** to 20, 30 and 30% in stages 4 to 6, from 53 Fighters (1) |
-| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Still 27%.** First attacks come late for 11 champions (1), but whether a wind-up is why is open ([readings](../vod-fights/fighter_windups_2026-12-25.md)), so their values aren't used (below). Only Neeko's own changed, from 43 to 33% |
+| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Still 27% here**, but wrong for 11 champions (1). First attacks and attacks after casts agree on their own wind-ups ([readings](../vod-fights/fighter_windups_2026-12-25.md)). They go in with the corrected cast lengths. Only Neeko's own changed, from 43 to 33% |
 | No Attack Speed per Hype level | Cast times, Health and winners (11 to 14 of 17) | **Kept**, time between attacks (1). The Health per level rests on totals (4) |
 | No new target after every cast | Deaths and Jinx's damage (4) | **Still out**: with it 232 hits come right and 394 go wrong, first casts 73 closer and 93 further, time between casts 120 and 183 (1 to 3) |
 | Staying on the taunter when a taunt ends | Winners (91, 92, 92) and deaths | **Can't be settled**: every readable case fits all three options |
@@ -33,8 +33,8 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 |---|---|---|
 | Mana timing: `cast_after_attack`, `cast_after_full`, `mana_lock`, `mana_grants_ignore_lock`, `shield_blocks_mana`, `tank_mana_rounded` | Mana bars, 4 to 17 cases each | 1 |
 | `mana_while_stunned`, `fighter_attack_speed_by_stage` | Mana bars (above) | 1 |
-| `attack_windup_by_champion` | First attacks, read off Mana bars. That they come late is seen; that a wind-up is the reason is inferred, and the attacks after casts don't confirm it (below). Not in the sim | 1 for the lateness, weak for the cause |
-| Cast lengths | Often read up to the next attack, so they may hold its wind-up twice. 19 of 36 champions attack at least 0.1s too late after a cast, 3 too early | 1, and wrong for many |
+| `attack_windup_by_champion` | First attacks, confirmed after casts for Alune, Aurora, Malzahar, Mel and Xayah (below). Not in the sim yet | 1 |
+| Cast lengths | When Mana comes back and when the next attack leaves, 542 casts. 9 of 33 champions attack at least 0.1s too late after a cast, 5 too early | 1, and wrong for some |
 | `attack_windup` (27%, except 6 champions with their own) | Seraphine and Tristana, and 5 champions within one reading step of it. Melee units fit it when they walk up first (9 readings, 0.00s off) and are 0.1s late when they start in reach (14), so Fighters need no wind-up of their own | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
@@ -54,7 +54,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
 
-**Wind-ups read from first attacks, not in the sim** (Neeko's is). They were taken out because the attacks after casts fit worse with them, and that can't be judged before the sim's cast lengths are corrected. The last column is how sure it is that the first attack comes that late, not that a wind-up is the reason. Held out means: set from the other recordings only, then checked on this one. Only Malzahar's and Neeko's are also supported as wind-ups by what happens after their casts ([readings](../vod-fights/fighter_windups_2026-12-25.md)).
+**Wind-ups read from first attacks, not in the sim yet** (Neeko's is). They were taken out because of a misreading of casts, since corrected: for Malzahar, Mel, Alune, Aurora, Neeko and Xayah, and 8 champions near 27%, the attack after a cast gives the same wind-up to within 5 points ([readings](../vod-fights/fighter_windups_2026-12-25.md)). Held out means: set from the other recordings only, then checked on this one.
 
 | Champion | Fights read | Recordings | Held out: closer / further than 27% | First casts in unread fights | |
 |---|---|---|---|---|---|
