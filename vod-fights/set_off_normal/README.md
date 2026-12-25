@@ -7,3 +7,21 @@ Read December 25, 2026 from the third to seventh recordings, frame by frame at 6
 - `first_step` compares the hex the unit took with the shortest ways to its target on the starting board: "planned hex" is on one of them.
 - The two units not in the table were behind too but couldn't be matched to a name (3-3 and 3-5 of the third recording). In 3-6 of the third recording five of nine units are behind, so there the usual moment was set by hand.
 - Bars that were covered or lost aren't measured, and a unit that isn't in the table may be one of them.
+
+## Why units start late
+
+agrim asked for the cause on December 25, 2026. `starts.csv` has all 383 units that could be matched to a name in 78 fights, with how far behind each was. `why` compares the starting board with the board once everyone else had taken their first step. A step is "best" if it lies on a shortest way to a closest enemy. The idea came from the third to fifth recordings, and the sixth and seventh were set aside to check it. Late means 1.5 frames or more behind.
+
+| The step a unit had planned | Late, third to fifth | Late, sixth and seventh |
+|---|---|---|
+| is still best | 8 of 185 | 1 of 105 |
+| is free but no longer best | 8 of 19 | 1 of 10 |
+| was taken by another unit | 10 of 27 | 7 of 11 |
+| was a hex a teammate still stood on | 16 of 17 | 7 of 8 |
+
+- So units start late when they have to plan their first step again. 49 of the 59 late units are in the last three rows. One more was already in range of an enemy.
+- Where several steps were equally good, only some units had picked the one that went bad, and that pick can't be seen. That explains part of why the middle rows are far from 100%.
+- It isn't the whole answer. "Free but no longer best" is Zac's case in 3-6, and there the games set aside show no clear effect (1 of 10). Of the 7 units with a single best step that went bad while it stayed free, only Zac and the Idol (twice) were late, and the Idol took its planned step anyway.
+- Nothing explains the 9 late units whose step was still best. Champion, items, row, column, walking speed, place in the unit list and number of units don't explain lateness either. The Idol was about 2 frames late three times.
+- In the sim, a unit that checks its step again when its row sets off doesn't help. Replanning at once gives 1,292 of 1,403 first steps right, and a tick later 1,291, against 1,296 without. In the Tocker's rounds it is 326 and 330 of 387 against 337. Winners are 92 of 99 against 91, and 3-6 stays wrong (0% for agrim). Not added.
+- What would settle it: the same Tocker's round twice, with one unit that has a single shortest way. In one run a teammate takes a hex further along that way, in the other it stands elsewhere.
