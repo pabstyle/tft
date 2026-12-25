@@ -833,6 +833,13 @@ test("walking: the enemy Taric turns to Braum, who has just stepped up (agrim's 
   assert.equal(run(true), fromSeat(1, 2, 3)); assert.notEqual(run(false), run(true));
 });
 
+test('a target a unit turns down on its first step is not in the log (3-6, third recording)', () => {
+  const S = build(prepare(JSON.parse(readFileSync(new URL('../../vod-fights/blind_2026-12-23b/3-6.json', import.meta.url))), patch, files), 1, true), first = S.switchFirstTargets.bind(S);
+  let checked = 0;
+  S.switchFirstTargets = units => { first(units); for (const u of units) if (u.target && !u.taunt) { checked++; assert.equal(S.log.findLast(e => e.type === 'target' && e.u === u.i).v, u.target.i, u.name); } };
+  S.run(); assert.ok(checked > 0);
+});
+
 test("the Infernal Idol's hits ignore Armor (32, 33 and 40 in the damage panel of 3-6, third recording)", () => {
   const S = board({ options: { idol: { row: 1, col: 4 } }, units: [{ champion: 'Swain', star: 1, row: 4, col: 7 }, { champion: 'Olaf', star: 1, row: 4, col: 6 }, { champion: 'Camille', star: 1, row: 4, col: 5 }] }, { units: [{ champion: 'Sett', star: 3, row: 1, col: 4, items: ['Bramble Vest'] }] });
   const idol = S.units.find(u => u.name === 'Infernal Idol'), sett = S.units.find(u => u.name === 'Sett'); assert.ok(sett.s.armor > 50);

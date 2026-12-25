@@ -384,13 +384,14 @@ export class Fight {
   /** Hexes a unit could hit `e` from. */
   hexesInReach(u, e) { return inReach(e.hex, this.reach(u)); }
   stepsTo(D, e, r) { let best = Infinity; for (const h of inReach(e.hex, r)) if (D[h] >= 0 && D[h] < best) best = D[h]; return best; }
-  chooseTarget(u) {
+  /** `trial`: the caller may still turn the new target down, so it writes the event itself once it keeps it. */
+  chooseTarget(u, trial = false) {
     if (u.taunt) { if (u.taunt.until > this.time && this.targetable(u.taunt.by)) { u.target = u.taunt.by; return this.inRange(u, u.target) ? 0 : 1; } u.taunt = null; }
     const D = this.flood(u), r = this.reach(u), c = [];
     for (const e of this.units) if (e.team !== u.team && this.targetable(e)) { const s = this.stepsTo(D, e, r); if (s < Infinity) c.push({ e, steps: s }); }
     const p = c.length ? this.pick(this, u, c) : null, was = u.target;
     u.target = p ? p.e : null; u.goal = -1;
-    if (u.target && u.target !== was) this.ev('target', { u: u.i, v: u.target.i });
+    if (u.target && u.target !== was && !trial) this.ev('target', { u: u.i, v: u.target.i });
     return p ? p.steps : Infinity;
   }
   /** Still on its way into range: its hex counts already, but it isn't standing there yet. */
@@ -423,8 +424,8 @@ export class Fight {
   switchFirstTargets(units) {
     for (const u of units) {
       if (!(u.plan >= 0) || this.grid[u.plan] !== -1 || !u.target) continue; // a unit whose hex is taken waits a tick anyway
-      const { target, prevTarget } = u, steps = this.chooseTarget(u);
-      if (u.target !== target && steps < u.planSteps && steps > 0) { u.plan = this.step(u, true); u.switched = true; } else { u.target = target; u.prevTarget = prevTarget; }
+      const { target, prevTarget } = u, steps = this.chooseTarget(u, true);
+      if (u.target !== target && steps < u.planSteps && steps > 0) { this.ev('target', { u: u.i, v: u.target.i }); u.plan = this.step(u, true); u.switched = true; } else { u.target = target; u.prevTarget = prevTarget; }
     }
   }
   /** Runs `fn` on the board as it was before the units that switched set off. */
