@@ -22,7 +22,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 |---|---|---|
 | Stunned units gain Mana (`mana_while_stunned`) | Partly winners (16 to 19 of 20) | **Kept**, seen directly on three units (1) |
 | Fighter Attack Speed by stage | A guess, left alone because win odds barely moved | **Changed** to 20, 30 and 30% in stages 4 to 6, from 53 Fighters (1) |
-| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Changed** for 11 champions, plus Neeko (1), each checked on a recording or first casts it wasn't read from. Four rest on few or uneven readings (below) |
+| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Still 27%.** First attacks come late for 11 champions (1), but whether a wind-up is why is open, so their values aren't used (below). Only Neeko's own changed, from 43 to 33% |
 | No Attack Speed per Hype level | Cast times, Health and winners (11 to 14 of 17) | **Kept**, time between attacks (1). The Health per level rests on totals (4) |
 | No new target after every cast | Deaths and Jinx's damage (4) | **Still out**: with it 232 hits come right and 394 go wrong, first casts 73 closer and 93 further, time between casts 120 and 183 (1 to 3) |
 | Staying on the taunter when a taunt ends | Winners (91, 92, 92) and deaths | **Can't be settled**: every readable case fits all three options |
@@ -32,8 +32,8 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Rule | Best evidence | Level |
 |---|---|---|
 | Mana timing: `cast_after_attack`, `cast_after_full`, `mana_lock`, `mana_grants_ignore_lock`, `shield_blocks_mana`, `tank_mana_rounded` | Mana bars, 4 to 17 cases each | 1 |
-| `mana_while_stunned`, `fighter_attack_speed_by_stage`, `attack_windup_by_champion` | Mana bars (above) | 1 |
-| `attack_windup` (27% for everyone else) | Seraphine and Tristana, and 5 champions within one reading step of it. A guess for the rest, Fighters above all: with the right Attack Speed, 14 of their first attacks now come further off and 3 closer | 1, weak |
+| `mana_while_stunned`, `fighter_attack_speed_by_stage` | Mana bars (above) | 1 |
+| `attack_windup` (27%, except 5 champions with their own) | Seraphine and Tristana, and 5 champions within one reading step of it. A guess for the rest, Fighters above all: with the right Attack Speed, 14 of their first attacks now come further off and 3 closer | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
 | `stun_interrupts_cast` | 9 of 9 stunned casts carried on | 2 |
@@ -52,7 +52,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
 
-**How sure each wind-up is.** Held out means: set from the other recordings only, then checked on this one.
+**Wind-ups read from first attacks, not in the sim** (Neeko's is). They were taken out because the attacks after casts fit worse with them, and that can't be judged before the sim's cast lengths are corrected. The last column is how sure it is that the first attack comes that late, not that a wind-up is the reason. Held out means: set from the other recordings only, then checked on this one.
 
 | Champion | Fights read | Recordings | Held out: closer / further than 27% | First casts in unread fights | |
 |---|---|---|---|---|---|
@@ -75,7 +75,7 @@ Taken back out after the review: Draven, Samira, Lux, Miss Fortune and Yunara. T
 
 **From a guide or wiki**, and not measured: `move_speed`, `targeting` and its tolerance, Tank Mana from hits (its rounding is measured), `tank_mana_cap`, `mana_overflow`, `attack_speed_cap`, `crit_overflow`, `flat_health_3_star`, everything on overtime.
 
-**Guesses never measured**, some of them only because they hardly moved win odds: `projectile_speed`, `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `move_speed_bonus_fighter_assassin`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. The two guesses of this kind that have now been measured were both wrong, so expect errors here.
+**Guesses never measured**, some of them only because they hardly moved win odds: `projectile_speed`, `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `move_speed_bonus_fighter_assassin`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. Fighter Attack Speed was a guess of this kind and turned out wrong, so expect errors here.
 
 ## Dropped rules
 

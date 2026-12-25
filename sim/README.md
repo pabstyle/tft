@@ -142,7 +142,7 @@ Sim damage counts overkill (`panel_counts_overkill`), as the in-game panel does:
 
 ## What's known and what isn't
 
-**Don't use this table to decide what to check.** It ranks guesses by win odds, and two that it ranks low, Fighter Attack Speed and wind-up, turned out to be wrong when they were measured ([EVIDENCE.md](EVIDENCE.md)). It was also made before the changes above. Changing one guess at a time on 8 close one-cost boards (600 runs each) moved win odds by, on average:
+**Don't use this table to decide what to check.** It ranks guesses by win odds, and one that it ranks low, Fighter Attack Speed, turned out to be wrong when it was measured ([EVIDENCE.md](EVIDENCE.md)). It was also made before the changes above. Changing one guess at a time on 8 close one-cost boards (600 runs each) moved win odds by, on average:
 
 | Guess | Tried | Points |
 |---|---|---|
