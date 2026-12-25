@@ -14,6 +14,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Fixed: taunts and jumps changed a unit's target without a log entry (4,000 times), and Gnar's casts were counted before they were logged. A test now compares log, counters and board after every tick. All 1,200 fights play out exactly as before.
 - Four other rules for a stun barely change the 99 scored fights. That says nothing about which is real: winners aren't the ground truth (agrim). It has to be read from units stunned mid-ability in the recordings. No rule was changed at this point.
 
+**Codex reads the recordings from now on** (agrim: "i think astra is better at multimodal reading, so i want to hand off that task to it")
+- Requests, findings and discussion go through files in [research/](research/README.md), one file per question, with instructions for Codex in [AGENTS.md](AGENTS.md) and for Claude in [CLAUDE.md](CLAUDE.md). agrim tells either one to check the folder; nothing runs on its own.
+- Codex reads blind, as it proposed: requests don't say what is expected, and it works from a copy of the repo without the simulator or earlier readings.
+- Two requests are open: a [calibration](research/requests/0001-calibration.md), which has to be scored before any finding changes the sim, and [what a unit does between its cast and its next attack](research/requests/0002-from-cast-to-next-attack.md).
+
 **Checking another AI's review of the simulator** (agrim pasted a review by Codex)
 - Its 3-6 result holds: keep Zac and Olaf from acting for two ticks and all 14 readable units are in the right place at 2.5s (10 without), and agrim wins 13.5% (5% without, 200 seeds each). Holding only one of them, or both for one tick, gives 0%. It says that late units commit late, not what makes a unit late. No delay was added, and Tocker's runs 8 and 9 stay the test.
 - Holding every unit measured late in 35 recorded fights for as long as it really was gains little: 409 of 492 units right at 2.5s, 404 without.
