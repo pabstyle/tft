@@ -135,6 +135,18 @@ export const ITEMS = {
     const as = over1(v('StackingAttackSpeed')), ad = v('StackingAttackDamage'), ap = v('StackingAbilityPower'), each = v('AttacksPerADAPBuff'); let n = 0;
     S.on(u, 'attack', () => { S.mod(u, 'as', as); if (++n % each === 0) { S.mod(u, 'ad', ad); S.mod(u, 'ap', ap); } });
   },
+  // Damage over time takes Magic Resist from the same enemy at most every 0.5s.
+  DA_Artifact_BlightingJewel(S, u, v) {
+    const k = v('MagicResistShred'), m = v('ManaGain'), gap = v('DOTCooldown'), last = new Map();
+    S.on(u, 'dealt', i => {
+      if (i.type !== 'magic' || i.tgt.dead) return; if (i.opt.overTime) { if (S.time < (last.get(i.tgt) ?? -9) + gap - 1e-6) return; last.set(i.tgt, S.time); }
+      if (i.tgt.s.mr > 0) S.mod(i.tgt, 'mr', -Math.min(k, i.tgt.s.mr)); else S.gainMana(u, m);
+    });
+  },
+  DA_Artifact_DeathsDefiance(S, u, v) { u.defers = { share: v('DamageToDefer'), time: v('DamageOverTimeDuration') }; },
+  // The Health it takes counts as the holder's damage: Jhin's panel jumps by it as Swain dies in 6-1 of the Kayle game.
+  DA_Artifact_GoldCollector(S, u, v) { const at = v('ExecuteThreshold'); S.on(u, 'dealt', i => { if ((i.kind === 'attack' || i.kind === 'ability') && !i.tgt.dead && i.tgt.hp > 0 && S.frac(i.tgt) < at) S.execute(u, i.tgt); }); },
+  DA_Artifact_SilvermereDawn(S, u, v) { const d = v('StunDuration'); u.lockedAs = v('AttackSpeedCap'); u.stunImmune = true; S.on(u, 'hit', e => S.stun(u, e, d)); },
   DA_Artifact_ForbiddenIdol(S, u, v) { u.shieldToHealth = v('ShieldConversionPercent'); },
   // Fills from the frame the first cast empties the bar, during casts too (Yunara, fourth recording).
   DA_Artifact_Manazane(S, u, v) {

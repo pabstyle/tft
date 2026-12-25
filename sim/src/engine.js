@@ -92,6 +92,7 @@ export class Fight {
   ap(u, v) { return v * (1 + this.apBonus(u)); }
   attackDamage(u) { return u.base.ad * (1 + this.adBonus(u)); }
   attackSpeed(u) {
+    if (u.lockedAs) return u.lockedAs; // Silvermere Dawn
     const raw = u.base.as * Math.max(0.1, 1 + (u.asToAd ? 0 : u.s.as)) * (1 - this.debuff(u, 'slow')) * this.otGrowth;
     return Math.min(this.R.attack_speed_cap, raw);
   }
@@ -193,8 +194,8 @@ export class Fight {
     const pre = amt;
     if (type !== 'true') {
       const res = type === 'physical'
-        ? tgt.s.armor * (1 - this.debuff(tgt, 'sunder')) * (1 - (opt.ignoreResist ?? 0))
-        : tgt.s.mr * (1 - this.debuff(tgt, 'shred')) * (1 - (opt.ignoreResist ?? 0)) - (opt.ignoreFlat ?? 0);
+        ? tgt.s.armor * (1 - this.debuff(tgt, 'sunder')) * (1 - (opt.ignoreResist ?? src?.ignoreResist ?? 0))
+        : tgt.s.mr * (1 - this.debuff(tgt, 'shred')) * (1 - (opt.ignoreResist ?? src?.ignoreResist ?? 0)) - (opt.ignoreFlat ?? 0);
       amt *= res >= 0 ? 100 / (100 + res) : 2 - 100 / (100 - res);
       let dr = tgt.duraMul * (1 - this._sum(tgt, 'reduce', src, kind));
       if (kind === 'attack') dr *= 1 - tgt.s.attackReduction;
@@ -203,6 +204,8 @@ export class Fight {
       amt = Math.max(0, amt * Math.max(0, dr + this.debuff(tgt, 'vulnerable')) - this._sum(tgt, 'flatReduce', src, kind));
     } else amt *= 1 + this.debuff(tgt, 'vulnerable');
 
+    const stopped = Math.max(0, pre - amt); // the panel's Blocked: what resistances and damage reduction stopped, without shields
+    if (tgt.defers) { const d = amt * tgt.defers.share; amt -= d; this.defer(src, tgt, d, tgt.defers.time); }
     let left = amt;
     if (tgt.shields.length) {
       tgt.shields.sort((a, b) => a.until - b.until);
@@ -210,7 +213,7 @@ export class Fight {
       tgt.shields = tgt.shields.filter(s => s.value > EPS);
     }
     const lost = Math.min(tgt.hp, left), over = left - lost;
-    tgt.hp -= lost; tgt.stats.taken += amt - over; const stopped = Math.max(0, pre - amt); // the panel's Blocked: what resistances and damage reduction stopped, without shields
+    tgt.hp -= lost; tgt.stats.taken += amt - over;
     tgt.stats.blocked += stopped; if (type === 'magic') tgt.stats.blockedMagic += stopped;
     if (src) { src.stats.overkill += over; src.stats.damage += amt - over; src.stats[type] += amt - over; }
     this.ev('damage', { u: src ? src.i : -1, v: tgt.i, amt: +(amt - over).toFixed(1), dtype: type, kind, crit: crit || undefined, by: opt.by });
@@ -222,6 +225,21 @@ export class Fight {
     this.fire(tgt, 'taken', info); this.fireTeam(tgt.team, 'taken', info);
     if (tgt.hp <= EPS && !tgt.dead) this.kill(tgt, src);
     return amt;
+  }
+  /** Death's Defiance: this damage comes over time instead, four times a second, and can't kill. It sets nothing off, and counts for whoever dealt it. */
+  defer(src, tgt, amount, time) {
+    const n = Math.round(time * 4), l = tgt.deferred ??= []; l.push({ src, one: amount / n, left: n }); if (l.length > 1) return; let next = this.time;
+    const tick = () => {
+      if (this.over || tgt.dead) return; const by = new Map();
+      for (const d of l) { by.set(d.src, (by.get(d.src) ?? 0) + d.one); d.left--; }
+      for (const [from, sum] of by) {
+        const x = Math.min(sum, tgt.hp - 1); if (!(x > 0)) continue;
+        tgt.hp -= x; tgt.stats.taken += x; this.credit(from, x, "Death's Defiance");
+        this.ev('damage', { u: from ? from.i : -1, v: tgt.i, amt: +x.toFixed(1), dtype: 'true', kind: 'item', by: "Death's Defiance" });
+      }
+      l.splice(0, l.length, ...l.filter(d => d.left > 0)); if (l.length) this.after((next += 0.25) - this.time, tick);
+    };
+    this.after((next += 0.25) - this.time, tick);
   }
   _sum(u, name, a, b) { const h = u.hooks[name]; let t = 0; if (h) for (const fn of h) t += fn(a, b); return t; }
   critDamage(u) {
@@ -249,7 +267,9 @@ export class Fight {
     }
     return s;
   }
-  execute(src, tgt) { if (!tgt.dead) { if (src) src.stats.damage += tgt.hp; this.ev('execute', { u: src?.i ?? -1, v: tgt.i }); tgt.hp = 0; this.kill(tgt, src); } }
+  /** Health taken outside damage(): it counts as true damage for `src`, and only the tools listen for it. */
+  credit(src, amount, by) { if (src) { src.stats.damage += amount; src.stats.true += amount; this.fireTeam(src.team, 'credit', { src, amount, by }); } }
+  execute(src, tgt) { if (!tgt.dead) { this.credit(src, tgt.hp, 'execute'); this.ev('execute', { u: src?.i ?? -1, v: tgt.i }); tgt.hp = 0; this.kill(tgt, src); } }
   kill(u, src) {
     let saved = false; const h = u.hooks.beforeDeath; if (h) for (const fn of h) if (fn(src)) { saved = true; break; }
     if (saved) return;
@@ -289,7 +309,7 @@ export class Fight {
   }
   ccImmune(u) { return this._ccImmune || u.unstoppableUntil > this.time; }
   stun(src, tgt, dur, label = 'stun') {
-    if (tgt.dead || this.over || this.ccImmune(tgt)) return false;
+    if (tgt.dead || this.over || tgt.stunImmune || this.ccImmune(tgt)) return false;
     dur *= this._heal; const until = this.time + dur;
     if (until > tgt.stunUntil) tgt.stunUntil = until;
     tgt.attack = null; tgt.wasStunned = true;
@@ -388,7 +408,7 @@ export class Fight {
       // A spot a teammate is already walking to is left alone while there is another one.
       const spots = inReach(u.target.hex, r), taken = this.R.reserve_end_hex ? this.units.filter(k => k !== u && !k.dead && k.team === u.team && k.goal >= 0).map(k => k.goal) : [];
       const way = this.route(u, spots.filter(h => !taken.includes(h)), u.target.hex) ?? this.route(u, spots, u.target.hex);
-      if (plan) return way ? way.step : -1;
+      if (plan) { u.planSteps = way ? way.steps : Infinity; return way ? way.step : -1; }
       if (way) { u.goal = way.end; this.stepTo(u, way.step); }
       return;
     }
@@ -398,6 +418,22 @@ export class Fight {
     for (const n of this.hexesNextTo(u)[u.hex]) if (this.grid[n] === -1 && goalD[n] >= 0 && goalD[n] < here && goalD[n] < bs) { bs = goalD[n]; best = n; }
     if (plan) return best;
     if (best >= 0) this.stepTo(u, best);
+  }
+  /** Before a row takes its first steps: whoever now has another enemy in fewer steps than its own way was long goes for that one instead. */
+  switchFirstTargets(units) {
+    for (const u of units) {
+      if (!(u.plan >= 0) || this.grid[u.plan] !== -1 || !u.target) continue; // a unit whose hex is taken waits a tick anyway
+      const { target, prevTarget } = u, steps = this.chooseTarget(u);
+      if (u.target !== target && steps < u.planSteps && steps > 0) { u.plan = this.step(u, true); u.switched = true; } else { u.target = target; u.prevTarget = prevTarget; }
+    }
+  }
+  /** Runs `fn` on the board as it was before the units that switched set off. */
+  beforeSwitches(fn) {
+    const moved = this.units.filter(u => u.switched && u.move && this.grid[u.move.from] === -1).map(u => [u, u.hex]);
+    for (const [u, to] of moved) { this.grid[to] = -1; u.hex = u.move.from; this.grid[u.hex] = u.i; }
+    fn();
+    for (const [u] of moved) this.grid[u.hex] = -1;
+    for (const [u, to] of moved) { u.hex = to; this.grid[to] = u.i; }
   }
   /** Whether units that already set off this tick made `to` a detour. */
   shorterWayOpened(u, to) {
@@ -418,7 +454,7 @@ export class Fight {
     while (open.length) {
       let k = 0; for (let j = 1; j < open.length; j++) if (steps[open[j]] + DIST[open[j]][to] < steps[open[k]] + DIST[open[k]][to]) k = j;
       const h = open.splice(k, 1)[0];
-      if (h !== u.hex && goals.includes(h)) { let step = h; while (from[step] !== u.hex) step = from[step]; return { step, end: h }; }
+      if (h !== u.hex && goals.includes(h)) { let step = h; while (from[step] !== u.hex) step = from[step]; return { step, end: h, steps: steps[h] }; }
       for (const n of next[h]) if (from[n] === -1 && this.grid[n] === -1) { from[n] = h; steps[n] = steps[h] + 1; open.push(n); }
     }
     return null;
@@ -560,14 +596,20 @@ export class Fight {
     const end = Math.round((this.R.overtime_start + this.R.overtime_length) * this.R.tick_rate), every = Math.round(this.R.tick_rate / 10);
     if (this.R.first_target_before_moving) for (const u of order) this.chooseTarget(u);
     for (const u of order) u.plan = u.target && (u.canAttack || u.canMove) && !this.inRange(u, u.target) ? this.step(u, true) : -1; // everyone plans on the same board
+    const fromMiddle = new Map(order.map(u => [u, Math.abs(ROW(u.hex) - 3.5)]));
     if (this.record) this.frame();
     while (!this.over && this.tick < end) {
       this.tick++; this.time = this.tick * this.dt; this._overtime();
       const q = this.queue.get(this.tick);
       if (q) { this.queue.delete(this.tick); for (const fn of q) { fn(); if (this.over) break; } }
       // Units that couldn't start plan again, all on the board as this tick begins.
-      if (this.tick > 1 && this.R.first_step_waits_for_shorter_way) for (const u of order) if (u.plan >= 0) { if (u.dead || u.move) { u.plan = -1; continue; } this.chooseTarget(u); u.plan = u.target && !this.inRange(u, u.target) ? this.step(u, true) : -1; }
-      for (let k = 0; k < this.units.length && !this.over; k++) { const u = order[k] ?? this.units[k]; if (!u.dead) this.act(u); }
+      const again = () => { for (const u of order) if (u.plan >= 0) { if (u.dead || u.move) { u.plan = -1; continue; } this.chooseTarget(u); u.plan = u.target && !this.inRange(u, u.target) ? this.step(u, true) : -1; } };
+      if (this.tick > 1 && this.R.first_step_waits_for_shorter_way) { if (this.tick === 2) this.beforeSwitches(again); else again(); }
+      for (let k = 0; k < this.units.length && !this.over; k++) {
+        const u = order[k] ?? this.units[k];
+        if (this.tick === 1 && this.R.first_step_switches && k < order.length && (k === 0 || fromMiddle.get(u) !== fromMiddle.get(order[k - 1]))) this.switchFirstTargets(order.filter(v => fromMiddle.get(v) === fromMiddle.get(u)));
+        if (!u.dead) this.act(u);
+      }
       if (this.record && (this.tick % every === 0 || this.over)) this.frame();
     }
     if (!this.over) this.finish(-1);

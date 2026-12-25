@@ -3,9 +3,9 @@ import { NEIGHBOURS, X, Y, inReach } from '../hex.js';
 export const adjacent = (S, u, r = 1) => S.enemiesNear(u, r);
 /** Hit `t`, or if it has died, whoever the unit is on now. */
 export const live = (S, u, t) => (S.targetable(t) ? t : u.target && S.targetable(u.target) ? u.target : S.nearest(u, S.enemies(u).filter(e => S.targetable(e)))[0]);
-/** An ability made of projectiles. Encore adds one more at reduced strength. */
+/** An ability made of projectiles. Encore repeats each one at reduced strength, after the last (Lucian in 6-1 of the Kayle game: 53, 53, 13, 13). */
 export function volley(S, u, n, gap, fire) {
-  const extra = u.encore ? [u.encore] : [];
+  const extra = u.encore ? Array(n).fill(u.encore) : [];
   [...Array(n).fill(1), ...extra].forEach((mult, k) => k * gap < 1e-9 ? fire(mult, k) : S.after(k * gap, () => { if (!u.dead && !S.over) fire(mult, k); }));
 }
 /** Do something `n` times, `gap` seconds apart, for as long as the unit lives. The first one comes at once. */

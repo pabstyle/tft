@@ -138,6 +138,7 @@ export const TRAITS = {
   DA_DemonVision19: (S, { team, members, tier, opt }) => {
     if (opt.idolHex === undefined) return; const star = Math.min(3, tier), stars = members.reduce((n, m) => n + m.star, 0);
     const u = S.addUnit({ ...IDOL, team, star, hex: opt.idolHex, hp: IDOL.hp * (1 + IDOL.hpPerStarLevel) ** stars, ad: IDOL.ad[star - 1], summoned: true });
+    u.ignoreResist = 1; // 32, 33 and 40 a hit in 3-6, which is 40 and 50 less only the enemy's 18 to 20% damage reduction; 23 fights agree
     S.on(u, 'attack', a => { if (u.attackCount % 3) return; a.hits = t => {
       const line = S.onLine(u, t, 2); if (!line.includes(t)) line.push(t);
       for (const e of line) S.damage(u, e, S.ad(u, IDOL.slam[star - 1]), 'physical', 'ability'); S.heal(u, u, S.ap(u, IDOL.slamHeal[star - 1]));

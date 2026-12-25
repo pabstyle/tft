@@ -22,9 +22,20 @@ export const MID = {
   },
   DA_Bard19: {
     // His Horn is an item: with it he pays 130 more Mana and gains some per attack (src/content/items.js).
-    status: 'built', notes: [], // the meeps fly 2.5 hexes wide, all the way across the board (read 2.3 to 2.7 in the third recording)
+    status: 'built', notes: ['The wave goes through the most enemies (inferred: 19 recorded fights fit that better than aiming at his target)'], // the meeps fly 2.5 hexes wide, all the way across the board (read 2.3 to 2.7 in the third recording)
     cast: { time: 1, at: 0.27, run(S, u, t, v) { // third recording: Mana is back 0.87 to 1.17s after the bar empties, meeps appear at 0.27
-      S.onLine(u, t, 99, 1.25).forEach((e, k) => S.projectile(u, e, x => S.damage(u, x, S.ap(u, v('Meeps Damage')) * Math.max(v('MinimumDamagePercent'), 1 - v('FalloffPerUnit') * k), 'magic')));
+      // The wave goes through the most enemies, at about 4.5 hexes a second. Each enemy takes three hits 0.1s apart, and every
+      // enemy costs it 30% of what is left (103 three times, 30 three times, then 56 and 38 three times each in 5-6 of the third recording).
+      const count = e => S.onLine(u, e, 99, 1.25).length, aim = S.enemies(u).filter(e => S.targetable(e)).reduce((a, e) => (count(e) > count(a) ? e : a), t);
+      const from = { team: u.team, x: u.x, y: u.y }, to = { x: aim.x, y: aim.y }, seen = new Set(), born = S.time;
+      const go = () => {
+        for (const e of S.onLine(from, to, 4.5 * (S.time - born) - 0.25, 1.25)) {
+          if (seen.has(e)) continue; const hit = S.ap(u, v('Meeps Damage')) / 3 * Math.max(v('MinimumDamagePercent'), (1 - v('FalloffPerUnit')) ** seen.size); seen.add(e);
+          for (let n = 0; n < 3; n++) S.after(0.1 * n, () => { if (!e.dead) S.damage(u, e, hit, 'magic'); });
+        }
+        if (S.time - born < 2.5) S.after(1 / 30, go);
+      };
+      go();
     } },
   },
   DA_Braum19: {
