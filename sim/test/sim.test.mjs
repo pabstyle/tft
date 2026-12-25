@@ -368,12 +368,20 @@ test('matched runs: a landing hex the sim could not pick is not forced', () => {
 });
 
 test("Mana from a hit is rounded in two parts, so Annie's first 7.7s in 2-6 are only her own attacks", () => {
-  for (const [over, want] of [[{}, 45], [{ tank_mana_rounded: false }, null]]) {
+  const burns = { tank_mana_from_damage_over_time: true }; // Toxin's small ticks are what the rounding shows on
+  for (const [over, want] of [[{}, 45], [burns, 45], [{ ...burns, tank_mana_rounded: false }, null]]) {
     const S = build(loadFight('fights/real/2026-12-22_2-6.json', { overrides: over }), 1), u = S.units.find(x => x.name === 'Annie'); let m; S.after(7.8, () => { m = u.mana; }); S.run();
     if (want) near(m, want); else assert.ok(m > 45.5);
   }
   const S = build(loadFight('fights/real/2026-12-22_2-5.json'), 1);
   assert.deepEqual([0.5, 0.75, 1.5, 1.61, 3.52].map(x => S.manaPart(x)), [0, 1, 1, 2, 4]);
+});
+
+test('a burn gives a Tank no Mana, the same damage from an attack does', () => {
+  const S = build(loadFight('fights/real/2026-12-22_2-5.json'), 1), tank = S.units.find(u => u.role === 'Tank' && u.usesMana), foe = S.units.find(u => u.team !== tank.team);
+  let burn, attack;
+  S.after(0.3, () => { const gain = kind => { const m = tank.mana; S.damage(foe, tank, 100, 'magic', kind); return tank.mana - m; }; burn = gain('burn'); attack = gain('attack'); }); S.run();
+  near(burn, 0); assert.ok(attack > 0);
 });
 
 const recorded25 = () => { const f = 'fights/real/2026-12-22_2-5.json', P = loadFight(f); return [P, readLuck(P, JSON.parse(readFileSync(f)).vod.luck)]; };
