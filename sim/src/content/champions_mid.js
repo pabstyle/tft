@@ -139,7 +139,7 @@ export const MID = {
     cast: { time: 2.45, at: 0.05, run(S, u, t, v) {
       const gap = v('PrimaryTickRate'), sec = v('DamageOverSecondsDONTCHANGE'), n = Math.round(sec / gap);
       for (let k = 1; k <= n; k++) later(S, u, k * gap, () => {
-        if (u.stunUntil > S.time) return; const e = live(S, u, t); if (!e) return; S.damage(u, e, S.ap(u, v('DamageAP')) / n, 'magic');
+        const e = live(S, u, t); if (!e) return; S.damage(u, e, S.ap(u, v('DamageAP')) / n, 'magic');
         if (k % Math.round(n / 4) === 0) for (const o of S.enemiesNear(u, v('AOEHexRange'), e.hex)) { S.applyDebuff(u, o, 'shred', v('ShredPercent') / 100, v('ShredDuration')); S.damage(u, o, S.ap(u, v('SecondaryDamageAP')), 'magic'); }
       });
     } },

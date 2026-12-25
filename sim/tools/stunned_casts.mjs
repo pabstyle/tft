@@ -1,7 +1,7 @@
 // What happens to an ability when its caster is stunned halfway? Counts it over every recorded fight, by champion and by how the sim treats it.
 //   node tools/stunned_casts.mjs [RUNS a fight, default 10] [-v]      (-v: every fight and time, to find the moments in the recordings)
-// interrupted: the ability's code had not run, so the Mana comes back and it is cast again. The other two have run, so the Mana is spent and
-// the ability goes on: "nothing landed" had not dealt damage, healed, shielded or fired anything yet, "partly landed" had.
+// Every ability goes on (rule stun_interrupts_cast is false). "nothing landed": it had not dealt damage, healed, shielded or fired anything yet when
+// the stun came, "partly landed": it had. "interrupted" only happens with the rule set to true: the Mana comes back and it is cast again.
 import { fights } from '../../app/build.mjs';
 import { loadFight } from '../src/load.js';
 import { build } from '../src/setup.js';
@@ -20,9 +20,9 @@ for (const g of fights()) for (const f of g.fights) {
     wrap('shield', (old, src, ...a) => { if (src) now(src); return old(src, ...a); });
     wrap('projectile', (old, u, ...a) => { now(u); return old(u, ...a); });
     wrap('stun', (old, src, u, ...a) => {
-      const c = u.cast, o = own.get(u), mid = c && o?.cast === c && c.end > S.time + 1e-6, done = c?.done, landed = o?.landed, hit = old(src, u, ...a);
+      const c = u.cast, o = own.get(u), mid = c && o?.cast === c && c.end > S.time + 1e-6, landed = o?.landed, hit = old(src, u, ...a);
       if (hit && mid) {
-        const fate = !done ? 'interrupted' : landed ? 'partly landed' : 'nothing landed'; fates[fate][u.name] = (fates[fate][u.name] ?? 0) + 1;
+        const fate = c.stopped ? 'interrupted' : landed ? 'partly landed' : 'nothing landed'; fates[fate][u.name] = (fates[fate][u.name] ?? 0) + 1;
         const k = `${fate}: ${name}, ${'ab'[u.team]} ${u.name}`, m = moments[k] ??= { n: 0, start: o.start, after: S.time - o.start }; m.n++;
       }
       return hit;

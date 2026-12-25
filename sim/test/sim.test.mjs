@@ -80,9 +80,9 @@ test('mana: role amounts, tank mana from damage, lock, and a stunned unit gains 
   const T = fight(), a = unit(T, 0, 1, 4, { maxMana: 1000 }); unit(T, 1, 1, 4, { hp: 1e7, canAttack: false }); T.R.overtime_start = 5; T.R.overtime_length = 0; T.run(); near(a.mana, a.stats.attacks * 10);
 });
 
-test('casting: overflow carries over, and a stun gives the cast back', () => {
+test('casting: overflow carries over, and a stun does not stop an ability that has started', () => {
   const S = ready(fight()); let ran = 0; const u = unit(S, 0, 1, 4, { maxMana: 60, ability: { name: 'x', run: () => ran++ } }), e = unit(S, 1, 1, 4); u.target = e; u.mana = 70;
-  S.cast(u); near(u.mana, 10); S.stun(e, u, 1); near(u.mana, 70); assert.equal(u.stats.casts, 0); S.queue.forEach(q => q.forEach(f => f())); assert.equal(ran, 0);
+  S.cast(u); near(u.mana, 10); S.stun(e, u, 1); near(u.mana, 10); assert.equal(u.stats.casts, 1); S.queue.forEach(q => q.forEach(f => f())); assert.equal(ran, 1);
 });
 
 test('overtime: growth matches the TFTips chart', () => {
@@ -471,13 +471,22 @@ test("Kayle stops attacking 4.25s after her Mana empties and starts again at abo
   const c = casts[0], swords = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.by !== 'passive' && e.t > c && e.t < c + 8).map(e => e.t); assert.ok(attacks.some(t => t > c + 5.2 && t < swords.at(-1)));
 });
 
-test('Mordekaiser stunned before his ability takes effect tries again and transforms, and the log does not count the interrupted cast (found by Codex)', () => {
+test('a stun does not stop an ability that has started: Mordekaiser still transforms, on one cast', () => {
   for (const stunned of [false, true]) {
     const S = board({ units: [{ champion: 'Mordekaiser', star: 2, row: 1, col: 4 }] }, wall), [u, sett] = S.units; u.mana = S.maxMana(u); sett.hp = sett.maxHp = u.hp = u.maxHp = 60000; sett.usesMana = false;
     let once = stunned; S.on(u, 'castStart', () => { if (once) { once = false; S.after(0.3, () => S.stun(null, u, 1)); } }); S.after(8, () => { S.over ??= { winner: -1, time: S.time }; }); S.run();
     const n = type => S.log.filter(e => e.u === u.i && e.type === type).length;
-    assert.equal(u.stats.casts, 1); assert.equal(n('cast'), 1); assert.equal(n('interrupted'), stunned ? 1 : 0); assert.equal(S.range(u), 2);
+    assert.equal(u.stats.casts, 1); assert.equal(n('cast'), 1); assert.equal(n('interrupted'), 0); assert.equal(S.range(u), 2);
   }
+});
+
+test('Seraphine stunned during her notes sends all of them (2-5 of the Gu Feng game)', () => {
+  const notes = [false, true].map(stunned => {
+    const S = board({ units: [{ champion: 'Seraphine', star: 2, row: 4, col: 4 }] }, wall), [u, sett] = S.units; u.mana = S.maxMana(u); sett.hp = sett.maxHp = 60000; sett.usesMana = false;
+    let once = stunned; S.on(u, 'castStart', () => { if (once) { once = false; S.after(1.1, () => S.stun(null, u, 1.2)); } }); S.after(3.5, () => { S.over ??= { winner: -1, time: S.time }; }); S.run();
+    return S.log.filter(e => e.type === 'damage' && e.u === u.i && e.kind === 'ability').length;
+  });
+  assert.ok(notes[0] >= 30); assert.equal(notes[1], notes[0]);
 });
 
 test('Shyvana stops attacking for her cast, but not once she is a dragon', () => {
