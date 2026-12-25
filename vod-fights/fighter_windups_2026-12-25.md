@@ -17,7 +17,7 @@ Melee units (Fighters and Assassins) are on time at 27% when they walk up first,
 
 ## The other champions' wind-ups: a second test, after casts
 
-Most of the other champions stood still too, so the same doubt applied to the wind-ups the recheck read from their first attacks. A real wind-up also comes back after every cast, and there a Caster's bar shows it. Mana kept over from before the cast, and regeneration, come back when the cast ends. The first attack's Mana follows one wind-up later. `node tools/cast_gaps.mjs` reads both steps ([cast_gaps.csv](cast_gaps.csv), 542 casts). Drawn from the sim's own bars, where the answer is known, it is right to within 0.07s (`test/cast_gaps.test.mjs`).
+Most of the other champions stood still too, so the same doubt applied to the wind-ups the recheck read from their first attacks. A real wind-up also comes back after every cast, and there a Caster's bar shows it. Mana kept over from before the cast, and regeneration, come back when the cast ends. The first attack's Mana follows one wind-up later. `node tools/cast_gaps.mjs` reads both steps ([cast_gaps.csv](cast_gaps.csv), 556 casts). Drawn from the sim's own bars, where the answer is known, it is right to within 0.07s (`test/cast_gaps.test.mjs`).
 
 Share of an attack, from two readings that have nothing in common:
 
@@ -28,14 +28,14 @@ Share of an attack, from two readings that have nothing in common:
 | Alune | 12 | 34% | 36% | | Tristana | 3 | 25% | 27% |
 | Aurora | 9 | 34% | 34% | | Seraphine | 8 | 25% | 27% |
 | Lulu | 7 | 32% | 32% | | Draven | 16 | 23% | 25% |
-| Neeko | 17 | 31% | 33% | | Syndra | 6 | 20% | 25% |
+| Neeko | 17 | 31% | 33% | | Syndra | 7 | 22% | 25% |
 | Xayah | 8 | 31% | 31% | | Ezreal | 7 | 31% | 36% |
 
-They agree to within 5 points for all 14. So for these champions the late first attack **is** a wind-up, and reading it from first attacks works. Zoe is the exception: after a cast she waits 139% of an attack, unexplained. **Wrong, corrected later on December 25:** that is her second attack. The first comes about 2.0s after her Mana empties, as in the sim ([Codex's reading compared](../research/discussion/0002-from-cast-to-next-attack.md)).
+They agree to within 5 points for all 14. So for these champions the late first attack **is** a wind-up, and reading it from first attacks works. Zoe fits too, less exactly: 41% after a cast (5) and 47% on first attacks. She had looked like an exception until Codex's reading showed that the tool took her second attack for the first.
 
 Marksmen don't regenerate, so their two parts can't be seen apart. Jinx's and Ziggs's casts plus wind-up fit held-out recordings better with their own wind-up than with 27% (18 against 17 of 19 within 0.05s, and 17 against 12 of 23). Bard, Kai'Sa, Kayle and Lucian rest on first attacks only.
 
-**Not settled:** Fighters and Assassins. Jax (13), Evelynn (10), Vladimir (8) and Qiyana (7) attack 43 to 56% of an attack after their Mana first comes back, though Fighters who walk to their first target fit 27%. For them the first Mana may not mark the end of the cast.
+**Fighters and Assassins:** Evelynn, Jax, Qiyana and Vladimir have the ordinary 27% and a pause before it, see the last section.
 
 **A mistake on the way.** The first version of `cast_gaps.mjs` took the first step of the bar for the attack. It said that the wind-ups fit worse after casts for 8 of 10 champions, and that 19 of 36 champions attack too late after a cast. Both are wrong, and the champion wind-ups were taken out of pull request 53 because of it.
 
@@ -61,6 +61,25 @@ Length is the time from the empty bar to the next attack, less the champion's wi
 
 When the ability itself lands didn't change. Ziggs's bomb leaves at 0.29s, so his cast can't be shorter. Xayah's next attack is still 0.13s off, now too late.
 
-Left alone: Ezreal's reading didn't hold up on other recordings (2 closer, 2 further), Lee Sin's gaps run from 1.6 to 2.7s, and Qiyana, Evelynn, Vladimir and Zoe attack too early, but their Mana comes back when the sim says, so what's wrong isn't the cast length.
+Left alone: Ezreal's reading didn't hold up on other recordings (2 closer, 2 further), Lee Sin's gaps run from 1.6 to 2.7s, and Qiyana, Evelynn and Vladimir attack too early although their Mana comes back on time (next section).
 
 With these and the champion wind-ups in, 3 of 33 champions attack at least 0.1s too late after a cast (9 before) and 4 too early (5).
+
+## A pause after the cast: Evelynn, Jax, Qiyana and Vladimir
+
+Codex's blind reading ([0002](../research/discussion/0002-from-cast-to-next-attack.md)) shows Evelynn, Qiyana and Vladimir getting Mana again and then standing for a moment before an ordinary swing. So for these champions the end of the Mana lock and the moment they may swing are two different times. Swing is the time from the empty bar to the next attack, less 27% of an attack. Held out: set from the other recordings only.
+
+| Champion | Casts | Recordings | Swing before | Swing now | Mana before | Mana now | Held out: closer / further |
+|---|---|---|---|---|---|---|---|
+| Jax | 42 | 4 | 0.40 | 0.46 | 0.40 | 0.40 | 33 / 4 |
+| Evelynn | 14 | 2 | 0.40 | 0.50 | 0.40 | 0.40 | 14 / 0 |
+| Vladimir | 12 | 2 | 0.75 | 0.90 | 0.75 | 0.75 | 11 / 1 |
+| Qiyana | 9 | 4 | 0.75 | 0.94 | 0.75 | 0.63 | 9 / 0 |
+
+Qiyana's Mana was read at 0.63 (7 casts), and at 0.55 to 0.65 by Codex. When the abilities land didn't change. The sim keeps them standing during the pause; the one time Codex saw Qiyana walk, she set off 0.15s after her ability ended. Jax's is no visible pause, because he goes from the landing straight into the swing. Vladimir's is the least sure: his arm moves before 0.90.
+
+**Two faults of `cast_gaps.mjs`, found by Codex's reading.** It took a later attack for the first when other Mana arrived in between (Zoe); fixed, with a test. The bars don't show a first rise one pixel wide, so when Mana comes back can be read up to 0.15s late (two of Lux's casts); that is in the bar readings and isn't fixed.
+
+Now 4 of 34 champions attack at least 0.1s too late after a cast (Ezreal, Janna, Lee Sin, Xayah), and none too early.
+
+Before and after, 113 fights, not blind: the other measurements move no more than luck. Hit sizes come out worse, 22 better and 50 worse, against 28 and 40 by luck alone in the same ten fights. Nearly all of those hits belong to other units.
