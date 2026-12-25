@@ -56,7 +56,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
 
-**How sure each wind-up is.** The number of fights behind each, and what isn't explained, are in the [readings](../vod-fights/windups_in_seconds_2026-12-25.md). An earlier table here held them as shares of an attack. Fighters turned out to need longer ones after all: their Move Speed was wrong, which hid it.
+**How sure each wind-up is.** `node tools/windups.mjs --all` lists every fight behind each. What isn't explained is in the [readings](../vod-fights/windups_in_seconds_2026-12-25.md). An earlier table here held them as shares of an attack. Fighters turned out to need longer ones after all: their Move Speed was wrong, which hid it.
 
 **From Riot or agrim**, and not measured: role Mana, `caster_mana_regen`, `assassin_reduction`, `extra_precision_crit_damage`, `three_star_5_cost_bonus`, `retarget_after_cc`, `untargetable_blocks_damage`.
 
