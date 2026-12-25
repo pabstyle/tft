@@ -471,6 +471,13 @@ test("Kayle stops attacking 4.25s after her Mana empties and starts again at abo
   const c = casts[0], swords = S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.by !== 'passive' && e.t > c && e.t < c + 8).map(e => e.t); assert.ok(attacks.some(t => t > c + 5.2 && t < swords.at(-1)));
 });
 
+test('Shyvana stops attacking for her cast, but not once she is a dragon', () => {
+  const S = board({ units: [{ champion: 'Shyvana', star: 2, row: 1, col: 4 }] }, wall), [u, sett] = S.units, casts = [], attacks = []; sett.hp = sett.maxHp = 60000; sett.base.hp = 60000; sett.usesMana = false;
+  S.on(u, 'cast', () => { casts.push([S.time, !!u.dragon]); u.hp = u.maxHp * (u.dragon ? 1 : 0.71); }); S.on(u, 'attack', () => attacks.push(S.time)); S.run();
+  const wait = casts.map(([t, dragon]) => [dragon, attacks.find(a => a > t) - t]).filter(([, w]) => w); assert.ok(wait.some(([d]) => d) && wait.some(([d]) => !d));
+  for (const [dragon, w] of wait) assert.ok(dragon ? w < 0.75 : w > 1.25, `${dragon} ${w}`);
+});
+
 test('Celestial Blessing III gives 25% Omnivamp, and healing past full Health becomes a shield of at most 1,000 (rounds 4-1, 4-5 and 5-2 of December 23)', () => {
   const S = build(prepare({ patch: '19.2b', stage: 4, a: { augments: ['Celestial Blessing III', 'Shopping Spree'], units: [{ champion: 'Sett', star: 2, row: 1, col: 4 }] }, b: { units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4 }] } }, patch, files, {}), 1, true), u = S.units[0];
   assert.equal(u.s.omnivamp, 0.25); assert.equal(S.units[1].s.omnivamp, 0);
