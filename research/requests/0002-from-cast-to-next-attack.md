@@ -24,7 +24,7 @@ For each cast, in seconds after the frame on which the Mana bar empties:
 
 1. **Ability animation starts**: the first frame the body moves out of its attack or standing pose for the ability. It can be before zero.
 2. **Ability animation ends**: the first frame the body is back in its standing, walking or attacking pose.
-3. **Every rise of the Mana bar** up to the second attack after the cast: the time and the size (percent of the bar). Give each rise apart, small ones too.
+3. **Every rise of the Mana bar** up to the second attack after the cast: the time and the size (percent of the bar). Give each rise apart. A rise can be a single pixel at the left end of the bar, so enlarge that end and compare it with the frames just after the bar emptied.
 4. **Next attack starts**: the first frame of the swing or wind-up.
 5. **Next attack leaves**: the frame the missile leaves, or for a melee unit the frame the hit lands. Say which one it is.
 6. **The attack after that**, starts and leaves, the same way.

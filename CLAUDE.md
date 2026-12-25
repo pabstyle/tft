@@ -31,5 +31,5 @@ agrim handed the reading of recordings to Codex (GPT-6.3 Astra) on December 25, 
 - **Never let Codex see what is expected** while a request is open: not in the request, a commit message, a pull request or `LOG.md`. That covers sim values, earlier readings, and a reason that gives the answer away.
 - **Write down what you expect before the finding arrives**, in `/mnt/project-files/research-keys/` under the request's file name, which Codex can't reach. Copy it to `research/discussion/` once the finding is pushed.
 - **Don't edit a finding.** Doubts go in `research/discussion/`, with the frame they are about.
-- No sim rule changes because of a finding until request 0001 (calibration) has been scored.
+- What Codex's readings can be relied on for is in [research/discussion/0001-calibration.md](research/discussion/0001-calibration.md). Check the frames yourself for the first small rise of a Mana bar, and for anything the calibration didn't test.
 - When a finding is used, add it to `LOG.md`.
