@@ -5,6 +5,7 @@ each champion is over all fights: damage, healing, and seconds between casts (si
 champion fight by fight, from the files already in OUT_FOLDER (several --of are fine).
 --rate compares damage per second alive, only up to the moment each unit really died, which tells a wrong ability from a unit that lives too long or dies too soon.
 It needs no earlier run. --why CHAMPION lists one champion's fights that way, with where the damage comes from.
+To accept or drop a rule use tools/mechanics.mjs, which puts single decisions first. Who wins is no reason for a rule (agrim).
 These fights have all been used for tuning, so a better score here is not a blind result."""
 import concurrent.futures, json, os, pathlib, re, statistics, subprocess, sys
 SIM = pathlib.Path(__file__).resolve().parent.parent
@@ -28,7 +29,7 @@ def main():
         for t, parts in done.items(): (out / f'{t}.md').write_text('\n\n'.join(parts))
     for name, t, flag in RECORDINGS:
         text = subprocess.run([sys.executable, 'predictions/score.py', *flag, str(out / f'{t}.md')], cwd=SIM, capture_output=True, text=True, check=True).stdout
-        (out / f'{t}_score.txt').write_text(text); won = re.findall(r'^(\S+) won by \w given ([\d.]+)%', text, re.M)
+        (out / f'{t}_score.txt').write_text(text); won = re.findall(r'^(\d-\d) .*won by \w given ([\d.]+)%$', text, re.M)
         print(f'{name}: {text.strip().splitlines()[-1][6:]}\n    real winner given: ' + ', '.join(f'{r} {float(p):.0f}%' for r, p in won))
     if '--champions' in a: champions(out)
 
