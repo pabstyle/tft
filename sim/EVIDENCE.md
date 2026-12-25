@@ -22,7 +22,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 |---|---|---|
 | Stunned units gain Mana (`mana_while_stunned`) | Partly winners (16 to 19 of 20) | **Kept**, seen directly on three units (1) |
 | Fighter Attack Speed by stage | A guess, left alone because win odds barely moved | **Changed** to 20, 30 and 30% in stages 4 to 6, from 53 Fighters (1) |
-| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Changed** for 11 champions, plus Neeko (1), each checked on a recording or first casts it wasn't read from. Four rest on few or uneven readings (below) |
+| Wind-up (`attack_windup`) | A guess, left alone for the same reason | **Changed** for 11 champions, plus Neeko (1), each checked on a recording or first casts it wasn't read from. **In doubt as wind-ups** after a second test: after casts, eight of ten fit worse with them ([readings](../vod-fights/fighter_windups_2026-12-25.md)) |
 | No Attack Speed per Hype level | Cast times, Health and winners (11 to 14 of 17) | **Kept**, time between attacks (1). The Health per level rests on totals (4) |
 | No new target after every cast | Deaths and Jinx's damage (4) | **Still out**: with it 232 hits come right and 394 go wrong, first casts 73 closer and 93 further, time between casts 120 and 183 (1 to 3) |
 | Staying on the taunter when a taunt ends | Winners (91, 92, 92) and deaths | **Can't be settled**: every readable case fits all three options |
@@ -32,8 +32,10 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Rule | Best evidence | Level |
 |---|---|---|
 | Mana timing: `cast_after_attack`, `cast_after_full`, `mana_lock`, `mana_grants_ignore_lock`, `shield_blocks_mana`, `tank_mana_rounded` | Mana bars, 4 to 17 cases each | 1 |
-| `mana_while_stunned`, `fighter_attack_speed_by_stage`, `attack_windup_by_champion` | Mana bars (above) | 1 |
-| `attack_windup` (27% for everyone else) | Seraphine and Tristana, and 5 champions within one reading step of it. A guess for the rest, Fighters above all: with the right Attack Speed, 14 of their first attacks now come further off and 3 closer | 1, weak |
+| `mana_while_stunned`, `fighter_attack_speed_by_stage` | Mana bars (above) | 1 |
+| `attack_windup_by_champion` | First attacks, read off Mana bars. That they come late is seen; that a wind-up is the reason is inferred, and the attacks after casts don't confirm it (below) | 1 for the lateness, weak for the cause |
+| Cast lengths | Often read up to the next attack, so they may hold its wind-up twice. 19 of 36 champions attack at least 0.1s too late after a cast, 3 too early | 1, and wrong for many |
+| `attack_windup` (27% for everyone else) | Seraphine and Tristana, and 5 champions within one reading step of it. Melee units fit it when they walk up first (9 readings, 0.00s off) and are 0.1s late when they start in reach (14), so Fighters need no wind-up of their own | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
 | `stun_interrupts_cast` | 9 of 9 stunned casts carried on | 2 |
@@ -52,7 +54,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
 
-**How sure each wind-up is.** Held out means: set from the other recordings only, then checked on this one.
+**How sure each wind-up is.** Held out means: set from the other recordings only, then checked on this one. "Solid" here is about how late the first attack is. Only Malzahar's and Neeko's are also supported as wind-ups by what happens after their casts ([readings](../vod-fights/fighter_windups_2026-12-25.md)).
 
 | Champion | Fights read | Recordings | Held out: closer / further than 27% | First casts in unread fights | |
 |---|---|---|---|---|---|

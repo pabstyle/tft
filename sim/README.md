@@ -16,6 +16,8 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node tools/mechanics.mjs --noise                       # how much moves by luck alone, to read a before and after against
     node tools/mechanics.mjs --first                       # the first thing that goes wrong in every recorded fight
     node tools/attack_gaps.mjs OUT.csv FOLDER=BARS         # time between attacks, from Mana bars
+    node tools/windups.mjs --role Fighter                  # how late each first attack is, standing or after walking, as a wind-up
+    node tools/cast_gaps.mjs                               # time from a cast to the next attack, recorded and in the sim
     node tools/sensitivity.mjs                             # how far each guess moves win odds. Not a measure of what to check first
     node tools/contested.mjs                               # who wins a hex two units both need, in the recordings
     node tools/later_races.mjs                             # the same for later steps, once both are walking
