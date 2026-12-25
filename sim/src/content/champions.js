@@ -54,7 +54,7 @@ export const CHAMPIONS = {
         if (u.dead || S.over) return; const n = S.nearest(u, S.enemies(u).filter(k => S.targetable(k)))[0]; if (!n) return;
         if (S.dist(u, n) > 1) { const h = S.freeHexBeside(u, n); if (h >= 0) S.dash(u, h, 0.3); } if (S.dist(u, n) <= 1) u.target = n; S.damage(u, n, S.ad(u, v('PassiveDamage')), 'physical'); }); });
     },
-    cast: { time: 0.8, run(S, u, t, v) { for (const e of S.cone(u, t, 1, 60)) S.damage(u, e, S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical'); } },
+    cast: { time: 0.7, at: 0.4 / 0.7, run(S, u, t, v) { for (const e of S.cone(u, t, 1, 60)) S.damage(u, e, S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage')), 'physical'); } },
   },
   DA_Elise19: {
     status: 'built', // Turning into a spider doesn't drop aggro (agrim). Her Bite Marks hero augment is not included.
@@ -79,8 +79,8 @@ export const CHAMPIONS = {
       S.on(u, 'reduce', () => (S.time < v('PassiveDuration') && S.allies(u).length - 1 >= v('PassiveNumAllies') ? v('PassiveDurability') : 0));
     },
     // Her burst reaches a body two hexes away, like attacks do: in 2-5 it hit Renekton, straight behind Illaoi, at 4.90, 9.50 and 12.93.
-    // Her Mana comes back at about 0.4s, and she stands a moment longer before she swings (14 casts, research 0002)
-    cast: { time: 0.5, lock: 0.4, at: 0, run(S, u, t, v) { const o = { ignoreResist: v('MRPercentIgnore') }, side = S.cone(u, t, v('SemiCircleHex') + 0.5, 90); for (const e of side) S.damage(u, e, S.ap(u, v(e === t ? 'DamageTarget' : 'DamageNonTarget')), 'magic', 'ability', o); } },
+    // Her Mana comes back and her next swing starts at about 0.4s (14 casts, cast_gaps.csv)
+    cast: { time: 0.4, lock: 0.4, at: 0, run(S, u, t, v) { const o = { ignoreResist: v('MRPercentIgnore') }, side = S.cone(u, t, v('SemiCircleHex') + 0.5, 90); for (const e of side) S.damage(u, e, S.ap(u, v(e === t ? 'DamageTarget' : 'DamageNonTarget')), 'magic', 'ability', o); } },
   },
   DA_Gnar19: {
     status: 'built', notes: [],
@@ -90,7 +90,7 @@ export const CHAMPIONS = {
   },
   DA_Jax19: {
     status: 'built', notes: ['Each EDM beam goes 3 hexes past the enemy it is aimed at (guess)'],
-    cast: { time: 0.46, lock: 0.4, at: 0.2 / 0.46, run(S, u, t, v) { // his next swing starts at 0.46 (42 casts, cast_gaps.csv)
+    cast: { time: 0.4, lock: 0.4, at: 0.5, run(S, u, t, v) { // his Mana is back and his next swing starts at 0.4 (42 casts, cast_gaps.csv)
       if (u.edm) for (const b of S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), v('EDM_NumBeams'))) S.onLine(u, b, S.dist(u, b) + 3).forEach((e, k) => S.damage(u, e, S.ap(u, v('EDM_APDamage')) * (1 - v('EDM_DamageReductionPerEnemyHit')) ** k, 'magic', 'ability', { by: 'EDM' }));
       S.heal(u, u, v('PercentHeal') * S.damage(u, t, S.ap(u, v('APDamage')), 'magic')); S.mod(u, 'as', v('ASonCast')); } },
   },
@@ -107,7 +107,7 @@ export const CHAMPIONS = {
   },
   DA_Karthus19: {
     shotSpeed: 5, // his attacks land about 0.4s later than at the usual speed in round 3-1
-    windups: [0.4], // first launch at 0.6s in 2-5, and 0.71 to 0.76s after his last beam lands
+    windups: [0.52], // first launch at 0.6s in 2-5, and 0.71 to 0.76s after his last beam lands
     // Round 2-5, frame by frame: a beam lands 0.88s after his Mana empties and a recast 1.41s after the kill (1.3 to 1.4 in 3-1). His Mana and attacks come back 0.2s after the last beam.
     status: 'built', notes: ['A recast goes to whoever he targets next'],
     cast: { time: 1.08, at: 0, run(S, u, t, v) {
@@ -129,7 +129,7 @@ export const CHAMPIONS = {
     } },
   },
   DA_Gragas19: {
-    status: 'built', notes: [], windups: [0.5], // his slow swing lands about 0.9s after it starts, read from two fights (2-5 and 2-6)
+    status: 'built', notes: [], windups: [0.9], // his slow swing lands about 0.9s after it starts, read from two fights (2-5 and 2-6)
     init(S, u, v) {
       S.on(u, 'hit', e => { if (S.time < u.boisterous) S.damage(u, e, (v('PercentHPMagicDamage') * u.maxHp + S.ap(u, v('DamageAP'))) * u.fans(), 'magic', 'ability', { by: 'Fan Clubbing' }); });
       u.boisterous = -1; u.fans = () => 1 + v('KDAIncrease') * S.units.filter(k => k.team === u.team && k !== u && k.star >= 3 && k.traits.has('K/DA')).length;
@@ -170,7 +170,7 @@ export const CHAMPIONS = {
   },
   DA_Lillia19: {
     // Her first hit comes 0.85 to 0.87s in when she walks up (2-5, 3-1) and 0.45s in when she stands still (2-6).
-    status: 'built', notes: [], windups: [0.24],
+    status: 'built', notes: [], windups: [0.35],
     // Round 2-6: Mana full 5.87, heal 5.93, bar empty 6.17, strike 6.70, next attack 7.60. In 2-5 the heal also comes 0.2 to 0.27s before the bar empties.
     cast: { wait: 0.06, barEmpties: 0.24, time: 1.27, at: 0, run(S, u, t, v) {
       S.heal(u, u, S.ap(u, v('HealAmount')));
@@ -194,9 +194,9 @@ export const CHAMPIONS = {
   },
   DA_Neeko19: {
     // From round 2-6: she launches 0.61s into the fight, then every 1.43 to 1.47s. Her streams hit 0.53, 0.74 and 0.94s after her Mana empties.
-    status: 'built', notes: ['Ability Power from kills in earlier rounds only counts if the fight gives it (options.stacks: { Neeko: 5 })'], windups: [0.33],
+    status: 'built', notes: ['Ability Power from kills in earlier rounds only counts if the fight gives it (options.stacks: { Neeko: 5 })'], windups: [0.44],
     init(S, u, v) { if (stacks(S, u)) S.mod(u, 'ap', stacks(S, u) * v('APGain')); },
-    cast: { time: 0.46, lock: 0.95, at: 0, run(S, u, t, v) { // no Mana until the last stream has hit
+    cast: { time: 0.56, lock: 0.95, at: 0, run(S, u, t, v) { // no Mana until the last stream has hit
       volley(S, u, v('NumProjectiles'), 0.2, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => { S.damage(u, k, m * S.ap(u, v('DamageAP')), 'magic', 'ability', { by: 'Neeko' }); if (k.dead && k.neekoed !== u) { k.neekoed = u; S.mod(u, 'ap', v('APGain')); } }); });
     } },
   },
@@ -208,7 +208,7 @@ export const CHAMPIONS = {
         if (u.revived) { if (!u.reviving) return false; u.hp = 1; return true; }
         u.revived = u.reviving = true; u.hp = 1; S.untargetable(u, v('ReviveHealOverTimeDuration')); S.ev('revive', { v: u.i });
         const n = 8; for (let k = 1; k <= n; k++) S.after(v('ReviveHealOverTimeDuration') * k / n, () => { if (!u.dead) S.heal(u, u, u.maxHp / n); }); // a heal like any other: the panel counts it, and it falls short of his full Health when he is Wounded (4-6 and 5-5 of the fourth recording, 5-2 of the fifth)
-        S.mod(u, 'as', v('BonusAS')); S.keepCasting(u, v('ReviveHealOverTimeDuration') + 1.1 - S.R.attack_windup / S.attackSpeed(u)); // his next attack lands 1.1s after he is full (2-5 and 3-6 of the third recording, read December 24)
+        S.mod(u, 'as', v('BonusAS')); S.keepCasting(u, v('ReviveHealOverTimeDuration') + 1.1 - S.windup(u)); // his next attack lands 1.1s after he is full (2-5 and 3-6 of the third recording, read December 24)
         S.after(v('ReviveHealOverTimeDuration'), () => { u.reviving = false; for (const e of S.enemies(u)) if (S.inRange(e, u)) S.taunt(u, e, 0.67); }); // read in 12 revives (vod-fights/taunts_2026-12-24.md): the rings show from 0.5 to 1.5s after he falls, on enemies who can hit him. 3-6 of the third recording: Ashe, Syndra and Zoe turn to him, Swain (2 hexes away), Renekton and Zac don't (agrim). None of the 8 melee enemies two steps away in that game walked to him
         S.after(v('ReviveHealOverTimeDuration'), () => S.every(u, v('HealthDrainTickRate'), () => S.damage(null, u, u.maxHp * v('HealthDrainPercent') * v('HealthDrainTickRate'), 'true', 'item')));
         return true;
@@ -233,7 +233,7 @@ export const CHAMPIONS = {
   },
   DA_Renekton19: {
     // His first hit lands 0.1 to 0.15s later than the usual wind-up gives (2-5, 3-1), and in 2-3 he walks off about 0.6s after his spin lands.
-    status: 'built', notes: [], windups: [0.39],
+    status: 'built', notes: [], windups: [0.48],
     // Three casts in agrim's round 2-5: the hit lands 1.0s after his Mana empties, his next attack lands 2.03 to 2.10s after (five casts in 2-5 and 3-1), and Mana comes back after 1.6s. In his second cast the bar empties 0.23s after the hit that fills it, like Evelynn's.
     cast: { noTarget: true, time: 1.6, at: 0.625, run(S, u, _t, v) { S.mod(u, 'flatHp', S.ap(u, v('MaxHealthAP'))); for (const e of adjacent(S, u, v('AOEHexRange'))) S.damage(u, e, S.ad(u, v('DamageAD')) + v('DamageHPPercent') * u.maxHp, 'physical'); } },
   },
@@ -268,7 +268,7 @@ export const CHAMPIONS = {
     } },
   },
   DA_Syndra19: {
-    windups: [0.25, 0.365], // her two attack animations take turns, starting over after a cast: 17 launches in rounds 2-5, 2-6 and 3-1
+    windups: [0.22, 0.33], // her two attack animations take turns, starting over after a cast: 17 launches in rounds 2-5, 2-6 and 3-1
     status: 'built', notes: ['How far the ball can bounce is a guess (any distance)'],
     // From agrim's rounds 2-5 and 3-1: she strikes the ball 1.0s after her Mana empties and next attacks at 2.0s. Mana comes back from about 1s.
     cast: { time: 1.69, at: 0.61, lock: 1.9, run(S, u, t, v) {

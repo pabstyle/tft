@@ -1,8 +1,12 @@
 # Fighters' wind-ups, and a second test of the other champions'
 
+> **Replaced in part** by [windups_in_seconds_2026-12-25.md](windups_in_seconds_2026-12-25.md): Fighters do have longer wind-ups, hidden here by a wrong Move Speed, and a wind-up is a time and not a share of an attack. The pauses of Evelynn, Jax and Vladimir went with it. The readings after casts still hold.
+
 Asked: do Fighters need wind-ups of their own, as the [recheck](recheck_2026-12-25.md) read for eleven champions? No sim rule changed here. Not blind.
 
 ## Fighters: no
+
+**Wrong, corrected later on December 25.** Codex's reading shows that they start their swing at once and that it lasts longer than 27%, standing or after a walk. Those who walked seemed on time because the sim starts their swing too late ([comparison](../research/discussion/0004-first-melee-attack.md)).
 
 `node tools/windups.mjs` in `sim/` compares a unit's first attack with the sim's, only where the unit and its target were where the recording has them until the attack left. A wind-up has to show whatever the unit did before, so the readings are split by that:
 

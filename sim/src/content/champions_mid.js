@@ -23,7 +23,7 @@ export const MID = {
   DA_Bard19: {
     // His Horn is an item: with it he pays 130 more Mana and gains some per attack (src/content/items.js).
     status: 'built', notes: ['The wave goes through the most enemies (inferred: 19 recorded fights fit that better than aiming at his target)'], // the meeps fly 2.5 hexes wide, all the way across the board (read 2.3 to 2.7 in the third recording)
-    cast: { time: 0.67, at: 0.27 / 0.67, run(S, u, t, v) { // his next attack leaves 1.03s after the bar empties (11 casts, cast_gaps.csv), less its wind-up. Meeps appear at 0.27
+    cast: { time: 0.6, at: 0.27 / 0.6, run(S, u, t, v) { // his next attack leaves 1.03s after the bar empties (11 casts, cast_gaps.csv), less its wind-up. Meeps appear at 0.27
       // The wave goes through the most enemies, at about 4.5 hexes a second. Each enemy takes three hits 0.1s apart, and every
       // enemy costs it 30% of what is left (103 three times, 30 three times, then 56 and 38 three times each in 5-6 of the third recording).
       const count = e => S.onLine(u, e, 99, 1.25).length, aim = S.enemies(u).filter(e => S.targetable(e)).reduce((a, e) => (count(e) > count(a) ? e : a), t);
@@ -48,7 +48,7 @@ export const MID = {
   DA_Draven19: {
     // Rounds 4-3 and 4-6 of December 23: the record and the vortex's first hit land together 0.90 to 0.97s after his Mana empties, then the vortex hits every 0.5s, six times in all.
     status: 'built', notes: [],
-    cast: { time: 1.3, run(S, u, t, v) {
+    cast: { time: 1.43, at: 0.65 / 1.43, run(S, u, t, v) {
       volley(S, u, 1, 0.15, m => { const e = live(S, u, t); if (!e) return; S.projectile(u, e, k => {
         const at = k.hex; S.damage(u, k, m * S.ad(u, v('BladeDamage')), 'physical');
         const spin = () => { if (!S.over) split(S, u, S.enemiesNear(u, 1, at), 0.5 * m * (S.ad(u, v('BladeRiftPerSecondAD')) + S.ap(u, v('BladeRiftPerSecondAP'))), 'physical'); };
@@ -147,7 +147,7 @@ export const MID = {
   DA_Qiyana19: {
     status: 'built', notes: ['Her ring color when she casts is random', 'The width of her wave, 2 hexes, is by eye'],
     // The wave starts at her target, is about 2 hexes wide and hits the target at 0.2 and the ones behind up to 0.5 (four casts, read December 24).
-    cast: { time: 0.94, lock: 0.63, at: 0.2 / 0.94, run(S, u, t, v) { // her Mana is back at 0.63, and she stands until 0.94 before she swings (9 casts, research 0002)
+    cast: { time: 0.84, lock: 0.63, at: 0.2 / 0.84, run(S, u, t, v) { // her Mana is back at 0.63, and she stands until 0.84 before she swings (9 casts, research 0002)
       const pick = () => ['red', 'green', 'blue'][(S.rand() * 3) | 0], ring = pick(), x = S.ad(u, v('DamageAD')) + S.ap(u, v('DamageAP')), m = ring === 'red' ? 1 + v('RedBonusDamagePercent') : 1;
       const far = e => Math.hypot(e.x - u.x, e.y - u.y), ahead = e => ((e.x - u.x) * (t.x - u.x) + (e.y - u.y) * (t.y - u.y)) / (far(t) || 1), hit = (e, y) => { if (e.dead) return; const dealt = S.damage(u, e, y, 'physical'); if (ring === 'green') S.heal(u, u, dealt * v('GreenHealPercent')); };
       const line = S.onLine(u, t, far(t) + v('WaveNumHexesBehindTarget'), 1).filter(e => e !== t && ahead(e) > far(t) - 0.25); hit(t, x * m);
@@ -182,7 +182,7 @@ export const MID = {
   },
   DA_Tristana19: {
     status: 'built', notes: ['The nearest enemy gets the final blast, together with the second (guess)'],
-    cast: { time: 2.05, at: 0.73 / 2.05, run(S, u, _t, v) { // fourth recording: the first bomb goes off at 0.73, the others at about 1.1, Mana is back at 2.1 and her next attack leaves at 2.33 (cast_gaps.csv)
+    cast: { time: 1.98, at: 0.73 / 1.98, run(S, u, _t, v) { // fourth recording: the first bomb goes off at 0.73, the others at about 1.1, Mana is back at 2.1 and her next attack leaves at 2.33 (cast_gaps.csv)
       const l = S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), 3).reverse();
       const go = k => S.damage(u, l[k], (k === l.length - 1 ? v('FinalShotPercentOfNormalShot') : 1) * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical');
       l.forEach((_, k) => (k ? later(S, u, 0.37, () => go(k)) : go(k)));

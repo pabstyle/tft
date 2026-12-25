@@ -141,7 +141,7 @@ export function build(P, seed = 1, record = false, luck = null) {
         attackSpeed: s.attack_speed, armor: s.armor, mr: s.mr, crit: s.crit_chance, critDmg: s.crit_damage, range: s.range, startingMana: s.starting_mana, maxMana: s.max_mana, ability: p.ability, canAttack: s.ad[star - 1] > 0,
         flatHp: star >= 3 ? P.rules.values.flat_health_3_star[c.cost] ?? 0 : 0 });
       if (star >= 3 && c.cost >= 5) { const b = P.rules.values.three_star_5_cost_bonus; u.s.manaRegen += b.manaRegen; if (b.unstoppable) S.unstoppable(u, 999); }
-      u.magic = c.role.startsWith('Magic'); u.make = p; u.bias = (T.opt.biases ?? []).includes(c.name); u.shotSpeed = p.own?.shotSpeed; u.windups = p.own?.windups ?? P.rules.values.attack_windup_by_champion?.[c.name]; u.swing = 0; p.own?.init?.(S, u, p.v);
+      u.magic = c.role.startsWith('Magic'); u.make = p; u.bias = (T.opt.biases ?? []).includes(c.name); u.shotSpeed = p.own?.shotSpeed; u.windups = p.own?.windups ?? P.rules.values.attack_windup_by_champion?.[c.name]; p.own?.init?.(S, u, p.v);
     }
   });
   // Copies of a champion join once everyone is on the board. They hold his items, but don't count for traits.

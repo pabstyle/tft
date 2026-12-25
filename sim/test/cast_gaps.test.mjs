@@ -8,7 +8,8 @@ function played(folder, round, unit, rules = {}) {
   S.launch = function (x, t) { if (x === u) attacks.push(this.time); return launch.call(this, x, t); };
   for (let i = 0; i < 16 * 30; i++) S.after(i / 30 + 0.001, () => { if (u.dead) return; speed = S.attackSpeed(u); const busy = u.cast && S.time < u.cast.end; if (u.cast) ends.push(u.cast.end); rows.push([i / 30, busy ? 0 : Math.min(84, u.mana / max * 84)]); }); // nothing shows until the cast is over
   S.run(); const found = readCasts(rows, S.R.mana_per_attack[u.role] / max * 84, () => speed), casts = S.log.filter(e => e.type === 'cast' && S.units[e.u] === u).map(e => e.t);
-  return found.map(c => { const at = casts.filter(t => t <= c.start + 0.01).at(-1); return { ...c, off: c.attack - (attacks.find(t => t > at + 0.02) - at), endsOff: c.ends == null ? null : c.ends - (ends.find(t => t > at + 0.02) - at) }; });
+  return found.map(c => { const at = casts.filter(t => t <= c.start + 0.01).at(-1); const next = attacks.filter(t => t > at + 0.02); if (Math.abs(next[1] - next[0] - 1 / speed) > 0.17 / speed) return null; // its target died: with no attack in step after it, the first one can't be told from other Mana
+    return { ...c, off: c.attack - (attacks.find(t => t > at + 0.02) - at), endsOff: c.ends == null ? null : c.ends - (ends.find(t => t > at + 0.02) - at) }; }).filter(Boolean);
 }
 test("reads when a cast ended and when the next attack left off the sim's own bars", () => {
   let seen = 0, ended = 0;

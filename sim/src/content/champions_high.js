@@ -162,7 +162,7 @@ export const HIGH = {
   },
   DA_Jinx19: {
     status: 'built', notes: [],
-    cast: { time: 2.07, at: 0, run(S, u, t, v) { // 19 casts, cast_gaps.csv
+    cast: { time: 1.98, at: 0, run(S, u, t, v) { // 19 casts, cast_gaps.csv
       const n = v('BaseMissiles') + Math.floor(Math.max(0, u.s.as) / v('BonusASPerBonusMissile') + 1e-6), main = v('PercentMissilesOnCurrentTarget'), close = main + v('PercentMissilesOnNHexWithinTarget');
       // Two casts frame by frame, read December 24: 18 or 19 missiles and then about 20 leave from 0.35s on, one every 0.067s, and land from 0.9 to 2.6s.
       // Every fifth one that leaves counts as an attack: the Flickerblades counter on her bar goes up by 3 to 4 during a cast.
@@ -350,7 +350,7 @@ export const HIGH = {
       S.on(u, 'start', () => { for (const a of S.allies(u)) if (a !== u) S.on(a, 'reduce', () => (!u.dead && S.time < v('UniqueTraitSeconds') && S.dist(a, u) <= v('UniqueTraitHexRange') ? v('UniqueTraitDR') : 0)); });
       S.onTeam(u.team, 'enemyDeath', e => { if (u.target === e) later(S, u, 0.1, () => { const n = S.nearest(u, open(S, u))[0]; if (n && S.dist(u, n) > S.range(u)) dashInRange(S, u, n); }); });
     },
-    cast: { time: 1.77, at: 1.1 / 1.77, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, over the whole width of the board and 3 rows (four casts, read December 24), her next attack leaves at 2.0 (5 casts, cast_gaps.csv)
+    cast: { time: 1.64, at: 1.1 / 1.64, run(S, u, t, v) { // fourth recording: the scissors open at 1.1 and snip at 1.3, over the whole width of the board and 3 rows (four casts, read December 24), her next attack leaves at 2.0 (5 casts, cast_gaps.csv)
       later(S, u, 0.2, () => {
         const e = live(S, u, t); if (!e) return; const row = (e.hex / 7) | 0, l = S.enemies(u).filter(k => Math.abs(((k.hex / 7) | 0) - row) <= 1), few = l.length <= v('RefundManaNumEnemies');
         for (const k of l) S.damage(u, k, S.ap(u, v('RowDamageAP')) + S.ap(u, v('SplitDamageAP')) / l.length, 'magic'); if (few) S.gainMana(u, v('RefundManaAmount'), { grant: true });
@@ -556,7 +556,7 @@ export const HIGH = {
       S.mod(u, 'omnivamp', v('PassiveOmnivamp')); const bad = ['burn', 'wound', 'shred', 'sunder', 'weaken', 'slow', 'vulnerable'];
       S.every(u, 0.25, () => { for (const e of S.enemies(u)) if (!(e.captivatedUntil > S.time + 0.3) && bad.some(k => S.debuff(e, k) > 0)) S.captivate(u, e, v('CaptivateDuration')); });
     },
-    cast: { time: 0.9, lock: 0.75, at: 0.25 / 0.9, run(S, u, t, v) { // hits three enemies at 0.2 to 0.3 (two casts, read December 24). His Mana is back at 0.73, and his next swing starts later (12 casts, research 0002)
+    cast: { time: 0.75, lock: 0.75, at: 0.25 / 0.75, run(S, u, t, v) { // hits three enemies at 0.2 to 0.3 (two casts, read December 24). His Mana is back at 0.73, and his next swing starts then (12 casts, cast_gaps.csv)
       for (const e of S.nearest(u, open(S, u), v('NumEnemiesMainCast'))) { S.captivate(u, e, v('CaptivateSpellDuration')); S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }
       if (u.stats.casts % v('NumCastsForChandelier') === 0) later(S, u, 1.29, () => { // own casts: 1.51 to 1.57s after his Mana empties, always on the middle of the board
         const middle = [fromSeat(0, 1, 4), fromSeat(1, 1, 4)]; for (const e of S.enemies(u)) S.damage(u, e, S.ap(u, v('ChandelierDamage')) * Math.max(v('DamageMinimumPercent'), 1 - v('DamageReductionPerHexFromCenter') * Math.min(...middle.map(h => DIST[h][e.hex]))), 'magic');

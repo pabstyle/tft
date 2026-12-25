@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 25, 2026
 
+**Fighters walk faster, and wind-ups are a time instead of a share of an attack** (follows Codex's readings [0004](research/discussion/0004-first-melee-attack.md) and [0005](research/discussion/0005-starting-hexes-and-first-steps.md), blind)
+- Codex saw melee champions swing longer than the sim has it, and sooner after walking up. The cause was Move Speed: Fighters and Assassins walk at about 680 in all six recordings, where the sim guessed 550. That error had hidden their wind-ups, so the finding below that Fighters need none was wrong.
+- A swing takes the same time at any Attack Speed up to about 1.2, where the sim shrank it with every bit of Attack Speed. On recordings a champion's time wasn't set from, first attacks come within 0.035s in 142 of 208 cases, 114 before.
+- Olaf, Swain, Amumu and Wukong swing much slower than the other Tanks. Eleven casts were worked out again, and Evelynn, Jax and Vladimir no longer need the pause added earlier today.
+- 190 of 248 first attacks are now within 0.05s, 140 before (not blind). Targets and places stay the same. The order of deaths and fight lengths get slightly worse, cause unknown. [Readings](vod-fights/windups_in_seconds_2026-12-25.md)
+
 **Rules that had been judged by winners, rechecked on the recordings** (agrim: "we have both been negligent. i allowed you to use fights won as a ground truth for rules")
 - Every rule, kept or dropped, now has a grade for what it rests on, from single hits down to winners ([sim/EVIDENCE.md](sim/EVIDENCE.md)). The levels come from a review by Astra that agrim passed on. agrim would accept a change that improves targets, first steps and death times even if fewer winners come out right.
 - Two guesses had been left alone because they barely moved win odds, and Fighter Attack Speed was wrong: they attack faster from stage 4 on (20, 30 and 30%, not 15, 20 and 25%). 1,301 of 2,014 recorded gaps between attacks now come out within 0.05s, 1,172 before. The other, wind-ups, is open: some champions' first attacks come late, but giving eleven of them their own wind-up was taken out again, because attacks after casts fit worse with it and the cast lengths have to be corrected first ([readings](vod-fights/recheck_2026-12-25.md)).
@@ -42,6 +48,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - It agrees with our earlier readings on nearly everything, and where the times differed the frames mostly show that Codex is right and we were up to 0.14s off. It missed one thing: the first Mana to come back after a cast, a single pixel wide ([score](research/discussion/0001-calibration.md)).
 - Read again in a separate chat, one case came out the same to the frame, with Mana within 1 point. Codex also found a tenth ability that carried on through a stun, Leona's, now in the [list](vod-fights/stunned_mid_ability_2026-12-25.md).
 - So its readings can be used for visible effects, numbers and bars. The first small rise of a Mana bar still needs a second look.
+
+**Codex read attack starts, first melee attacks and first steps** (requests 0003 to 0005, blind; nothing changed in the sim)
+- Positions can be relied on: it matches our 129 starting hexes, all 66 first steps and 125 of 129 routes, and in three of the other four ours were wrong. So a first step the sim gets wrong is the sim's fault, not the reading's ([comparison](research/discussion/0005-starting-hexes-and-first-steps.md)).
+- The wind-ups of Bard, Kai'Sa, Kayle and Lucian hold. All 48 attack times it shares with ours are within 0.02s ([comparison](research/discussion/0003-attack-start-and-launch.md)).
+- Fighters do need wind-ups of their own, which corrects the entry above. Nothing delays their first swing, it is just slower than 27%. Units who walk up first seemed on time because the sim also starts their swing too late. Amumu, Wukong and Olaf hit 0.23 to 0.48s later than in the sim ([comparison and proposal](research/discussion/0004-first-melee-attack.md)).
 
 **Three more requests for Codex**
 - [When attacks start and leave](research/requests/0003-attack-start-and-launch.md) for six champions, [the first attack of melee units](research/requests/0004-first-melee-attack.md), and [starting hexes and first steps](research/requests/0005-starting-hexes-and-first-steps.md) in eight fights. The last is the first reading of positions Codex is asked for.

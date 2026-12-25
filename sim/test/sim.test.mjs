@@ -352,7 +352,7 @@ test('round 2-6: Evelynn lands on b r2c3 when Katarina stands beside her target'
 });
 
 test("K/DA's cheaper casts come again at 8s, so Evelynn needs 4, 4, 3, 3 and 4 attacks for her casts in 2-5", () => {
-  const P = loadFight('fights/real/2026-12-22_2-5.json'), S = build(P, 91, true, readLuck(P, P.spec.vod.luck)), eve = S.units.find(u => u.name === 'Evelynn'), casts = [], base = eve.base.maxMana;
+  const P = loadFight('fights/real/2026-12-22_2-5.json'), S = build(P, 1, true, readLuck(P, P.spec.vod.luck)), eve = S.units.find(u => u.name === 'Evelynn'), casts = [], base = eve.base.maxMana;
   S.on(eve, 'cast', () => casts.push(eve.stats.attacks)); S.after(7, () => near(S.maxMana(eve), base * 0.92)); S.after(9, () => near(S.maxMana(eve), base * 0.92 ** 2)); S.run();
   assert.deepEqual(casts.slice(0, 5).map((n, i) => n - (casts[i - 1] ?? 0)), [4, 4, 3, 3, 4]);
 });
@@ -891,9 +891,13 @@ test("Encore repeats each of Lucian's shots, and Jhin's violins but not his own 
 });
 test("a champion can have wind-ups of its own, taking turns where there are two, and Fighters attack 30% faster in stage 5", () => { // vod-fights/recheck_2026-12-25.md
   const starts = (champion, stage) => { const S = build(prepare({ ...spec([one(champion, { star: 1, row: 1 })], [one('Leona', { row: 1 })]), stage }, patch, files, {}), 1, true), u = S.units[0], l = []; u.usesMana = false; const launch = S.launch; S.launch = function (x, t) { if (x === u) l.push(S.time); return launch.call(this, x, t); }; S.run(); return { u, l }; };
-  const x = starts('Xayah', 3), gap = 1.25; near(x.l[1] - x.l[0], gap * 1.15, 0.05); near(x.l[2] - x.l[1], gap * 0.85, 0.05); // she really alternates 1.43 and 1.07s
-  assert.deepEqual(x.u.windups, [0.31, 0.46]); assert.deepEqual(starts('Malzahar', 3).u.windups, [0.49]); assert.deepEqual(starts('Neeko', 3).u.windups, [0.33]); assert.equal(starts('Zoe', 3).u.windups, undefined);
+  const x = starts('Xayah', 3), gap = 1.25; near(x.l[1] - x.l[0], gap + 0.16, 0.05); near(x.l[2] - x.l[1], gap - 0.16, 0.05); // she really alternates 1.43 and 1.07s
+  assert.deepEqual(x.u.windups, [0.25, 0.41]); assert.deepEqual(starts('Malzahar', 3).u.windups, [0.59]); assert.deepEqual(starts('Neeko', 3).u.windups, [0.44]); assert.equal(starts('Taliyah', 3).u.windups, undefined);
   const g = starts('Gwen', 5); near(g.l[1] - g.l[0], 0.967, 0.02); // as in five recorded fights
+});
+test('a swing takes the same time at any Attack Speed up to 1.2 and less above it, and the first one starts a tick after units may set off', () => { // vod-fights/windups_in_seconds_2026-12-25.md
+  const { S, u } = timed('Jax'); assert.equal(S.windup(u, 0, 0.7), 0.33); assert.equal(S.windup(u, 0, 1.2), 0.33); near(S.windup(u, 0, 2.4), 0.165, 1e-9); assert.equal(S.windup(timed('Sett').u, 0, 0.7), 0.4);
+  const l = timed('Lux'); let first; const launch = l.S.launch; l.S.launch = function (x, t) { if (x === l.u) first ??= this.time; return launch.call(this, x, t); }; l.S.run(); near(first, 2 / 30 + 0.35, 0.034);
 });
 test('the event log, the counters and the board agree after every tick of every recorded fight', () => { // each time one of them differed, it hid a bug or looked like a wrong rule
   for (const d of ['23', '23b', '23c', '23d', '24', '24b']) { const dir = new URL(`../../vod-fights/blind_2026-12-${d}/`, import.meta.url);
