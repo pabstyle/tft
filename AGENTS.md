@@ -12,7 +12,7 @@ It is a second clone that leaves out the simulator, its predictions, the log and
 
     git clone --no-checkout https://github.com/pabstyle/tft.git tft-reading
     cd tft-reading
-    git sparse-checkout set --no-cone "AGENTS.md" "research/README.md" "research/TEMPLATE_*.md" "research/requests/" "research/findings/" "vod-fights/reader/" "!vod-fights/reader/2026-*.json" "vod-fights/blind_*/[1-9]-*.json" "vod-fights/tockers_*/[1-9]-*.json" "vod-fights/home_or_visitor.csv" "game-data/data/" ".gitignore"
+    git sparse-checkout set --no-cone 'AGENTS.md' 'research/README.md' 'research/TEMPLATE_*.md' 'research/requests/' 'research/findings/' 'vod-fights/reader/' '!vod-fights/reader/2026-*.json' '!vod-fights/reader/check.py' 'vod-fights/blind_*/[1-9]-*.json' 'vod-fights/tockers_*/[1-9]-*.json' 'vod-fights/home_or_visitor.csv' 'game-data/data/' '.gitignore'
     git checkout main
 
 It holds the reading guide and scripts, the boards (who stood where, with which items) and the game's own data. Links in those files to anything else won't open. That is intended.
@@ -21,7 +21,7 @@ It holds the reading guide and scripts, the boards (who stood where, with which 
 
 - `sim/` and `app/`, all of them
 - `LOG.md`, `ARCHITECTURE.md`, `README.md`, `research/discussion/`
-- everything else in `vod-fights/`: `RESULTS.md`, `readings` and `casts` files, `panels/`, `paths` and `routes` files, each folder's `README.md`
+- everything in `vod-fights/` that the reading copy leaves out: `reader/check.py`, `RESULTS.md`, `readings` and `casts` files, `panels/`, `paths` and `routes` files, each folder's `README.md`
 - commit messages, diffs and pull requests, because they quote results
 
 If you need something from a closed file, ask for it in the finding instead of opening it.
