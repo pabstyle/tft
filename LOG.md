@@ -43,6 +43,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Read again in a separate chat, one case came out the same to the frame, with Mana within 1 point. Codex also found a tenth ability that carried on through a stun, Leona's, now in the [list](vod-fights/stunned_mid_ability_2026-12-25.md).
 - So its readings can be used for visible effects, numbers and bars. The first small rise of a Mana bar still needs a second look.
 
+**Codex read attack starts, first melee attacks and first steps** (requests 0003 to 0005, blind; nothing changed in the sim)
+- Positions can be relied on: it matches our 129 starting hexes, all 66 first steps and 125 of 129 routes, and in three of the other four ours were wrong. So a first step the sim gets wrong is the sim's fault, not the reading's ([comparison](research/discussion/0005-starting-hexes-and-first-steps.md)).
+- The wind-ups of Bard, Kai'Sa, Kayle and Lucian hold. All 48 attack times it shares with ours are within 0.02s ([comparison](research/discussion/0003-attack-start-and-launch.md)).
+- Fighters do need wind-ups of their own, which corrects the entry above. Nothing delays their first swing, it is just slower than 27%. Units who walk up first seemed on time because the sim also starts their swing too late. Amumu, Wukong and Olaf hit 0.23 to 0.48s later than in the sim ([comparison and proposal](research/discussion/0004-first-melee-attack.md)).
+
 **Three more requests for Codex**
 - [When attacks start and leave](research/requests/0003-attack-start-and-launch.md) for six champions, [the first attack of melee units](research/requests/0004-first-melee-attack.md), and [starting hexes and first steps](research/requests/0005-starting-hexes-and-first-steps.md) in eight fights. The last is the first reading of positions Codex is asked for.
 

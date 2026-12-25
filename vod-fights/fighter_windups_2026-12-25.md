@@ -4,6 +4,8 @@ Asked: do Fighters need wind-ups of their own, as the [recheck](recheck_2026-12-
 
 ## Fighters: no
 
+**Wrong, corrected later on December 25.** Codex's reading shows that they start their swing at once and that it lasts longer than 27%, standing or after a walk. Those who walked seemed on time because the sim starts their swing too late ([comparison](../research/discussion/0004-first-melee-attack.md)).
+
 `node tools/windups.mjs` in `sim/` compares a unit's first attack with the sim's, only where the unit and its target were where the recording has them until the attack left. A wind-up has to show whatever the unit did before, so the readings are split by that:
 
 | First attack, against a wind-up of 27% | Readings | Late by (median) | Middle half |
