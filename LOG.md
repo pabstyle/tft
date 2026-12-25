@@ -43,6 +43,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Read again in a separate chat, one case came out the same to the frame, with Mana within 1 point. Codex also found a tenth ability that carried on through a stun, Leona's, now in the [list](vod-fights/stunned_mid_ability_2026-12-25.md).
 - So its readings can be used for visible effects, numbers and bars. The first small rise of a Mana bar still needs a second look.
 
+**Three more requests for Codex**
+- [When attacks start and leave](research/requests/0003-attack-start-and-launch.md) for six champions, [the first attack of melee units](research/requests/0004-first-melee-attack.md), and [starting hexes and first steps](research/requests/0005-starting-hexes-and-first-steps.md) in eight fights. The last is the first reading of positions Codex is asked for.
+
 **Codex reads the recordings from now on** (agrim: "i think astra is better at multimodal reading, so i want to hand off that task to it")
 - Requests, findings and discussion go through files in [research/](research/README.md), one file per question, with instructions for Codex in [AGENTS.md](AGENTS.md) and for Claude in [CLAUDE.md](CLAUDE.md). agrim tells either one to check the folder; nothing runs on its own.
 - Codex reads blind, as it proposed: requests don't say what is expected, and it works from a copy of the repo without the simulator or earlier readings.
