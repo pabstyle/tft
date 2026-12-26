@@ -319,9 +319,9 @@ export const CHAMPIONS = {
     cast: { noTarget: true, time: 0, at: 0, run(S, u, _t, v) { u.orbs = (u.orbs ?? 0) + v('NumOrbsToAdd'); } },
   },
   DA_Ziggs19: {
-    status: 'built', notes: ['His bomb lands 0.43s after his Mana empties next to him (one cast). Its speed over a distance is a guess', 'Whether his bonus attack damage can crit on its own is a guess (it needs Precision here)'],
+    status: 'built', notes: ['His bomb lands 0.43s after his Mana empties next to him (one cast), and flies 4 hexes in 0.51s (one cast)', 'Whether his bonus attack damage can crit on its own is a guess (it needs Precision here)'],
     init(S, u, v) { S.on(u, 'hit', e => S.damage(u, e, S.ap(u, v('AADamageAP')), 'magic', 'ability', { by: 'passive' })); },
-    cast: { time: 0.29, at: 1, run(S, u, t, v) { S.projectile(u, t, k => { const near = S.enemiesNear(u, 1, k.hex).filter(e => e !== k); S.damage(u, k, S.ap(u, v('InitialDamage')), 'magic'); for (const e of near) S.damage(u, e, S.ap(u, v('SecondaryDamageAP')), 'magic'); }, { speed: 7 }); } },
+    cast: { time: 0.29, at: 1, run(S, u, t, v) { S.projectile(u, t, k => { const near = S.enemiesNear(u, 1, k.hex).filter(e => e !== k); S.damage(u, k, S.ap(u, v('InitialDamage')), 'magic'); for (const e of near) S.damage(u, e, S.ap(u, v('SecondaryDamageAP')), 'magic'); }, { speed: 7.9 }); } },
   },
   DA_Zoe19: {
     status: 'built', notes: ['After a kill, the ball is assumed to go for the farthest enemy from the one who died'],

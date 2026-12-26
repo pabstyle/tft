@@ -39,10 +39,10 @@ export const MID = {
     } },
   },
   DA_Braum19: {
-    status: 'built', notes: [], // his slam lands 0.42 to 0.46s after his Mana empties (three casts, December 23)
-    cast: { noTarget: true, at: 0, run(S, u, _t, v) {
+    status: 'built', notes: [], // his slam lands 0.37s after his Mana empties and his next attack at 1.13, less its wind-up (two casts, research 0008)
+    cast: { noTarget: true, time: 0.73, at: 0, run(S, u, _t, v) {
       S.shield(u, u, S.ap(u, v('ShieldAP')) + v('ShieldHPPercent') * u.maxHp, v('ShieldDuration'));
-      later(S, u, 0.44, () => { for (const e of adjacent(S, u)) { S.stun(u, e, v('StunDuration')); S.damage(u, e, S.ap(u, v('DamageAP')), 'magic'); } });
+      later(S, u, 0.37, () => { for (const e of adjacent(S, u)) { S.stun(u, e, v('StunDuration')); S.damage(u, e, S.ap(u, v('DamageAP')), 'magic'); } });
     } },
   },
   DA_Draven19: {
@@ -71,7 +71,8 @@ export const MID = {
   },
   DA_Ezreal19: {
     status: 'built', notes: ['Which of his missiles Encore repeats is a guess: the blast that detonates'],
-    cast: { time: 1.2, run(S, u, t, v) {
+    // The first missile leaves at 0.12s, the one that detonates at 0.63, and his Mana is back at 0.93 (six casts, research 0008).
+    cast: { time: 0.93, at: 0.63 / 0.93, run(S, u, t, v) {
       const wide = u.bias && u.stats.casts % 3 === 0 ? 2 : 1, more = u.bias ? 1 + v('HeartsteelStan_PercentIncreasedAbilityDamage') : 1;
       volley(S, u, 1, 0.2, m => { const e = live(S, u, t); if (!e) return; S.projectile(u, e, k => {
         const x = m * more * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), rest = S.enemiesNear(u, wide, k.hex).filter(o => o !== k);

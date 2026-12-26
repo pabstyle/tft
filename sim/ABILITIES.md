@@ -4,8 +4,8 @@ Made by `node tools/abilities.mjs` from the notes in the code, so change those a
 
 Every champion's ability runs in the sim with the numbers of the patch. This lists what the ability text and the recordings don't settle yet, or what is left out. "Built" doesn't mean checked against many fights: `tools/score_all.py --champions` shows how far off each one still is.
 
-- **19 of 94 have nothing open.**
-- 63 are built, with at least one guess left.
+- **20 of 94 have nothing open.**
+- 62 are built, with at least one guess left.
 - 12 are partly built.
 - 0 with something open are in no recording.
 
@@ -41,7 +41,7 @@ None.
 | Sett | 1 | He gets his Heartsteel upgrade only if he is picked as a Heartsteel Bias | 2nd: agrim 2-2, 2-3, 2-5, 3-1 and 11 more; enemy 2-2, 2-5, 3-6, 4-6<br>Sona: agrim 2-1, 2-5, 2-6, 3-1 and 11 more; enemy 2-2, 2-3, 5-1, 6-3<br>Ionic Spark: enemy 2-6, 3-3, 3-6<br>Baron Nashor: enemy 2-5, 4-3, 5-1, 5-5 and 1 more<br>Gu Feng: agrim 3-5; enemy 2-1, 2-2, 3-1, 4-1 and 1 more<br>Kayle: enemy 2-3, 3-3, 4-3, 5-2 |
 | Taric | 1 | Who he shields is a guess: the damaged ally within 3 hexes with the lowest share of Health left. In three casts that ally was also the nearest | 2nd: enemy 3-1, 4-2<br>Sona: enemy 2-5, 3-2, 3-6, 4-6 and 1 more<br>Ionic Spark: agrim 2-1, 2-3, 2-5, 2-6 and 5 more; enemy 2-1, 3-1, 3-3, 4-1 and 2 more<br>Baron Nashor: enemy 3-2, 3-3, 4-2<br>Gu Feng: enemy 2-3, 4-3<br>Kayle: agrim 2-1, 2-2, 2-3, 2-5 and 7 more |
 | Varus | 1 | The hail lands all at once | 2nd: enemy 3-2, 4-2<br>Baron Nashor: enemy 2-6, 3-6, 4-1, 4-5 and 1 more<br>Tocker's: agrim 2-2, 2-3 |
-| Ziggs | 1 | His bomb lands 0.43s after his Mana empties next to him (one cast). Its speed over a distance is a guess.<br>Whether his bonus attack damage can crit on its own is a guess (it needs Precision here) | Sona: enemy 2-1, 3-1, 4-3, 5-6<br>Ionic Spark: enemy 2-2, 4-3<br>Baron Nashor: agrim 2-1, 2-2, 2-3; enemy 3-3<br>Gu Feng: agrim 2-1, 2-2; enemy 2-5, 3-2, 3-5, 5-2 and 1 more<br>Kayle: enemy 3-5, 5-6<br>Tocker's: agrim 1-10, 1-6, 1-7, 1-8 and 21 more<br>2nd (another player's board) |
+| Ziggs | 1 | His bomb lands 0.43s after his Mana empties next to him (one cast), and flies 4 hexes in 0.51s (one cast).<br>Whether his bonus attack damage can crit on its own is a guess (it needs Precision here) | Sona: enemy 2-1, 3-1, 4-3, 5-6<br>Ionic Spark: enemy 2-2, 4-3<br>Baron Nashor: agrim 2-1, 2-2, 2-3; enemy 3-3<br>Gu Feng: agrim 2-1, 2-2; enemy 2-5, 3-2, 3-5, 5-2 and 1 more<br>Kayle: enemy 3-5, 5-6<br>Tocker's: agrim 1-10, 1-6, 1-7, 1-8 and 21 more<br>2nd (another player's board) |
 | Zoe | 1 | After a kill, the ball is assumed to go for the farthest enemy from the one who died | 1st: agrim 2-5, 3-1<br>2nd: enemy 3-1<br>Sona: agrim 3-5, 3-6; enemy 3-3, 3-6, 4-6, 5-5<br>Ionic Spark: enemy 3-1<br>Baron Nashor: enemy 3-2<br>Kayle: enemy 4-2 |
 | Annie | 2 | How long the cast takes hasn't been read (1.1s is assumed).<br>The width of her cone (45 degrees either side) is a guess. It reaches 2 hexes and hits next to her on both sides | 1st: agrim 2-6; enemy 2-3, 2-5<br>Sona: enemy 3-3, 6-2<br>Ionic Spark: agrim 2-1, 2-2, 2-3, 2-5 and 18 more; enemy 2-5, 3-1<br>Baron Nashor: enemy 2-5, 3-3, 4-2, 5-3 and 2 more<br>Kayle: enemy 3-5, 4-2<br>Tocker's: agrim 2-10, 2-2, 2-3, 2-4 and 11 more |
 | Camille | 2 | Her cone reaches 1 hex, 60 degrees either side. That is worked out from who it hit in a real fight.<br>Her hookshot lands on the nearest enemy | 1st: enemy 2-1<br>2nd: enemy 3-2, 4-2<br>Sona: agrim 3-1, 3-2, 3-3, 3-5 and 6 more<br>Baron Nashor: enemy 2-6, 3-6<br>Gu Feng: enemy 2-6, 3-6, 5-1 |
@@ -58,7 +58,6 @@ None.
 | Samira | 2 | Her bullets are 0.1s apart (guess) | 2nd: agrim 2-5, 3-1, 3-2<br>Ionic Spark: enemy 3-5<br>Gu Feng: enemy 3-3, 3-6, 5-1, 5-5<br>Kayle: agrim 2-3, 2-5, 2-6; enemy 2-6, 3-2<br>Tocker's: agrim 2-2, 2-3 |
 | Tristana | 2 | The nearest enemy gets the final blast, together with the second (guess) | Ionic Spark: enemy 4-3<br>Gu Feng: enemy 3-2, 3-5, 5-2, 5-3<br>Tocker's: agrim 1-10, 1-8, 1-9, 2-1 and 2 more |
 | Bard | 3 | The wave goes through the most enemies (inferred: 19 recorded fights fit that better than aiming at his target) | Sona: agrim 5-2, 5-3, 5-5, 5-6 and 4 more<br>Ionic Spark: enemy 4-1, 4-2, 5-1, 5-3 and 2 more<br>Kayle: agrim 4-2, 4-3, 4-5, 4-6 and 11 more; enemy 5-6 |
-| Braum | 3 | How long the cast takes hasn't been read (1.1s is assumed) | 2nd: agrim 3-6, 4-1, 4-2, 4-3 and 4 more; enemy 4-2, 4-3<br>Sona: agrim 3-3, 3-5, 3-6, 4-1 and 5 more; enemy 3-3, 6-2, 6-3<br>Ionic Spark: enemy 2-1<br>Baron Nashor: agrim 3-5, 3-6, 4-1, 4-2 and 10 more; enemy 4-1, 4-5, 5-2<br>Kayle: agrim 2-1, 2-2, 2-3, 2-5 and 7 more; enemy 4-5 |
 | Briar | 3 | She jumps to the nearest free hex beside her new target | 1st: enemy 2-1<br>Sona: agrim 4-1, 4-2, 4-3, 4-5<br>Ionic Spark: agrim 3-1, 3-2, 3-3, 3-5 and 4 more<br>Baron Nashor: enemy 4-2<br>Gu Feng: enemy 2-6, 3-6, 5-1 |
 | Ekko | 3 | Rewinding is a heal, so Wound reduces it.<br>Damage a Shield takes is not rewound | 2nd: enemy 4-3, 4-5, 5-2<br>Sona: enemy 4-2, 5-2, 5-3, 6-1 and 1 more<br>Ionic Spark: enemy 2-5<br>Baron Nashor: agrim 4-1, 4-2, 4-3, 4-5 and 8 more; enemy 3-1, 4-6<br>Gu Feng: enemy 3-3, 5-6, 6-1<br>Kayle: agrim 3-1, 3-3, 3-6; enemy 2-5, 3-6, 4-1, 5-1 and 3 more<br>Tocker's: agrim 1-10, 1-6, 1-7, 1-8 and 21 more |
 | Syndra | 3 | How far the ball can bounce is a guess (any distance) | 1st: agrim 2-5, 3-1; enemy 2-6, 3-1<br>Sona: enemy 2-5, 3-6, 4-6, 5-5<br>Baron Nashor: enemy 3-2 |
@@ -71,7 +70,7 @@ None.
 | Jhin | 4 | That his violins pierce too, once they stay out, is read from the size of their repeats (Kayle game, 6-1) | Gu Feng: enemy 5-1, 5-5<br>Kayle: enemy 4-6, 6-1, 6-3, 6-5 and 2 more<br>Tocker's: agrim 2-10, 2-4, 2-5, 2-6 and 13 more |
 | Kayle | 4 | Swords left over when the target dies go to her next target. Really they go to someone else, but whom is a guess | Ionic Spark: enemy 4-1, 4-6, 5-3, 5-5 and 1 more<br>Gu Feng: enemy 4-3<br>Kayle: agrim 4-1, 4-2, 4-3, 4-5 and 12 more; enemy 5-6 |
 | Leona | 4 | The beams take turns between enemies within 2 hexes, or the 3 nearest if nobody is | 2nd: enemy 5-1<br>Sona: agrim 5-3, 5-5, 5-6, 6-1 and 3 more<br>Ionic Spark: enemy 4-5, 5-1, 5-2<br>Baron Nashor: enemy 5-1, 5-3, 5-5, 5-6 and 2 more<br>Gu Feng: agrim 3-1, 3-2, 3-3, 3-5 and 7 more; enemy 4-5<br>Kayle: enemy 4-3, 5-2<br>Tocker's: agrim 2-10, 2-9, 3-1, 3-2 and 7 more |
-| Locke | 4 | His nails hit everyone in line up to the farthest enemy, and he then lands beside that enemy | Ionic Spark: enemy 4-6, 5-3, 5-5, 6-2<br>Kayle: agrim 4-2, 4-3, 4-5, 4-6 and 11 more; enemy 5-6 |
+| Locke | 4 | His nails hit everyone in line up to the farthest enemy, and he then lands behind that enemy | Ionic Spark: enemy 4-6, 5-3, 5-5, 6-2<br>Kayle: agrim 4-2, 4-3, 4-5, 4-6 and 11 more; enemy 5-6 |
 | Shyvana | 4 | Her 3rd attacks are counted from when she transforms | 2nd: enemy 4-6<br>Sona: agrim 5-1; enemy 6-2<br>Ionic Spark: agrim 4-2, 4-3, 4-5, 4-6 and 7 more<br>Baron Nashor: enemy 5-3, 5-6, 6-3 |
 | Vayne | 4 | Which way she tumbles is a coin flip if both ways are free (guess) | 2nd: enemy 4-2<br>Baron Nashor: enemy 5-2<br>Gu Feng: enemy 4-3<br>Kayle: enemy 4-5 |
 | Wukong | 4 | Each enemy within 2 hexes is hit by one clone on the way out and one on the way back (guess) | Gu Feng: agrim 4-3, 4-5, 5-1, 5-2 and 4 more; enemy 4-1<br>Kayle: enemy 5-1, 5-5, 6-2 |
@@ -100,4 +99,4 @@ None.
 
 ## Nothing open
 
-Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Draven, Galio, Malzahar, Senna, Swain, Alune, Garen, Jinx, Thresh, Xayah, Twisted Fate.
+Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Braum, Draven, Galio, Malzahar, Senna, Swain, Alune, Garen, Jinx, Thresh, Xayah, Twisted Fate.

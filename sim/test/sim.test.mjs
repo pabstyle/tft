@@ -368,12 +368,20 @@ test('matched runs: a landing hex the sim could not pick is not forced', () => {
 });
 
 test("Mana from a hit is rounded in two parts, so Annie's first 7.7s in 2-6 are only her own attacks", () => {
-  for (const [over, want] of [[{}, 45], [{ tank_mana_rounded: false }, null]]) {
+  const burns = { tank_mana_from_damage_over_time: true }; // Toxin's small ticks are what the rounding shows on
+  for (const [over, want] of [[{}, 45], [burns, 45], [{ ...burns, tank_mana_rounded: false }, null]]) {
     const S = build(loadFight('fights/real/2026-12-22_2-6.json', { overrides: over }), 1), u = S.units.find(x => x.name === 'Annie'); let m; S.after(7.8, () => { m = u.mana; }); S.run();
     if (want) near(m, want); else assert.ok(m > 45.5);
   }
   const S = build(loadFight('fights/real/2026-12-22_2-5.json'), 1);
   assert.deepEqual([0.5, 0.75, 1.5, 1.61, 3.52].map(x => S.manaPart(x)), [0, 1, 1, 2, 4]);
+});
+
+test('a burn gives a Tank no Mana, the same damage from an attack does', () => {
+  const S = build(loadFight('fights/real/2026-12-22_2-5.json'), 1), tank = S.units.find(u => u.role === 'Tank' && u.usesMana), foe = S.units.find(u => u.team !== tank.team);
+  let burn, attack;
+  S.after(0.3, () => { const gain = kind => { const m = tank.mana; S.damage(foe, tank, 100, 'magic', kind); return tank.mana - m; }; burn = gain('burn'); attack = gain('attack'); }); S.run();
+  near(burn, 0); assert.ok(attack > 0);
 });
 
 const recorded25 = () => { const f = 'fights/real/2026-12-22_2-5.json', P = loadFight(f); return [P, readLuck(P, JSON.parse(readFileSync(f)).vod.luck)]; };
@@ -898,6 +906,15 @@ test("a champion can have wind-ups of its own, taking turns where there are two,
 test('a swing takes the same time at any Attack Speed up to 1.2 and less above it, and the first one starts a tick after units may set off', () => { // vod-fights/windups_in_seconds_2026-12-25.md
   const { S, u } = timed('Jax'); assert.equal(S.windup(u, 0, 0.7), 0.33); assert.equal(S.windup(u, 0, 1.2), 0.33); near(S.windup(u, 0, 2.4), 0.165, 1e-9); assert.equal(S.windup(timed('Sett').u, 0, 0.7), 0.4);
   const l = timed('Lux'); let first; const launch = l.S.launch; l.S.launch = function (x, t) { if (x === l.u) first ??= this.time; return launch.call(this, x, t); }; l.S.run(); near(first, 2 / 30 + 0.35, 0.034);
+});
+test("a champion's attacks fly at its own speed, and at 10 hexes a second without one", () => { // research finding 0007
+  const flight = (champion, o = {}) => { const S = build(prepare(spec([one(champion, { row: 3 })], [one('Leona', { row: 1 })]), patch, files, o), 1, true), u = S.units[0]; u.usesMana = false; let shot; const launch = S.launch; S.launch = function (x, t) { const n = this.log.length, r = launch.call(this, x, t), e = this.log.slice(n).find(k => k.type === 'shot' && k.u === 0); if (x === u) shot ??= e && Math.hypot(x.x - t.x, x.y - t.y) / e.dur; return r; }; S.run(); return shot; };
+  near(flight('Senna'), 19, 1); near(flight('Draven'), 7.1, 0.2); near(flight('Senna', { projectile_speed_by_champion: {} }), 10, 0.3);
+});
+test('Locke lands on the free hex behind the farthest enemy within 4 hexes, not on the near side', () => { // 12 of 14 recorded jumps, vod-fights/locke_landing_2026-12-26.md
+  const S = build(prepare(spec([one('Locke', { row: 1, col: 4 })], [one('Leona', { row: 1, col: 4 }), one('Lux', { row: 3, col: 4 })]), patch, files, {}), 1, true), u = S.units.find(x => x.name === 'Locke'); let jump, lux;
+  const dash = S.dash; S.dash = function (x, h, d) { if (x === u && !jump) { lux = this.units.find(e => e.name === 'Lux'); jump = { h, from: [u.x, u.y], to: lux.hex, free: Array.from(this.grid, (g, k) => g === -1 && DIST[k][lux.hex] === 1 ? k : -1).filter(k => k >= 0) }; } return dash.call(this, x, h, d); };
+  S.run(); const far = h => Math.hypot(X[h] - jump.from[0], Y[h] - jump.from[1]); assert.ok(jump, 'he jumped'); assert.equal(DIST[jump.h][jump.to], 1); assert.ok(jump.free.length > 2); near(far(jump.h), Math.max(...jump.free.map(far))); assert.ok(far(jump.h) > far(jump.to));
 });
 test('the event log, the counters and the board agree after every tick of every recorded fight', () => { // each time one of them differed, it hid a bug or looked like a wrong rule
   for (const d of ['23', '23b', '23c', '23d', '24', '24b']) { const dir = new URL(`../../vod-fights/blind_2026-12-${d}/`, import.meta.url);

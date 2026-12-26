@@ -2,7 +2,24 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 26, 2026
+
+**Attacks fly at each champion's own speed** (follows Codex's reading 0007, blind)
+- The sim had 10 hexes a second for everyone, a guess. The middle of 21 champions is 9.8, but they run from 7 (Gnar, Draven) to 19 (Senna), and the sim now uses each one's own. Our damage panels, from other fights, mostly agree. Abilities stay at 10. Over 113 fights nothing moves more than luck does ([comparison](research/discussion/0007-projectile-flight.md)).
+
+**How finished the project is** ([audit](https://claude.ai/artifact/TfdKcf29jgD44zjAFrt2A6))
+- agrim decided to keep going until the sim is near-perfect, and that movement has to be over 90% right before work on damage and death times starts. On 113 fights, first steps are 83% right, first casts 66% and hit sizes 45%. A perfect sim would score 98, 90 and 92 on the same measures.
+
+**Locke lands behind his target**
+- The sim put him on the near side of the farthest enemy. In 12 of 14 recorded jumps he lands on the farthest free hex beside that enemy, so the sim does that now ([readings](vod-fights/locke_landing_2026-12-26.md)). Places at 4.5s get slightly better (5 against 1), too few to tell from luck. Not blind.
+
 ## December 25, 2026
+
+**Codex's readings 0006, 0008 and 0009: wrong deaths, cast lengths, and burns** (blind)
+- Ten of 17 recorded deaths that looked doubtful were wrong by more than a second, because our reader loses a bar behind others. All ten checks were right. Five recordings' results are corrected, and nine more doubtful deaths no longer count. The sim's scores hardly move, so bad deaths weren't what makes it look wrong ([comparison](research/discussion/0006-when-units-leave.md)).
+- Burns give a Tank no Mana, where the sim guessed they do. Malzahar's beam does, with every step. Other damage over time is unchecked ([comparison](research/discussion/0009-tank-mana.md)). Braum, Ezreal and Lee Sin have read cast lengths. Annie, K'Sante and Tibbers couldn't be read and stay guesses ([comparison](research/discussion/0008-cast-lengths.md)).
+- Tanks' first casts are right in 39% of cases, everyone else's in 90%. The Mana a hit gives holds; changing it only makes casts worse. Real openings bring 236 to 261 of 592. The rest is which hits land.
+- Over 113 fights, not blind, the rule changes move the scores no more than luck does.
 
 **Requests 0007 to 0009 for Codex: how fast projectiles fly, how long six casts take, and where Tanks' Mana comes from**
 - agrim called the values nobody has measured "a gaping hole". The [requests](research/requests/) ask for the ones the sim uses most. Results of tests made beforehand are added here once the findings are in, so that the readings stay blind.

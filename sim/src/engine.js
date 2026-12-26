@@ -141,6 +141,8 @@ export class Fight {
   }
   /** The free hex beside a unit that is closest to `u`. */
   freeHexBeside(u, e) { let best = -1, d = Infinity; for (const h of NEIGHBOURS[e.hex]) if (this.grid[h] === -1 || h === u.hex) { const q = Math.hypot(X[h] - u.x, Y[h] - u.y); if (q < d) { d = q; best = h; } } return best; }
+  /** The free hex beside an enemy that is furthest from `u`, so behind them. */
+  freeHexBehind(u, e) { let best = -1, d = -1; for (const h of NEIGHBOURS[e.hex]) if (this.grid[h] === -1 || h === u.hex) { const q = Math.hypot(X[h] - u.x, Y[h] - u.y); if (q > d + 1e-9) { d = q; best = h; } } return best; }
   farthest(from, list) { return this.nearest(from, list, list.length).pop(); }
   /** Enemies along a straight line from `u` towards a unit, nearest first. */
   onLine(u, to, length = 99, halfWidth = 0.5) {
