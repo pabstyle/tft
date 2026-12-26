@@ -56,6 +56,8 @@ function augmentNote(name, a, T) {
   const need = AUGMENT_NEEDS[a?.id]?.(T), counts = STORED[a?.id];
   return [AUGMENT_NOTES[a?.id], need === true ? '' : need, counts && T.options?.stored?.[name] === undefined ? `Counts as 0 ${counts}, since the fight gives no number (options.stored)` : ''].filter(Boolean).join('. ');
 }
+/** Where the Manager spotlight always is, from its player's own view: the back row's right corner (agrim, December 26, 2026, and all 11 recorded boards that note one). */
+export const SPOTLIGHT = { row: 4, col: 7 };
 /** Everything about a fight that doesn't change between runs. */
 export function prepare(spec, patch, ruleFiles, overrides = {}) {
   const rules = resolveRules(ruleFiles, spec.rules ?? patch.rules, { ...(spec.rule_overrides ?? {}), ...overrides });
@@ -114,7 +116,8 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
     }
     const idol = T.options?.idol, idolHex = idol && fromSeat(team, idol.row, idol.col);
     if (idol && units.some(u => u.hex === idolHex)) throw new Error('The Infernal Idol is on the same hex as a champion');
-    const spotlit = [T.options?.spotlight, ...(T.options?.moreSpotlights ?? [])].filter(Boolean).map(p => fromSeat(team, p.row, p.col));
+    const spotlight = T.options?.spotlight ?? (active.some(x => x.t.id === 'DA_Manager19') ? SPOTLIGHT : null);
+    const spotlit = [spotlight, ...(T.options?.moreSpotlights ?? [])].filter(Boolean).map(p => fromSeat(team, p.row, p.col));
     const others = (T.others ?? []).map(o => { const base = [DUMMY, TOWER].find(k => k.name === o.name); if (!base) throw new Error(`Unknown unit "${o.name}"`); return { base, health: o.health, star: o.star ?? 1, hex: fromSeat(team, o.row, o.col), items: (o.items ?? []).map(item) }; });
     if (augments.some(x => x.a.id === 'DA_TheTower') && !others.some(o => o.base === TOWER)) { // the back row, as near its middle as there is room
       const col = [4, 3, 5, 2, 6, 1, 7].find(c => { const h = fromSeat(team, 4, c); return h !== idolHex && !taken.has(h) && !units.some(u => u.hex === h) && !others.some(o => o.hex === h); });

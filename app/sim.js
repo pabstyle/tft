@@ -144,7 +144,7 @@ function drawEdit() {
     const h = m_hex.fromSeat(t, i.row, i.col), x = sx(X[h]), y = sy(Y[h]); hexPath(x, y, k * .4); g.fillStyle = '#c98a2b'; g.fill(); g.fillStyle = '#10272b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${Math.max(16, k * .4)}px sans-serif`; g.fillText('♪', x, y);
   }
   for (const [h, letter] of fixtures()) { const x = sx(X[h]), y = sy(Y[h]); hexPath(x, y, k * .4); g.fillStyle = '#8a7f9c'; g.fill(); g.fillStyle = '#10272b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${Math.max(16, k * .4)}px sans-serif`; g.fillText(letter, x, y); }
-  for (const t of [0, 1]) { const p = board['ab'[t]].options.spotlight; if (p) ring(m_hex.fromSeat(t, p.row, p.col), '#fff3b0', 3); }
+  for (const t of [0, 1]) { const p = board['ab'[t]].options.spotlight ?? (traitsOf(t).some(x => x.t.name === 'Manager' && x.tier) ? m_setup.SPOTLIGHT : null); if (p) ring(m_hex.fromSeat(t, p.row, p.col), '#fff3b0', 3); }
   board.units.forEach((u, i) => {
     const x = sx(X[u.hex]), y = sy(Y[u.hex]), r = k * .36; g.globalAlpha = drag?.on && drag.unit === i && drag.kind === 'champions' ? .35 : 1;
     if (i === sel) ring(u.hex, '#ffd76a', 4);

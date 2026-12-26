@@ -541,6 +541,10 @@ test('Giant and Mighty adds 225 Health and 10%, It\'s Me, Baby and the Manager s
   assert.ok(S.units[0].maxHp > plain.maxHp * 1.1 + 225); assert.equal(S.units[0].s.amp, 0); near(S.units[1].s.amp, 0.15, 1e-9);
   const M = board({ options: { spotlight: { row: 4, col: 7 } }, units: [{ champion: 'Leona', row: 1, col: 4 }, { champion: 'Dr. Mundo', row: 1, col: 5 }, { champion: 'Zeri', row: 4, col: 7 }] }, wall), z = M.units[2], ad = z.s.ad; M.fire(z, 'start'); near(z.s.ad - ad, 0.06, 1e-9);
 });
+test('the Manager spotlight is in the back right corner unless the fight says otherwise, and only with 2 Managers', () => {
+  const gain = (first, col, options) => { const M = board({ options, units: [{ champion: first, row: 1, col: 4 }, { champion: 'Dr. Mundo', row: 1, col: 5 }, { champion: 'Zeri', row: 4, col }] }, wall), z = M.units[2], ad = z.s.ad; M.fire(z, 'start'); return +(z.s.ad - ad).toFixed(6); };
+  assert.equal(gain('Leona', 7), 0.06); assert.equal(gain('Leona', 6), 0); assert.equal(gain('Sett', 7), 0); assert.equal(gain('Leona', 6, { spotlight: { row: 4, col: 6 } }), 0.06);
+});
 test('Strange Duet II counts only allies who stand in pairs with nobody else beside them', () => {
   const S = board({ augments: ['Strange Duet II'], units: [[1, 1], [1, 2], [1, 4], [1, 5], [1, 6], [4, 7]].map(([row, col], k) => ({ champion: ['Sett', 'Jax', 'Olaf', 'Braum', 'Illaoi', 'Zoe'][k], row, col })) }, wall), was = S.units.map(u => u.s.amp); S.fireTeam(0, 'start');
   assert.deepEqual(S.units.slice(0, 6).map((u, k) => +(u.s.amp - was[k]).toFixed(2)), [0.08, 0.08, 0, 0, 0, 0]);

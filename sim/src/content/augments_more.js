@@ -198,7 +198,7 @@ export const AUGMENT_NOTES = {
 export const AUGMENT_NEEDS = {
   DA_TheTower: T => (T.others ?? []).some(o => o.name === 'The Tower') || 'The Tower is put in the back row, because the fight does not say where it stands (others)',
   DA_WeStickTogether: T => !!T.options?.stickTogether || 'The fight has to say which trait it is (options.stickTogether)',
-  DA_Augment19_Manager_StakeholderMeeting: T => !!T.options?.spotlight || 'The fight has to say where the lit hexes are (options.spotlight and moreSpotlights)',
-  DA_Augment19_Manager_StakeholderMeetingLate: T => !!T.options?.spotlight || 'The fight has to say where the lit hexes are (options.spotlight and moreSpotlights)',
+  DA_Augment19_Manager_StakeholderMeeting: T => !!(T.options?.moreSpotlights ?? T.options?.spotlight) || 'The fight has to say where the two extra lit hexes are (options.moreSpotlights)',
+  DA_Augment19_Manager_StakeholderMeetingLate: T => !!(T.options?.moreSpotlights ?? T.options?.spotlight) || 'The fight has to say where the two extra lit hexes are (options.moreSpotlights)',
   DA_MadScience: T => !!T.options?.huge || 'Who is huge and who is tiny is random in each run (options.huge)',
 };
