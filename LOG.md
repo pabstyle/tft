@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 26, 2026
 
+**A new blind test: agrim's two new games** (boards read by Codex, 0014)
+- 41 fights are predicted before anyone reads them ([Akali game](sim/predictions/2026-12-26_akali_game_23_fights.md), [Ashe and Lulu game](sim/predictions/2026-12-26b_ashe_lulu_game_18_fights.md)). Two are left out because agrim had shown them as screenshots.
+- agrim: scoring a whole fight is a waste when part of the board isn't in the sim. So every item, trait and augment on the boards was checked first, and all that do something in a fight are built. In 21 fights something the video doesn't show is missing, such as a unit's name, and those are scored on their openings only.
+- [Request 0017](research/requests/0017-openings-of-two-new-games.md) asks for the first seconds of all 41.
+
 **Request 0016 for Codex: True Damage Akali's ability**
 - agrim wants to see where her cast leaves her and how units treat her during it. The [request](research/requests/0016-true-damage-akali.md) uses the five fights we already have with her, so that agrim's two new games stay unread until their predictions are saved. Her rounds there come after that, as a check.
 

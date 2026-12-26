@@ -108,6 +108,8 @@ Each fight is on the arena of one of the two players. On a trip the picture fade
 | 8 to 10 | `A:` "2026-12-24 18-00-31.mp4", "18-09-41" and "18-13-58", movement tests | First 5s read, [tests](../tockers_2026-12-24/tests/), with their zeros. `compare_runs.py` compares two runs |
 | 11 to 13 | `A:` "2026-12-24 20-31-26.mp4" (K/DA), "20-52-04" (Lulu) and "21-07-51" (Thresh, Smeech), Tocker's Trials | Only for agrim's own units: [own_casts_2026-12-24.md](../own_casts_2026-12-24.md) |
 | 14 | `A:` "2026-12-24 23-50-26.mp4", Kayle, normal game | Done, [blind_2026-12-24b](../blind_2026-12-24b/). Its zeros are below |
+| 15 | `A:` "2026-12-26 18-39-23.mp4", True Damage Akali, normal game | Boards read, [blind_2026-12-26](../blind_2026-12-26/). Its zeros are in [0014](../../research/findings/0014-boards-of-two-new-games.md) |
+| 16 | `A:` "2026-12-26 19-34-51.mp4", Ashe and Lulu, normal game from 3-1 on | Boards read, [blind_2026-12-26b](../blind_2026-12-26b/). Its zeros are in 0014 too |
 
 Still open: which champion True Damage Akali turns to when her target dies mid-slash (not in recordings 3 to 5), and most of the cast lengths in [cast_sweep_2026-12-23.md](../cast_sweep_2026-12-23.md). Pyke is on agrim's side in the fifth recording's 5-2.
 
