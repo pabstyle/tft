@@ -66,7 +66,19 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 
 **From a guide or wiki**, and not measured: `move_speed`, `targeting` and its tolerance, Tank Mana from hits (its rounding is measured), `tank_mana_cap`, `mana_overflow`, `attack_speed_cap`, `crit_overflow`, `flat_health_3_star`, everything on overtime.
 
-**Guesses never measured**, some of them only because they hardly moved win odds: that a Manager Emblem's holder in the spotlight gets their own 20% of Mana spent, `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. Fighter Attack Speed and the extra Move Speed of Fighters were guesses of this kind and turned out wrong, so expect errors here.
+**Guesses never measured**, some of them only because they hardly moved win odds: `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. Fighter Attack Speed and the extra Move Speed of Fighters were guesses of this kind and turned out wrong, so expect errors here.
+
+## Item guesses to verify
+
+No recorded fight has these items yet. agrim wants the Fishbones one checked. When one shows up in a game, look for what settles it.
+
+| Item | What the sim assumes | What settles it |
+|---|---|---|
+| Fishbones | A taunted holder attacks only the taunter until the taunt ends, instead of random enemies | Whom a holder attacks while the taunt ring is on them |
+| Manager Emblem | A holder standing in the spotlight gets their own 20% of Mana spent | Whether their Mana bar starts at 20% right after a cast |
+| Statikk Shiv | It hits the target and the five enemies nearest it | Which enemies lose Health on every third attack |
+| Luden's Tempest | Kills by its own bolts don't set it off again | Whether a bolt's kill sends out more bolts |
+| Aegis of Dusk | 18% of Magic Resist at stage 1, and 15% more of that for each later stage | The number in its tooltip at two stages |
 
 ## Dropped rules
 
