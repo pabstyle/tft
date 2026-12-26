@@ -52,7 +52,6 @@ function fromSpec(s) {
       const boosts = (Array.isArray(u.consumables) ? u.consumables : []).map(itemOf).filter(x => x && m_items.BOOSTS[x.id]).map(x => x.name).slice(0, 20); if (boosts.length) b.units.at(-1).consumables = boosts; // charms and stat boosters used on it in earlier rounds
     }
   }
-  for (const [t, k] of ['a', 'b'].entries()) for (const i of b[k].options.instruments ?? []) { const h = m_hex.fromSeat(t, i.row, i.col); if (used.has(h)) throw new Error('Something shares a hex with an instrument'); used.add(h); }
   return b;
 }
 const KEY = 'tftsim.board.' + (D.sum ? 'replay.' : '') + (D.spec.name ?? ''), SAVED = 'tftsim.saved';
@@ -61,19 +60,32 @@ const SIDE = ['Blue', 'Red']; let side = 0; // the side a clicked champion joins
 let clip = store.get('tftsim.team'), board = fromSpec(D.spec), past = [], future = [], sel = -1, armed = null, cursor = -1, over = -1, drag = null, mode = 'edit';
 const say = t => { $('msg').textContent = t; };
 /** Every change goes through here, so it can be undone and is kept if the page reloads. */
-function change(fn) { const before = JSON.stringify(board); fn(board); if (JSON.stringify(board) === before) return; past.push(before); if (past.length > 200) past.shift(); future = []; saved(); }
+function change(fn) { const before = JSON.stringify(board); fn(board); summon(); if (JSON.stringify(board) === before) return; past.push(before); if (past.length > 200) past.shift(); future = []; saved(); }
 function saved() { store.set(KEY, toSpec()); if (sel >= board.units.length) sel = -1; refresh(); }
 const travel = (from, to) => { if (!from.length || mode !== 'edit') return; to.push(JSON.stringify(board)); board = JSON.parse(from.pop()); sel = -1; saved(); };
+/** Puts Beach Pop's instruments and the Infernal Idol on the board while their trait is active, and takes them away when it isn't. Nothing else adds or removes them (agrim).
+ *  They keep their hex. If a champion lands on it, they go to another one. */
+function summon() {
+  for (const t of [0, 1]) {
+    const T = board['ab'[t]], units = board.units.filter(u => teamOf(u) === t).map(u => { const s = seat(u.hex); return { row: s.row, col: s.col, traits: unitTraits(u) }; });
+    const s = m_setup.traitSummons(units, Object.fromEntries(traitsOf(t).map(x => [x.t.name, x.tier])), T.options, [...(T.others ?? []), ...(T.options.clones ?? [])]);
+    if (s.instruments.length) T.options.instruments = s.instruments; else delete T.options.instruments;
+    if (s.idol) T.options.idol = s.idol; else delete T.options.idol;
+  }
+}
 const unitAt = h => board.units.findIndex(u => u.hex === h);
-/** The instrument on a hex, as { t: team, j: slot }. */
-const drumAt = h => { for (const t of [0, 1]) { const j = (board['ab'[t]].options.instruments ?? []).findIndex(i => m_hex.fromSeat(t, i.row, i.col) === h); if (j >= 0) return { t, j }; } return null; }, FULL = 'An instrument is on that hex. Pick another one.';
+/** What the traits put on the board: { team, slot, name, h }. Slot is the number of an instrument, or 'idol'. */
+const summons = () => [0, 1].flatMap(team => { const o = board['ab'[team]].options, at = p => m_hex.fromSeat(team, p.row, p.col); return [...(o.instruments ?? []).map((p, slot) => ({ team, slot, name: 'Instrument', h: at(p) })), ...(o.idol ? [{ team, slot: 'idol', name: 'Infernal Idol', h: at(o.idol) }] : [])]; });
+const summonAt = h => summons().find(s => s.h === h) ?? null, STAYS = s => `The ${s.name === 'Instrument' ? 'instrument comes and goes with Beach Pop' : 'Infernal Idol comes and goes with Rock'}. Drag it to another hex.`;
+/** The hex something summoned stands on, in a board that is being changed. */
+const putSummon = (b, { team, slot }, h) => { const s = seat(h), o = b['ab'[team]].options, p = { row: s.row, col: s.col }; if (slot === 'idol') o.idol = p; else o.instruments[slot] = p; };
 /** Things a pasted board brought along that aren't champions: [hex, letter, name]. */
-const fixtures = () => [0, 1].flatMap(t => { const T = board['ab'[t]], at = p => m_hex.fromSeat(t, p.row, p.col); return [...(T.others ?? []).map(o => [at(o), o.name === 'The Tower' ? 'T' : 'D', o.name]), ...(T.options.idol ? [[at(T.options.idol), 'I', 'Infernal Idol']] : [])]; });
-function place(name, hex) { if (drumAt(hex)) return say(FULL); const fx = fixtures().find(f => f[0] === hex); if (fx) return say(`The ${fx[2]} is on that hex. Pick another one.`); const i = unitAt(hex); change(b => { const u = { champion: name, star: 2, items: [], hex }; if (i >= 0) b.units[i] = u; else b.units.push(u); }); sel = unitAt(hex); say(`${name} placed on team ${'AB'[teamOf(board.units[sel])]}.`); refresh(); }
+const fixtures = () => [0, 1].flatMap(t => { const T = board['ab'[t]], at = p => m_hex.fromSeat(t, p.row, p.col); return (T.others ?? []).map(o => [at(o), o.name === 'The Tower' ? 'T' : 'D', o.name]); });
+function place(name, hex) { const fx = fixtures().find(f => f[0] === hex); if (fx) return say(`The ${fx[2]} is on that hex. Pick another one.`); const i = unitAt(hex); change(b => { const u = { champion: name, star: 2, items: [], hex }; if (i >= 0) b.units[i] = u; else b.units.push(u); }); sel = unitAt(hex); say(`${name} placed on team ${'AB'[teamOf(board.units[sel])]}.`); refresh(); }
 /** Clicked in the list: goes on the side being filled, front row first for melee and back row first for ranged, from the middle out. */
 function add(name) {
   const rows = champOf(name).stats.range > 2 ? [4, 3, 2, 1] : [1, 2, 3, 4];
-  for (const r of rows) for (const c of [4, 3, 5, 2, 6, 1, 7]) { const h = m_hex.fromSeat(side, r, c); if (unitAt(h) < 0 && !drumAt(h)) return place(name, h); }
+  for (const r of rows) for (const c of [4, 3, 5, 2, 6, 1, 7]) { const h = m_hex.fromSeat(side, r, c); if (unitAt(h) < 0 && !summonAt(h) && !fixtures().some(f => f[0] === h)) return place(name, h); }
   say(`The ${SIDE[side].toLowerCase()} side is full.`);
 }
 /** Why a champion can't take an item, or nothing if they can. */
@@ -85,24 +97,24 @@ function refuse(name, i) {
 function give(name, i) { const no = refuse(name, i); if (no) return say(no); change(b => b.units[i].items.push(name)); sel = i; say(`${name} given to ${board.units[i].champion}.`); refresh(); }
 function pass(i, j, to) { if (to === i) return; const n = board.units[i].items[j], no = refuse(n, to); if (no) return say(no); change(b => { b.units[i].items.splice(j, 1); b.units[to].items.push(n); }); sel = to; say(`${n} moved to ${board.units[to].champion}.`); refresh(); }
 function takeItem(i, j) { const n = board.units[i].items[j]; change(b => b.units[i].items.splice(j, 1)); say(`${n} removed from ${board.units[i].champion}.`); }
-function move(i, hex) { if (drumAt(hex)) return say(FULL); const j = unitAt(hex); if (j === i) return; change(b => { if (j >= 0) b.units[j].hex = b.units[i].hex; b.units[i].hex = hex; }); }
+function move(i, hex) { const fx = fixtures().find(f => f[0] === hex); if (fx) return say(`The ${fx[2]} is on that hex. Pick another one.`); const j = unitAt(hex), s = summonAt(hex); if (j === i) return; change(b => { const from = b.units[i].hex; if (j >= 0) b.units[j].hex = from; b.units[i].hex = hex; if (s && seat(from).t === s.team) putSummon(b, s, from); }); }
 function remove(i) { const n = board.units[i].champion; sel = -1; change(b => b.units.splice(i, 1)); say(`${n} removed. Undo brings it back.`); }
-/** Put an instrument in a slot, whether it's new or already on the board. */
-function setDrum(team, slot, h) {
-  const s = seat(h), on = drumAt(h); if (on && on.t === team && on.j === slot) return true;
-  if (s.t !== team) say(`That instrument goes on team ${'AB'[team]}'s side.`); else if (unitAt(h) >= 0) say('A champion is standing there. Pick an empty hex.'); else if (on) say(FULL);
-  else { change(b => { const o = b['ab'[team]].options, l = o.instruments ??= []; l[Math.min(slot, l.length)] = { row: s.row, col: s.col }; }); say('Instrument placed. Champions who start next to it are empowered.'); return true; }
+/** Move something a trait summoned. Whatever stands on the new hex swaps with it. */
+function moveSummon(s, h) {
+  const from = summons().find(x => x.team === s.team && x.slot === s.slot)?.h; if (from === undefined || from === h) return true;
+  if (seat(h).t !== s.team) return say(`It has to stay on team ${'AB'[s.team]}'s side.`); const fx = fixtures().find(f => f[0] === h); if (fx) return say(`The ${fx[2]} is on that hex. Pick another one.`);
+  const i = unitAt(h), other = summonAt(h); change(b => { if (i >= 0) b.units[i].hex = from; if (other) putSummon(b, other, from); putSummon(b, s, h); });
+  say(s.slot === 'idol' ? 'Infernal Idol moved.' : 'Instrument moved. Champions who start next to it are empowered.'); return true;
 }
-function dropDrum({ t, j }) { change(b => { const o = b['ab'[t]].options; o.instruments.splice(j, 1); if (!o.instruments.length) delete o.instruments; }); say('Instrument removed.'); }
 const disarm = () => { armed = null; marks(); };
 /** A tap or click on the board, never the end of a drag: place what was picked from the lists, or select a champion and step its stars. */
 function press(h) {
   if (h < 0) { sel = -1; disarm(); return refresh(); }
-  const i = unitAt(h), a = armed, drum = drumAt(h);
+  const i = unitAt(h), a = armed, s = summonAt(h);
   if (a?.kind === 'items') { if (i < 0) return say('Pick a champion on the board to give it this item.'); disarm(); return give(a.name, i); }
-  if (a?.kind === 'instrument') { if (a.placed && drum && drum.t === a.team && drum.j === a.slot) { disarm(); return dropDrum(drum); } if (setDrum(a.team, a.slot, h)) disarm(); return; }
-  if (a && (i < 0 || board.units[i].champion !== a.name)) { if (!drum) disarm(); return place(a.name, h); }
-  if (drum) { armed = { kind: 'instrument', team: drum.t, slot: drum.j, placed: true }; return say('Pick a hex to move the instrument to, or press it again to remove it.'); }
+  if (a?.kind === 'summon') { if (moveSummon(a, h)) disarm(); return; }
+  if (a && (i < 0 || board.units[i].champion !== a.name)) { disarm(); return place(a.name, h); }
+  if (s) { armed = { kind: 'summon', ...s }; return say(`Pick a hex to move the ${s.name === 'Instrument' ? 'instrument' : s.name} to.`); }
   disarm(); sel = i; if (i >= 0) { setStar(board.units[i].star % 3 + 1); say(`${board.units[i].champion} is now ${board.units[i].star} star.`); } refresh();
 }
 
@@ -140,10 +152,8 @@ function drawEdit() {
   floor();
   const ring = (h, c, w) => { hexPath(sx(X[h]), sy(Y[h]), k * 0.52); g.strokeStyle = c; g.lineWidth = w; g.stroke(); };
   if (over >= 0) ring(over, '#ffd76a', 4); if (cursor >= 0 && document.activeElement === cv) ring(cursor, '#fff', 3);
-  for (const t of [0, 1]) for (const i of board['ab'[t]].options.instruments ?? []) {
-    const h = m_hex.fromSeat(t, i.row, i.col), x = sx(X[h]), y = sy(Y[h]); hexPath(x, y, k * .4); g.fillStyle = '#c98a2b'; g.fill(); g.fillStyle = '#10272b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${Math.max(16, k * .4)}px sans-serif`; g.fillText('♪', x, y);
-  }
-  for (const [h, letter] of fixtures()) { const x = sx(X[h]), y = sy(Y[h]); hexPath(x, y, k * .4); g.fillStyle = '#8a7f9c'; g.fill(); g.fillStyle = '#10272b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${Math.max(16, k * .4)}px sans-serif`; g.fillText(letter, x, y); }
+  const things = [...summons().filter(s => !(drag?.on && drag.kind === 'summon' && drag.team === s.team && drag.slot === s.slot)).map(s => [s.h, ...FACE(s)]), ...fixtures().map(([h, letter]) => [h, letter, '#8a7f9c'])];
+  for (const [h, letter, colour] of things) { const x = sx(X[h]), y = sy(Y[h]); hexPath(x, y, k * .4); g.fillStyle = colour; g.fill(); g.fillStyle = '#10272b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${Math.max(16, k * .4)}px sans-serif`; g.fillText(letter, x, y); }
   for (const t of [0, 1]) { const p = board['ab'[t]].options.spotlight ?? (traitsOf(t).some(x => x.t.name === 'Manager' && x.tier) ? m_setup.SPOTLIGHT : null); if (p) ring(m_hex.fromSeat(t, p.row, p.col), '#fff3b0', 3); }
   board.units.forEach((u, i) => {
     const x = sx(X[u.hex]), y = sy(Y[u.hex]), r = k * .36; g.globalAlpha = drag?.on && drag.unit === i && drag.kind === 'champions' ? .35 : 1;
@@ -156,18 +166,18 @@ function drawEdit() {
 }
 
 // ---- pointer, touch and keyboard -----------------------------------------------------------------
-// drag = { kind, name, x, y, id, on } plus unit (from the board), item (its slot) or team and slot (an instrument).
+// drag = { kind, name, x, y, id, on } plus unit (from the board), item (its slot) or team and slot (something a trait summoned).
 // Uses pointer events and capture, not the browser's own drag and drop, which misbehaves inside embedded pages.
 let dropped = false, lastPointer = 'mouse';
-const drumIcon = () => el('span', 'ic drum', '♪');
+const FACE = s => (s.slot === 'idol' ? ['I', '#8a7f9c'] : ['♪', '#c98a2b']), summonIcon = s => { const [letter, colour] = FACE(s), o = el('span', 'ic drum', letter); o.style.background = colour; return o; };
 function begin(e, d) {
   if (e.button || e.ctrlKey) return; stop(); dropped = false; drag = { ...d, x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
   try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
 }
 const inside = e => { const b = $('stage').getBoundingClientRect(), c = cv.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= c.top - 10 && e.clientY <= c.bottom; };
 function follow(e) {
-  const h = hexAt(e), i = unitAt(h); drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; drag.ghost.classList.toggle('off', drag.placed && !inside(e));
-  over = h < 0 || (drag.kind === 'items' ? i < 0 : drag.kind === 'instrument' ? i >= 0 || seat(h).t !== drag.team : drumAt(h)) ? -1 : h; draw();
+  const h = hexAt(e), i = unitAt(h); drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; drag.ghost.classList.toggle('off', drag.placed && drag.kind !== 'summon' && !inside(e));
+  over = h < 0 || (drag.kind === 'items' ? i < 0 : drag.kind === 'summon' && seat(h).t !== drag.team) ? -1 : h; draw();
 }
 function stop() { drag?.ghost?.remove(); drag = null; over = -1; document.body.classList.remove('dragging'); }
 addEventListener('pointermove', e => {
@@ -175,7 +185,7 @@ addEventListener('pointermove', e => {
   if (e.pointerType === 'mouse' && !(e.buttons & 1)) { stop(); return draw(); } // let go somewhere we couldn't see
   if (!drag.on) {
     if (drag.kind === 'none' || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return; drag.on = true; armed = null; marks(); document.body.classList.add('dragging');
-    const o = drag.kind === 'instrument' ? drumIcon() : icon(drag.kind, drag.kind === 'items' ? itemOf(drag.name) : champOf(drag.name)); o.id = 'ghost'; document.body.append(o); drag.ghost = o;
+    const o = drag.kind === 'summon' ? summonIcon(drag) : icon(drag.kind, drag.kind === 'items' ? itemOf(drag.name) : champOf(drag.name)); o.id = 'ghost'; document.body.append(o); drag.ghost = o;
   }
   follow(e);
 });
@@ -186,7 +196,7 @@ addEventListener('pointerup', e => {
   if (d.kind === 'items') {
     if (d.placed) { if (i >= 0) pass(d.unit, d.item, i); else if (away) takeItem(d.unit, d.item); }
     else if (i >= 0) give(d.name, i); else if (!away) say('Drop items onto a champion.');
-  } else if (d.kind === 'instrument') { if (h >= 0) setDrum(d.team, d.slot, h); else if (d.placed && away) dropDrum({ t: d.team, j: d.slot }); }
+  } else if (d.kind === 'summon') { if (h >= 0) moveSummon(d, h); else if (away) say(STAYS(d)); }
   else if (d.placed) { if (h >= 0) { move(d.unit, h); sel = d.unit; } else if (away) remove(d.unit); }
   else if (h >= 0) place(d.name, h);
   refresh();
@@ -194,27 +204,27 @@ addEventListener('pointerup', e => {
 addEventListener('pointercancel', () => { stop(); draw(); }); addEventListener('blur', () => { if (drag) { stop(); draw(); } });
 addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true); addEventListener('dragstart', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
-  if (mode !== 'edit') return; const { h, i, j } = hit(e), drum = drumAt(h); cursor = h;
+  if (mode !== 'edit') return; const { h, i, j } = hit(e), s = summonAt(h); cursor = h;
   if (i >= 0 && j >= 0 && !armed) begin(e, { kind: 'items', name: board.units[i].items[j], unit: i, item: j, placed: true, board: true, h });
   else if (i >= 0) begin(e, { kind: 'champions', name: board.units[i].champion, unit: i, placed: true, board: true, h });
-  else if (drum) begin(e, { kind: 'instrument', team: drum.t, slot: drum.j, placed: true, board: true, h });
+  else if (s) begin(e, { kind: 'summon', ...s, placed: true, board: true });
   else begin(e, { kind: 'none', board: true, h });
 });
-cv.addEventListener('pointermove', e => { if (!drag && mode === 'edit') { const { h, i, j } = hit(e); cv.classList.toggle('grab', i >= 0 || !!drumAt(h)); cv.title = j >= 0 ? board.units[i].items[j] : i >= 0 ? board.units[i].champion : ''; } });
+cv.addEventListener('pointermove', e => { if (!drag && mode === 'edit') { const { h, i, j } = hit(e); const s = summonAt(h); cv.classList.toggle('grab', i >= 0 || !!s); cv.title = j >= 0 ? board.units[i].items[j] : i >= 0 ? board.units[i].champion : s?.name ?? ''; } });
 // Right click removes. A long press on a phone also sends this event, so it is ignored there.
 cv.addEventListener('contextmenu', e => {
   if (mode !== 'edit') return; e.preventDefault(); if ((e.pointerType || lastPointer) === 'touch') return;
   if (drag?.on || armed) { stop(); disarm(); say(''); return draw(); }
-  stop(); const { h, i, j } = hit(e), drum = drumAt(h); if (j >= 0) takeItem(i, j); else if (i >= 0) remove(i); else if (drum) dropDrum(drum);
+  stop(); const { h, i, j } = hit(e), s = summonAt(h); if (j >= 0) takeItem(i, j); else if (i >= 0) remove(i); else if (s) say(STAYS(s));
 });
 $('editSide').addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') { e.preventDefault(); if (armed) { disarm(); say(''); } } });
 // Dragging something on the board by finger shouldn't scroll the page. Touching an empty hex still does.
-cv.addEventListener('touchstart', e => { if (mode !== 'edit') return; const { h, i } = hit(e.touches[0]); if (i >= 0 || drumAt(h)) e.preventDefault(); }, { passive: false });
+cv.addEventListener('touchstart', e => { if (mode !== 'edit') return; const { h, i } = hit(e.touches[0]); if (i >= 0 || summonAt(h)) e.preventDefault(); }, { passive: false });
 cv.addEventListener('keydown', e => {
   if (mode !== 'edit') return; const go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-  if (go) { e.preventDefault(); if (cursor < 0) cursor = 24; else { const c = cursor % 7 + go[0], r = Math.floor(cursor / 7) + go[1]; if (c >= 0 && c < 7 && r >= 0 && r < 8) cursor = r * 7 + c; } const u = board.units[unitAt(cursor)], s = seat(cursor); say(`Team ${'AB'[s.t]}, row ${s.row} from the front, column ${s.col}${u ? `: ${u.champion}, ${u.star} star` : ', empty'}`); draw(); }
+  if (go) { e.preventDefault(); if (cursor < 0) cursor = 24; else { const c = cursor % 7 + go[0], r = Math.floor(cursor / 7) + go[1]; if (c >= 0 && c < 7 && r >= 0 && r < 8) cursor = r * 7 + c; } const u = board.units[unitAt(cursor)], s = seat(cursor); say(`Team ${'AB'[s.t]}, row ${s.row} from the front, column ${s.col}${u ? `: ${u.champion}, ${u.star} star` : summonAt(cursor) ? `: ${summonAt(cursor).name}` : ', empty'}`); draw(); }
   else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (cursor >= 0) press(cursor); }
-  else if ((e.key === 'Delete' || e.key === 'Backspace') && (unitAt(cursor) >= 0 || drumAt(cursor))) { e.preventDefault(); if (drumAt(cursor)) dropDrum(drumAt(cursor)); else remove(unitAt(cursor)); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && (unitAt(cursor) >= 0 || summonAt(cursor))) { e.preventDefault(); if (summonAt(cursor)) say(STAYS(summonAt(cursor))); else remove(unitAt(cursor)); }
 });
 cv.addEventListener('focus', () => draw()); cv.addEventListener('blur', () => draw());
 addEventListener('keydown', e => {
@@ -244,7 +254,7 @@ function tile(kind, name, face, title, what) {
     if (kind === 'champions' && e.detail && lastPointer !== 'touch') { disarm(); return add(name); } // by finger or keyboard, pick it and then pick a hex
     if (kind === 'items' && what.kind === 'items' && sel >= 0) return give(name, sel);
     armed = armed?.tile === name ? null : { ...what, tile: name }; marks();
-    say(!armed ? '' : what.kind === 'items' ? `Now pick a champion to give it ${name}.` : `Now pick a hex${what.kind === 'instrument' ? ` on team ${'AB'[what.team]}'s side` : ''} to place ${name}.`);
+    say(!armed ? '' : what.kind === 'items' ? `Now pick a champion to give it ${name}.` : `Now pick a hex to place ${name}.`);
     if (armed && cv.getBoundingClientRect().top < -40) cv.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); // on a phone the lists sit under the board
   };
   return b;
@@ -254,24 +264,21 @@ function grid() {
   for (const kind in LIST) {
     const f = $(LIST[kind][1]).value, champ = kind === 'champions', l = lists[kind].filter(x => q ? x.name.toLowerCase().includes(q) || (x.traits ?? []).some(t => t.toLowerCase().includes(q)) : !f || (champ ? String(x.cost) === f : groupOf(x) === f));
     const tiles = l.map(x => tile(kind, x.name, icon(kind, x), champ ? `${x.name}: ${x.traits.join(', ')}. ${STATUS[m_setup.buildStatus(x, patch)]}` : `${x.name}${x.stats ? ': ' + x.stats : ''}. ${x.text}`, { kind, name: x.name }));
-    if (!champ && !q) tiles.unshift(...drumsLeft().map(d => tile(kind, `Instrument, team ${'AB'[d.team]}`, drumIcon(), 'Beach Pop instrument. Put it on an empty hex next to your champions.', { kind: 'instrument', ...d })));
     $(LIST[kind][0]).replaceChildren(...(tiles.length ? tiles : [el('p', 'soft', `No ${kind} match.`)]));
   }
-  drumKey = JSON.stringify(drumsLeft()); marks();
+  marks();
 }
 function marks() { for (const b of document.querySelectorAll('.tile')) b.setAttribute('aria-pressed', armed?.tile === b.dataset.name); }
 const showTab = kind => { for (const q in LIST) { $(LIST[q][2]).setAttribute('aria-selected', q === kind); $(LIST[q][3]).toggleAttribute('data-off', q !== kind); } disarm(); };
 $('tabC').onclick = () => showTab('champions'); $('tabI').onclick = () => showTab('items'); $('find').oninput = grid;
 $('how').textContent = matchMedia('(pointer:coarse)').matches ? 'Tap a champion or item, then tap where it goes. Drag champions on the board to move them, or tap one to change its stars.' : 'Click a champion to add it, or drag it where you want it. Click one on the board to change its stars. Right click to remove.';
-const traitsOf = i => m_setup.teamTraits(board.units.filter(u => teamOf(u) === i).map(u => ({ name: u.champion, star: u.star, traits: m_setup.unitTraits(champOf(u.champion), u.items.map(itemOf), patch) })), patch);
-/** Beach Pop instruments a team has but hasn't put down. */
-let drumKey = '';
-const drumsLeft = () => [0, 1].flatMap(team => { const n = Math.min(2, traitsOf(team).find(x => x.t.name === 'Beach Pop')?.tier ?? 0), used = board['ab'[team]].options.instruments?.length ?? 0; return used < n ? [{ team, slot: used }] : []; });
+const unitTraits = u => m_setup.boardTraits(champOf(u.champion), u.items.map(itemOf), patch, board['ab'[teamOf(u)]].options.sonaBand);
+const traitsOf = i => m_setup.teamTraits(board.units.filter(u => teamOf(u) === i).map(u => ({ name: u.champion, star: u.star, traits: unitTraits(u) })), patch);
 
 // ---- everything around the board -----------------------------------------------------------------
 const setStar = n => { change(d => { d.units[sel].star = n; }); };
 function refresh() {
-  const u = board.units[sel]; $('unit').hidden = !u; $('intro').hidden = !!u; if (JSON.stringify(drumsLeft()) !== drumKey) grid();
+  const u = board.units[sel]; $('unit').hidden = !u; $('intro').hidden = !!u;
   if (u) {
     const c = champOf(u.champion); $('uIcon').replaceChildren(icon('champions', c)); $('uName').textContent = c.name; $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. ${STATUS[m_setup.buildStatus(c, patch)]}`; if (u.consumables) $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. With ${u.consumables.join(', ')}`; $('uInfo').title = $('uInfo').textContent;
     $('uStars').replaceChildren(...[1, 2, 3].map(n => { const b = el('button', '', n + '★'); b.setAttribute('aria-pressed', n === u.star); b.setAttribute('aria-label', n + ' star'); b.onclick = () => setStar(n); return b; }));
@@ -451,7 +458,7 @@ $('panels').replaceChildren(...Object.entries(PANELS).map(([k, p]) => { const b 
 const boardKey = s => { const { name: _n, arena: _a, ...o } = toSpec(fromSpec(s)); for (const t of ['a', 'b']) o[t].units.sort((x, y) => x.row - y.row || x.col - y.col); return JSON.stringify(o); };
 /** What the game's own panels said, if this is exactly the board of a recorded fight. */
 function realNumbers() { const key = boardKey(P.spec); for (const f of (app.recorded ?? []).flatMap(g => g.fights)) if (f.real) try { if (boardKey(f.spec) === key) return f.real; } catch { /* from an older patch */ } return null; }
-/** One row for every unit in the fight, so also the Infernal Idol and clones. "Usual" is the middle of all runs. */
+/** One row for every unit in the fight, so also the Infernal Idol and clones. A team's ghouls share a row, as in the game. "Usual" is the middle of all runs. */
 function table() {
   const q = sum, one = q.runs === 1, p = PANELS[panel], real = realNumbers(), shown = real && ['a', 'b'].some(t => Object.values(real[t]).some(x => x[panel])), names = q.units.map(u => u.team + u.name);
   for (const b of $('panels').children) b.setAttribute('aria-pressed', b.dataset.k === panel);
@@ -460,9 +467,9 @@ function table() {
   rows = q.units.map((u, i) => {
     const t = +(u.team === 'b'), d = el('div', 'u' + (t && q.units[i - 1]?.team === 'a' ? ' sideB' : '')), h = el('div', 'bar2'), n = el('span'), bars = p.parts.map(([, c]) => { const b = el('i'); b.style.background = c ?? (t ? 'var(--b)' : 'var(--a)'); h.append(b); return b; });
     const two = names.filter(x => x === names[i]).length > 1, cell = { 'This run': n, Usual: el('span', '', String(Math.round(u[panel].typical))), Real: el('span', '', (!two && real?.[u.team][u.name]?.[panel]) || '–'), Lives: el('span', 'soft', pc(u.survives).replace('under 1', '<1').replace('over 99', '>99')) };
-    const name = el('b', '', u.name); name.title = u.name; d.append(icon('champions', champOf(u.name) ?? { id: '', name: u.name }), name, h, ...cols.map(c => cell[c])); return { d, bars, n, t, i };
+    const name = el('b', '', u.name); name.title = u.name; d.append(icon('champions', champOf(u.name) ?? { id: '', name: u.name }), name, h, ...cols.map(c => cell[c])); return { d, bars, n, t, i, late: u.late && u.name };
   });
-  $('dmg').replaceChildren(head, ...rows.slice().sort((x, y) => x.t - y.t || x.i - y.i).map(r => r.d));
+  $('dmg').replaceChildren(head, ...rows.slice().sort((x, y) => x.t - y.t || !!x.late - !!y.late || x.i - y.i).map(r => r.d));
 }
 const at = (now, i) => { const F = S.frames; let a = Math.min(F.length - 1, Math.floor(now * 10)); while (a > 0 && F[a][0] > now) a--; while (a < F.length - 1 && F[a + 1][0] <= now) a++; const p = F[a][1][i], n = F[Math.min(a + 1, F.length - 1)], q = n[1][i];
   if (!p) return null; if (!q || n[0] <= F[a][0]) return p; const f = (now - F[a][0]) / (n[0] - F[a][0]), r = p.slice(); for (const j of [0, 1, 2, 4]) r[j] = p[j] + (q[j] - p[j]) * f; return r; };
@@ -489,8 +496,8 @@ function drawFight() {
     const edge = cast ? 50 : 18, tx = Math.max(edge, Math.min(W - edge, sx(p[0]) + (cast ? 0 : e.lane === 'attack' ? -.25 : .25) * k)), ty = Math.max(10, sy(p[1]) - k * (cast ? .62 + age * .3 : e.slot * .22 + age * .2 - .08)); g.strokeText(text, tx, ty); g.fillText(text, tx, ty); g.globalAlpha = 1; }
   $('seek').value = t; $('clock').textContent = `${t.toFixed(1)} / ${S.over.time.toFixed(1)}s`; $('play').textContent = playing ? 'Pause' : t >= S.over.time ? 'Replay' : 'Play';
   const F = S.frames; let f = Math.min(F.length - 1, Math.ceil(t * 10)); while (f > 0 && F[f][0] > t + 1e-6) f--;
-  const parts = PANELS[panel].parts.map(([k, , less]) => F[f][2].map(x => x[k] - (less ? x[less] : 0))), tot = F[f][2].map((_, i) => parts.reduce((n, l) => n + l[i], 0)), m = Math.max(500, ...tot);
-  rows.forEach((o, i) => { o.bars.forEach((b, j) => { b.style.width = 100 * parts[j][i] / m + '%'; }); o.n.textContent = tot[i]; o.d.classList.toggle('dead', !pos[i]); });
+  const parts = PANELS[panel].parts.map(([k, , less]) => F[f][2].map(x => x[k] - (less ? x[less] : 0))), own = rows.map(o => S.units.flatMap((u, i) => (i < F[f][2].length && (o.late ? u.late && u.name === o.late && u.team === o.t : !u.late && i === o.i) ? [i] : []))), sums = parts.map(l => own.map(is => is.reduce((n, i) => n + l[i], 0))), tot = own.map((_, r) => sums.reduce((n, l) => n + l[r], 0)), m = Math.max(500, ...tot);
+  rows.forEach((o, r) => { o.bars.forEach((b, j) => { b.style.width = 100 * sums[j][r] / m + '%'; }); o.n.textContent = tot[r]; o.d.classList.toggle('dead', !own[r].some(i => pos[i])); });
 }
 function tick(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing && S && mode === 'fight' && !away()) { t = Math.min(S.over.time, t + dt * $('speed').value); if (t >= S.over.time) playing = false; draw(); } requestAnimationFrame(tick); }
 $('play').onclick = () => { if (t >= S.over.time) t = 0; playing = !playing; draw(); }; $('seek').oninput = e => { playing = false; t = +e.target.value; draw(); };
@@ -499,7 +506,7 @@ $('usual').onclick = () => { load(sum.typical_run_seed); playing = true; }; $('a
 // ---- start ---------------------------------------------------------------------------------------
 function start(h) {
   // What someone was building comes back after a reload, unless this page was made to show one fight.
-  clip ??= h?.team ?? null; const kept = h?.spec ?? (D.sum ? null : store.get(KEY)); if (kept) try { board = fromSpec(kept); } catch { /* from an older patch: keep the example */ }
+  clip ??= h?.team ?? null; const kept = h?.spec ?? (D.sum ? null : store.get(KEY)); if (kept) try { board = fromSpec(kept); } catch { /* from an older patch: keep the example */ } summon();
   drawSaved(); picker(); if (D.sum && !h?.spec) { P = m_setup.prepare({ ...D.spec, patch: patch.patch }, patch, D.rules); sum = D.sum; show('fight'); } refresh(); size(); requestAnimationFrame(n => { last = n; tick(n); });
 }
 const ro = new ResizeObserver(size); ro.observe(view); ro.observe($('editBar')); addEventListener('resize', size);

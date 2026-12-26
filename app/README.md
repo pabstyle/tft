@@ -39,3 +39,5 @@ Next to the replay, Damage, Blocked and Shields and healing count up like the pa
 ## Simulator controls
 
 "Watch one fight" plays a single random fight at once, and "Run odds" does the many runs. "Copy this board" gives a fight file. Drag to place, move, swap or hand over items, click a champion in the list to add it to the side shown by "Add to" (front rows for melee, back rows for ranged), click one on the board to step its stars, right click to remove. A drag never counts as a click. Copy and Paste next to Blue (team A) and Red (team B) move one team, mirrored, with its items, instruments and level.
+
+Beach Pop's instruments and the Infernal Idol appear when their trait turns on and go when it turns off (`summon()` in `sim.js`). Drag one, or press it and then a hex, to move it. A champion on that hex swaps with it. Nothing else adds or removes them.

@@ -51,7 +51,7 @@ test('real panel numbers are read from tables and from sentences', () => {
   assert.deepEqual(p.a, { Sett: { damage: '10', blocked: '≤20' } }); assert.equal(p.b.Zoe, undefined, 'two of one champion can\'t be told apart');
 });
 test('every real panel number belongs to a unit on its board', () => {
-  for (const g of fights()) for (const f of g.fights) if (f.real) { const P = loadFight(f.spec), names = build(P, 1).units.map(u => 'ab'[u.team] + u.name); for (const t of ['a', 'b']) for (const n of Object.keys(f.real[t])) if (!/^Ionic Spark|ghoul|flame| 2$|^Infernal Idol/.test(n)) assert.ok(names.includes(t + n), `${g.title}, ${f.round}: ${t} ${n}`); }
+  for (const g of fights()) for (const f of g.fights) if (f.real) { const P = loadFight(f.spec), names = build(P, 1).units.map(u => 'ab'[u.team] + u.name); for (const t of ['a', 'b']) for (const n of Object.keys(f.real[t])) if (!/^Ionic Spark|Pentakill Ghoul|flame| 2$|^Infernal Idol/.test(n)) assert.ok(names.includes(t + n), `${g.title}, ${f.round}: ${t} ${n}`); }
 });
 
 test('a round with an item added mid-fight is labelled', () => assert.deepEqual(fights().flatMap(g => g.fights.filter(f => f.lateItem).map(f => `${g.title}, ${f.round}`)), ['December 23, second recording, 5-1']));

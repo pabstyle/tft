@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 26, 2026
 
+**Beach Pop's instruments, the Infernal Idol and Pentakill's ghouls join by themselves**
+- agrim: an instrument or the Idol comes with its trait, and that is the only way to get one. The sim and the app put them on the board when the trait turns on and take them off when it turns off. In the app they can be dragged to another hex, but not added or removed. The 43 recorded teams that have one keep the hexes read from the recording; they are in all sorts of places, so the hex is the player's choice and only the starting one is ours.
+- Pentakill now summons its ghouls, and the Iron Maiden at (7). The Idol has his blast at Rock (5) and his bolts at Rock (7). No recorded fight has either of those tiers, so the Maiden, blast and bolts are checked against the texts only.
+- On the 26 recorded fights with Pentakill, more changes than luck alone gives, but about as much gets better as worse. What is guessed about the ghouls is asked in [request 0015](research/requests/0015-ghouls.md).
+
 **Seven artifacts that only gave stats**
 - Aegis of Dusk, Hellfire Hatchet, Hullcrusher, Luden's Tempest, Sniper's Focus, Statikk Shiv and Titanic Hydra now do what their texts say (agrim asked for the easy ones). No recorded fight has any of them, so they are checked against the texts only; three guesses are in [sim/README.md](sim/README.md). Fishbones came after them: each attack picks a new random target in range, the ability goes to the latest one, and the holder has 2 more range (agrim). Mittens, Cappa Juice and Zz'Rot Portal still give only stats.
 

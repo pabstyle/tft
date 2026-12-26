@@ -5,7 +5,7 @@ export function runMany(P, { runs = 1000, seed = 1 } = {}) {
   const res = [];
   for (let k = 0; k < runs; k++) {
     const S = build(P, seed + k), o = S.run();
-    res.push({ seed: seed + k, winner: o.winner, time: o.time, units: S.units.map(u => ({ team: u.team, name: u.name, star: u.star, panel: S.panel(u), dead: u.dead, hp: u.dead ? 0 : u.hp / u.maxHp, ...u.stats })) });
+    res.push({ seed: seed + k, winner: o.winner, time: o.time, units: S.units.map(u => ({ team: u.team, name: u.name, star: u.star, panel: S.panel(u), late: u.late, dead: u.dead, hp: u.dead ? 0 : u.hp / u.maxHp, ...u.stats })) });
   }
   return res;
 }
@@ -22,11 +22,14 @@ export function summarise(P, res) {
   const usual = wins[0] >= wins[1] ? 0 : 1, pool = res.filter(r => r.winner === usual), src = pool.length ? pool : res;
   const alive = r => r.units.filter(u => !u.dead).length, mt = quantile(src.map(r => r.time).sort((a, b) => a - b), .5), ma = quantile(src.map(alive).sort((a, b) => a - b), .5);
   const typical = src.reduce((b, r) => { const d = Math.abs(r.time - mt) / 3 + Math.abs(alive(r) - ma); return d < b.d ? { d, seed: r.seed } : b; }, { d: Infinity }).seed;
+  // Units that joined during the fight, such as Pentakill's ghouls, differ from run to run. All of one kind on a team share a row, as in the game's panels.
+  const fixed = res[0].units.filter(u => !u.late).length, kinds = new Map(); for (const r of res) for (const u of r.units.slice(fixed)) kinds.set(u.team + u.name, { team: u.team, name: u.name, star: u.star });
+  const row = (u, own, extra) => { const l = res.map(own), sum = f => l.map(k => k.reduce((a, x) => a + f(x), 0)); return { team: 'ab'[u.team], name: u.name, star: u.star, ...extra, survives: l.filter(k => k.some(x => !x.dead)).length / n, damage: spread(sum(x => x.panel.damage)), blocked: spread(sum(x => x.panel.blocked)), healing: spread(sum(x => x.panel.healed + x.panel.shielded)), casts: spread(sum(x => x.casts)) }; };
   return {
     patch: P.patch.patch, rules: P.rules.id, runs: n, win_share: { a: wins[0] / n, b: wins[1] / n, draw: draws / n }, a_win_range_95: shareRange(wins[0], n),
     seconds: spread(res.map(r => r.time)), survivors_when_winning: { a: left(0), b: left(1) }, typical_run_seed: typical,
-    // Every unit that fought, so also the Infernal Idol, clones and dummies, which come after the champions.
-    units: res[0].units.map((u, i) => ({ team: 'ab'[u.team], name: u.name, star: u.star, survives: res.filter(r => !r.units[i].dead).length / n, damage: spread(res.map(r => r.units[i].panel.damage)), blocked: spread(res.map(r => r.units[i].panel.blocked)), healing: spread(res.map(r => r.units[i].panel.healed + r.units[i].panel.shielded)), casts: spread(res.map(r => r.units[i].casts)) })),
+    // Every unit that fought, so also the Infernal Idol, clones, dummies and ghouls, which come after the champions.
+    units: [...res[0].units.slice(0, fixed).map((u, i) => row(u, r => [r.units[i]])), ...[...kinds.values()].sort((a, b) => a.team - b.team).map(u => row(u, r => r.units.slice(fixed).filter(x => x.team === u.team && x.name === u.name), { late: true }))],
     simplified: simplified(P),
   };
 }

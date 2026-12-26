@@ -38,7 +38,8 @@ export class Fight {
       debuffs: {}, // sunder, shred, wound, slow, weaken, vulnerable, burn: [{ value, until, src }]
       stunUntil: -1, untargetableUntil: -1, unstoppableUntil: -1, taunt: null, captivatedUntil: -1,
       target: null, move: null, attack: null, cast: null, ready: 1, swing: 0, abilityBusyUntil: -1, castFrom: -1,
-      dead: false, canAttack: o.canAttack ?? true, summoned: !!o.summoned, ability: o.ability ?? null, hooks: {},
+      dead: false, canAttack: o.canAttack ?? true, summoned: !!o.summoned, late: this.tick > 0, // late: joined during the fight
+      ability: o.ability ?? null, hooks: {},
       stats: { damage: 0, overkill: 0, physical: 0, magic: 0, true: 0, taken: 0, blocked: 0, blockedMagic: 0, healed: 0, shielded: 0, casts: 0, attacks: 0, kills: 0, diedAt: null },
     };
     u.s.armor = o.armor ?? 0; u.s.mr = o.mr ?? 0; u.s.crit = o.crit ?? 0.25; u.s.critDmg = o.critDmg ?? 1.4;
@@ -282,6 +283,12 @@ export class Fight {
     this.ev('death', { v: u.i, u: src ? src.i : -1 });
     this.fire(u, 'death', src); this.fireTeam(1 - u.team, 'enemyDeath', u, src); this.fireTeam(u.team, 'allyDeath', u, src);
     if (this.alive[u.team] <= 0) this.finish(1 - u.team);
+  }
+  /** Brings a dead unit back with full Health, on its own hex or the nearest free one. */
+  revive(u) {
+    const h = this.over || !u.dead ? -1 : this.freeHexNear(u.hex); if (h < 0) return false;
+    Object.assign(u, { dead: false, hex: h, x: X[h], y: Y[h], hp: u.maxHp, move: null, attack: null, cast: null, target: null, taunt: null, plan: -1, ready: 1, shields: [], debuffs: u.burning ? { burn: [] } : {}, stunUntil: -1, captivatedUntil: -1 });
+    u.stats.diedAt = null; this.grid[h] = u.i; this.alive[u.team]++; this.ev('revive', { v: u.i }); return true;
   }
   finish(winner) { if (!this.over) { this.over = { winner, time: +this.time.toFixed(2) }; this.ev('end', { winner }); } }
 
