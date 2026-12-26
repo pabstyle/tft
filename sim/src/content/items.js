@@ -188,6 +188,8 @@ export const ITEMS = {
     S.on(u, 'hit', (e, a) => { if (S.time < next) return; next = S.time + gap; S.damage(u, e, p * u.maxHp * share(a), 'magic', 'item', { by: 'Frontman Emblem' }); });
   },
   DA_Juggernaut19_Emblem(S, u, v) { const a = v('DamageAmpPer1000Health') / 1000; S.unstoppable(u, v('UnstoppableDuration')); S.on(u, 'ampAgainst', () => a * u.maxHp); },
+  // Whoever stands in the spotlight, the holder too (guess: the text says "the ally"). It is a grant, so it isn't lost during the cast.
+  DA_Manager19_Emblem(S, u, v) { const p = v('EmblemMaxManaPercent'); S.on(u, 'cast', spent => { for (const a of S.units) if (a.team === u.team && a.spotlit) S.gainMana(a, p * spent, { grant: true }); }); },
   TFT_Emblem_CHANGEME(S, u, v) { const x = v('PerXManaSpent'), p = v('HealthGainPercent'); S.on(u, 'cast', spent => S.mod(u, 'pctHp', p * spent / x)); }, // Prodigy
   DA_Renegade19_Emblem(S, u, v) { u.bigCrit = { chance: v('EmpoweredCritDamageChance'), bonus: v('EmpoweredAdditionalCritDamage') }; },
   DA_Mosher19_Emblem(S, u, v) { const a = v('EnemyHealthBasedDamageIncrease'); S.on(u, 'ampAgainst', t => a * (1 - S.frac(t))); }, // Slayer
@@ -195,7 +197,7 @@ export const ITEMS = {
 };
 const frontRows = u => { const r = (u.startHex / 7) | 0; return u.team === 0 ? r >= 2 : r <= 5; };
 /** Emblems with an extra effect that isn't in yet. The other emblems only give stats and the trait. */
-export const EMBLEMS_MISSING = { DA_Heartsteel19_Emblem: 'the Bias bonus', DA_Manager19_Emblem: 'the Spotlight Mana' };
+export const EMBLEMS_MISSING = { DA_Heartsteel19_Emblem: 'the Bias bonus' };
 // Burn is stored as 1 for 1%.
 const pct2 = x => x / 100;
 function aura(S, u, r, kind, p) { const go = () => { for (const e of S.enemiesNear(u, r)) S.applyDebuff(u, e, kind, p, 0.6); }; S.on(u, 'start', () => { go(); S.every(u, 0.25, go); }); }

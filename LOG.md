@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 26, 2026
 
+**The Manager Emblem gives Mana over time**
+- agrim saw a holder gain too little Mana per second. Our game data read the emblem's 2 Mana Regen as 2 Mana at the start of the fight, and the sim left out its other effect: 20% of the Mana spent on each cast goes to the ally in the spotlight. Both are in now. That a holder standing in the spotlight gets the 20% too is a guess. No recorded fight has this emblem, so nothing else changes.
+
 **The Manager spotlight places itself**
 - agrim: it is always the back right hex, from its player's own view. All 11 recorded boards that note a spotlight have it there. The sim and the app now light it whenever 2 or more Managers are on the board; before, a fight had to say where it was, so it was missing from six enemy boards of the fourth and fifth recordings and from boards built by hand. Over 113 recorded fights almost nothing else moves, because few have Managers.
 
