@@ -541,6 +541,17 @@ test('artifacts built from their texts: Aegis of Dusk, Hellfire Hatchet, Hullcru
   const h = go(['Hellfire Hatchet']); h.S.fire(h.u, 'start'); h.u.hp = h.u.maxHp * 0.5; const as = h.u.s.as; for (const q of [...h.S.queue.values()].slice(0, 4)) for (const f of [...q]) f(); near(h.u.s.as - as, 0.75, 1e-9);
 });
 
+test('Fishbones gives 2 more range, and each attack goes to a random enemy in range', () => {
+  const foes = { units: [2, 3, 4, 5].map(col => ({ champion: 'Sett', star: 3, row: 1, col })) }, go = (items, seed) => {
+    const S = board({ units: [{ champion: 'Ashe', star: 1, row: 3, col: 4, items }] }, foes, 4, seed), u = S.units[0], hit = new Map(), launch = S.launch; u.maxHp = u.hp = 1e6; u.usesMana = false; let far = 0; const order = [];
+    S.launch = function (x, t) { if (x === u) { order.push(t.i); hit.set(t.i, (hit.get(t.i) ?? 0) + 1); far = Math.max(far, this.dist(u, t)); } return launch.call(this, x, t); }; S.run(); return { u, hit, far, order, n: [...hit.values()].reduce((a, b) => a + b, 0) };
+  };
+  const plain = go([], 1), fish = go(['Fishbones'], 1); assert.equal(fish.u.s.range - plain.u.s.range, 2); assert.equal(new Set(plain.order.slice(0, 8)).size, 1); assert.ok(new Set(fish.order.slice(0, 8)).size >= 3); // one target until it dies, against a new one each time
+  assert.equal(fish.hit.size, 4); for (const k of fish.hit.values()) assert.ok(k > 0.1 * fish.n && k < 0.45 * fish.n); assert.ok(fish.far <= 7);
+  const S = board({ units: [{ champion: 'Draven', star: 1, row: 3, col: 4, items: ['Fishbones'] }] }, foes), u = S.units[0], launch = S.launch, cast = S.cast; let last, casts = 0; u.maxHp = u.hp = 1e6;
+  S.launch = function (x, t) { if (x === u) last = t; return launch.call(this, x, t); }; S.cast = function (x) { if (x === u && !last.dead) { casts++; assert.equal(x.target, last); } return cast.call(this, x); }; S.run(); assert.ok(casts >= 3); // the ability goes to whoever was attacked last
+});
+
 test('Lightshield Crest shields the ally with the lowest share of Health every 3 seconds, and everyone when the holder dies', () => {
   const S = board({ units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4, items: ['Lightshield Crest'] }, { champion: 'Zoe', star: 1, row: 4, col: 1 }] }, wall); S._ot = S._heal = 1;
   const [u, z] = S.units, size = 0.7 * (u.s.armor + u.s.mr); z.hp = 100; for (const f of [...S.queue.get(90)]) f(); // a copy, since each one books its next round near(S.shieldTotal(z), size, 0.1); S.kill(u, null); near(S.shieldTotal(z), 2 * size, 0.1);
