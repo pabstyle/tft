@@ -516,8 +516,9 @@ export class Fight {
     if (this.tryCast(u)) return;
     if (u.canAttack && u.target && u.ready >= 1 - EPS && t >= R.first_swing_start - EPS && !(t < u.castFrom - EPS && this.aboutToCast(u)) && !(R.attack_waits_for_walker && this.walking(u, u.target))) {
       u.ready = Math.max(0, u.ready - 1);
-      const pool = u.randomAttacks && !(u.taunt?.until > t) ? this.units.filter(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e)) : []; // Fishbones. Its ability still goes to the unit's own target
-      u.attack = { tgt: pool.length ? pool[(this.rand() * pool.length) | 0] : u.target, land: t + this.windup(u, u.swing++, as) }; u.lastHit = u.target;
+      const pool = u.randomAttacks && !(u.taunt?.until > t) ? this.units.filter(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e)) : []; // Fishbones: a new target for every attack, and the ability goes to the latest one (agrim)
+      if (pool.length) u.target = pool[(this.rand() * pool.length) | 0];
+      u.attack = { tgt: u.target, land: t + this.windup(u, u.swing++, as) }; u.lastHit = u.target;
     }
   }
   /** Full Mana, only waiting for the short delay before a cast. */
