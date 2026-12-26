@@ -1,6 +1,6 @@
 // Turns a fight file and a patch file into a ready Fight, and lists everything that was simplified.
 import { Fight } from './engine.js';
-import { fromSeat } from './hex.js';
+import { DIST, fromSeat } from './hex.js';
 import { CHAMPIONS } from './content/champions.js';
 import { standinCast } from './content/standin.js';
 import { ITEMS, BOOSTS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
@@ -32,6 +32,12 @@ export function unitTraits(c, items, patch) {
   for (const it of items) if (/ Emblem$/.test(it.name)) { const t = patch.traits.find(k => norm(k.name) === norm(it.name.replace(/ Emblem$/, ''))); if (t && !traits.includes(t.name)) traits.push(t.name); }
   return traits;
 }
+/** The same, with the trait of the band a Sona features (Producer). */
+export function boardTraits(c, items, patch, sonaBand) {
+  const traits = unitTraits(c, items, patch); if (c.name !== 'Sona' || !sonaBand) return traits;
+  const t = patch.traits.find(k => k.type === 'band' && norm(k.name) === norm(sonaBand)); if (!t) throw new Error(`No band called "${sonaBand}"`);
+  return traits.includes(t.name) ? traits : [...traits, t.name];
+}
 /** Every trait on a team with its count, the steps it has, and the tier reached (0 = not active). */
 export function teamTraits(units, patch) {
   const count = new Map(), seen = new Set();
@@ -58,6 +64,26 @@ function augmentNote(name, a, T) {
 }
 /** Where the Manager spotlight always is, from its player's own view: the back row's right corner (agrim, December 26, 2026, and all 11 recorded boards that note one). */
 export const SPOTLIGHT = { row: 4, col: 7 };
+/** Where the things a team's traits summon before a fight stand: Beach Pop's instruments (one from its first step, two from its second) and
+ *  Rock's Infernal Idol. They come with the trait and only with it (agrim, December 26, 2026). `given` holds hexes the player chose, as
+ *  { instruments, idol }. Anything without a free one gets a place here: an instrument next to as many champions it isn't helping yet as
+ *  possible, Beach Pop's first, and the Idol in front near the middle. Players put them in all sorts of places, so that is only a start.
+ *  units: [{ row, col, traits }]. tiers: trait name to tier. taken: other hexes that aren't free. */
+export function traitSummons(units, tiers, given = {}, taken = []) {
+  const at = p => fromSeat(0, p.row, p.col), used = new Set([...units, ...taken].map(at)), spots = [], out = { instruments: [], idol: null };
+  for (const c of [4, 3, 5, 2, 6, 1, 7]) for (const row of [1, 2, 3, 4]) spots.push({ row, col: c });
+  const put = p => { used.add(at(p)); return { ...p }; }, open = p => p && !used.has(at(p)), n = Math.min(2, tiers['Beach Pop'] ?? 0);
+  const held = (given.instruments ?? []).slice(0, n).map(p => (open(p) ? put(p) : null)); while (held.length < n) held.push(null); // the chosen hexes first
+  const idol = tiers.Rock && open(given.idol) ? put(given.idol) : null;
+  const beside = p => units.filter(u => DIST[at(u)][at(p)] <= 1), helped = new Set(held.filter(Boolean).flatMap(beside));
+  out.instruments = held.map(p => {
+    if (p) return p; let best = null, most = -1;
+    for (const q of spots) if (open(q)) { const l = beside(q).filter(u => !helped.has(u)), k = l.length + 10 * l.filter(u => u.traits.includes('Beach Pop')).length; if (k > most) { most = k; best = q; } }
+    if (!best) return null; beside(best).forEach(u => helped.add(u)); return put(best);
+  }).filter(Boolean);
+  if (tiers.Rock) out.idol = idol ?? (p => p && put(p))(spots.slice().sort((a, b) => a.row - b.row).find(open)) ?? null;
+  return out;
+}
 /** Everything about a fight that doesn't change between runs. */
 export function prepare(spec, patch, ruleFiles, overrides = {}) {
   const rules = resolveRules(ruleFiles, spec.rules ?? patch.rules, { ...(spec.rule_overrides ?? {}), ...overrides });
@@ -71,8 +97,7 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
     const units = T.units.map(o => {
       const hero = heroOf.get(o), base = champ(o.champion), c = hero ? { ...base, role: hero.role, stats: hero.stats, values: hero.values, ability: hero.ability } : base, star = o.star ?? 1; if (![1, 2, 3].includes(star)) throw new Error(`${c.name}: star must be 1, 2 or 3`);
       const items = (o.items ?? []).map(item); if (items.length > 3) throw new Error(`${c.name} has more than 3 items`);
-      const traits = unitTraits(c, items, patch), band = c.name === 'Sona' && T.options?.sonaBand; // Producer: she gains the trait of the band she features
-      if (band) { const t = patch.traits.find(k => k.type === 'band' && norm(k.name) === norm(band)); if (!t) throw new Error(`No band called "${band}"`); if (!traits.includes(t.name)) traits.push(t.name); }
+      const traits = boardTraits(c, items, patch, T.options?.sonaBand);
       const own = hero ?? forPatch(CHAMPIONS[c.id], patch.patch); let ability = null;
       if (own) { if (own.cast) ability = { name: c.ability.name, ...own.cast }; if (own.status === 'partial') notes.partial.set(c.name, own.notes); }
       else {
@@ -106,16 +131,18 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
       active.push({ t, tier, count, f });
       if (!f) notes.traits.set(t.name, 'not included'); else if (TRAIT_NOTES[t.id]) notes.traits.set(t.name, TRAIT_NOTES[t.id]);
     }
-    const taken = new Set(); // an instrument fills its hex before the fight, then it is gone before anyone moves (agrim)
-    for (const i of T.options?.instruments ?? []) { const h = fromSeat(team, i.row, i.col), on = units.find(u => u.hex === h); if (on || taken.has(h)) throw new Error(`An instrument and ${on ? on.c.name : 'another instrument'} are on the same hex`); taken.add(h); }
+    // What the traits summon. A fight's own hexes for them only count while the trait is active.
+    const tiers = Object.fromEntries(active.map(x => [x.t.name, x.tier])), given = { instruments: (T.options?.instruments ?? []).slice(0, Math.min(2, tiers['Beach Pop'] ?? 0)), idol: tiers.Rock ? T.options?.idol : null }, busy = new Map(units.map(u => [u.hex, u.c.name]));
+    for (const [p, what] of [...given.instruments.map(p => [p, 'an instrument']), ...(given.idol ? [[given.idol, 'the Infernal Idol']] : [])]) { const h = fromSeat(team, p.row, p.col); if (busy.has(h)) throw new Error(`${busy.get(h)} and ${what} are on the same hex`); busy.set(h, what); }
+    const summons = traitSummons(units.map((u, i) => ({ row: T.units[i].row, col: T.units[i].col, traits: u.traits })), tiers, given, [...(T.others ?? []), ...(T.options?.clones ?? [])]);
+    const taken = new Set(summons.instruments.map(p => fromSeat(team, p.row, p.col))); // an instrument fills its hex before the fight, then it is gone before anyone moves (agrim)
+    const idolHex = summons.idol ? fromSeat(team, summons.idol.row, summons.idol.col) : undefined;
     const augments = [];
     for (const n of T.augments ?? []) {
       const a = (patch.augments ?? []).find(k => k.name === n), f = a && forPatch(AUGMENTS[a.id], patch.patch); if (f) augments.push({ a, f });
       else if (!NO_FIGHT_EFFECT.has(n) && !Object.values(HERO_NAMES).includes(n)) notes.augments.push(n);
       const why = augmentNote(n, a, T); if (why) notes.augmentNotes.set(n, why);
     }
-    const idol = T.options?.idol, idolHex = idol && fromSeat(team, idol.row, idol.col);
-    if (idol && units.some(u => u.hex === idolHex)) throw new Error('The Infernal Idol is on the same hex as a champion');
     const spotlight = T.options?.spotlight ?? (active.some(x => x.t.id === 'DA_Manager19') ? SPOTLIGHT : null);
     const spotlit = [spotlight, ...(T.options?.moreSpotlights ?? [])].filter(Boolean).map(p => fromSeat(team, p.row, p.col));
     const others = (T.others ?? []).map(o => { const base = [DUMMY, TOWER].find(k => k.name === o.name); if (!base) throw new Error(`Unknown unit "${o.name}"`); return { base, health: o.health, star: o.star ?? 1, hex: fromSeat(team, o.row, o.col), items: (o.items ?? []).map(item) }; });
@@ -123,7 +150,7 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
       const col = [4, 3, 5, 2, 6, 1, 7].find(c => { const h = fromSeat(team, 4, c); return h !== idolHex && !taken.has(h) && !units.some(u => u.hex === h) && !others.some(o => o.hex === h); });
       if (col) others.push({ base: TOWER, star: 1, hex: fromSeat(team, 4, col), items: [] });
     }
-    return { units, others, active, augments, spotlit, opt: { level: T.level ?? T.units.length, ...(T.options ?? {}), idolHex } };
+    return { units, others, active, augments, spotlit, opt: { level: T.level ?? T.units.length, ...(T.options ?? {}), instruments: summons.instruments, idolHex } };
   });
   return { spec, patch, rules, teams, notes, stage: spec.stage ?? 4 };
 }

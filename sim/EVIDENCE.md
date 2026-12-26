@@ -59,6 +59,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | A full targeting tie goes to less Health | 42 of 67 openings, read blind by Codex ([0012](../research/discussion/0012-first-targets-2.md)), and 7 of 10 ties read earlier. Better than a coin, but not the real rule. More gold gets 43 of 58 and isn't clearly better | 2, weak |
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
+| Pentakill's ghouls hit like a 1-star at every step | Their row in the damage panel, 11 fights: 2,502 in all, 2,456 in the sim, though single fights are off by about a third. In 4-1 of the Kayle game, the one at (5), 290 against 322; 2-star ghouls would do about 480. It isn't certain that the row holds only their attacks | 4, weak |
 
 **How sure each wind-up is.** `node tools/windups.mjs --all` lists every fight behind each. What isn't explained is in the [readings](../vod-fights/windups_in_seconds_2026-12-25.md). An earlier table here held them as shares of an attack. Fighters turned out to need longer ones after all: their Move Speed was wrong, which hid it.
 
@@ -79,6 +80,17 @@ No recorded fight has these items yet. agrim wants the Fishbones one checked. Wh
 | Statikk Shiv | It hits the target and the five enemies nearest it | Which enemies lose Health on every third attack |
 | Luden's Tempest | Kills by its own bolts don't set it off again | Whether a bolt's kill sends out more bolts |
 | Aegis of Dusk | 18% of Magic Resist at stage 1, and 15% more of that for each later stage | The number in its tooltip at two stages |
+
+## Summons to verify
+
+The numbers are the game's own (`game-data/data/other_units.json`). These parts are guesses.
+
+| Summon | What the sim assumes | What settles it |
+|---|---|---|
+| Pentakill's ghouls | They join in the instant of the execute, on that enemy's hex, and can attack at once. Health at stage 3 is halfway between the numbers for 2 and 4 | Request [0015](../research/requests/0015-ghouls.md) |
+| The Iron Maiden, Pentakill (7) | She replaces the first enemy executed, and screams once, after her team's fifth kill since she joined | A fight with seven Pentakill |
+| Infernal Idol's blast, Rock (5) | Magic damage, 40% less again for every enemy it passes, along the line with the most enemies | A fight with five Rock |
+| Infernal Idol's bolts, Rock (7) | Each of the two carries the full 18%, and they hit the two nearest enemies | A fight with seven Rock |
 
 ## Dropped rules
 

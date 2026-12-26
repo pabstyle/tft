@@ -44,7 +44,7 @@ function results(dir) {
 export function panels(text) {
   const out = {}, two = new Set();
   for (const part of text.split(/^## /m).slice(1)) {
-    const T = { a: {}, b: {} }, put = (t, name, k, v) => { if (/^[~≤≥]?\d+$/.test(v ?? '')) (T[t][name.replace(/^Idol$/, 'Infernal Idol').replace(/^Dummy$/, 'Training Dummy')] ??= {})[k] = v; };
+    const T = { a: {}, b: {} }, put = (t, name, k, v) => { if (/^[~≤≥]?\d+$/.test(v ?? '')) (T[t][name.replace(/^Idol$/, 'Infernal Idol').replace(/^Pentakill ghoul.*/, 'Pentakill Ghoul').replace(/^Dummy$/, 'Training Dummy')] ??= {})[k] = v; };
     for (const [, t, name, rest] of part.matchAll(/^\| ([ab]) ([^|]+?) \|(.*)\|$/gm)) { const c = rest.split('|').map(x => x.trim()); ['damage', 'blocked', 'healing'].forEach((k, i) => put(t, name, k, c[i + 2])); if (/ 2$/.test(name)) two.add([part.slice(0, 3), t, name.slice(0, -2)].join()); }
     for (const [, kind, list] of part.replace(/(\d),(?=\d{3}\b)/g, '$1').matchAll(/\b(Blocked|Shields and healing): (.*?)(?=\. |\.?$)/gim)) for (const [, t = 'a', units] of list.matchAll(/(?:^|; )(?:([ab]) )?([A-Z][^;]*)/g)) for (const [, name, v] of units.matchAll(/([A-Z][^,\d]*?) (~?\d+)(?=,|$)/g)) put(t, name, /^b/i.test(kind) ? 'blocked' : 'healing', v);
     for (const t of 'ab') for (const n of Object.keys(T[t])) if (two.has([part.slice(0, 3), t, n].join())) delete T[t][n]; // two of one champion can't be told apart

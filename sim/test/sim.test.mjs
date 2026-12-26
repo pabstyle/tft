@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { Fight } from '../src/engine.js';
 import { fromSeat, DIST, X, Y, N, direction } from '../src/hex.js';
 import { loadFight, loadPatch, loadRules } from '../src/load.js';
-import { resolveRules, build, prepare, simplified } from '../src/setup.js';
+import { resolveRules, build, prepare, simplified, traitSummons } from '../src/setup.js';
 import { statLine } from '../src/content/items.js';
 import { parseAbility, READING_IDS } from '../src/content/standin.js';
 import { lineUp, readLuck } from '../src/lineup.js';
@@ -185,6 +185,41 @@ test('Beach Pop: the instrument empowers those beside it, and does nothing else'
   const go = instruments => build(prepare(spec([], [one('Leona'), one('Sett', { col: 3 })], { a: { options: { instruments }, units: [one('Taric', { col: 3 }), one('Zoe', { row: 4, col: 1 }), one('Renekton', { col: 5 })] } }), patch, files), 1, true);
   const S = go([{ row: 1, col: 4 }]), [t, z, r] = S.units; near(t.s.as, 0.25); near(r.s.as, 0.25); near(z.s.as, 0); near(t.s.armor, go([]).units[0].s.armor);
   const heals = []; S.heal = (a, b) => { heals.push([S.time, b.name]); }; S.run(); assert.ok(heals.some(([w, n]) => n === 'Taric' && Math.abs(w - 3.1) < 0.05)); assert.ok(!S.log.some(e => e.kind === 'knock up')); assert.throws(() => go([{ row: 9, col: 4 }]), /row 9/); assert.throws(() => go([{ row: 1, col: 3 }]), /Taric/);
+});
+
+test('Beach Pop and Rock put their summons on the board themselves, and only while they are active (agrim)', () => {
+  const team = (units, options) => prepare(spec([], [one('Leona')], { a: { units, options } }), patch, files).teams[0].opt;
+  const beach = [one('Taric', { col: 3 }), one('Zoe', { row: 4, col: 1 }), one('Renekton', { col: 5 })];
+  assert.deepEqual(team(beach).instruments, [{ row: 1, col: 4 }], 'between the two it can help'); assert.deepEqual(team(beach, { instruments: [{ row: 3, col: 2 }, { row: 4, col: 7 }] }).instruments, [{ row: 3, col: 2 }], 'a chosen hex stays, and there is one at (3)');
+  assert.deepEqual(team(beach.slice(1), { instruments: [{ row: 1, col: 5 }] }).instruments, [], 'none without the trait, wherever the board says one is');
+  const five = team([...beach, one('Ashe', { row: 4, col: 3 }), one('Syndra', { row: 4, col: 5 })]).instruments; assert.equal(five.length, 2); assert.notDeepEqual(five[0], five[1]);
+  const rock = [one('Swain', { col: 4 }), one('Olaf', { col: 3 }), one('Camille', { col: 5 })], on = (units, options) => build(prepare(spec([], [one('Leona')], { a: { units, options } }), patch, files)).units.filter(u => u.name === 'Infernal Idol');
+  assert.equal(on(rock)[0].hex, fromSeat(0, 1, 2)); assert.equal(on(rock, { idol: { row: 4, col: 7 } })[0].hex, fromSeat(0, 4, 7)); assert.equal(on(rock.slice(1), { idol: { row: 4, col: 7 } }).length, 0); assert.throws(() => on(rock, { idol: { row: 1, col: 4 } }), /Swain/);
+  assert.deepEqual(traitSummons([{ row: 2, col: 2, traits: [] }], { Rock: 1 }, { idol: { row: 2, col: 2 } }).idol, { row: 1, col: 4 }, 'the board editor moves him when a champion takes his hex');
+});
+test('the Infernal Idol: a blast through a line at Rock (5), and two bolts every 3s at Rock (7)', () => {
+  const names = ['Swain', 'Olaf', 'Camille', 'Varus', 'Locke', 'Vayne', 'Pyke'], go = n => { const S = ready(board({ options: { idol: { row: 1, col: 4 } }, units: names.slice(0, n).map((champion, i) => ({ champion, star: 1, row: 4, col: i + 1 })) }, { units: [{ champion: 'Sett', star: 1, row: 1, col: 4 }, { champion: 'Braum', star: 1, row: 1, col: 5 }, { champion: 'Leona', star: 1, row: 4, col: 1 }] })); return { S, idol: S.units.find(u => u.name === 'Infernal Idol') }; };
+  assert.ok(!go(4).idol.usesMana); const { S, idol } = go(5); assert.equal(idol.star, 3); assert.equal(idol.mana, 10); assert.equal(idol.base.maxMana, 70);
+  const foes = S.units.filter(u => u.team === 1); for (const u of foes) { u.s.mr = 0; u.hooks = {}; u.hp = u.maxHp = u.base.hp = 9000; } idol.hp = 1; idol.ability.run(S, idol, foes[0]);
+  const hits = S.log.filter(e => e.type === 'damage' && e.u === idol.i); assert.ok(hits.length >= 1); near(hits[0].amt, 450, 1); if (hits[1]) near(hits[1].amt, 270, 1); near(idol.hp, 201, 1);
+  const B = go(7); assert.equal(B.idol.star, 4); for (const u of B.S.units) { u.canAttack = false; u.usesMana = false; u.base.hp = u.hp = u.maxHp = 90000; u.s.mr = 0; } const swain = B.S.units[0], sett = B.S.units.find(u => u.name === 'Sett');
+  B.S.after(1, () => B.S.damage(swain, sett, 1000, 'true', 'item')); B.S.after(8, () => { B.S.over = { winner: -1, time: 8 }; }); B.S.run();
+  const bolts = B.S.log.filter(e => e.by === 'Rock'); assert.equal(bolts.length, 2, 'one volley: nothing to repeat after it'); near(bolts[0].t, 3.1, 0.05); near(bolts.find(e => e.v === sett.i).amt / (1 - 0), 180, 40);
+});
+test('Pentakill: a ghoul joins where an enemy is executed, as many as the trait allows', () => {
+  const go = n => { const S = ready(board({ units: ['Gnar', 'Olaf', 'Karthus', 'Viego', 'Kayle', 'Yorick', 'Mordekaiser'].slice(0, n).map((champion, i) => ({ champion, star: 1, row: 4, col: i + 1 })) }, { units: ['Sett', 'Braum', 'Leona', 'Taric', 'Gragas', 'Annie'].map((champion, i) => ({ champion, star: 1, row: 1, col: i + 1 })) })), foes = S.units.filter(u => u.team === 1), low = e => { e.hooks = {}; e.hp = e.maxHp * 0.12; S.damage(S.units[0], e, e.maxHp * 0.05, 'true', 'item'); }; S.tick = 1; S.time = S.dt; return { S, foes, low, joined: () => S.units.filter(u => u.late) }; };
+  const { S, foes, low, joined } = go(3), alive = S.alive[0]; for (const e of foes.slice(0, 3)) low(e);
+  assert.deepEqual(joined().map(u => [u.name, u.hex, u.team]), foes.slice(0, 2).map(e => ['Pentakill Ghoul', e.hex, 0])); assert.equal(S.alive[0], alive + 2); assert.ok(foes[0].dead && foes[1].dead && !foes[2].dead);
+  const [g] = joined(); assert.equal(g.maxHp, 500, 'stage 4'); near(S.attackSpeed(g), 2.4, 0.01); near(S.attackDamage(g), 25, 0.01);
+  const last = go(3); for (const e of last.foes.slice(1)) { e.hooks = {}; last.S.kill(e, null); } last.low(last.foes[0]); assert.equal(last.S.over.winner, 0); assert.equal(last.joined().length, 0, 'nobody left to fight');
+  // Seven: the first is the Iron Maiden. Her team's fifth kill brings her back and speeds everyone up.
+  const q = go(7), [gnar] = q.S.units, as = gnar.s.as; q.low(q.foes[0]); q.low(q.foes[1]); const [m, second] = q.joined(); assert.equal(m.name, 'The Iron Maiden'); assert.equal(m.maxHp, 1750); assert.equal(second.name, 'Pentakill Ghoul');
+  const extra = q.S.addUnit({ team: 1, name: 'x', role: 'Fighter', hex: 55, hp: 1e5, ad: 1, attackSpeed: 1, range: 1 }); q.S.kill(m, null); for (const e of q.foes.slice(2)) if (!e.dead) { e.hooks = {}; q.S.kill(e, null); }
+  for (const l of [...q.S.queue.values()]) for (const f of l) if (!q.S.over) f(); assert.ok(!m.dead && m.hp === m.maxHp && !extra.dead); near(gnar.s.as - as, 0.3, 0.01);
+});
+test('ghouls get one row a team in the summary, however many joined', () => {
+  const P = loadFight(new URL('../../vod-fights/blind_2026-12-24b/4-1.json', import.meta.url).pathname), res = runMany(P, { runs: 12 }), s = summarise(P, res), rows = s.units.filter(u => u.late);
+  assert.deepEqual(rows.map(u => u.team + u.name), ['aPentakill Ghoul']); assert.ok(rows[0].damage.typical > 0); assert.ok(res.some(r => r.units.filter(u => u.late).length > 1)); assert.equal(s.units.length, P.teams[0].units.length + P.teams[1].units.length + 1);
 });
 
 test('Kayn: his Heartsteel form drops aggro at 70% Health, only with the bias', () => {

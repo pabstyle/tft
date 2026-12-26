@@ -1,6 +1,7 @@
 // Traits, by game id. f(S, { team, tier, units, members, v, opt, others }): v('Key') reads the
 // patch file at this tier. Traits not listed here are reported as missing from the run.
 import { DIST, fromSeat } from '../hex.js';
+import { atTier } from './util.js';
 const each = (l, f) => l.forEach(f);
 const both = (S, u, x) => { S.mod(u, 'ad', x); S.mod(u, 'ap', x); };
 const frontRows = u => { const r = (u.startHex / 7) | 0; return u.team === 0 ? r >= 2 : r <= 5; };
@@ -80,9 +81,14 @@ export const TRAITS = {
     const best = n => members.filter(u => u.name === n).sort((a, b) => b.star - a.star || b.itemCount - a.itemCount)[0], mel = best('Mel'), rell = best('Rell'); if (!mel || !rell) return;
     mel.soulLink = { to: rell, share: v('DamageRedirection') }; const h = v('MelGunblade'); S.on(mel, 'dealt', i => S.heal(mel, rell, h * i.lost));
   },
-  DA_Pentakill19: (S, { team, members, v }) => {
+  DA_Pentakill19: (S, { team, members, tier, v }) => {
     each(members, u => both(S, u, v('ADAP'))); let left = Math.round(v('NumGhouls')); const at = v('ExecuteThreshold');
-    S.onTeam(1 - team, 'taken', i => { if (left > 0 && !i.tgt.dead && i.tgt.hp > 0 && S.frac(i.tgt) < at) { left--; S.execute(members.find(m => !m.dead) ?? null, i.tgt); S.fireTeam(team, 'pentakillExecute'); } });
+    let first = true;
+    S.onTeam(1 - team, 'taken', i => {
+      const e = i.tgt; if (left <= 0 || e.dead || !(e.hp > 0) || S.frac(e) >= at) return;
+      left--; const { hex } = e; S.execute(members.find(m => !m.dead) ?? null, e); S.fireTeam(team, 'pentakillExecute');
+      if (S.over || !e.dead) return; const maiden = tier >= 3 && first; first = false; (maiden ? ironMaiden : ghoul)(S, team, hex);
+    });
   },
   // The game files also list an effect for each instrument (Bongos, Rainstick and so on). agrim has
   // never seen them in game, so only the trait text counts.
@@ -135,15 +141,19 @@ export const TRAITS = {
   // The Infernal Idol's star level is the trait's step. His Health grows 35% with each star level among the Rock champions, on top
   // of each other: in 3-6 of the third recording Zoe's 551 takes him from 100% to 52%, which fits 1,163 (4 stars). Enemies pick him
   // like a Tank: with that, everyone's Health in 3-6 follows the recording for its first 20 seconds.
-  DA_DemonVision19: (S, { team, members, tier, opt }) => {
-    if (opt.idolHex === undefined) return; const star = Math.min(3, tier), stars = members.reduce((n, m) => n + m.star, 0);
-    const u = S.addUnit({ ...IDOL, team, star, hex: opt.idolHex, hp: IDOL.hp * (1 + IDOL.hpPerStarLevel) ** stars, ad: IDOL.ad[star - 1], summoned: true });
+  DA_DemonVision19: (S, { team, members, tier, v, opt }) => {
+    const star = Math.min(4, tier), stars = members.reduce((n, m) => n + m.star, 0);
+    const u = S.addUnit({ ...IDOL, team, star, hex: opt.idolHex, hp: IDOL.hp * (1 + IDOL.hpPerStarLevel) ** stars, ad: IDOL.ad[star - 1], summoned: true, ...(tier >= 3 ? { startingMana: 10, maxMana: 70, ability: hellraiser(star) } : {}) });
     u.ignoreResist = 1; // 32, 33 and 40 a hit in 3-6, which is 40 and 50 less only the enemy's 18 to 20% damage reduction; 23 fights agree
     S.on(u, 'attack', a => { if (u.attackCount % 3) return; a.hits = t => {
       const line = S.onLine(u, t, 2); if (!line.includes(t)) line.push(t);
       for (const e of line) S.damage(u, e, S.ad(u, IDOL.slam[star - 1]), 'physical', 'ability'); S.heal(u, u, S.ap(u, IDOL.slamHeal[star - 1]));
     }; });
-    if (tier >= 2) each(members, m => S.on(m, 'dealt', i => { if (!u.dead) S.heal(u, u, 0.1 * i.dealt); }));
+    if (tier >= 2) each(members, m => S.on(m, 'dealt', i => { if (!u.dead) S.heal(u, u, v('HealPercent') * i.dealt); }));
+    if (tier >= 4) { // the bolts repeat what Rock champions dealt since the last ones
+      let dealt = 0; each(members, m => S.on(m, 'dealt', i => { dealt += i.dealt; }));
+      S.after(S.R.trait_clock_start, () => S.every(u, v('DamageRepeatDuration'), () => { const x = v('DamageRepeatPercent') * dealt; dealt = 0; for (const e of S.nearest(u, S.enemies(u).filter(k => S.targetable(k)), v('DamageRepeatNumTargets'))) S.damage(u, e, x, 'magic', 'trait', { by: 'Rock', ignoreResist: 0 }); }));
+    }
   },
   // Unspent Decibels fill Health first, then Attack Damage, then Ability Power. A fight can give its own mix as options.mixer.
   DA_Illbeats19: (S, { units, members, v, opt }) => {
@@ -157,7 +167,24 @@ export const TRAITS = {
   DA_TrueDamage19: (S, { members, v, opt }) => { if ((opt.trueDamageSide ?? 'A') === 'A') each(members, u => S.on(u, 'dealt', i => { if ((i.kind === 'attack' || i.kind === 'ability') && i.type !== 'true') S.damage(u, i.tgt, i.dealt * v('SideB_BonusTDPercent') / S.otGrowth, 'true', 'trait', { by: 'True Damage' }); })); },
 };
 /** The Infernal Idol. Source: game-data/data/other_units.json. */
-const IDOL = { name: 'Infernal Idol', role: 'Tank', hp: 350, hpPerStarLevel: 0.35, ad: [40, 60, 110], slam: [50, 75, 115], slamHeal: [30, 50, 85], attackSpeed: 0.7, armor: 60, mr: 60, crit: 0.25, critDmg: 1.4, range: 1 };
+const IDOL = { name: 'Infernal Idol', role: 'Tank', hp: 350, hpPerStarLevel: 0.35, ad: [40, 60, 110, 175], slam: [50, 75, 115, 175], slamHeal: [30, 50, 85, 120], attackSpeed: 0.7, armor: 60, mr: 60, crit: 0.25, critDmg: 1.4, range: 1 };
+/** His ability from Rock (5): a line of fire through as many enemies as he can hit, each taking 40% less than the one before, and a heal. */
+const BLAST = { damage: [0, 0, 450, 650], heal: [0, 0, 200, 275], lessPerEnemy: 0.4 };
+const hellraiser = star => ({ name: 'Hellraiser', run(S, u) {
+  let line = []; for (const e of S.enemies(u)) { const l = S.onLine(u, e); if (l.length > line.length) line = l; }
+  line.forEach((e, k) => S.damage(u, e, S.ap(u, BLAST.damage[star - 1]) * (1 - BLAST.lessPerEnemy) ** k, 'magic', 'ability', { ignoreResist: 0 })); S.heal(u, u, S.ap(u, BLAST.heal[star - 1]));
+} });
+/** What Pentakill summons where it executes an enemy. Health is by stage. Source: game-data/data/other_units.json. */
+const GHOUL = { name: 'Pentakill Ghoul', role: 'Summon', star: 1, ad: 25, attackSpeed: 0.8, armor: 30, mr: 30, crit: 0.25, critDmg: 1.4, range: 1, summoned: true }, GHOUL_HEALTH = [[1, 300], [2, 300], [4, 500], [6, 800]], GHOUL_FRENZY = { as: 2, time: 4 };
+const MAIDEN = { name: 'The Iron Maiden', role: 'Summon', star: 1, ad: 140, attackSpeed: 0.8, armor: 80, mr: 80, crit: 0.25, critDmg: 1.4, range: 2, summoned: true }, MAIDEN_HEALTH = [[1, 1000], [2, 1200], [3, 1300], [4, 1750], [5, 2500], [6, 3000]], SCREAM = { kills: 5, as: 0.3 };
+/** Puts a unit on a hex during the fight, or on the nearest free one. */
+const join = (S, team, hex, o, health) => { const h = S.freeHexNear(hex); if (h < 0) return null; const u = S.addUnit({ ...o, team, hex: h, hp: atTier(health, Math.min(S.stage, 6)) }); S.ev('summon', { v: u.i, hex: h }); return u; };
+function ghoul(S, team, hex) { const u = join(S, team, hex, GHOUL, GHOUL_HEALTH); if (u) S.decaying(u, 'as', GHOUL_FRENZY.as, GHOUL_FRENZY.time); }
+/** Her scream comes once, after her team's fifth kill since she joined (guess: the text says she can be dead by then, so they can't all be her own). */
+function ironMaiden(S, team, hex) {
+  const u = join(S, team, hex, MAIDEN, MAIDEN_HEALTH); if (!u) return; let kills = 0;
+  S.onTeam(team, 'enemyDeath', () => { if (++kills !== SCREAM.kills) return; S.after(0, () => { if (S.over) return; if (u.dead) S.revive(u); else S.heal(u, u, u.maxHp - u.hp); for (const a of S.allies(u)) S.mod(a, 'as', SCREAM.as); }); });
+}
 /** Illbeats: percent of each stat for 0 to 10 Decibels. Source: game-data/data/traits.json, reward_tables. */
 const MIXER = {
   health: [0, 1.8, 3.6, 5.2, 6.8, 8.4, 10, 11.6, 13.2, 14.6, 16],
@@ -167,11 +194,11 @@ const MIXER = {
 /** Traits whose steps are missing from the data. Source: game-data/reference. */
 export const TRAIT_STEPS = { DA_OceanSong19: [3, 5, 7] };
 export const TRAIT_NOTES = {
-  DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'Only works if the fight says where the instruments stand.',
-  DA_IonicSpark19: 'Personal gifts (5): AP for Magic champions, and the order among members with equally many items, are guesses. At 10, which enemies the fans run over and when is a guess: each gets about one pass a second', DA_Pentakill19: 'Ghouls are not summoned, only the execute works',
+  DA_KDA19: 'The 21-star upgrade is not included', DA_OceanSong19: 'The instruments have no effects of their own, only the trait\'s',
+  DA_IonicSpark19: 'Personal gifts (5): AP for Magic champions, and the order among members with equally many items, are guesses. At 10, which enemies the fans run over and when is a guess: each gets about one pass a second', DA_Pentakill19: 'Ghouls join at once, on the hex of the enemy they replace, and always hit like a 1-star (guesses). The Iron Maiden (7) screams after her team\'s fifth kill since she joined (guess)',
   DA_Virtuosos19: 'Bench rewards are ignored',
   DA_Malzahar19_UniqueTrait: 'Only works if the fight says how many Mystical Instruments the player holds (options.mysticalInstruments)',
-  DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',
+  DA_DemonVision19: 'His blast at Rock (5) and bolts at Rock (7) are from the texts only. That the blast is magic damage and loses 40% again with every enemy, and that each bolt carries the full 18%, are guesses',
   DA_Illbeats19: 'Decibels go to Health first unless the fight gives a mix (options.mixer)',
   DA_TrueDamage19: 'A-Side is assumed unless the fight says otherwise. Bonus is based on damage after defences (guess)', DA_Heartsteel19: 'A Bias upgrade only works if the fight names the Bias',
   DA_Heavenscale19: 'Scroll of The Beast works as an item. Scroll of Heavenly Prayer gives a random item each round, so the fight has to list that item',
