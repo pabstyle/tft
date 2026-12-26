@@ -78,9 +78,8 @@ No recorded fight has these items yet. agrim wants the Fishbones one checked. Wh
 |---|---|---|
 | Fishbones | A taunted holder attacks only the taunter until the taunt ends, instead of random enemies | Whom a holder attacks while the taunt ring is on them |
 | Manager Emblem | A holder standing in the spotlight gets their own 20% of Mana spent | Whether their Mana bar starts at 20% right after a cast |
-| Statikk Shiv | It hits the target and the five enemies nearest it | Which enemies lose Health on every third attack |
-| Luden's Tempest | Kills by its own bolts don't set it off again | Whether a bolt's kill sends out more bolts |
-| Aegis of Dusk | 18% of Magic Resist at stage 1, and 15% more of that for each later stage | The number in its tooltip at two stages |
+| Statikk Shiv | It hits the target and the five enemies nearest it (agrim finds this reasonable) | Which enemies lose Health on every third attack |
+| Aegis of Dusk | 18% of Magic Resist at stage 1, and 15% more of that for each later stage (minor, agrim: wait for footage) | The number in its tooltip at two stages |
 
 ## Summons to verify
 

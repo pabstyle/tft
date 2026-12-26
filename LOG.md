@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**Luden's Tempest can set itself off**
+- A kill by one of its bolts sends out two more (agrim). The sim had guessed it doesn't. agrim finds the Statikk Shiv guess reasonable and leaves Aegis of Dusk until there is footage of it. The saved predictions stay as they are.
+
 **Request 0019 for Codex: where four champions are when they cast**
 - agrim wants the places of units later in the opening looked at next. [The request](research/requests/0019-where-abilities-land.md) asks for 85 casts of Kayn, Briar, Lucian and Qiyana in the older recordings.
 
