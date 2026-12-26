@@ -1024,3 +1024,16 @@ test('a board with units whose name could not be read still plays: a Training Du
   assert.equal(names(board).filter(n => n === 'Training Dummy').length, 3);
   assert.equal(names(read('blind_2026-12-26b/4-5')).filter(n => n === 'Infernal Idol').length, 1);
 });
+
+test('every recorded board with Heartsteel (3) names its Bias, and with (5) both', () => {
+  const root = new URL('../../vod-fights/', import.meta.url), members = new Set(JSON.parse(readFileSync(new URL('../../game-data/data/champions.json', import.meta.url))).filter(c => c.traits.includes('Heartsteel')).map(c => c.name)); let seen = 0;
+  for (const folder of readdirSync(root).filter(f => /^(blind|tockers)_/.test(f))) for (const file of readdirSync(new URL(`${folder}/`, root)).filter(f => /^\d-\d+\.json$/.test(f))) {
+    const board = JSON.parse(readFileSync(new URL(`${folder}/${file}`, root)));
+    for (const side of ['a', 'b']) {
+      const T = board[side], n = new Set(T.units.filter(u => members.has(u.champion) && (u.champion !== 'Sona' || T.options?.sonaBand === 'Heartsteel')).map(u => u.champion)), biases = T.options?.biases ?? [];
+      assert.equal(biases.length, n.size >= 5 ? 2 : n.size >= 3 ? 1 : 0, `${folder} ${file} ${side} has ${n.size} Heartsteel champions and the Biases [${biases}]`);
+      for (const b of biases) { assert.ok(n.has(b), `${folder} ${file}: ${b} isn't on the board`); seen++; }
+    }
+  }
+  assert.ok(seen >= 20);
+});

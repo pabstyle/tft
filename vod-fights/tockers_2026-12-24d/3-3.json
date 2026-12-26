@@ -1,6 +1,6 @@
 {
  "name": "agrim's fourth Tocker's Trials run, December 24, round 3-3",
- "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim.",
+ "about": "Board at the moment the fight starts, kept to show what stood around agrim's own units. The enemy is a fixed team of another mode, so don't score the sim on this fight. Not confirmed by agrim. b's Bias is taken from the same fixed team in the first run (tockers_2026-12-24), not read here.",
  "patch": "19.2b",
  "stage": 3,
  "arena": "tockers",
@@ -131,6 +131,11 @@
      "Hextech Gunblade"
     ]
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "K'Sante"
+   ]
+  }
  }
 }

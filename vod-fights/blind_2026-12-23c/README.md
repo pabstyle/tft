@@ -6,7 +6,7 @@
 - Champions and stars were checked against the damage panel's portraits in every round except 2-2 and 6-2, where the panel didn't show. Those two rest on the models and the badge colours. Items and augments were matched to the game's icons.
 - Doubts about a round are in its `about`.
 - The Infernal Idol stands on the enemy side in 4-6, 5-3, 5-5 and 6-2, and is given in `options.idol`. He was first misread as a Varus.
-- Not read: the Record Mogul contract in 5-1, and the Bias of player 4's three Heartsteel units in 4-5 and 5-2.
+- Not read: the Record Mogul contract in 5-1. The Heartsteel Bias in 4-5 and 5-2 was guessed as Alune for the predictions, and reading the pad later (December 27) confirmed it.
 - Augments I and II share an icon, so the tier of Cheat Code, Healing Orbs, The Drop, Pandora's Items and Jeweled Lotus comes from the icon's colour.
 - Late items were checked on both sides at 3 and 7 seconds. One added later could be missed.
 - How Ionic Spark's gifts and letters work was read from this recording before the predictions, at agrim's suggestion. Nothing else about the fights was shared.

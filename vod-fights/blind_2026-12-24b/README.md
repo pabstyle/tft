@@ -20,7 +20,7 @@ How the boards were read:
 | Infernal Idol | `options.idol` | He floats, so his hex comes from his bar: agrim's is in the back corner from 4-3 on, and in row 2 in 4-2. The enemy has one in 4-5 |
 | Training Dummy | `others`, b, player 5 | Three Giant's Belts, from Piñata |
 | Beach Pop instrument | `options.instruments`, b, 4-2 | Maracas, with the hexes around them lit |
-| Heartsteel Bias | `options.biases` | A heart-shaped grille under the champion: Ezreal in 2-3 and 3-3, Ezreal and Sett in 4-3 |
+| Heartsteel Bias | `options.biases` | A heart-shaped grille under the champion: Ezreal in 2-3 and 3-3, Ezreal and Sett in 4-3. Aphelios and K'Sante in 5-2 were read later (December 27), because the spotlight hid his pad at the start |
 | Spotlight | `options.spotlight`, b | The blue hex, under Ezreal in 4-3 and Aphelios in 5-2 |
 | True Damage | `options.trueDamageSide`, `bling` | Pink record player, taken as A-Side as before. `bling` is the number showing. It goes back to about 0 when it is cashed in (79 in 3-1, 27 in 4-1), so for Pain into Passion (player 6) the total collected is higher and not known |
 | Thief's Gloves | Items | The two items they show are listed after them, as in the earlier games |
@@ -30,7 +30,7 @@ agrim used no stat boosters, charms or contracts, and has no Rakan, Kai'Sa, Sera
 
 ## Not read
 
-- The Biases in 5-2 (7 Heartsteel champions, no grille showing), and the Mixer: player 7's in 3-2 and 4-5, and agrim's in 3-5 (Braum and Illaoi; it was not seen opened).
+- The Mixer: player 7's in 3-2 and 4-5, and agrim's in 3-5 (Braum and Illaoi; it was not seen opened).
 - The Artifacts' counts, the Rabadon's Deathcap takedowns of Deadlier Caps (2-2, 4-2), and the gold of enemies with Gambler's Blade.
 - An enemy's charms or stat boosters, which can't be seen.
 

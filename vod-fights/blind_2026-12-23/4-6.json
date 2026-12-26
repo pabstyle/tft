@@ -1,6 +1,6 @@
 {
  "name": "agrim's normal game, December 23, round 4-6",
- "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. Two heart-shaped hexes (probably Manager's Spotlight): a gold one under Alune and a rainbow one under Yone. b's level is its unit count. a has a third (gold) augment that is not read.",
+ "about": "Board only, read from the recording just before the fight. The result is deliberately left out. Not confirmed by agrim. Illbeats (3), 16 Decibels: agrim had set 5 Health and 5 Attack Damage; the extra 6 are not read directly. Draven's Health panel just after 4-6 fits 10 in Health and so 6 in Attack Damage. b's Alune and Yone are the Biases (orange and blue heart-shaped pads). b's level is its unit count. a has a third (gold) augment that is not read.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "home",
@@ -148,6 +148,12 @@
      "Gargoyle Stoneplate"
     ]
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "Alune",
+    "Yone"
+   ]
+  }
  }
 }

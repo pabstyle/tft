@@ -32,7 +32,12 @@
     "row": 3,
     "col": 6
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "Sett"
+   ]
+  }
  },
  "b": {
   "augments": [],
