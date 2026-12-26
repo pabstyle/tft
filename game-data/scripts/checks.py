@@ -1,4 +1,6 @@
 """Checks run on every build: file shape, known patch changes, and agreement with the reference."""
+import re
+
 from reference import norm, numbers
 
 
@@ -77,6 +79,11 @@ def equal(a, b):
     return a == b
 
 
+def stat_names(line):
+    """'250 Health 2 Mana Regen' and '+250 Health, +2 Mana Regen' as the same thing. Steadfast Heart's Health has no label."""
+    return {(m[1], norm(m[2] or "Health").replace("durability", "dura")) for m in re.finditer(r"([\d.]+%?)\s*([A-Za-z][A-Za-z ]*[A-Za-z])?", line)}
+
+
 def compare(data, ref):
     """Differences between the built data and the reference, as {where, built, reference}."""
     out = []
@@ -126,6 +133,8 @@ def compare(data, ref):
         r = items.get(norm(i["name"]))
         if r:
             text_numbers(f"item {i['name']}", i["stats"] + " " + i["text"], r["stats"] + " " + r["text"])
+            if stat_names(i["stats"]) != stat_names(r["stats"]):
+                add(f"item {i['name']} stats", i["stats"], r["stats"])
     augments = {(tier, norm(n)): v for (tier, n), v in ref["augments"].items()}
     rounds = {}
     for a in data["augments"]:
