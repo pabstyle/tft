@@ -250,8 +250,8 @@ Bard's Horn is now an item. Holding it costs him 130 more Mana, which the sim ha
 Guesses the texts leave open:
 - Aegis of Dawn heals 20% of Armor for each stage.
 - Aegis of Dusk deals 18% of Magic Resist at stage 1, and 15% more of that for each stage after it.
-- Luden's Tempest is set off by kills with attacks and the ability, not by kills with its own bolts.
-- A taunt holds the holder of Fishbones to one target.
+- Luden's Tempest is set off by kills with attacks and the ability, and again by kills with its own bolts (the last part is from agrim). All bolts of one kill land before those of the next.
+- A taunt holds the holder of Fishbones to one target (agrim is pretty sure, since a taunt is crowd control that overrides normal targeting). The app shows this as unconfirmed, from `ITEM_NOTES` in `src/content/items.js`.
 - Statikk Shiv hits the target and the five enemies nearest it.
 - The holder of Zhonya's Paradox keeps fighting while it is active.
 - A healing orb goes to the nearest ally who is missing Health.

@@ -259,11 +259,12 @@ function tile(kind, name, face, title, what) {
   };
   return b;
 }
+const itemNote = (n, gap = ' ') => { const t = m_items.ITEM_NOTES[itemOf(n).id]; return t ? `${gap}${t}.` : ''; }; // what nobody has confirmed about an item
 function grid() {
   const q = $('find').value.trim().toLowerCase();
   for (const kind in LIST) {
     const f = $(LIST[kind][1]).value, champ = kind === 'champions', l = lists[kind].filter(x => q ? x.name.toLowerCase().includes(q) || (x.traits ?? []).some(t => t.toLowerCase().includes(q)) : !f || (champ ? String(x.cost) === f : groupOf(x) === f));
-    const tiles = l.map(x => tile(kind, x.name, icon(kind, x), champ ? `${x.name}: ${x.traits.join(', ')}. ${STATUS[m_setup.buildStatus(x, patch)]}` : `${x.name}${x.stats ? ': ' + x.stats : ''}. ${x.text}`, { kind, name: x.name }));
+    const tiles = l.map(x => tile(kind, x.name, icon(kind, x), champ ? `${x.name}: ${x.traits.join(', ')}. ${STATUS[m_setup.buildStatus(x, patch)]}` : `${x.name}${x.stats ? ': ' + x.stats : ''}. ${x.text}${itemNote(x.name)}`, { kind, name: x.name }));
     $(LIST[kind][0]).replaceChildren(...(tiles.length ? tiles : [el('p', 'soft', `No ${kind} match.`)]));
   }
   marks();
@@ -282,7 +283,7 @@ function refresh() {
   if (u) {
     const c = champOf(u.champion); $('uIcon').replaceChildren(icon('champions', c)); $('uName').textContent = c.name; $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. ${STATUS[m_setup.buildStatus(c, patch)]}`; if (u.consumables) $('uInfo').textContent = `Team ${'AB'[teamOf(u)]}. With ${u.consumables.join(', ')}`; $('uInfo').title = $('uInfo').textContent;
     $('uStars').replaceChildren(...[1, 2, 3].map(n => { const b = el('button', '', n + '★'); b.setAttribute('aria-pressed', n === u.star); b.setAttribute('aria-label', n + ' star'); b.onclick = () => setStar(n); return b; }));
-    $('held').replaceChildren(...u.items.map((n, j) => { const b = el('button'); b.title = `Remove ${n}`; b.setAttribute('aria-label', b.title); b.append(icon('items', itemOf(n))); b.onclick = () => takeItem(sel, j); b.oncontextmenu = e => { e.preventDefault(); if (lastPointer !== 'touch') takeItem(sel, j); }; return b; }), ...(u.items.length ? [] : [el('span', 'soft', 'No items yet')]));
+    $('held').replaceChildren(...u.items.map((n, j) => { const b = el('button'); b.title = `Remove ${n}${itemNote(n, '. ')}`; b.setAttribute('aria-label', b.title); b.append(icon('items', itemOf(n))); b.onclick = () => takeItem(sel, j); b.oncontextmenu = e => { e.preventDefault(); if (lastPointer !== 'touch') takeItem(sel, j); }; return b; }), ...(u.items.length ? [] : [el('span', 'soft', 'No items yet')]));
     const T = 'ab'[teamOf(u)], can = ['Kayn', 'Sett', 'Ezreal', "K'Sante", 'Alune', 'Yone', 'Aphelios'].includes(c.name) || (c.name === 'Sona' && board[T].options.sonaBand === 'Heartsteel'); $('biasBox').hidden = !can; $('bias').checked = (board[T].options.biases ?? []).includes(c.name);
     $('bias').onchange = e => change(d => { const o = d[T].options, l = (o.biases ?? []).filter(n => n !== c.name); if (e.target.checked) l.push(c.name); if (l.length) o.biases = l; else delete o.biases; });
   }
@@ -443,7 +444,7 @@ function results() {
   const one = q.runs === 1; $('odds').hidden = $('usual').hidden = one; $('getOdds').hidden = !one; $('getOdds').textContent = `Get the odds (${(+$('runs').value).toLocaleString()} runs)`;
   $('odds').replaceChildren(...[[q.win_share.a, 'var(--a)', 'A '], [q.win_share.b, 'var(--b)', 'B ']].map(([v, c, n]) => { const e = el('div'); e.style.cssText = `flex:${Math.max(v, .001)} 0 0;background:${c}`; if (v > .18) { e.textContent = n + pc(v); e.style.padding = '0 10px'; } return e; }));
   $('oddsText').textContent = one ? 'This is one random fight, so it says little about who usually wins.' : `Over ${q.runs.toLocaleString()} runs, team A won ${pc(q.win_share.a)} and team B won ${pc(q.win_share.b)}${q.win_share.draw ? `, with ${pc(q.win_share.draw)} draws` : ''}. Most fights lasted ${Math.round(q.seconds.low)} to ${Math.round(q.seconds.high)} seconds.`;
-  for (const [n, v] of Object.entries(s.standin_champions)) L.push(`${n}: ${v}`); for (const [n, v] of Object.entries(s.partly_built_champions)) L.push(`${n}: ${v.join('. ')}`); for (const i of s.items_with_stats_only) L.push(`${i}: only its stats count`); for (const [n, v] of Object.entries(s.traits)) L.push(`${n} trait: ${v}`); for (const a of s.augments_ignored) L.push(`Augment ${a}: ignored`); for (const [n, v] of Object.entries(s.augments_partial ?? {})) L.push(`Augment ${n}: ${v}`);
+  for (const [n, v] of Object.entries(s.standin_champions)) L.push(`${n}: ${v}`); for (const [n, v] of Object.entries(s.partly_built_champions)) L.push(`${n}: ${v.join('. ')}`); for (const i of s.items_with_stats_only) L.push(`${i}: only its stats count`); for (const [n, v] of Object.entries(s.items_unconfirmed ?? {})) L.push(`${n}. ${v}`); for (const [n, v] of Object.entries(s.traits)) L.push(`${n} trait: ${v}`); for (const a of s.augments_ignored) L.push(`Augment ${a}: ignored`); for (const [n, v] of Object.entries(s.augments_partial ?? {})) L.push(`Augment ${n}: ${v}`);
   L.push(`${s.guessed_rules.length} timing and combat rules are guesses for now, such as cast time and projectile speed`); $('list').replaceChildren(...L.map(x => el('li', '', x)));
   table();
 }

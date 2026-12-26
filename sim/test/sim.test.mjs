@@ -569,6 +569,9 @@ test('artifacts built from their texts: Aegis of Dusk, Hellfire Hatchet, Hullcru
   r = go(['Statikk Shiv']); for (let k = 0; k < 5; k++) swing(r.S, r.u, r.e); assert.equal(r.by('Statikk Shiv').length, 3); near(r.by('Statikk Shiv')[0].amt, (15 + r.S.ap(r.u, 35)) * 100 / (100 + r.e.s.mr), 0.1);
   r = go(['Hellfire Hatchet']); swing(r.S, r.u, r.e); near(r.by('Hellfire Hatchet')[0].amt, 0.03 * r.u.maxHp * 100 / (100 + r.e.s.armor), 0.1);
   r = go(["Luden's Tempest"]); r.e.hp = 10; r.S.damage(r.u, r.e, 100, 'true', 'ability', { noAmp: true, noCrit: true }); let l = r.by("Luden's Tempest"); assert.ok(r.e.dead); assert.deepEqual(l.map(x => x.v), [2, 3]); near(l[0].amt, 220 * 100 / (100 + r.S.units[2].s.mr), 0.1);
+  r = go(["Luden's Tempest"]); r.e.hp = r.S.units[2].hp = 10; r.S.damage(r.u, r.e, 100, 'true', 'ability', { noAmp: true, noCrit: true }); l = r.by("Luden's Tempest"); assert.deepEqual(l.map(x => x.v), [2, 3, 3]); assert.ok(r.S.units[2].dead); // the first bolt kills, so another goes out
+  near(l[2].amt, (220 * 100 / (100 + r.S.units[2].s.mr) - 10 + 130) * 100 / (100 + r.S.units[3].s.mr), 0.1);
+  r = go(["Luden's Tempest"]); for (const e of r.S.units.slice(1)) e.hp = 10; r.S.damage(r.u, r.e, 100, 'true', 'ability', { noAmp: true, noCrit: true }); assert.equal(r.by("Luden's Tempest").length, 2); // nobody left
   r = go(["Luden's Tempest"]); r.S.damage(r.u, r.e, 100, 'true', 'ability'); assert.equal(r.by("Luden's Tempest").length, 0); // no kill
   r = go(["Sniper's Focus"], { row: 4 }); const amp = t => r.S._sum(r.u, 'ampAgainst', t); assert.ok(r.S.dist(r.u, r.e) >= 4); assert.equal(amp(r.e), 0.4); assert.equal(go(["Sniper's Focus"]).S._sum(r.u, 'ampAgainst', r.u), 0);
   const crush = other => { const S = board({ units: [{ champion: 'Yone', star: 2, row: 1, col: 4, items: ['Hullcrusher'] }, { champion: 'Zoe', row: other[0], col: other[1] }] }, wall), u = S.units[0], was = [u.maxHp, u.s.ad]; S.fire(u, 'start'); return [Math.round(u.maxHp - was[0]), +(u.s.ad - was[1]).toFixed(4)]; };
@@ -586,6 +589,14 @@ test('Fishbones gives 2 more range, and each attack goes to a random enemy in ra
   assert.equal(fish.hit.size, 4); for (const k of fish.hit.values()) assert.ok(k > 0.1 * fish.n && k < 0.45 * fish.n); assert.ok(fish.far <= 7);
   const S = board({ units: [{ champion: 'Draven', star: 1, row: 3, col: 4, items: ['Fishbones'] }] }, foes), u = S.units[0], launch = S.launch, cast = S.cast; let last, casts = 0; u.maxHp = u.hp = 1e6;
   S.launch = function (x, t) { if (x === u) last = t; return launch.call(this, x, t); }; S.cast = function (x) { if (x === u && !last.dead) { casts++; assert.equal(x.target, last); } return cast.call(this, x); }; S.run(); assert.ok(casts >= 3); // the ability goes to whoever was attacked last
+});
+
+test('a taunt overrides Fishbones: every attack goes to the taunter until the taunt ends (agrim, unconfirmed), and the app says so', () => {
+  const P = prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Ashe', star: 1, row: 3, col: 4, items: ['Fishbones'] }] }, b: { units: [2, 3, 4, 5].map(col => ({ champion: 'Sett', star: 3, row: 1, col })) } }, patch, files, {});
+  const S = build(P, 1, true), u = S.units[0], by = S.units[3], launch = S.launch, during = [], after = []; for (const x of S.units) { x.maxHp = x.hp = 1e6; x.usesMana = false; }
+  S.launch = function (x, t) { if (x === u) (this.time < 5 ? during : after).push(t.i); return launch.call(this, x, t); }; S.after(0.01, () => S.taunt(by, u, 5 / S._heal)); S.after(15, () => { S.over = { winner: -1, time: 15 }; }); S.run();
+  assert.ok(during.length >= 2 && during.slice(1).every(i => i === by.i)); assert.ok(new Set(after.slice(1)).size >= 3); // the first shot may have been in the air already
+  assert.match(simplified(P).items_unconfirmed.Fishbones, /^Unconfirmed: a taunt/);
 });
 
 test('Lightshield Crest shields the ally with the lowest share of Health every 3 seconds, and everyone when the holder dies', () => {

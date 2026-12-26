@@ -12,6 +12,11 @@ const direct = i => i.kind === 'attack' || i.kind === 'ability';
 // Wit's End's damage at stages 1 to 6, from its text (the patch file only lists the first).
 const WITS_END = [25, 25, 45, 65, 85, 100];
 
+/** Parts of an item's effect that nobody has confirmed. The app shows them. The rest of the guesses are in sim/EVIDENCE.md. */
+export const ITEM_NOTES = {
+  DA_Artifact_Fishbones: 'Unconfirmed: a taunt overrides the random targets, so a taunted holder attacks only the unit that taunted it',
+};
+
 export const ITEMS = {
   DA_AdaptiveHelm(S, u, v) {
     S.mod(u, 'manaMult', v('ManaMultiplierFromAllSources'));
@@ -124,10 +129,15 @@ export const ITEMS = {
     S.on(u, 'start', () => S.every(u, 0.1, () => { const want = k * Math.floor((1 - S.frac(u)) / step + 1e-6); if (want !== has) { S.mod(u, 'as', want - has); has = want; } }));
   },
   DA_Artifact_Hullcrusher(S, u, v) { S.on(u, 'start', () => { if (S.allies(u).some(a => a !== u && S.dist(a, u) <= 1)) return; S.mod(u, 'flatHp', v('HealthBonus')); S.mod(u, 'ad', v('ADBonus')); S.mod(u, 'ap', v('APBonus')); }); },
-  // Only kills by the holder's attacks and ability set it off, not kills by its own bolts (guess).
+  // Kills by its own bolts set it off again (agrim). All bolts of one kill land before those of the next.
   DA_Artifact_LudensTempest(S, u, v) {
-    const k = v('OverkillDamageRatio'), flat = v('BonusFlatDamage'), n = v('NumProjectiles');
-    S.on(u, 'dealt', i => { if (!direct(i) || i.tgt.hp > 1e-9 || i.tgt.dead) return; for (const e of S.nearest(i.tgt, S.enemies(u).filter(x => x !== i.tgt && S.targetable(x)), n)) S.damage(u, e, k * i.over + flat, 'magic', 'item', { by: "Luden's Tempest" }); });
+    const k = v('OverkillDamageRatio'), flat = v('BonusFlatDamage'), n = v('NumProjectiles'), by = "Luden's Tempest", kills = []; let busy = false;
+    S.on(u, 'dealt', i => {
+      if (!(direct(i) || i.opt?.by === by) || i.tgt.hp > 1e-9 || i.tgt.dead) return;
+      kills.push(i); if (busy) return; busy = true;
+      while (kills.length) { const { tgt, over } = kills.shift(); for (const e of S.nearest(tgt, S.enemies(u).filter(x => x !== tgt && x.hp > 1e-9 && S.targetable(x)), n)) S.damage(u, e, k * over + flat, 'magic', 'item', { by }); }
+      busy = false;
+    });
   },
   DA_Artifact_SnipersFocus(S, u, v) { const a = v('DamageAmpIfFar'), far = v('HexesForBuff'); S.on(u, 'ampAgainst', t => S.dist(u, t) >= far ? a : 0); },
   // The six enemies nearest the target, the target first (guess).
