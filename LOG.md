@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**Eleven more wrong names on the new boards**
+- All seven Briars are Shyvana, the Shyvana in three rounds of the Ashe and Lulu game is Xayah, and a Leona in the Akali game is Kai'Sa. The Mana bars at the start showed it, and the enemies' Health bars fit now that Frontman counts two champions. Every unit's starting Mana has been compared with the game data since, and that check is in the [reader's guide](vod-fights/reader/GUIDE.md).
+- The eight rounds were predicted again with the same code, before their results were read ([Akali game](sim/predictions/2026-12-26_akali_game_23_fights.md), [Ashe and Lulu game](sim/predictions/2026-12-26b_ashe_lulu_game_18_fights.md)). The other 33 predictions stay.
+
 **The Heartsteel Biases are read from the boards**
 - agrim pointed out that a Bias can be seen: the champion stands on a heart-shaped pad. Some earlier boards had it, but 14 were saved without one. Two of those ran on a guess (Alune), which was right. All have theirs now: twelve from the recordings, and two Tocker's boards from the same fixed team in an earlier run. A test fails if a board lacks one. What to look for is in the [reader's guide](vod-fights/reader/GUIDE.md).
 - The damage panel agrees that the pad marks the Bias: in 4-3 of the Baron Nashor game Aphelios hits for 153 and 163, which the sim only gets with his upgrade. In the seven scored fights that had none, deaths within 1s went from 28 to 36 of 58 and damage totals within 10% from 18 to 26 of 70. First casts went from 64 to 60 of 83. At least one of those, Aphelios in 4-3, is late because the sim kills agrim's Amumu, who lives in the recording, and he has to walk to a new target.

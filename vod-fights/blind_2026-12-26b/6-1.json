@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 6-1",
- "about": "Opponent: player 4. b24 badge obscured. a31 partly under tag. b47 white model less certain.",
+ "about": "Opponent: player 4. b24 badge obscured. a31 partly under tag. b47 white model less certain. Corrected December 27: b15 is Shyvana, not Briar, and b47 is Xayah, not Shyvana.",
  "patch": "19.2b",
  "stage": 6,
  "arena": "home",
@@ -117,7 +117,7 @@
     "col": 4
    },
    {
-    "champion": "Shyvana",
+    "champion": "Xayah",
     "star": 2,
     "row": 4,
     "col": 7
@@ -162,7 +162,7 @@
     "col": 4
    },
    {
-    "champion": "Briar",
+    "champion": "Shyvana",
     "star": 2,
     "row": 1,
     "col": 5,

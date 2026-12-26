@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 4-2",
- "about": "Opponent: player 2. b14 bow visible below bar. Seven units. Level tag can't be read.",
+ "about": "Opponent: player 2. b14 bow visible below bar. Seven units. Level tag can't be read. Corrected December 27: b13 is Shyvana, not Briar.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "home",
@@ -109,7 +109,7 @@
     "col": 7
    },
    {
-    "champion": "Briar",
+    "champion": "Shyvana",
     "star": 1,
     "row": 1,
     "col": 3,
