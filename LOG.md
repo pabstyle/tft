@@ -4,6 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**Jax can jump with his ability**
+- agrim noticed that the sim kept him on his hex. His ability's text doesn't mention a jump, so it had been missed, though one was noted in 3-3 of the second recording. He jumps now, by agrim's rule ([sim/EVIDENCE.md](sim/EVIDENCE.md)). On the recorded fights it changes far less than luck does. The saved predictions for the two new games were made without it and stay as they are.
+- [Request 0018](research/requests/0018-jax-casts.md) asks Codex for the details from 14 older fights.
+
 **The gaps on the new boards are filled**
 - agrim named the 19 units Codex couldn't, which raised the fights scored in full from 20 to 35 of 41. Six stay on their openings only, because an item goes on after the start. The predictions were saved again before any fight was read ([Akali game](sim/predictions/2026-12-26_akali_game_23_fights.md), [Ashe and Lulu game](sim/predictions/2026-12-26b_ashe_lulu_game_18_fights.md)).
 - Comparing all units by picture showed eight wrong names, five of them Locke read as Vayne. The enemies' Health bars turned out to show a unit's most Health, which confirmed the names and found an augment effect (Hugeify). Both checks are in the [reader's guide](vod-fights/reader/GUIDE.md).

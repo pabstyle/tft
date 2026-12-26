@@ -55,6 +55,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | `keep_target_reached` | One case (Swain). Scoring all fights without it moves no more than luck does, so nothing else supports it | 2, weak |
 | Gwen's opening dash | 9 of 13 landings | 2 |
 | A melee unit walks at once when its target leaps away | 7 of 7 clear cases, read blind by Codex ([0011](../research/discussion/0011-target-leaps-away.md)) | 2 |
+| Jax jumps when his Mana is full and his target is more than 1 hex away | agrim's rule. That a jump costs no extra time rests on one jump: damage 0.47s after his last attack, against 0.46 to 0.50 in 8 casts without one (damage panel, 3-3 of the second recording). How far and where he lands are guesses, asked in [0018](../research/requests/0018-jax-casts.md). It is rare, 67 of 5,314 casts in the sim's runs of recorded fights, and moves far fewer readings than luck does | 1, one case |
 | Locke lands behind the farthest enemy, not in front | 12 of 14 landings, 10 of 12 in normal games, none held back ([readings](../vod-fights/locke_landing_2026-12-26.md)) | 2 |
 | A full targeting tie goes to less Health | 42 of 67 openings, read blind by Codex ([0012](../research/discussion/0012-first-targets-2.md)), and 7 of 10 ties read earlier. Better than a coin, but not the real rule. More gold gets 43 of 58 and isn't clearly better | 2, weak |
 | Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
