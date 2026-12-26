@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**The way further left, checked on the Tocker's runs**
+- agrim remembered units walking up and to the right there. They do, mostly because it was the only shortest way. Where two ways were equally short, agrim's units took the one further left in 143 of 166 steps. The new rule for later steps, made without these runs, gets 37 of 46 of them right, against 29 before, so it stays ([sim/EVIDENCE.md](sim/EVIDENCE.md)). Why the other 23 went the other way isn't known.
+
 **The openings of the two new games are scored** (0017, read blind by Codex)
 - All 41 fights, 594 units, against the saved predictions: standing still or walking off is right for nearly everyone, 91% of walkers take the right first step, 80% of units attack the right enemy first, and 72% of the units that moved are in the right place at 4.5s ([scores](research/discussion/0017-openings-of-two-new-games.md)).
 - A rule for ties between targets was tested here with a mark fixed beforehand, and failed: enemies would take the unit that joined agrim's team last. It isn't in the sim.
