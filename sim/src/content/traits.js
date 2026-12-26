@@ -150,7 +150,7 @@ export const TRAITS = {
     let left = v('Remix'); const fill = {}; for (const k of ['health', 'ad', 'ap']) { fill[k] = opt.mixer ? opt.mixer[k] ?? 0 : Math.min(left, v('MaxRemixPerChannel')); left -= fill[k]; }
     each(units, u => { for (const [k, stat] of [['health', 'pctHp'], ['ad', 'ad'], ['ap', 'ap']]) S.mod(u, stat, MIXER[k][fill[k]] / 100 * v('StatMult') * (members.includes(u) ? 1 : v('SelflessStatMult'))); });
   },
-  // options.spotlight: the hex the player put the spotlight on. options.moreSpotlights: the two that Stakeholder Management adds.
+  // The spotlight is in the back right corner (SPOTLIGHT in setup.js). options.spotlight moves it. options.moreSpotlights: the two that Stakeholder Management adds.
   DA_Manager19: (S, { units, v, spotlit }) => {
     for (const u of units) if (spotlit.includes(u.startHex)) { const m = 1 + (u.managerMore ?? 0), go = () => { both(S, u, m * v('ADAP')); S.gainMana(u, m * v('Mana')); }; S.on(u, 'start', () => { go(); S.every(u, v('Interval'), go); }); }
   },
@@ -172,7 +172,6 @@ export const TRAIT_NOTES = {
   DA_Virtuosos19: 'Bench rewards are ignored',
   DA_Malzahar19_UniqueTrait: 'Only works if the fight says how many Mystical Instruments the player holds (options.mysticalInstruments)',
   DA_DemonVision19: 'The Infernal Idol only fights if the fight says where he stands (options.idol). His blast at Rock (5) and bolts at Rock (7) are not included',
-  DA_Manager19: 'Only works if the fight says where the spotlight is (options.spotlight)',
   DA_Illbeats19: 'Decibels go to Health first unless the fight gives a mix (options.mixer)',
   DA_TrueDamage19: 'A-Side is assumed unless the fight says otherwise. Bonus is based on damage after defences (guess)', DA_Heartsteel19: 'A Bias upgrade only works if the fight names the Bias',
   DA_Heavenscale19: 'Scroll of The Beast works as an item. Scroll of Heavenly Prayer gives a random item each round, so the fight has to list that item',

@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 26, 2026
 
+**The Manager spotlight places itself**
+- agrim: it is always the back right hex, from its player's own view. All 11 recorded boards that note a spotlight have it there. The sim and the app now light it whenever 2 or more Managers are on the board; before, a fight had to say where it was, so it was missing from six enemy boards of the fourth and fifth recordings and from boards built by hand. Over 113 recorded fights almost nothing else moves, because few have Managers.
+
 **Whom units attack first when two enemies are equally close** (Codex's readings 0010 and 0012, blind)
 - The sim picks the enemy with less Health. That is right in 42 of 67 openings, so it isn't the real rule. The one that costs more gold is right in 43 of 58. On the 24 held-back fights gold passed its mark (18 of 25), but the sim's rule got 20 of the same 25, so nothing changes. Neither is the real rule ([0010](research/discussion/0010-first-targets.md), [0012](research/discussion/0012-first-targets-2.md)).
 

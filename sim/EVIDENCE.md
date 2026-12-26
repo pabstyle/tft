@@ -62,7 +62,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 
 **How sure each wind-up is.** `node tools/windups.mjs --all` lists every fight behind each. What isn't explained is in the [readings](../vod-fights/windups_in_seconds_2026-12-25.md). An earlier table here held them as shares of an attack. Fighters turned out to need longer ones after all: their Move Speed was wrong, which hid it.
 
-**From Riot or agrim**, and not measured: role Mana, `caster_mana_regen`, `assassin_reduction`, `extra_precision_crit_damage`, `three_star_5_cost_bonus`, `retarget_after_cc`, `untargetable_blocks_damage`.
+**From Riot or agrim**, and not measured: role Mana, `caster_mana_regen`, `assassin_reduction`, `extra_precision_crit_damage`, `three_star_5_cost_bonus`, `retarget_after_cc`, `untargetable_blocks_damage`. The Manager spotlight's hex, back right from its player's view, is from agrim (December 26, 2026), and all 11 recorded boards that note one agree.
 
 **From a guide or wiki**, and not measured: `move_speed`, `targeting` and its tolerance, Tank Mana from hits (its rounding is measured), `tank_mana_cap`, `mana_overflow`, `attack_speed_cap`, `crit_overflow`, `flat_health_3_star`, everything on overtime.
 
