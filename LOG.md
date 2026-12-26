@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**Request 0019 for Codex: where four champions are when they cast**
+- agrim wants the places of units later in the opening looked at next. [The request](research/requests/0019-where-abilities-land.md) asks for 85 casts of Kayn, Briar, Lucian and Qiyana in the older recordings.
+
 **Eleven more wrong names on the new boards**
 - All seven Briars are Shyvana, the Shyvana in three rounds of the Ashe and Lulu game is Xayah, and a Leona in the Akali game is Kai'Sa. The Mana bars at the start showed it, and the enemies' Health bars fit now that Frontman counts two champions. Every unit's starting Mana has been compared with the game data since, and that check is in the [reader's guide](vod-fights/reader/GUIDE.md).
 - The eight rounds were predicted again with the same code, before their results were read ([Akali game](sim/predictions/2026-12-26_akali_game_23_fights.md), [Ashe and Lulu game](sim/predictions/2026-12-26b_ashe_lulu_game_18_fights.md)). The other 33 predictions stay.
