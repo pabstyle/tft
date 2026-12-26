@@ -12,6 +12,11 @@ const direct = i => i.kind === 'attack' || i.kind === 'ability';
 // Wit's End's damage at stages 1 to 6, from its text (the patch file only lists the first).
 const WITS_END = [25, 25, 45, 65, 85, 100];
 
+/** Parts of an item's effect that nobody has confirmed. The app shows them. The rest of the guesses are in sim/EVIDENCE.md. */
+export const ITEM_NOTES = {
+  DA_Artifact_Fishbones: 'Unconfirmed: a taunt overrides the random targets, so a taunted holder attacks only the unit that taunted it',
+};
+
 export const ITEMS = {
   DA_AdaptiveHelm(S, u, v) {
     S.mod(u, 'manaMult', v('ManaMultiplierFromAllSources'));

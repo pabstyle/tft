@@ -591,6 +591,14 @@ test('Fishbones gives 2 more range, and each attack goes to a random enemy in ra
   S.launch = function (x, t) { if (x === u) last = t; return launch.call(this, x, t); }; S.cast = function (x) { if (x === u && !last.dead) { casts++; assert.equal(x.target, last); } return cast.call(this, x); }; S.run(); assert.ok(casts >= 3); // the ability goes to whoever was attacked last
 });
 
+test('a taunt overrides Fishbones: every attack goes to the taunter until the taunt ends (agrim, unconfirmed), and the app says so', () => {
+  const P = prepare({ patch: '19.2b', stage: 4, a: { units: [{ champion: 'Ashe', star: 1, row: 3, col: 4, items: ['Fishbones'] }] }, b: { units: [2, 3, 4, 5].map(col => ({ champion: 'Sett', star: 3, row: 1, col })) } }, patch, files, {});
+  const S = build(P, 1, true), u = S.units[0], by = S.units[3], launch = S.launch, during = [], after = []; for (const x of S.units) { x.maxHp = x.hp = 1e6; x.usesMana = false; }
+  S.launch = function (x, t) { if (x === u) (this.time < 5 ? during : after).push(t.i); return launch.call(this, x, t); }; S.after(0.01, () => S.taunt(by, u, 5 / S._heal)); S.after(15, () => { S.over = { winner: -1, time: 15 }; }); S.run();
+  assert.ok(during.length >= 2 && during.slice(1).every(i => i === by.i)); assert.ok(new Set(after.slice(1)).size >= 3); // the first shot may have been in the air already
+  assert.match(simplified(P).items_unconfirmed.Fishbones, /^Unconfirmed: a taunt/);
+});
+
 test('Lightshield Crest shields the ally with the lowest share of Health every 3 seconds, and everyone when the holder dies', () => {
   const S = board({ units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4, items: ['Lightshield Crest'] }, { champion: 'Zoe', star: 1, row: 4, col: 1 }] }, wall); S._ot = S._heal = 1;
   const [u, z] = S.units, size = 0.7 * (u.s.armor + u.s.mr); z.hp = 100; for (const f of [...S.queue.get(90)]) f(); // a copy, since each one books its next round near(S.shieldTotal(z), size, 0.1); S.kill(u, null); near(S.shieldTotal(z), 2 * size, 0.1);

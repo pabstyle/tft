@@ -3,7 +3,7 @@ import { Fight } from './engine.js';
 import { DIST, fromSeat } from './hex.js';
 import { CHAMPIONS } from './content/champions.js';
 import { standinCast } from './content/standin.js';
-import { ITEMS, BOOSTS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
+import { ITEMS, ITEM_NOTES, BOOSTS, EMBLEMS_MISSING, STATS_ONLY, plainId, statLine } from './content/items.js';
 import { TRAITS, TRAIT_NOTES, TRAIT_STEPS } from './content/traits.js';
 import { AUGMENTS, DUMMY, TOWER } from './content/augments.js';
 import { AUGMENT_NEEDS, AUGMENT_NOTES, STORED } from './content/augments_more.js';
@@ -88,7 +88,7 @@ export function traitSummons(units, tiers, given = {}, taken = []) {
 export function prepare(spec, patch, ruleFiles, overrides = {}) {
   const rules = resolveRules(ruleFiles, spec.rules ?? patch.rules, { ...(spec.rule_overrides ?? {}), ...overrides });
   const champ = finder(patch.champions, 'champion'), item = finder(patch.items, 'item');
-  const notes = { standin: new Map(), partial: new Map(), items: new Set(), traits: new Map(), augments: [], augmentNotes: new Map() };
+  const notes = { standin: new Map(), partial: new Map(), items: new Set(), itemNotes: new Map(), traits: new Map(), augments: [], augmentNotes: new Map() };
   const teams = ['a', 'b'].map((side, team) => {
     const T = spec[side]; if (!T?.units?.length) throw new Error(`Team ${side} has no units`);
     const heroOf = new Map(); // hero augments change one unit
@@ -116,7 +116,7 @@ export function prepare(spec, patch, ruleFiles, overrides = {}) {
         if (id !== it.id) { try { dryRun(f, iv); } catch { notes.items.add(it.name); return { line }; } }
         return { line, f, iv };
       };
-      const effects = items.map(effectOf);
+      const effects = items.map(effectOf); for (const it of items) if (ITEM_NOTES[plainId(it.id)]) notes.itemNotes.set(it.name, ITEM_NOTES[plainId(it.id)]);
       for (const it of (o.consumables ?? []).map(item)) { // used on this champion in an earlier round, so they take no item slot
         if (!BOOSTS[it.id]) throw new Error(`${it.name} doesn't raise a champion's stats`);
         effects.push({ line: BOOSTS[it.id].map(([stat, k, off = 0]) => [stat, it.values[k][0][1] - off]) });
@@ -203,7 +203,7 @@ export function simplified(P) {
   const n = P.notes;
   return {
     standin_champions: Object.fromEntries(n.standin), partly_built_champions: Object.fromEntries(n.partial),
-    items_with_stats_only: [...n.items], traits: Object.fromEntries(n.traits), augments_ignored: n.augments, augments_partial: Object.fromEntries(n.augmentNotes),
+    items_with_stats_only: [...n.items], items_unconfirmed: Object.fromEntries(n.itemNotes), traits: Object.fromEntries(n.traits), augments_ignored: n.augments, augments_partial: Object.fromEntries(n.augmentNotes),
     guessed_rules: Object.entries(P.rules.detail).filter(([, r]) => r.status === 'guess').map(([k]) => k),
   };
 }
