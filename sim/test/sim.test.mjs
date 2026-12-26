@@ -907,6 +907,10 @@ test('a swing takes the same time at any Attack Speed up to 1.2 and less above i
   const { S, u } = timed('Jax'); assert.equal(S.windup(u, 0, 0.7), 0.33); assert.equal(S.windup(u, 0, 1.2), 0.33); near(S.windup(u, 0, 2.4), 0.165, 1e-9); assert.equal(S.windup(timed('Sett').u, 0, 0.7), 0.4);
   const l = timed('Lux'); let first; const launch = l.S.launch; l.S.launch = function (x, t) { if (x === l.u) first ??= this.time; return launch.call(this, x, t); }; l.S.run(); near(first, 2 / 30 + 0.35, 0.034);
 });
+test("a champion's attacks fly at its own speed, and at 10 hexes a second without one", () => { // research finding 0007
+  const flight = (champion, o = {}) => { const S = build(prepare(spec([one(champion, { row: 3 })], [one('Leona', { row: 1 })]), patch, files, o), 1, true), u = S.units[0]; u.usesMana = false; let shot; const launch = S.launch; S.launch = function (x, t) { const n = this.log.length, r = launch.call(this, x, t), e = this.log.slice(n).find(k => k.type === 'shot' && k.u === 0); if (x === u) shot ??= e && Math.hypot(x.x - t.x, x.y - t.y) / e.dur; return r; }; S.run(); return shot; };
+  near(flight('Senna'), 19, 1); near(flight('Draven'), 7.1, 0.2); near(flight('Senna', { projectile_speed_by_champion: {} }), 10, 0.3);
+});
 test('Locke lands on the free hex behind the farthest enemy within 4 hexes, not on the near side', () => { // 12 of 14 recorded jumps, vod-fights/locke_landing_2026-12-26.md
   const S = build(prepare(spec([one('Locke', { row: 1, col: 4 })], [one('Leona', { row: 1, col: 4 }), one('Lux', { row: 3, col: 4 })]), patch, files, {}), 1, true), u = S.units.find(x => x.name === 'Locke'); let jump, lux;
   const dash = S.dash; S.dash = function (x, h, d) { if (x === u && !jump) { lux = this.units.find(e => e.name === 'Lux'); jump = { h, from: [u.x, u.y], to: lux.hex, free: Array.from(this.grid, (g, k) => g === -1 && DIST[k][lux.hex] === 1 ? k : -1).filter(k => k >= 0) }; } return dash.call(this, x, h, d); };

@@ -10,7 +10,7 @@ Finding: pull request 71. **Blind:** yes.
 
 **Malzahar's beam does give Mana:** steps of 33 damage give about 1 Mana each, as in the sim. So damage over time from an ability isn't left out as such. Other abilities that hit again and again (Yorick, Swain, Dr. Mundo, Janna, Lulu) count as ordinary hits in the sim, which nobody has checked. They make up about 1% of the Mana that hits give Tanks there.
 
-**The size of the Mana from a hit holds.** What is wrong is which hits land. In 3-3 of the Kayle game the enemy Galio is hit by Taric, Gnar and Olaf, where the sim sends Taric and Gnar to Sett. In 2-2 the enemy Olaf hits Taric first, where the sim has him hit Braum. Olaf stands equally close to both. In those cases the sim picks the enemy with less Health, a guess that these fights don't support. Earlier readings of such ties don't settle a rule, so the openings need reading.
+**The size of the Mana from a hit holds.** What is wrong is which hits land.
 
 **Over 113 fights** this rule and the new cast lengths of 0008 together move the scores no more than luck does (first casts 846 to 848 of 1,276).
 
