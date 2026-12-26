@@ -4,6 +4,13 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**The openings of the two new games are scored** (0017, read blind by Codex)
+- All 41 fights, 594 units, against the saved predictions: standing still or walking off is right for nearly everyone, 91% of walkers take the right first step, 80% of units attack the right enemy first, and 72% of the units that moved are in the right place at 4.5s ([scores](research/discussion/0017-openings-of-two-new-games.md)).
+- A rule for ties between targets was tested here with a mark fixed beforehand, and failed: enemies would take the unit that joined agrim's team last. It isn't in the sim.
+- Of equally short ways, units now take the one further left at every step, not only as the search happens to find it. It was fixed beforehand that it stays out if the unread fights speak against it. They don't: 4 of 5.
+- Codex found three units on the wrong starting hex (6-5, 6-6 and 4-3). They are corrected, and those fights are predicted again with the same frozen code for the results, which nobody has read.
+- Two more requests for Codex: [0020](research/requests/0020-first-targets-3.md), first targets in older fights, and [0021](research/requests/0021-results-of-two-new-games.md), how the new games' fights go and end.
+
 **Luden's Tempest can set itself off**
 - A kill by one of its bolts sends out two more (agrim). The sim had guessed it doesn't. agrim finds the Statikk Shiv guess reasonable and leaves Aegis of Dusk until there is footage of it. The saved predictions stay as they are.
 - The app now says that a taunt overriding Fishbones is unconfirmed, on the item and in the fight's list of what's simplified. The sim already did it, and agrim is pretty sure it's right, because a taunt is crowd control that overrides normal targeting.

@@ -46,7 +46,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | `range_multiplier` | Where units stop and walk, 30 fights | 2 |
 | `move_order` | 25 of 25 contested hexes, and 13 of 13 within a row | 2 |
 | `first_step_waits_for_shorter_way` | 8 of 8, predicted beforehand | 2 |
-| `path_direction_order` | Turning for the visitor: blind, 59 of 69 fights. The order itself is weaker: level with the best of 720 | 2 |
+| `path_direction_order` | Turning for the visitor: blind, 59 of 69 fights. The order itself is weaker: level with the best of 720. Taken at its word at every step, the first direction that lies on any shortest way: 239 of 316 choices between equal ways, 229 before (used to find it), first steps 6 better and 1 worse, and 4 of 5 on unread fights ([0017](../research/discussion/0017-openings-of-two-new-games.md)). A quarter of these choices is still unexplained | 2 |
 | `first_target_before_moving`, `attack_waits_for_walker`, `opening_teleport_holds_hex` | 1 to 3 cases each | 2 |
 | `cast_resets_attack`, `full_mana_stops_attack` | 14 casts, and 2 | 2 |
 | Whom a taunt reaches (Olaf, K'Sante) | Rings in 15 taunts | 2 |

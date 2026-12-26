@@ -298,6 +298,21 @@ test("Evelynn's openings land where they did in agrim's recording", () => {
   assert.ok(stayed > 0);
 });
 
+test('of equally short ways, a unit takes the first direction in the order that lies on any of them', () => {
+  const rules = resolveRules(files, 'set19').values; let several = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const S = fight(), rand = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(seed), u = unit(S, 0, 4, 1 + (rand() * 7 | 0)), e = unit(S, 1, 2, 1 + (rand() * 7 | 0));
+    for (let k = 0; k < 10; k++) { const h = 7 + (rand() * 42 | 0); if (S.grid[h] === -1) unit(S, h % 2, 1, 1, { hex: h }); }
+    const free = h => S.grid[h] === -1, by = (a, b) => DIST[a][b] === 1, D = new Array(N).fill(Infinity), all = [...Array(N).keys()];
+    for (const h of all) if (free(h) && by(h, e.hex)) D[h] = 0;
+    for (let k = 0; k < N; k++) for (const h of all) if (free(h)) for (const n of all) if (by(h, n) && D[n] + 1 < D[h]) D[h] = D[n] + 1;
+    const next = all.filter(h => by(u.hex, h) && free(h)), least = Math.min(...next.map(h => D[h])); if (least === Infinity || by(u.hex, e.hex)) continue;
+    const good = next.filter(h => D[h] === least), at = h => rules.path_direction_order.indexOf(direction(u.hex, h)); if (good.length > 1) several++;
+    assert.equal(S.route(u, all.filter(h => by(h, e.hex)), e.hex).step, good.sort((a, b) => at(a) - at(b))[0], `board ${seed}`);
+  }
+  assert.ok(several > 10);
+});
+
 test('Gwen dashes to her first target, onto the hex a teammate just left, and stays put when it is in range', () => {
   const first = (g, ...mates) => { const S = build(prepare(spec([one('Gwen', { row: g[0], col: g[1] }), ...mates], [one('Leona', { row: 1, col: 4 })]), patch, files), 1, true); S.run(); return S.log.find(e => ['dash', 'move'].includes(e.type) && e.u === 0 && e.t < 0.2); };
   const d = first([3, 4], one("K'Sante", { row: 2, col: 4 })); assert.equal(d.type, 'dash'); // K'Sante sets off from the hex she lands on

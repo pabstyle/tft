@@ -459,14 +459,14 @@ export class Fight {
     return (this._next ??= [])[u.team] ??= NEIGHBOURS.map((ns, a) => ns.slice().sort((p, q) => at(a, p) - at(a, q)));
   }
   /** Shortest way to a free hex among `goals`: its first step and where it ends. Null if there is none.
-   *  Hexes that look closest to `to` are tried first, and path_direction_order settles equal ways. */
+   *  The step is the first hex in path_direction_order that lies on any of the shortest ways. */
   route(u, goals, to) {
     const next = this.hexesNextTo(u);
     const from = this._dist, steps = this._q, open = []; from.fill(-1); from[u.hex] = u.hex; steps[u.hex] = 0; open.push(u.hex);
     while (open.length) {
       let k = 0; for (let j = 1; j < open.length; j++) if (steps[open[j]] + DIST[open[j]][to] < steps[open[k]] + DIST[open[k]][to]) k = j;
       const h = open.splice(k, 1)[0];
-      if (h !== u.hex && goals.includes(h)) { let step = h; while (from[step] !== u.hex) step = from[step]; return { step, end: h, steps: steps[h] }; }
+      if (h !== u.hex && goals.includes(h)) { const n = steps[h], D = this._back(u, goals, false); return { step: next[u.hex].find(k => this.grid[k] === -1 && D[k] === n - 1), end: h, steps: n }; }
       for (const n of next[h]) if (from[n] === -1 && this.grid[n] === -1) { from[n] = h; steps[n] = steps[h] + 1; open.push(n); }
     }
     return null;
