@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 5-2",
- "about": "Opponent: player 5. b12 gold border. Cannot distinguish radiant slot. Rolled pairs shown as displayed.",
+ "about": "Opponent: player 5. b12 gold border. Cannot distinguish radiant slot. Rolled pairs shown as displayed. Corrected December 27: b31's Titan's Resolve has a gold frame, so it is radiant. No other item on the board has one.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "visitor",
@@ -111,7 +111,7 @@
     "items": [
      "Spear of Shojin",
      "Bloodthirster",
-     "Titan's Resolve"
+     "Radiant Titan's Resolve"
     ]
    },
    {

@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 4-6",
- "about": "Opponent: player 6. a47 gold badge against Hype display. b14 less certain.",
+ "about": "Opponent: player 6. a47 gold badge against Hype display. b14 less certain. Corrected December 27: the unit read as Vayne is Locke, the same figure agrim named in the other game (4-1). The die gave Hugeify: their Health bars show 160 more Health than the board gives without it.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "home",
@@ -127,7 +127,7 @@
     ]
    },
    {
-    "champion": "Vayne",
+    "champion": "Locke",
     "star": 1,
     "row": 1,
     "col": 4,
@@ -149,6 +149,11 @@
     "row": 1,
     "col": 3
    }
-  ]
+  ],
+  "options": {
+   "stored": {
+    "Slightly Magic Roll": 1
+   }
+  }
  }
 }

@@ -48,6 +48,8 @@ These changed fights and were found late, so look for each one in every game.
 - **Stars.** "◁" is 1, "◇" is 2, gold is 3. A wrong star makes the reader leave a unit unnamed. The panel's portraits show stars too, so check there before sending the boards: four were wrong in the third recording.
 - **Hexes.** A bar with items sits higher, up to 28 pixels at 1080p with three. That can put a unit one row off.
 - **Radiant items** match their normal version. A gold frame gives them away.
+- **Health bars give a unit's most Health.** An enemy's bar has a dark line at every 1,200, agrim's own at every 300. On 41 starting frames 118 of 164 enemies came out within 4% of the sim, many within 1%. A unit that doesn't fit may have the wrong name, star or item, or the board misses an augment (Hugeify was found this way).
+- **Same figure, same name.** Put all units with one name side by side before sending the boards: seven wrong names in recordings 15 and 16 showed at once.
 - **A bar over the enemy's bench** can belong to a benched unit (Gnar in 4-5 of the Kayle game). Compare the count with the level on the name tag.
 - **The Infernal Idol floats**, with his feet about half a hex above his own hex and his bar far higher.
 - Two copies of a champion: the reader calls the second one `Malzahar (a)'`.

@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 4-2",
- "about": "Opponent: player 6. b43 behind level tag. Mixer not visible. Middle back unit and Swain less clear. b42 name can't be read. b43 name can't be read.",
+ "about": "Opponent: player 6. b43 behind level tag. Mixer not visible. Middle back unit and Swain less clear. b42 name can't be read. b43 name can't be read. Corrected December 27: b42 and b43 named by agrim. b42's Striker's Flail has a gold frame, so it is radiant.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "home",
@@ -98,18 +98,18 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Vayne",
     "star": 1,
     "row": 4,
     "col": 2,
     "items": [
      "Guinsoo's Rageblade",
-     "Striker's Flail",
+     "Radiant Striker's Flail",
      "Infinity Edge"
     ]
    },
    {
-    "champion": null,
+    "champion": "Samira",
     "star": 2,
     "row": 4,
     "col": 3

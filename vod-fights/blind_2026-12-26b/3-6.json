@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 3-6",
- "about": "Opponent: player 5. Enemy gold and Mixer settings not visible. b15 by speaker.",
+ "about": "Opponent: player 5. Enemy gold and Mixer settings not visible. b15 by speaker. Corrected December 27: enemy gold is 40 or more, by the interest markers beside their bench. The blade counts up to 30.",
  "patch": "19.2b",
  "stage": 3,
  "arena": "visitor",
@@ -132,6 +132,9 @@
     "row": 1,
     "col": 2
    }
-  ]
+  ],
+  "options": {
+   "gold": 40
+  }
  }
 }

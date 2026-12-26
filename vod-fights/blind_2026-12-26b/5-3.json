@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 5-3",
- "about": "Opponent: player 6. b11 inferred from height. a42 bar partly covered.",
+ "about": "Opponent: player 6. b11 inferred from height. a42 bar partly covered. Corrected December 27: the unit read as Vayne is Locke, the same figure agrim named in the other game (4-1). The die gave Hugeify: their Health bars show 160 more Health than the board gives without it.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "visitor",
@@ -135,7 +135,7 @@
     ]
    },
    {
-    "champion": "Vayne",
+    "champion": "Locke",
     "star": 2,
     "row": 1,
     "col": 4,
@@ -168,6 +168,9 @@
    "idol": {
     "row": 1,
     "col": 1
+   },
+   "stored": {
+    "Slightly Magic Roll": 1
    }
   }
  }

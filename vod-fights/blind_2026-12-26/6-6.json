@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 6-6",
- "about": "Opponent: player 3. Three double-Crownguard figures. b11 overlaps augment icons. b47 emblem uncertain. b34 name can't be read. b33 name can't be read. b11 name can't be read.",
+ "about": "Opponent: player 3. Three double-Crownguard figures. b11 overlaps augment icons. b47 emblem uncertain. b34 name can't be read. b33 name can't be read. b11 name can't be read. Corrected December 27: the three are Rakan and his two clones (agrim). The gold one is Rakan: only his bar passes 1,000 Health.",
  "patch": "19.2b",
  "stage": 6,
  "arena": "visitor",
@@ -144,26 +144,6 @@
     ]
    },
    {
-    "champion": null,
-    "star": 1,
-    "row": 3,
-    "col": 4,
-    "items": [
-     "Crownguard",
-     "Crownguard"
-    ]
-   },
-   {
-    "champion": null,
-    "star": 1,
-    "row": 3,
-    "col": 3,
-    "items": [
-     "Crownguard",
-     "Crownguard"
-    ]
-   },
-   {
     "champion": "Seraphine",
     "star": 3,
     "row": 4,
@@ -196,7 +176,7 @@
     "col": 6
    },
    {
-    "champion": null,
+    "champion": "Rakan",
     "star": 1,
     "row": 1,
     "col": 1,
@@ -216,6 +196,18 @@
      "Bloodthirster"
     ]
    }
-  ]
+  ],
+  "options": {
+   "clones": [
+    {
+     "row": 3,
+     "col": 4
+    },
+    {
+     "row": 3,
+     "col": 3
+    }
+   ]
+  }
  }
 }

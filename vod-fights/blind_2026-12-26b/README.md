@@ -2,4 +2,11 @@
 
 18 fights, 3-1 to 6-3. The recording starts at 3-1, from `A:\recordings\2026-12-26 19-34-51.mp4`, patch 19.2b. Codex read the boards, and when agrim got each unit ([0014](../../research/findings/0014-boards-of-two-new-games.md)). No fight has been read yet. That comes after the sim's predictions are saved in [sim/predictions](../../sim/predictions/).
 
-A unit with `"champion": null` couldn't be named. The sim puts a Training Dummy in its place (`fillGaps` in `sim/predictions/extras.mjs`).
+**Corrected on December 27, before any fight was read** (each board's `about` says what):
+- agrim named the units Codex couldn't in 5-2. By the same figures, the Vayne of 4-5, 4-6, 5-3, 5-6 and 6-2 is Locke, and the Lucian of 5-2 is Twisted Fate. The Yorick of 4-1 is Olaf.
+- Briar has one star in 5-1.
+- Slightly Magic Roll gave player 6 Hugeify (4-1, 4-6, 5-3): their bars show 160 more Health than the units have without it.
+- The enemy's gold for Gambler's Blade comes from the interest markers beside their bench, so it is known to within 10: 40 or more in 3-6, 20 to 29 in 4-5, 10 to 19 in 5-6, under 10 in 6-2. The middle is used.
+
+**How the names were checked:** every unit of both sides on the 41 starting frames next to the others with its name, and the enemies' Health bars. An enemy bar has a dark line at every 1,200 Health, agrim's own at every 300, so a bar gives a unit's most Health to about 2%. In game 15's 5-6 the bars give 1,900 for Twisted Fate and 1,550 for Smeech; the sim has 1,901 and 1,547.
+
