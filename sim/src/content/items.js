@@ -110,8 +110,32 @@ export const ITEMS = {
   // Reads StageScalingMultiplier as the share of Armor healed per stage (guess).
   DA_Artifact_AegisOfDawn(S, u, v) {
     const k = v('ArmorSteal'), h = v('StageScalingMultiplier') * S.stage;
-    S.every(u, v('AOEFrequency'), () => { for (const e of S.enemiesNear(u, 1)) { S.mod(e, 'armor', -k); S.mod(u, 'armor', k); } S.heal(u, u, h * u.s.armor); });
+    S.every(u, v(u.items.includes('Aegis of Dusk') ? 'DuskBonusFrequency' : 'AOEFrequency'), () => { for (const e of S.enemiesNear(u, 1)) { S.mod(e, 'armor', -k); S.mod(u, 'armor', k); } S.heal(u, u, h * u.s.armor); });
   },
+  // Damage per stage (guess): 18% of Magic Resist at stage 1, and 15% more of that for each stage after it.
+  DA_Artifact_AegisOfDusk(S, u, v) {
+    const k = v('MRSteal'), p = v('MRDamagePercent') * (1 + v('StageScalingModifier') * (S.stage - 1));
+    S.every(u, v(u.items.includes('Aegis of Dawn') ? 'DawnFrequency' : 'Frequency'), () => { const l = S.enemiesNear(u, 1); for (const e of l) { S.mod(e, 'mr', -k); S.mod(u, 'mr', k); } for (const e of l) S.damage(u, e, p * u.s.mr, 'magic', 'item', { by: 'Aegis of Dusk' }); });
+  },
+  DA_Artifact_HellfireHatchet(S, u, v) {
+    const p = v('PercentHPDamage'), k = v('AttackSpeedPerMissingHealthPercent'), step = v('MissingHealthInterval'); let has = 0;
+    S.on(u, 'hit', (e, a) => S.damage(u, e, p * u.maxHp * share(a), 'physical', 'item', { by: 'Hellfire Hatchet' }));
+    S.on(u, 'start', () => S.every(u, 0.1, () => { const want = k * Math.floor((1 - S.frac(u)) / step + 1e-6); if (want !== has) { S.mod(u, 'as', want - has); has = want; } }));
+  },
+  DA_Artifact_Hullcrusher(S, u, v) { S.on(u, 'start', () => { if (S.allies(u).some(a => a !== u && S.dist(a, u) <= 1)) return; S.mod(u, 'flatHp', v('HealthBonus')); S.mod(u, 'ad', v('ADBonus')); S.mod(u, 'ap', v('APBonus')); }); },
+  // Only kills by the holder's attacks and ability set it off, not kills by its own bolts (guess).
+  DA_Artifact_LudensTempest(S, u, v) {
+    const k = v('OverkillDamageRatio'), flat = v('BonusFlatDamage'), n = v('NumProjectiles');
+    S.on(u, 'dealt', i => { if (!direct(i) || i.tgt.hp > 1e-9 || i.tgt.dead) return; for (const e of S.nearest(i.tgt, S.enemies(u).filter(x => x !== i.tgt && S.targetable(x)), n)) S.damage(u, e, k * i.over + flat, 'magic', 'item', { by: "Luden's Tempest" }); });
+  },
+  DA_Artifact_SnipersFocus(S, u, v) { const a = v('DamageAmpIfFar'), far = v('HexesForBuff'); S.on(u, 'ampAgainst', t => S.dist(u, t) >= far ? a : 0); },
+  // The six enemies nearest the target, the target first (guess).
+  DA_Artifact_StatikkShiv(S, u, v) {
+    const base = v('BaseDamage'), k = 100 * v('APScalar'), n = v('NumTargets'), third = new WeakSet(); let c = 0;
+    S.on(u, 'attack', a => { if (++c % 3 === 0) third.add(a); });
+    S.on(u, 'hit', (e, a) => { if (!third.delete(a)) return; for (const x of S.nearest(e, S.enemies(u).filter(q => S.targetable(q)), n)) S.damage(u, x, (base + S.ap(u, k)) * share(a), 'magic', 'item', { by: 'Statikk Shiv' }); });
+  },
+  DA_Artifact_TitanicHydra(S, u, v) { const h = v('PercentHealthBonusDamage'), p = v('PercentADBonusDamage'); S.on(u, 'hit', (e, a) => { for (const x of S.enemiesNear(u, 1, e.hex)) S.damage(u, x, (h * u.maxHp + p * S.attackDamage(u)) * share(a), 'physical', 'item', { by: 'Titanic Hydra' }); }); },
   // options.gold: the bank at the start of the fight. Gold it drops during the fight isn't added (guess).
   DA_Artifact_GamblersBlade(S, u, v) { S.mod(u, 'as', v('ScalingAttackSpeed') * Math.min(v('MaxCoinScaling'), S.teamOpt?.[u.team]?.gold ?? 0)); },
   DA_Artifact_MogulsMail(S, u, v) {

@@ -243,10 +243,15 @@ Built from the item and augment texts: Aegis of Dawn, Dawncore, Eternal Pact, Fl
 
 Added December 25 for the Kayle game: Blighting Jewel, Death's Defiance (half of each hit, after resistances and before shields, comes as true damage four times a second for 4 seconds), Gold Collector and Silvermere Dawn.
 
+Added December 26 from their texts, in no recorded fight: Aegis of Dusk, Hellfire Hatchet, Hullcrusher, Luden's Tempest, Sniper's Focus, Statikk Shiv and Titanic Hydra. Still stats only: Cappa Juice, Fishbones, Mittens and Zz'Rot Portal, whose Voidspawn has no known stats.
+
 Bard's Horn is now an item. Holding it costs him 130 more Mana, which the sim had left out, and gives him his extra Mana per attack. `options.bardHorn` is gone: list the Horn in his items or leave it out.
 
 Guesses the texts leave open:
 - Aegis of Dawn heals 20% of Armor for each stage.
+- Aegis of Dusk deals 18% of Magic Resist at stage 1, and 15% more of that for each stage after it.
+- Luden's Tempest is set off by kills with attacks and the ability, not by kills with its own bolts.
+- Statikk Shiv hits the target and the five enemies nearest it.
 - The holder of Zhonya's Paradox keeps fighting while it is active.
 - A healing orb goes to the nearest ally who is missing Health.
 - Mel's 70% goes to Rell before their Armor and Magic Resist.

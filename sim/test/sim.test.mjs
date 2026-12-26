@@ -524,6 +524,23 @@ test('Glass Cannon II starts the back row at 80% Health with 25% Damage Amp, and
 const board = (a, b, stage = 4, seed = 1) => build(prepare({ patch: '19.2b', stage, a, b }, patch, files, {}), seed, true);
 const wall = { units: [{ champion: 'Sett', star: 3, row: 1, col: 4 }] };
 
+test('artifacts built from their texts: Aegis of Dusk, Hellfire Hatchet, Hullcrusher, Luden\'s Tempest, Sniper\'s Focus, Statikk Shiv, Titanic Hydra', () => {
+  const foes = { units: [[1, 4], [1, 5], [4, 1]].map(([row, col]) => ({ champion: 'Sett', star: 3, row, col })) }; // seen from team A, B's row 1 column 4 touches A's row 1 columns 4 and 5 or 3 and 4
+  const go = (items, o = {}, stage = 4) => { const S = board({ units: [{ champion: 'Yone', star: 2, row: 1, col: 4, items, ...o }] }, foes, stage); S._ot = S._heal = 1; const u = S.units[0]; u.s.crit = 0; S.log.length = 0; return { S, u, e: S.units[1], by: n => S.log.filter(x => x.type === 'damage' && x.by === n) }; };
+  const swing = (S, u, e) => { const a = {}; S.fire(u, 'attack', a); S.fire(u, 'hit', e, a); };
+  let r = go(['Titanic Hydra']); swing(r.S, r.u, r.e); assert.equal(r.by('Titanic Hydra').length, 2); // the target and its neighbour, not the one at the back
+  near(r.by('Titanic Hydra')[0].amt, (0.02 * r.u.maxHp + 0.04 * r.S.attackDamage(r.u)) * 100 / (100 + r.e.s.armor), 0.1);
+  r = go(['Statikk Shiv']); for (let k = 0; k < 5; k++) swing(r.S, r.u, r.e); assert.equal(r.by('Statikk Shiv').length, 3); near(r.by('Statikk Shiv')[0].amt, (15 + r.S.ap(r.u, 35)) * 100 / (100 + r.e.s.mr), 0.1);
+  r = go(['Hellfire Hatchet']); swing(r.S, r.u, r.e); near(r.by('Hellfire Hatchet')[0].amt, 0.03 * r.u.maxHp * 100 / (100 + r.e.s.armor), 0.1);
+  r = go(["Luden's Tempest"]); r.e.hp = 10; r.S.damage(r.u, r.e, 100, 'true', 'ability', { noAmp: true, noCrit: true }); let l = r.by("Luden's Tempest"); assert.ok(r.e.dead); assert.deepEqual(l.map(x => x.v), [2, 3]); near(l[0].amt, 220 * 100 / (100 + r.S.units[2].s.mr), 0.1);
+  r = go(["Luden's Tempest"]); r.S.damage(r.u, r.e, 100, 'true', 'ability'); assert.equal(r.by("Luden's Tempest").length, 0); // no kill
+  r = go(["Sniper's Focus"], { row: 4 }); const amp = t => r.S._sum(r.u, 'ampAgainst', t); assert.ok(r.S.dist(r.u, r.e) >= 4); assert.equal(amp(r.e), 0.4); assert.equal(go(["Sniper's Focus"]).S._sum(r.u, 'ampAgainst', r.u), 0);
+  const crush = other => { const S = board({ units: [{ champion: 'Yone', star: 2, row: 1, col: 4, items: ['Hullcrusher'] }, { champion: 'Zoe', row: other[0], col: other[1] }] }, wall), u = S.units[0], was = [u.maxHp, u.s.ad]; S.fire(u, 'start'); return [Math.round(u.maxHp - was[0]), +(u.s.ad - was[1]).toFixed(4)]; };
+  assert.deepEqual(crush([4, 1]), [500, 0.15]); assert.deepEqual(crush([1, 5]), [0, 0]);
+  r = go(['Aegis of Dusk']); const mr = r.u.s.mr, his = r.e.s.mr, close = r.S.enemiesNear(r.u, 1).length; for (const f of [...r.S.queue.get(75)]) f(); assert.ok(close > 0); near(r.u.s.mr, mr + 3 * close, 1e-9); near(r.e.s.mr, his - 3, 1e-9); near(r.by('Aegis of Dusk')[0].amt, 0.18 * 1.45 * r.u.s.mr * 100 / (100 + r.e.s.mr), 0.1);
+  const h = go(['Hellfire Hatchet']); h.S.fire(h.u, 'start'); h.u.hp = h.u.maxHp * 0.5; const as = h.u.s.as; for (const q of [...h.S.queue.values()].slice(0, 4)) for (const f of [...q]) f(); near(h.u.s.as - as, 0.75, 1e-9);
+});
+
 test('Lightshield Crest shields the ally with the lowest share of Health every 3 seconds, and everyone when the holder dies', () => {
   const S = board({ units: [{ champion: 'Illaoi', star: 2, row: 1, col: 4, items: ['Lightshield Crest'] }, { champion: 'Zoe', star: 1, row: 4, col: 1 }] }, wall); S._ot = S._heal = 1;
   const [u, z] = S.units, size = 0.7 * (u.s.armor + u.s.mr); z.hp = 100; for (const f of [...S.queue.get(90)]) f(); // a copy, since each one books its next round near(S.shieldTotal(z), size, 0.1); S.kill(u, null); near(S.shieldTotal(z), 2 * size, 0.1);
