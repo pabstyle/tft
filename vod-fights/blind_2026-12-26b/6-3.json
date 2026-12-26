@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 6-3",
- "about": "Opponent: player 4. b23 and b33 stars less clear. b41 white model less certain.",
+ "about": "Opponent: player 4. b23 and b33 stars less clear. b41 white model less certain. Corrected December 27: b13 is Shyvana, not Briar, and b41 is Xayah, not Shyvana.",
  "patch": "19.2b",
  "stage": 6,
  "arena": "home",
@@ -121,7 +121,7 @@
     "col": 2
    },
    {
-    "champion": "Shyvana",
+    "champion": "Xayah",
     "star": 2,
     "row": 4,
     "col": 1
@@ -166,7 +166,7 @@
     "col": 3
    },
    {
-    "champion": "Briar",
+    "champion": "Shyvana",
     "star": 2,
     "row": 1,
     "col": 3,

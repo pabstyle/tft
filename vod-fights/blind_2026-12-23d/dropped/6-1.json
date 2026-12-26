@@ -1,6 +1,6 @@
 {
  "name": "agrim's fifth recording, December 23, round 6-1",
- "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b's Dr. Mundo has a second item that isn't read. b's Aphelios and Yone stand on Heartsteel pads (orange and blue); which Bias each has isn't read.",
+ "about": "Board only, read from the fifth recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b's Dr. Mundo has a second item that isn't read. b's Aphelios and Yone are the Biases (orange and blue heart-shaped pads).",
  "late_items": "Baron Nashor has Blue Buff too by about 0.6s.",
  "patch": "19.2b",
  "stage": 6,
@@ -163,6 +163,12 @@
      "Deathblade"
     ]
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "Aphelios",
+    "Yone"
+   ]
+  }
  }
 }

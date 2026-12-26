@@ -145,6 +145,11 @@
      "Spear of Shojin"
     ]
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "Alune"
+   ]
+  }
  }
 }

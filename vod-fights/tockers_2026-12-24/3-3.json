@@ -123,6 +123,11 @@
      "Hextech Gunblade"
     ]
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "K'Sante"
+   ]
+  }
  }
 }

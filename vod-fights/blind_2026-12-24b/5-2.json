@@ -1,6 +1,6 @@
 {
  "name": "agrim's Kayle game, December 24, round 5-2",
- "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. The enemy has 7 Heartsteel champions, and which two have the Bias is not read: no heart shows under anyone.",
+ "about": "Board only, read at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 3. Not confirmed by agrim. b's Aphelios and K'Sante are the Biases. Their pads only show after the start: the spotlight hides his, and K'Sante's comes into view at about 1s.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "home",
@@ -164,7 +164,11 @@
    "spotlight": {
     "row": 4,
     "col": 7
-   }
+   },
+   "biases": [
+    "Aphelios",
+    "K'Sante"
+   ]
   }
  }
 }

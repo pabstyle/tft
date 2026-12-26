@@ -7,7 +7,7 @@
 - Champions and stars were checked against the damage panel's portraits wherever agrim opened it: 2-5, 2-6, 3-2 to 5-6 and 6-3. 2-1, 2-3 and 3-1 rest on the models and the badge colours, and in 2-2 only agrim's side was shown.
 - Thief's Gloves are written as one item. The two items they showed are in the round's `about`.
 - The Infernal Idol stands on player 5's side in 2-6 and on player 2's in 4-5 and 5-2, given in `options.idol`.
-- Not read: which Bias player 3's Heartsteel units have (4-3, 5-1, 5-5).
+- Player 3's Heartsteel Biases (4-3, 5-1, 5-5) are Aphelios and Yone. They were added later (December 27), so the predictions don't have them.
 - Late items were checked on both sides at 3 and 7 seconds. One added later could be missed.
 - agrim used no stat boosters or charms in this game. Player 4 plays Ionic Spark, and an enemy's charms can't be seen.
 - `paths_first_5s.csv` takes each unit's bar height from before zero, while it still stands on its hex (`reader/kit/start.py`). So nothing is short along the first step: `reader/routes.py` finds a median of 0 hexes to give back, and a unit at rest is 0.02 hexes from a hex's middle. Don't trust Taric (b) in 4-2, Pyke (a) and the Idol (b) in 5-2, or Neeko and Amumu in 5-2 after 13s.

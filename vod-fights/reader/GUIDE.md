@@ -38,7 +38,8 @@ These changed fights and were found late, so look for each one in every game.
 - **Mystical Instruments** never stand on the board. Count them from the shop and from Malzahar's trait tooltip.
 - **Beach Pop's instruments** (3 or more Beach Pop champions on either side). Look about 0.3 s before zero: the empty brown hex holds the instrument, and the hexes around it glow. Give it in `options.instruments`. It was left out once, in the fifth recording's 3-2.
 - **Augments**, on both sides. Tiers I and II of some share an icon and differ in colour.
-- **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it; a small still every 2.5 s of planning shows its orange window), Heartsteel Biases, Sona's band.
+- **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it; a small still every 2.5 s of planning shows its orange window), Heartsteel Biases (next point), Sona's band.
+- **Heartsteel Biases**: each one stands on a heart-shaped pad with a glowing rim and dark bars. Heartsteel (3) has one, always orange so far, and (5) has two, one orange and one blue, so a board with 3 or more Heartsteel champions and no pad has not been read fully. The pad moves with its champion. A Manager's spotlight covers it until about 1s after the start, on agrim's own side it can be missing just before the start, and a crowd can hide it, so look again 1 to 3s in.
 - **A unit hidden by agrim's name tag** (the enemy Illaoi in the sixth recording's 2-1). Compare the number of units with the level.
 - **Counters**: Hype and Bling on the enemy's side, and agrim's gold if anyone holds Gambler's Blade.
 - **Things with a bar that aren't champions**: the Infernal Idol and the Training Dummy. Give them to the reader as units "Idol" and "Dummy". Left out, a dead unit's name moves to their bar and its death and path are wrong. This has happened twice.
@@ -50,6 +51,8 @@ These changed fights and were found late, so look for each one in every game.
 - **Radiant items** match their normal version. A gold frame gives them away.
 - **Health bars give a unit's most Health.** An enemy's bar has a dark line at every 1,200, agrim's own at every 300. On 41 starting frames 118 of 164 enemies came out within 4% of the sim, many within 1%. A unit that doesn't fit may have the wrong name, star or item, or the board misses an augment (Hugeify was found this way).
 - **Same figure, same name.** Put all units with one name side by side before sending the boards: eight wrong names in recordings 15 and 16 showed at once.
+- **The Mana bar at the start names a unit too.** Compare its filled share with starting Mana over full Mana in the game data, for every unit, also those whose bar sits above their items. Side by side doesn't help when all units with one name are wrong in the same way: all seven Briars in recordings 15 and 16 were Shyvana, and their bars were 40% full where Briar's is empty. Augments can raise the start a little (TONS of Stats!, All That Shimmers), and Bard's Horn raises his full Mana from 80 to 210.
+- **A whole team a bit above the sim's Health** means a trait is missing, so look for a wrong name. Two Frontmen give the team 100 Health.
 - **A bar over the enemy's bench** can belong to a benched unit (Gnar in 4-5 of the Kayle game). Compare the count with the level on the name tag.
 - **The Infernal Idol floats**, with his feet about half a hex above his own hex and his bar far higher.
 - Two copies of a champion: the reader calls the second one `Malzahar (a)'`.

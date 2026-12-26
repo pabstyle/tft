@@ -7,5 +7,7 @@
 - Three items have the gold frame of a radiant one: Vayne's Striker's Flail in 4-2, Wukong's Warmog's Armor in 5-1 and Jax's Titan's Resolve in 5-2. No other item on the 41 boards has one.
 - What Call To Chaos gave needs no guess. All its rewards are items, gold or experience, except the RNGolem, and none stands on a board.
 
+**Corrected again later on December 27:** b31 in 4-3 is Kai'Sa, not Leona, and the Briar of 4-5 and 5-3 is Shyvana. Codex had read the openings of 4-1 to 4-6 by then, and no result.
+
 **How the names were checked:** every unit of both sides on the 41 starting frames next to the others with its name, and the enemies' Health bars. An enemy bar has a dark line at every 1,200 Health, agrim's own at every 300, so a bar gives a unit's most Health to about 2%. In game 15's 5-6 the bars give 1,900 for Twisted Fate and 1,550 for Smeech; the sim has 1,901 and 1,547.
 
