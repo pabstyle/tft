@@ -1,6 +1,6 @@
 {
  "name": "agrim's third recording, December 23, round 2-2",
- "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. b has Heartsteel (3); its Bias is not read.",
+ "about": "Board only, read from the third recording at the moment the fight starts. Results are held back until the predictions are saved. Opponent: player 2. Not confirmed by agrim. b has Heartsteel (3), with the Bias on Kayn.",
  "patch": "19.2b",
  "stage": 2,
  "arena": "visitor",
@@ -73,6 +73,11 @@
      "B.F. Sword"
     ]
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "Kayn"
+   ]
+  }
  }
 }

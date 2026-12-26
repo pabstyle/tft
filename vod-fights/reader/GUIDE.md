@@ -38,7 +38,8 @@ These changed fights and were found late, so look for each one in every game.
 - **Mystical Instruments** never stand on the board. Count them from the shop and from Malzahar's trait tooltip.
 - **Beach Pop's instruments** (3 or more Beach Pop champions on either side). Look about 0.3 s before zero: the empty brown hex holds the instrument, and the hexes around it glow. Give it in `options.instruments`. It was left out once, in the fifth recording's 3-2.
 - **Augments**, on both sides. Tiers I and II of some share an icon and differ in colour.
-- **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it; a small still every 2.5 s of planning shows its orange window), Heartsteel Biases, Sona's band.
+- **Trait choices**: the Illbeats Mixer (all Health unless agrim opens it; a small still every 2.5 s of planning shows its orange window), Heartsteel Biases (next point), Sona's band.
+- **Heartsteel Biases**: each one stands on a heart-shaped pad with a glowing rim and dark bars. Heartsteel (3) has one, always orange so far, and (5) has two, one orange and one blue, so a board with 3 or more Heartsteel champions and no pad has not been read fully. The pad moves with its champion. A Manager's spotlight covers it until about 1s after the start, on agrim's own side it can be missing just before the start, and a crowd can hide it, so look again 1 to 3s in.
 - **A unit hidden by agrim's name tag** (the enemy Illaoi in the sixth recording's 2-1). Compare the number of units with the level.
 - **Counters**: Hype and Bling on the enemy's side, and agrim's gold if anyone holds Gambler's Blade.
 - **Things with a bar that aren't champions**: the Infernal Idol and the Training Dummy. Give them to the reader as units "Idol" and "Dummy". Left out, a dead unit's name moves to their bar and its death and path are wrong. This has happened twice.

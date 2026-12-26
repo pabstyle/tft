@@ -1,6 +1,6 @@
 {
  "name": "agrim's second full Tocker's Trials run, December 24, round 3-3",
- "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim.",
+ "about": "Board only, read at the moment the fight starts. A different mode: the enemy is a fixed team, not a player. Not confirmed by agrim. b's Bias is taken from the same fixed team in the first run (tockers_2026-12-24), not read here.",
  "patch": "19.2b",
  "stage": 3,
  "arena": "tockers",
@@ -135,6 +135,11 @@
      "Hextech Gunblade"
     ]
    }
-  ]
+  ],
+  "options": {
+   "biases": [
+    "K'Sante"
+   ]
+  }
  }
 }
