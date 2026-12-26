@@ -1,17 +1,16 @@
 # agrim's game with True Damage Akali: 23 fights predicted before any result
 
-Saved before any result, path or cast time was read. 600 runs per fight. Commit a222452, code checksum c862179f, copy in `frozen/23_fights_c862179f.tgz`. Run one with `RUNS=600 node predictions/predict.mjs <round> x blind_2026-12-26`.
+Saved before any result, path or cast time was read. 600 runs per fight. Commit 8a10fdd, code checksum c862179f, copy in `frozen/23_fights_c862179f.tgz`. Run one with `RUNS=600 node predictions/predict.mjs <round> x blind_2026-12-26`.
 
 **A blind test on a normal game.** Nothing from this recording was used to build the sim. Codex read the boards ([0014](../../research/findings/0014-boards-of-two-new-games.md)) and no fight.
 
+**Saved a second time on December 27,** after agrim named the unknown units and the starting frames filled most other gaps ([what changed](../../vod-fights/blind_2026-12-26/README.md)). No fight had been read by then. The code is the same as the first time. These replace the first predictions, which are in this file's history.
+
 **Left out:** 3-5 and 3-6. agrim showed them as screenshots and both were discussed, and 3-6 led to a fix.
 
-**Scored on first targets, first steps and places only,** because something that matters later isn't known (agrim: scoring a whole fight is a waste when part of the board is missing):
-- a unit without a name, played by a Training Dummy: 2-5, 3-1, 4-1, 4-2, 4-6, 5-6, 6-5, 6-6
-- an item that goes on after the start, or may do: 2-1, 4-5, 4-6, 5-1, 6-2
-- what Call To Chaos gave: 4-2, 5-2
+**Scored on first targets, first steps and places only,** because an item goes on after the start: 2-1, 4-5, 4-6, 5-1 and 6-2.
 
-**Scored in full:** 2-2, 2-3, 2-6, 3-2, 3-3, 4-3, 5-3, 5-5, 6-1, 6-3. The swords Viego and the Health Dr. Mundo carried over from earlier rounds aren't read, so their own damage and deaths don't count.
+**Scored in full:** the other 18. The swords Viego and the Health Dr. Mundo carried over from earlier rounds aren't read, so their own damage and deaths don't count.
 
 **How it will be judged:** first targets, first steps, and places at 0.4, 1, 2.5 and 4.5s first, with `tools/mechanics.mjs`. Then attack times, casts, deaths and damage in the fights scored in full. Winners and odds are never a reason for a rule.
 
@@ -20,26 +19,26 @@ Saved before any result, path or cast time was read. 600 runs per fight. Commit 
 | 2-1 | 0.0% | 22.7 (21.1 to 22.9) |
 | 2-2 | 0.0% | 22.8 (22.3 to 24.2) |
 | 2-3 | 0.0% | 15.9 (14.7 to 16.4) |
-| 2-5 | 0.0% | 28.5 (26.8 to 30.4) |
+| 2-5 | 0.0% | 15.6 (15.3 to 16.0) |
 | 2-6 | 0.0% | 24.9 (24.6 to 25.2) |
-| 3-1 | 0.0% | 29.6 (29.1 to 30.3) |
+| 3-1 | 0.0% | 19.4 (18.9 to 21.0) |
 | 3-2 | 0.0% | 14.1 (12.6 to 15.9) |
 | 3-3 | 0.0% | 22.4 (20.1 to 23.4) |
-| 4-1 | 100.0% | 16.0 (15.5 to 17.4) |
-| 4-2 | 100.0% | 17.3 (16.8 to 17.9) |
+| 4-1 | 100.0% | 19.6 (17.2 to 21.9) |
+| 4-2 | 27.5% | 19.3 (17.1 to 23.6) |
 | 4-3 | 100.0% | 17.7 (17.1 to 19.9) |
 | 4-5 | 100.0% | 17.4 (16.2 to 18.7) |
-| 4-6 | 100.0% | 15.1 (13.9 to 17.1) |
-| 5-1 | 100.0% | 11.9 (10.6 to 13.4) |
-| 5-2 | 100.0% | 17.1 (15.6 to 18.6) |
+| 4-6 | 100.0% | 15.1 (14.2 to 16.9) |
+| 5-1 | 100.0% | 13.5 (12.7 to 14.4) |
+| 5-2 | 100.0% | 17.2 (15.9 to 19.4) |
 | 5-3 | 100.0% | 13.9 (13.0 to 15.3) |
 | 5-5 | 100.0% | 17.0 (15.5 to 19.2) |
-| 5-6 | 100.0% | 16.5 (15.1 to 19.1) |
+| 5-6 | 100.0% | 17.8 (16.1 to 19.8) |
 | 6-1 | 100.0% | 18.0 (16.1 to 20.1) |
 | 6-2 | 100.0% | 18.3 (16.4 to 19.9) |
 | 6-3 | 100.0% | 19.1 (17.2 to 20.6) |
-| 6-5 | 100.0% | 19.2 (17.8 to 20.7) |
-| 6-6 | 100.0% | 19.1 (17.3 to 20.3) |
+| 6-5 | 100.0% | 20.4 (19.0 to 22.2) |
+| 6-6 | 100.0% | 20.9 (19.0 to 22.7) |
 
 ## 2-1
 
@@ -127,20 +126,20 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 2-5
 
-Win odds: a 0.0%, b 100.0%, draw 0.0%. Length 28.5 (26.8 to 30.4)s.
+Win odds: a 0.0%, b 100.0%, draw 0.0%. Length 15.6 (15.3 to 16.0)s.
 
-Survivors: b Lucian+Kennen+Sett+Training Dummy 100.0%
+Survivors: b Varus+Lucian+Kennen+Sett+Elise 100.0%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Ekko | 100.0% | 21.8 (21.7 to 23.3) | 606 (566 to 647) | 16.1 (14.9 to 16.3) 100% | 892 (871 to 911) | 662 (632 to 689) |
-| a:Qiyana | 100.0% | 28.5 (26.8 to 30.4) | 1718 (1566 to 1912) | 4.3 (4.3 to 4.3) 100%; 9.3 (8.1 to 9.3) 100%; 14.5 (12.7 to 15.7) 100%; 19.6 (17.8 to 20.8) 100%; 24.0 (21.6 to 25.9) 100%; 27.9 (25.9 to 29.7) 55% | 321 (302 to 354) | 34 (0 to 93) |
-| a:Kennen | 100.0% | 15.3 (15.2 to 19.1) | 484 (463 to 549) |  | 799 (769 to 809) | 0 (0 to 0) |
-| b:Lucian | 0.0% |  | 1057 (978 to 1109) | 3.2 (3.2 to 3.2) 100%; 7.0 (7.0 to 7.0) 100%; 10.8 (10.8 to 10.8) 100%; 14.6 (14.6 to 14.6) 100%; 18.4 (18.4 to 18.4) 100%; 22.2 (22.2 to 22.3) 100%; 26.0 (26.0 to 26.0) 100% | 0 (0 to 0) | 0 (0 to 0) |
-| b:Kennen | 0.0% |  | 838 (779 to 899) |  | 50 (50 to 115) | 0 (0 to 0) |
-| b:Sett | 0.0% |  | 1118 (1059 to 1322) | 15.7 (14.1 to 15.7) 100% | 871 (732 to 1379) | 304 (304 to 609) |
-| b:Elise | 100.0% | 15.9 (9.7 to 18.1) | 299 (143 to 370) | 9.8 (9.1 to 9.9) 90% | 585 (405 to 598) | 0 (0 to 0) |
-| b:Training Dummy | 0.0% |  | 0 (0 to 0) |  | 0 (0 to 0) | 0 (0 to 0) |
+| a:Ekko | 100.0% | 14.7 (14.4 to 14.7) | 436 (424 to 473) | 12.4 (11.7 to 12.6) 100% | 888 (863 to 915) | 625 (613 to 639) |
+| a:Qiyana | 100.0% | 15.6 (15.3 to 16.0) | 782 (709 to 973) | 4.3 (4.3 to 4.3) 100%; 10.1 (8.6 to 10.1) 100%; 15.1 (13.6 to 15.6) 48% | 316 (302 to 424) | 0 (0 to 34) |
+| a:Kennen | 100.0% | 5.9 (5.7 to 5.9) | 184 (171 to 206) |  | 648 (618 to 661) | 0 (0 to 0) |
+| b:Varus | 0.0% |  | 1061 (1003 to 1320) | 5.0 (5.0 to 5.0) 100%; 15.1 (14.9 to 15.3) 100% | 0 (0 to 0) | 0 (0 to 0) |
+| b:Lucian | 0.0% |  | 724 (653 to 758) | 3.2 (3.2 to 3.2) 100%; 7.0 (7.0 to 7.0) 100%; 10.8 (10.8 to 10.8) 100%; 14.6 (14.6 to 14.9) 100% | 0 (0 to 0) | 0 (0 to 0) |
+| b:Kennen | 0.0% |  | 439 (403 to 471) |  | 0 (0 to 0) | 0 (0 to 0) |
+| b:Sett | 0.0% |  | 717 (674 to 771) | 14.1 (13.9 to 14.1) 100% | 284 (276 to 307) | 304 (304 to 304) |
+| b:Elise | 0.0% |  | 371 (329 to 420) | 10.5 (9.1 to 10.8) 100% | 385 (353 to 464) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -149,11 +148,11 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Ekko | a r1c5 100% | a r1c5 100% | a r1c5 100% |
 | a:Qiyana | a r1c6 100% | a r1c6 100% | a r1c6 100% |
 | a:Kennen | a r1c7 100% | a r1c7 100% | a r1c7 100% |
+| b:Varus | b r4c1 100% | b r4c1 100% | b r4c1 100% |
 | b:Lucian | b r4c2 100% | b r4c2 100% | b r4c2 100% |
 | b:Kennen | b r3c3 100% | b r2c3 100% | b r1c4 100% |
 | b:Sett | b r1c3 100% | b r1c3 100% | b r1c3 100% |
 | b:Elise | b r1c2 100% | b r1c2 100% | b r1c2 100% |
-| b:Training Dummy | b r4c1 100% | b r4c1 100% | b r4c1 100% |
 
 ## 2-6
 
@@ -185,22 +184,22 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 3-1
 
-Win odds: a 0.0%, b 100.0%, draw 0.0%. Length 29.6 (29.1 to 30.3)s.
+Win odds: a 0.0%, b 100.0%, draw 0.0%. Length 19.4 (18.9 to 21.0)s.
 
-Survivors: b Draven+Illaoi+Annie+Training Dummy 90.2%; b Draven+Braum+Illaoi+Annie+Training Dummy 9.8%
+Survivors: b Draven+Samira+Braum+Illaoi+Annie 100.0%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Syndra | 100.0% | 27.4 (24.4 to 29.7) | 1361 (1321 to 1647) | 4.7 (4.7 to 4.7) 100%; 9.5 (9.5 to 9.5) 100%; 15.8 (15.3 to 15.8) 100%; 20.7 (20.3 to 20.7) 100%; 26.7 (26.6 to 26.7) 56% | 209 (201 to 221) | 0 (0 to 0) |
-| a:Qiyana | 100.0% | 7.0 (6.3 to 7.1) | 288 (261 to 321) | 4.1 (4.1 to 4.1) 100% | 309 (296 to 322) | 0 (0 to 26) |
-| a:Taric | 100.0% | 16.6 (13.7 to 18.7) | 502 (377 to 583) | 12.1 (11.5 to 12.8) 100% | 771 (735 to 832) | 550 (550 to 550) |
-| a:Kennen | 100.0% | 18.7 (18.4 to 19.2) | 573 (542 to 623) |  | 822 (695 to 893) | 0 (0 to 0) |
-| a:Ekko | 100.0% | 29.6 (29.1 to 30.3) | 696 (664 to 739) | 20.0 (19.9 to 20.2) 100% | 1384 (1350 to 1441) | 451 (429 to 514) |
-| b:Draven | 0.0% |  | 2288 (2155 to 2448) | 8.9 (8.6 to 8.9) 100%; 17.6 (17.3 to 17.6) 100%; 26.5 (26.5 to 26.7) 100% | 0 (0 to 0) | 0 (0 to 0) |
-| b:Braum | 90.2% | 23.8 (21.8 to 25.4) | 801 (672 to 952) | 10.9 (10.7 to 10.9) 100% | 1216 (1202 to 1229) | 403 (403 to 403) |
-| b:Illaoi | 0.0% |  | 1235 (1163 to 1307) | 11.9 (11.2 to 11.9) 100% | 519 (433 to 722) | 345 (345 to 345) |
-| b:Annie | 0.0% |  | 645 (609 to 690) | 16.6 (15.2 to 16.6) 100% | 583 (545 to 636) | 300 (300 to 300) |
-| b:Training Dummy | 0.0% |  | 0 (0 to 0) |  | 102 (102 to 102) | 0 (0 to 0) |
+| a:Syndra | 100.0% | 14.4 (13.9 to 17.5) | 696 (674 to 988) | 4.7 (4.7 to 4.7) 100%; 9.5 (9.5 to 9.5) 100% | 210 (199 to 225) | 0 (0 to 0) |
+| a:Qiyana | 100.0% | 5.5 (5.0 to 5.5) | 271 (237 to 297) | 4.1 (4.1 to 4.1) 100% | 307 (295 to 321) | 0 (0 to 26) |
+| a:Taric | 100.0% | 9.9 (9.8 to 12.3) | 260 (224 to 350) |  | 563 (546 to 786) | 0 (0 to 550) |
+| a:Kennen | 100.0% | 11.9 (11.7 to 16.2) | 354 (328 to 504) |  | 798 (726 to 1229) | 0 (0 to 0) |
+| a:Ekko | 100.0% | 19.4 (18.9 to 21.0) | 494 (472 to 538) | 16.9 (16.8 to 18.7) 100% | 1278 (1243 to 1323) | 348 (323 to 369) |
+| b:Draven | 0.0% |  | 1673 (1581 to 1941) | 8.7 (8.6 to 8.7) 100%; 17.8 (17.4 to 18.0) 100% | 0 (0 to 0) | 0 (0 to 0) |
+| b:Samira | 0.0% |  | 861 (809 to 932) | 7.4 (7.3 to 7.4) 100%; 15.8 (15.6 to 16.4) 100% | 51 (51 to 76) | 0 (0 to 0) |
+| b:Braum | 0.0% |  | 680 (621 to 747) | 10.9 (10.7 to 10.9) 100% | 731 (692 to 950) | 403 (403 to 403) |
+| b:Illaoi | 0.0% |  | 757 (698 to 883) | 13.4 (11.9 to 16.0) 100% | 287 (265 to 386) | 345 (345 to 345) |
+| b:Annie | 0.0% |  | 429 (405 to 488) | 16.6 (15.2 to 16.6) 100% | 396 (378 to 432) | 300 (300 to 300) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -212,10 +211,10 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Kennen | a r4c3 100% | a r3c4 100% | a r2c4 100% |
 | a:Ekko | a r3c7 100% | a r3c7 100% | a r3c7 100% |
 | b:Draven | b r4c1 100% | b r4c1 100% | b r4c1 100% |
+| b:Samira | b r4c2 100% | b r4c2 100% | b r4c2 100% |
 | b:Braum | b r1c4 100% | b r1c4 100% | b r1c4 100% |
 | b:Illaoi | a r1c5 100% | a r1c5 100% | a r1c5 100% |
 | b:Annie | a r1c6 100% | a r2c6 100% | a r2c6 100% |
-| b:Training Dummy | b r4c2 100% | b r4c2 100% | b r4c2 100% |
 
 ## 3-2
 
@@ -291,30 +290,30 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 4-1
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 16.0 (15.5 to 17.4)s.
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 19.6 (17.2 to 21.9)s.
 
-Survivors: a Ekko+Qiyana+Akali (True Damage)+Gnar+Karthus+Senna+Yorick+Pentakill Ghoul+Pentakill Ghoul 99.8%; a Ekko+Qiyana+Akali (True Damage)+Gnar+Karthus+Senna+Yorick+Pentakill Ghoul 0.2%
+Survivors: a Akali (True Damage)+Gnar+Karthus+Senna+Yorick 64.7%; a Akali (True Damage)+Gnar+Karthus+Senna+Yorick+Pentakill Ghoul 12.5%; a Akali (True Damage)+Karthus+Senna+Yorick 4.3%; a Akali (True Damage)+Gnar+Karthus+Senna 4.2%; a Akali (True Damage)+Karthus+Senna+Yorick+Pentakill Ghoul 4.0%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Kennen | 100.0% | 6.8 (6.3 to 7.3) | 227 (192 to 258) |  | 620 (601 to 652) | 0 (0 to 0) |
-| a:Ekko | 0.0% |  | 803 (502 to 962) | 13.1 (11.5 to 15.9) 79% | 747 (623 to 1021) | 412 (235 to 504) |
-| a:Qiyana | 0.0% |  | 1242 (913 to 1495) | 4.7 (4.7 to 4.7) 100%; 9.3 (8.3 to 9.3) 100%; 14.2 (12.4 to 15.5) 88% | 18 (0 to 108) | 0 (0 to 55) |
-| a:Akali (True Damage) | 0.0% |  | 5873 (5278 to 6481) | 3.6 (3.6 to 3.6) 100%; 8.8 (8.8 to 8.8) 100%; 14.7 (14.7 to 15.3) 67% | 127 (0 to 238) | 0 (0 to 0) |
-| a:Gnar | 0.0% |  | 822 (623 to 1023) | 3.6 (3.6 to 3.6) 100%; 7.6 (7.6 to 7.9) 100%; 11.7 (11.3 to 12.6) 100%; 15.0 (14.6 to 16.1) 74% | 25 (0 to 25) | 0 (0 to 0) |
-| a:Karthus | 0.0% |  | 1072 (856 to 1477) | 6.2 (6.2 to 6.2) 100%; 14.2 (13.9 to 14.8) 100% | 29 (0 to 40) | 0 (0 to 0) |
-| a:Senna | 0.0% |  | 1862 (1474 to 2142) | 3.0 (3.0 to 3.0) 100%; 5.7 (5.6 to 6.0) 100%; 8.2 (8.0 to 8.4) 100%; 11.6 (11.6 to 11.8) 100%; 14.5 (13.8 to 14.7) 100% | 44 (0 to 64) | 0 (0 to 0) |
-| a:Yorick | 0.0% |  | 551 (441 to 673) | 6.7 (5.9 to 6.7) 100% | 389 (223 to 541) | 178 (136 to 234) |
-| b:Bard | 100.0% | 15.5 (14.7 to 16.5) | 1408 (1308 to 1520) | 9.7 (9.7 to 9.7) 100% | 419 (374 to 512) | 0 (0 to 0) |
-| b:Lucian | 100.0% | 12.6 (11.2 to 15.4) | 603 (451 to 722) | 3.0 (3.0 to 3.0) 100%; 5.6 (5.6 to 5.6) 100%; 8.2 (8.2 to 8.5) 100%; 11.1 (11.1 to 11.1) 100% | 182 (143 to 244) | 0 (0 to 0) |
-| b:Sett | 100.0% | 9.8 (9.5 to 10.1) | 484 (458 to 543) | 5.9 (5.6 to 6.2) 100%; 9.6 (9.4 to 9.8) 64% | 3293 (3099 to 3513) | 890 (890 to 890) |
-| b:Jax | 100.0% | 5.1 (5.1 to 6.0) | 109 (104 to 183) | 2.7 (2.7 to 2.7) 100% | 302 (277 to 352) | 0 (0 to 9) |
-| b:Galio | 100.0% | 4.1 (4.1 to 4.6) | 98 (86 to 110) |  | 556 (520 to 691) | 0 (0 to 467) |
-| b:Training Dummy | 100.0% | 14.9 (12.9 to 15.5) | 0 (0 to 0) |  | 338 (265 to 466) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 15.5 (13.7 to 17.4) | 0 (0 to 0) |  | 293 (260 to 360) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 10.3 (9.8 to 11.2) | 0 (0 to 0) |  | 266 (226 to 297) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 0.0% |  | 183 (112 to 249) |  | 81 (0 to 115) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 0.0% |  | 126 (56 to 170) |  | 40 (0 to 81) | 0 (0 to 0) |
+| a:Kennen | 100.0% | 5.5 (5.5 to 5.5) | 192 (166 to 217) |  | 680 (640 to 707) | 0 (0 to 0) |
+| a:Ekko | 100.0% | 10.0 (9.0 to 10.6) | 457 (273 to 676) | 9.5 (9.4 to 10.1) 55% | 1204 (1104 to 1304) | 376 (214 to 397) |
+| a:Qiyana | 100.0% | 8.7 (7.7 to 8.9) | 589 (453 to 772) | 4.7 (4.7 to 4.7) 100%; 8.3 (8.3 to 9.3) 34% | 310 (289 to 330) | 0 (0 to 38) |
+| a:Akali (True Damage) | 0.2% | 14.9 (14.9 to 14.9) | 6992 (6242 to 7692) | 3.6 (3.6 to 3.6) 100%; 9.8 (8.8 to 10.1) 100%; 15.6 (14.9 to 15.9) 100% | 500 (318 to 738) | 0 (0 to 130) |
+| a:Gnar | 10.8% | 11.1 (11.1 to 19.1) | 957 (660 to 1181) | 3.6 (3.6 to 3.6) 100%; 7.6 (7.6 to 8.2) 100%; 11.1 (11.1 to 11.9) 100%; 15.0 (14.4 to 15.9) 92%; 18.0 (17.6 to 18.7) 68%; 20.8 (20.6 to 21.3) 22% | 37 (0 to 126) | 0 (0 to 0) |
+| a:Karthus | 6.5% | 15.6 (13.5 to 19.8) | 915 (748 to 1123) | 6.2 (6.2 to 6.2) 100%; 14.1 (13.5 to 14.8) 100% | 77 (35 to 159) | 0 (0 to 0) |
+| a:Senna | 1.3% | 19.2 (16.6 to 19.2) | 2194 (1759 to 2700) | 3.0 (3.0 to 3.0) 100%; 5.7 (5.6 to 6.0) 100%; 8.2 (8.0 to 8.4) 100%; 11.3 (11.1 to 12.1) 100%; 14.3 (13.5 to 14.6) 100%; 16.5 (16.1 to 17.0) 95%; 20.0 (19.1 to 20.3) 49% | 47 (39 to 178) | 0 (0 to 0) |
+| a:Yorick | 6.5% | 20.7 (18.5 to 21.3) | 885 (527 to 1109) | 5.7 (5.7 to 6.1) 100%; 14.6 (14.1 to 16.2) 94% | 3339 (1962 to 3964) | 1372 (873 to 1456) |
+| b:Bard | 100.0% | 17.4 (10.9 to 19.5) | 1306 (1120 to 2187) | 9.4 (9.4 to 9.6) 100%; 17.9 (17.8 to 18.3) 28% | 422 (298 to 607) | 0 (0 to 0) |
+| b:Twisted Fate | 100.0% | 17.4 (16.0 to 19.3) | 2381 (2155 to 2535) | 4.7 (4.7 to 4.7) 100%; 12.6 (12.6 to 13.0) 100% | 816 (680 to 1059) | 0 (0 to 0) |
+| b:Lucian | 100.0% | 17.4 (12.5 to 19.8) | 856 (605 to 1032) | 3.0 (3.0 to 3.0) 100%; 5.6 (5.6 to 5.6) 100%; 8.2 (8.2 to 8.2) 100%; 11.1 (11.1 to 11.1) 100%; 14.9 (14.9 to 14.9) 80%; 17.5 (17.5 to 17.7) 46% | 201 (155 to 376) | 0 (0 to 0) |
+| b:Ezreal | 100.0% | 18.5 (15.7 to 21.6) | 1596 (1192 to 1911) | 4.4 (4.4 to 4.4) 100%; 9.8 (9.8 to 10.3) 100%; 15.5 (15.2 to 15.7) 96%; 20.4 (20.4 to 20.4) 38% | 214 (143 to 293) | 0 (0 to 0) |
+| b:Locke | 100.0% | 6.7 (6.0 to 12.7) | 459 (404 to 1265) | 3.3 (3.3 to 3.3) 100%; 6.4 (6.4 to 6.4) 71%; 10.7 (10.1 to 11.2) 28% | 794 (724 to 1157) | 0 (0 to 0) |
+| b:Sett | 100.0% | 12.2 (9.8 to 17.4) | 606 (399 to 735) | 6.8 (6.2 to 7.3) 100%; 11.3 (9.5 to 13.5) 97% | 3731 (2627 to 4381) | 1324 (900 to 1463) |
+| b:Jax | 100.0% | 5.1 (5.1 to 6.0) | 113 (105 to 188) | 2.7 (2.7 to 2.7) 100%; 5.4 (5.4 to 5.4) 21% | 311 (284 to 391) | 0 (0 to 9) |
+| b:Galio | 100.0% | 4.1 (4.1 to 4.6) | 99 (87 to 122) |  | 563 (530 to 714) | 0 (0 to 469) |
+| a:Pentakill Ghoul | 96.5% | 10.4 (10.3 to 12.9) | 105 (58 to 135) |  | 141 (122 to 165) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 76.5% | 11.5 (10.4 to 14.9) | 101 (19 to 153) |  | 143 (0 to 159) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -329,41 +328,41 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Senna | a r4c7 100% | a r4c7 100% | a r4c7 100% |
 | a:Yorick | a r1c5 100% | a r1c5 100% | a r1c5 100% |
 | b:Bard | b r4c1 100% | b r4c1 100% | b r4c1 100% |
+| b:Twisted Fate | b r4c2 100% | b r4c2 100% | b r4c2 100% |
 | b:Lucian | b r4c4 100% | b r4c4 100% | b r4c4 100% |
+| b:Ezreal | b r4c7 100% | b r4c7 100% | b r4c7 100% |
+| b:Locke | b r2c3 100% | b r2c4 100% | b r2c4 100% |
 | b:Sett | b r1c4 100% | b r1c4 100% | b r1c4 100% |
 | b:Jax | b r1c3 100% | b r1c3 100% | b r1c3 100% |
 | b:Galio | b r1c2 100% | b r1c2 100% | b r1c2 100% |
-| b:Training Dummy | b r4c2 100% | b r4c2 100% | b r4c2 100% |
-| b:Training Dummy | b r4c7 100% | b r4c7 100% | b r4c7 100% |
-| b:Training Dummy | b r3c3 100% | b r3c3 100% | b r3c3 100% |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
 
 ## 4-2
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 17.3 (16.8 to 17.9)s.
+Win odds: a 27.5%, b 72.5%, draw 0.0%. Length 19.3 (17.1 to 23.6)s.
 
-Survivors: a Qiyana+Akali (True Damage)+Gnar+Karthus+Senna+Yorick+Pentakill Ghoul 81.3%; a Qiyana+Akali (True Damage)+Gnar+Karthus+Senna+Yorick+Pentakill Ghoul+Pentakill Ghoul 10.5%; a Akali (True Damage)+Gnar+Karthus+Senna+Yorick+Pentakill Ghoul 4.5%; a Akali (True Damage)+Gnar+Karthus+Senna+Yorick 1.5%; a Qiyana+Akali (True Damage)+Gnar+Karthus+Senna+Yorick 1.5%
+Survivors: b Draven+Vayne+Samira 46.8%; b Vayne 13.3%; a Akali (True Damage)+Senna+Yorick 12.0%; b Vayne+Samira 7.0%; b Draven+Vayne 4.8%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Kennen | 100.0% | 7.4 (7.0 to 8.9) | 324 (286 to 418) |  | 506 (473 to 550) | 0 (0 to 0) |
-| a:Ekko | 99.3% | 13.5 (12.4 to 14.8) | 804 (614 to 986) | 11.4 (10.3 to 11.9) 96% | 1406 (1326 to 1532) | 473 (432 to 596) |
-| a:Qiyana | 6.0% | 16.9 (15.0 to 17.4) | 1536 (1161 to 2092) | 4.4 (4.4 to 4.4) 100%; 9.9 (8.8 to 10.3) 100%; 15.9 (12.8 to 17.2) 73% | 180 (134 to 256) | 22 (0 to 106) |
-| a:Akali (True Damage) | 0.0% |  | 7398 (6716 to 8709) | 3.6 (3.6 to 3.6) 100%; 8.8 (8.8 to 9.1) 100%; 15.2 (15.0 to 16.4) 100% | 234 (191 to 337) | 0 (0 to 0) |
-| a:Gnar | 0.0% |  | 1158 (956 to 1372) | 3.6 (3.6 to 3.6) 100%; 7.6 (7.6 to 7.8) 100%; 11.1 (11.1 to 11.5) 100%; 15.2 (14.6 to 15.7) 100% | 0 (0 to 0) | 0 (0 to 0) |
-| a:Karthus | 0.0% |  | 1631 (1040 to 2050) | 6.2 (6.2 to 6.2) 100%; 14.5 (13.4 to 16.2) 100% | 17 (17 to 17) | 0 (0 to 0) |
-| a:Senna | 0.0% |  | 2251 (1853 to 2685) | 3.0 (3.0 to 3.0) 100%; 5.7 (5.6 to 5.7) 100%; 8.2 (8.0 to 8.4) 100%; 11.6 (11.1 to 11.9) 100%; 14.3 (13.9 to 14.9) 100%; 16.4 (16.1 to 17.0) 95% | 23 (23 to 23) | 0 (0 to 0) |
-| a:Yorick | 0.0% |  | 1918 (1560 to 2564) | 2.6 (2.6 to 2.6) 100%; 15.7 (14.7 to 16.7) 93% | 1108 (581 to 1459) | 831 (266 to 1040) |
-| b:Draven | 100.0% | 17.2 (16.2 to 17.8) | 2411 (2151 to 2611) | 5.9 (5.9 to 5.9) 100%; 11.7 (11.7 to 11.7) 100%; 16.1 (16.1 to 16.2) 95% | 470 (380 to 706) | 0 (0 to 0) |
-| b:Illaoi | 100.0% | 11.2 (10.6 to 11.6) | 1259 (1085 to 1399) | 9.2 (8.0 to 9.5) 100% | 1907 (1726 to 2102) | 298 (298 to 298) |
-| b:Swain | 100.0% | 7.7 (7.1 to 8.9) | 468 (341 to 590) | 5.6 (5.1 to 5.9) 100% | 1174 (1112 to 1253) | 0 (0 to 0) |
-| b:Braum | 100.0% | 13.0 (11.4 to 14.0) | 809 (712 to 907) | 6.2 (6.2 to 7.9) 100% | 1905 (1785 to 2131) | 605 (605 to 605) |
-| b:Annie | 100.0% | 5.1 (4.6 to 5.4) | 258 (134 to 293) | 4.6 (4.3 to 4.6) 80% | 1249 (959 to 1340) | 438 (0 to 438) |
-| b:Training Dummy | 100.0% | 15.7 (14.5 to 17.3) | 0 (0 to 0) |  | 360 (295 to 464) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 16.9 (16.5 to 17.8) | 0 (0 to 0) |  | 439 (395 to 567) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 88.8% | 14.0 (13.0 to 16.9) | 195 (146 to 252) |  | 142 (122 to 161) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 3.0% | 16.2 (15.4 to 17.9) | 181 (117 to 212) |  | 80 (0 to 107) | 0 (0 to 0) |
+| a:Kennen | 100.0% | 7.1 (6.2 to 8.3) | 306 (264 to 399) |  | 587 (536 to 652) | 0 (0 to 0) |
+| a:Ekko | 100.0% | 6.2 (5.6 to 6.2) | 145 (109 to 197) |  | 1363 (1115 to 1426) | 248 (166 to 264) |
+| a:Qiyana | 100.0% | 9.5 (9.3 to 10.1) | 662 (545 to 1014) | 4.4 (4.4 to 4.4) 100%; 9.3 (8.0 to 9.9) 33% | 310 (258 to 412) | 0 (0 to 34) |
+| a:Akali (True Damage) | 79.5% | 14.0 (13.6 to 17.4) | 6027 (5539 to 9343) | 3.6 (3.6 to 3.6) 100%; 8.8 (8.8 to 9.0) 100%; 14.9 (14.7 to 15.0) 29% | 1102 (769 to 1205) | 125 (122 to 135) |
+| a:Gnar | 93.2% | 14.6 (13.2 to 17.9) | 970 (653 to 1303) | 3.6 (3.6 to 3.6) 100%; 7.8 (7.6 to 7.8) 100%; 11.4 (11.1 to 11.4) 100%; 14.7 (14.4 to 15.8) 55% | 121 (92 to 144) | 0 (0 to 0) |
+| a:Karthus | 93.0% | 16.5 (15.2 to 18.7) | 1095 (786 to 1657) | 6.2 (6.2 to 6.2) 100%; 14.8 (13.4 to 16.2) 83% | 168 (127 to 194) | 0 (0 to 0) |
+| a:Senna | 75.7% | 18.5 (17.1 to 20.1) | 2532 (1859 to 3035) | 3.0 (3.0 to 3.0) 100%; 5.6 (5.6 to 5.7) 100%; 8.0 (8.0 to 8.4) 100%; 11.1 (11.1 to 11.5) 100%; 13.7 (13.4 to 14.5) 100%; 16.4 (16.2 to 16.7) 100%; 19.2 (18.9 to 19.6) 28% | 218 (23 to 308) | 0 (0 to 0) |
+| a:Yorick | 75.3% | 19.2 (17.1 to 23.7) | 2545 (1741 to 3514) | 2.4 (2.4 to 2.4) 100%; 10.1 (8.9 to 10.4) 100%; 14.7 (14.2 to 16.1) 100% | 8227 (6504 to 11132) | 3202 (2780 to 5065) |
+| b:Draven | 47.8% | 17.4 (17.1 to 20.0) | 2910 (2082 to 3518) | 5.9 (5.9 to 6.1) 100%; 11.8 (11.7 to 12.0) 100%; 16.2 (16.1 to 16.4) 100% | 380 (179 to 568) | 0 (0 to 0) |
+| b:Vayne | 28.0% | 17.1 (16.2 to 19.5) | 6605 (5886 to 8077) | 4.3 (4.3 to 4.3) 100%; 8.3 (8.2 to 8.5) 100%; 11.9 (11.8 to 12.1) 100%; 15.1 (15.0 to 15.3) 100%; 18.2 (18.0 to 18.6) 71% | 363 (38 to 1050) | 0 (0 to 0) |
+| b:Samira | 46.2% | 16.2 (15.2 to 22.6) | 1154 (752 to 1243) | 7.3 (7.3 to 7.3) 100%; 15.6 (15.6 to 15.6) 86% | 237 (10 to 370) | 0 (0 to 0) |
+| b:Illaoi | 100.0% | 11.2 (10.6 to 12.2) | 1136 (1003 to 1273) | 8.7 (7.3 to 9.5) 100% | 1869 (1677 to 2126) | 298 (298 to 596) |
+| b:Swain | 100.0% | 7.1 (7.1 to 8.9) | 351 (277 to 406) | 5.3 (5.1 to 5.6) 100% | 1173 (1099 to 1282) | 0 (0 to 0) |
+| b:Braum | 100.0% | 13.6 (12.1 to 14.7) | 698 (587 to 795) | 6.2 (6.2 to 8.0) 100% | 1852 (1750 to 2264) | 605 (605 to 605) |
+| b:Annie | 100.0% | 4.6 (4.6 to 5.4) | 167 (132 to 255) | 4.3 (4.3 to 4.8) 42% | 1066 (983 to 1328) | 0 (0 to 438) |
+| a:Pentakill Ghoul | 100.0% | 6.8 (6.8 to 10.0) | 83 (57 to 97) |  | 177 (141 to 181) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 99.3% | 9.0 (8.3 to 13.7) | 52 (36 to 75) |  | 165 (141 to 214) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -378,12 +377,12 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Senna | a r4c7 100% | a r4c7 100% | a r4c7 100% |
 | a:Yorick | a r1c5 100% | a r1c5 100% | a r1c5 100% |
 | b:Draven | b r4c1 100% | b r4c1 100% | b r4c1 100% |
+| b:Vayne | b r4c2 100% | b r4c2 100% | b r4c2 100% |
+| b:Samira | b r4c3 100% | b r4c3 100% | b r4c3 100% |
 | b:Illaoi | b r1c4 100% | b r1c4 100% | b r1c4 100% |
 | b:Swain | b r1c3 100% | b r1c3 100% | b r1c3 100% |
 | b:Braum | b r1c5 100% | b r1c5 100% | b r1c5 100% |
 | b:Annie | b r1c2 100% | b r1c2 100% | b r1c2 100% |
-| b:Training Dummy | b r4c2 100% | b r4c2 100% | b r4c2 100% |
-| b:Training Dummy | b r4c3 100% | b r4c3 100% | b r4c3 100% |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
 
@@ -485,32 +484,32 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 4-6
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 15.1 (13.9 to 17.1)s.
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 15.1 (14.2 to 16.9)s.
 
-Survivors: a Yorick+Olaf+Garen+Akali (True Damage)+Rell+Mel+Karthus+Nidalee+Pentakill Ghoul+Pentakill Ghoul 38.8%; a Yorick+Garen+Akali (True Damage)+Rell+Mel+Karthus+Nidalee+Pentakill Ghoul+Pentakill Ghoul 31.2%; a Yorick+Garen+Akali (True Damage)+Rell+Mel+Karthus+Nidalee+Pentakill Ghoul 13.3%; a Yorick+Olaf+Garen+Akali (True Damage)+Rell+Mel+Karthus+Nidalee+Pentakill Ghoul 12.7%; a Yorick+Olaf+Garen+Akali (True Damage)+Rell+Mel+Karthus+Nidalee 2.2%
+Survivors: a Yorick+Garen+Akali (True Damage)+Mel+Karthus+Nidalee 35.0%; a Yorick+Garen+Akali (True Damage)+Mel+Karthus+Nidalee+Pentakill Ghoul 20.5%; a Yorick+Akali (True Damage)+Mel+Karthus+Nidalee 14.3%; a Yorick+Akali (True Damage)+Mel+Karthus+Nidalee+Pentakill Ghoul 12.5%; a Yorick+Akali (True Damage)+Mel+Karthus+Nidalee+Pentakill Ghoul+Pentakill Ghoul 4.7%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Yorick | 0.0% |  | 1462 (1103 to 1853) | 3.1 (3.1 to 3.1) 100% | 974 (652 to 1349) | 317 (265 to 335) |
-| a:Olaf | 46.3% | 14.2 (12.8 to 16.0) | 550 (371 to 810) |  | 1596 (1336 to 1880) | 1545 (1119 to 1605) |
-| a:Garen | 0.8% | 14.8 (12.9 to 16.0) | 531 (330 to 707) | 7.2 (6.9 to 8.1) 100% | 1337 (1061 to 1588) | 1226 (876 to 1226) |
-| a:Akali (True Damage) | 0.0% |  | 3859 (3099 to 4891) | 3.5 (3.5 to 3.5) 100%; 8.9 (8.8 to 11.2) 100%; 13.9 (13.6 to 15.2) 52% | 457 (173 to 686) | 380 (153 to 540) |
-| a:Rell | 0.0% |  | 759 (512 to 1053) | 6.9 (6.4 to 8.9) 100%; 10.0 (8.9 to 13.0) 80% | 1001 (741 to 1259) | 640 (621 to 1349) |
-| a:Mel | 0.0% |  | 2011 (1322 to 2547) | 5.7 (5.7 to 5.7) 100%; 12.4 (12.0 to 13.3) 100% | 20 (5 to 63) | 314 (203 to 407) |
-| a:Karthus | 0.0% |  | 1756 (970 to 3076) | 6.2 (6.2 to 6.2) 100%; 14.7 (13.4 to 15.9) 62% | 55 (17 to 153) | 0 (0 to 0) |
-| a:Nidalee | 0.0% |  | 12724 (10458 to 14832) | 1.6 (1.6 to 1.6) 100%; 4.4 (4.4 to 5.2) 100%; 6.5 (6.3 to 8.5) 100%; 10.2 (9.3 to 12.0) 100%; 13.4 (12.2 to 14.3) 77% | 351 (163 to 590) | 590 (0 to 719) |
-| b:Jhin | 100.0% | 14.1 (11.4 to 15.7) | 1770 (1339 to 2150) |  | 873 (660 to 1149) | 0 (0 to 0) |
-| b:Bard | 100.0% | 11.6 (8.7 to 15.3) | 2128 (533 to 2489) | 8.6 (8.6 to 8.6) 95% | 600 (461 to 834) | 0 (0 to 0) |
-| b:Lucian | 100.0% | 12.4 (7.7 to 14.7) | 763 (434 to 832) | 3.0 (3.0 to 3.0) 100%; 5.6 (5.6 to 5.6) 100%; 8.2 (8.2 to 8.2) 88%; 11.1 (11.1 to 11.1) 79% | 274 (219 to 491) | 0 (0 to 0) |
-| b:Nunu & Willump | 100.0% | 8.8 (5.1 to 13.9) | 990 (527 to 1725) | 5.7 (5.7 to 5.7) 85% | 1085 (844 to 1430) | 0 (0 to 0) |
-| b:Sett | 100.0% | 9.7 (7.2 to 14.3) | 1253 (888 to 1776) | 5.4 (3.1 to 6.4) 100%; 8.0 (6.4 to 10.7) 99% | 5222 (4221 to 7923) | 1352 (1029 to 1975) |
-| b:Galio | 100.0% | 7.2 (6.2 to 11.8) | 365 (295 to 543) | 5.9 (3.1 to 6.3) 100% | 1452 (1253 to 1756) | 639 (639 to 639) |
-| b:Vi | 100.0% | 5.3 (3.4 to 6.4) | 413 (233 to 904) | 4.2 (4.2 to 4.2) 78% | 1005 (792 to 1369) | 563 (0 to 634) |
-| b:Jax | 100.0% | 5.8 (3.4 to 7.5) | 387 (200 to 436) | 2.7 (2.7 to 2.7) 100%; 5.5 (5.5 to 5.5) 60% | 733 (616 to 994) | 14 (0 to 28) |
-| b:Training Dummy | 100.0% | 11.9 (9.1 to 15.1) | 0 (0 to 0) |  | 625 (490 to 833) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 14.8 (11.2 to 17.1) | 0 (0 to 0) |  | 434 (359 to 662) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 19.8% | 11.3 (9.3 to 17.0) | 135 (78 to 195) |  | 80 (24 to 155) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 13.0% | 11.3 (9.3 to 15.4) | 114 (31 to 182) |  | 69 (0 to 156) | 0 (0 to 0) |
+| a:Yorick | 0.0% |  | 1509 (1160 to 1851) | 3.1 (3.1 to 3.1) 100%; 14.4 (13.2 to 16.4) 29% | 1251 (747 to 2229) | 325 (266 to 925) |
+| a:Olaf | 100.0% | 10.2 (9.3 to 11.2) | 352 (241 to 453) |  | 1894 (1760 to 2026) | 1492 (1447 to 1524) |
+| a:Garen | 33.7% | 13.6 (11.6 to 15.8) | 535 (356 to 673) | 6.9 (6.5 to 7.0) 100% | 1516 (1090 to 1880) | 1065 (876 to 1226) |
+| a:Akali (True Damage) | 0.0% |  | 3917 (3133 to 5576) | 3.5 (3.5 to 3.5) 100%; 9.0 (8.8 to 11.0) 100%; 14.0 (13.6 to 15.7) 62% | 629 (362 to 1051) | 500 (323 to 851) |
+| a:Rell | 90.3% | 8.8 (7.8 to 11.8) | 462 (280 to 825) | 6.2 (5.4 to 7.6) 100%; 8.7 (7.7 to 10.2) 58% | 1434 (1304 to 1492) | 636 (620 to 666) |
+| a:Mel | 0.0% |  | 2110 (1622 to 2504) | 5.7 (5.7 to 5.7) 100%; 12.3 (12.0 to 13.2) 100% | 50 (5 to 166) | 144 (112 to 325) |
+| a:Karthus | 0.0% |  | 1821 (994 to 3042) | 6.2 (6.2 to 6.2) 100%; 14.5 (13.4 to 15.9) 64% | 55 (17 to 179) | 0 (0 to 0) |
+| a:Nidalee | 0.0% |  | 12203 (10261 to 14144) | 1.6 (1.6 to 1.6) 100%; 4.4 (4.4 to 5.2) 100%; 6.5 (6.3 to 8.3) 100%; 10.1 (9.1 to 11.8) 100%; 13.5 (12.2 to 14.5) 96% | 669 (336 to 1647) | 693 (579 to 1611) |
+| b:Jhin | 100.0% | 14.6 (11.0 to 16.0) | 1815 (1323 to 2227) |  | 855 (658 to 1151) | 0 (0 to 0) |
+| b:Twisted Fate | 100.0% | 11.8 (9.6 to 15.4) | 1418 (1260 to 2231) | 4.7 (4.7 to 4.7) 100%; 12.6 (12.6 to 12.9) 40% | 834 (666 to 1137) | 0 (0 to 0) |
+| b:Bard | 100.0% | 12.0 (8.9 to 15.7) | 2056 (1519 to 2384) | 7.8 (7.8 to 7.8) 99% | 595 (454 to 799) | 0 (0 to 0) |
+| b:Ezreal | 100.0% | 14.7 (11.0 to 16.8) | 1189 (914 to 1647) | 4.4 (4.4 to 4.4) 100%; 9.7 (9.7 to 10.1) 98%; 15.0 (14.9 to 15.5) 36% | 303 (240 to 505) | 0 (0 to 0) |
+| b:Lucian | 100.0% | 13.0 (7.5 to 14.8) | 756 (434 to 840) | 3.0 (3.0 to 3.0) 100%; 5.6 (5.6 to 5.6) 100%; 8.2 (8.2 to 8.2) 85%; 11.1 (11.1 to 11.1) 78% | 261 (210 to 479) | 0 (0 to 0) |
+| b:Nunu & Willump | 100.0% | 9.6 (5.1 to 14.3) | 1011 (527 to 1553) | 5.7 (5.7 to 5.7) 86% | 1111 (852 to 1487) | 0 (0 to 0) |
+| b:Sett | 100.0% | 9.5 (7.2 to 14.1) | 1237 (931 to 1668) | 5.4 (3.1 to 6.4) 100%; 7.7 (6.4 to 10.3) 97% | 5128 (4252 to 7331) | 1352 (1029 to 1923) |
+| b:Galio | 100.0% | 7.1 (6.2 to 12.6) | 369 (310 to 566) | 5.9 (3.1 to 6.3) 100% | 1458 (1252 to 1762) | 639 (639 to 639) |
+| b:Vi | 100.0% | 5.3 (3.4 to 6.5) | 434 (233 to 854) | 4.2 (4.2 to 4.2) 82% | 1004 (842 to 1319) | 563 (0 to 632) |
+| b:Jax | 100.0% | 5.6 (3.4 to 7.6) | 253 (203 to 439) | 2.7 (2.7 to 2.7) 100%; 5.5 (5.5 to 5.5) 60% | 736 (616 to 950) | 14 (0 to 28) |
+| a:Pentakill Ghoul | 77.3% | 10.3 (8.4 to 14.3) | 104 (35 to 167) |  | 127 (58 to 171) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 66.3% | 10.9 (8.4 to 14.4) | 86 (17 to 151) |  | 139 (0 to 173) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -523,47 +522,47 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Rell | a r1c7 100% | a r1c7 100% | a r1c7 100% |
 | a:Mel | a r4c4 100% | a r4c4 100% | a r4c4 100% |
 | a:Karthus | a r4c6 100% | a r4c6 100% | a r4c6 100% |
-| a:Nidalee | a r4c7 100% | a r4c7 100% | b r2c1 52%, b r2c2 48% |
+| a:Nidalee | a r4c7 100% | a r4c7 100% | b r2c2 52%, b r2c1 49% |
 | b:Jhin | b r4c5 100% | b r4c5 100% | b r4c5 100% |
+| b:Twisted Fate | b r4c2 100% | b r4c2 100% | b r4c2 100% |
 | b:Bard | b r4c1 100% | b r4c1 100% | b r4c1 100% |
+| b:Ezreal | b r4c7 100% | b r4c7 100% | b r4c7 100% |
 | b:Lucian | b r4c4 100% | b r4c4 100% | b r4c4 100% |
 | b:Nunu & Willump | b r2c6 100% | b r2c6 100% | b r1c5 100% |
 | b:Sett | b r1c4 100% | b r1c4 100% | b r1c4 100% |
 | b:Galio | b r1c1 100% | b r1c1 100% | b r1c1 100% |
 | b:Vi | b r1c2 100% | b r1c2 100% | b r1c2 100% |
 | b:Jax | b r1c3 100% | b r1c3 100% | b r1c3 100% |
-| b:Training Dummy | b r4c2 100% | b r4c2 100% | b r4c2 100% |
-| b:Training Dummy | b r4c7 100% | b r4c7 100% | b r4c7 100% |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
 
 ## 5-1
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 11.9 (10.6 to 13.4)s.
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 13.5 (12.7 to 14.4)s.
 
-Survivors: a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 59.3%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul 29.7%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul 10.5%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel 0.5%
+Survivors: a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 64.5%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul 28.5%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul 6.5%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel 0.5%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Yorick | 0.0% |  | 1461 (1119 to 1766) | 2.4 (2.3 to 2.4) 100%; 8.0 (8.0 to 9.3) 97% | 5686 (4929 to 6224) | 1810 (1545 to 1866) |
-| a:Mordekaiser | 0.0% |  | 1833 (728 to 2906) | 8.6 (6.5 to 9.6) 100% | 402 (276 to 517) | 438 (279 to 600) |
-| a:Olaf | 0.0% |  | 410 (292 to 569) |  | 85 (66 to 155) | 96 (71 to 122) |
-| a:Viego | 0.0% |  | 1293 (691 to 1688) | 4.2 (4.2 to 4.2) 100%; 10.5 (9.3 to 11.3) 77% | 61 (56 to 110) | 0 (0 to 0) |
-| a:Karthus | 0.0% |  | 982 (629 to 2398) | 5.5 (5.5 to 6.0) 100% | 19 (0 to 38) | 0 (0 to 0) |
-| a:Nidalee | 0.0% |  | 8138 (6796 to 9539) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.5) 100%; 6.1 (6.1 to 7.5) 100%; 9.1 (8.9 to 10.3) 98%; 12.3 (11.6 to 13.3) 27% | 320 (139 to 405) | 613 (0 to 688) |
-| a:Garen | 0.0% |  | 205 (123 to 299) |  | 107 (65 to 172) | 0 (0 to 0) |
-| a:Mel | 0.0% |  | 790 (560 to 1119) | 5.7 (5.7 to 5.7) 100% | 26 (0 to 45) | 0 (0 to 0) |
-| b:Xayah | 100.0% | 11.1 (9.6 to 12.8) | 1128 (1016 to 1259) | 6.4 (6.4 to 6.4) 100% | 698 (505 to 1045) | 0 (0 to 0) |
-| b:Alune | 100.0% | 11.6 (10.1 to 13.2) | 1805 (1182 to 2033) | 3.7 (3.7 to 3.7) 100%; 10.0 (10.0 to 10.1) 95% | 590 (421 to 884) | 0 (0 to 0) |
-| b:Lucian | 100.0% | 10.7 (9.2 to 13.0) | 367 (339 to 489) | 2.2 (2.2 to 2.2) 100%; 5.0 (5.0 to 5.0) 100%; 7.8 (7.8 to 9.1) 100%; 10.6 (10.6 to 11.0) 46% | 382 (233 to 628) | 0 (0 to 0) |
-| b:Neeko | 100.0% | 10.5 (7.9 to 11.8) | 251 (140 to 274) | 4.0 (4.0 to 4.0) 100%; 8.8 (8.8 to 8.9) 89% | 315 (185 to 567) | 0 (0 to 0) |
-| b:Rell | 100.0% | 9.5 (7.8 to 10.6) | 970 (420 to 1395) | 2.5 (2.5 to 4.5) 100%; 8.3 (6.8 to 9.7) 77% | 4026 (3121 to 4634) | 1813 (1224 to 2126) |
-| b:Leona | 100.0% | 5.5 (3.3 to 7.2) | 175 (35 to 269) | 3.4 (2.7 to 5.2) 81% | 1900 (1343 to 2449) | 669 (0 to 669) |
-| b:K'Sante | 100.0% | 6.4 (5.6 to 8.7) | 275 (178 to 342) | 5.2 (3.0 to 6.7) 95% | 2140 (1600 to 2634) | 749 (0 to 749) |
-| b:Wukong | 100.0% | 7.4 (6.4 to 10.1) | 321 (289 to 622) | 5.2 (3.4 to 5.4) 100%; 7.7 (6.8 to 9.4) 23% | 4978 (4453 to 6838) | 456 (456 to 1137) |
-| a:Pentakill Ghoul | 8.0% | 7.9 (6.4 to 10.9) | 78 (34 to 117) |  | 36 (0 to 127) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 0.0% |  | 57 (0 to 98) |  | 11 (0 to 54) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 0.0% |  | 41 (0 to 90) |  | 0 (0 to 34) | 0 (0 to 0) |
+| a:Yorick | 0.0% |  | 1820 (1443 to 2110) | 2.4 (2.3 to 2.4) 100%; 8.0 (7.9 to 8.3) 100% | 7229 (6696 to 7702) | 1843 (1777 to 2282) |
+| a:Mordekaiser | 0.0% |  | 2575 (1644 to 3496) | 8.4 (6.5 to 9.4) 100% | 452 (292 to 568) | 560 (415 to 674) |
+| a:Olaf | 0.0% |  | 419 (324 to 553) |  | 132 (95 to 235) | 122 (96 to 148) |
+| a:Viego | 0.0% |  | 1090 (893 to 1382) | 4.2 (4.2 to 4.2) 100%; 9.3 (9.3 to 9.3) 100% | 117 (83 to 144) | 0 (0 to 0) |
+| a:Karthus | 0.0% |  | 1306 (675 to 2230) | 5.5 (5.5 to 6.0) 100%; 12.8 (12.1 to 13.8) 50% | 0 (0 to 31) | 0 (0 to 0) |
+| a:Nidalee | 0.0% |  | 9028 (7646 to 10410) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.5) 100%; 6.1 (6.1 to 7.5) 100%; 8.9 (8.9 to 10.2) 100%; 12.2 (11.6 to 13.5) 94% | 366 (180 to 435) | 650 (0 to 693) |
+| a:Garen | 0.0% |  | 205 (159 to 284) |  | 158 (118 to 190) | 0 (0 to 0) |
+| a:Mel | 0.0% |  | 999 (676 to 1447) | 5.7 (5.7 to 5.7) 100%; 12.5 (12.0 to 13.6) 71% | 0 (0 to 36) | 0 (0 to 0) |
+| b:Xayah | 100.0% | 13.1 (11.5 to 14.2) | 1735 (1538 to 1895) | 6.4 (6.4 to 6.4) 100% | 662 (502 to 1097) | 0 (0 to 0) |
+| b:Alune | 100.0% | 13.1 (11.2 to 14.1) | 2023 (1872 to 2139) | 3.7 (3.7 to 3.7) 100%; 10.0 (10.0 to 10.0) 100% | 601 (444 to 897) | 0 (0 to 0) |
+| b:Lucian | 100.0% | 12.8 (10.4 to 14.2) | 482 (350 to 595) | 2.2 (2.2 to 2.2) 100%; 5.0 (5.0 to 5.0) 100%; 7.8 (7.8 to 7.8) 100%; 10.6 (10.6 to 10.9) 87%; 13.4 (13.4 to 13.6) 23% | 371 (240 to 652) | 0 (0 to 0) |
+| b:Neeko | 100.0% | 11.4 (9.3 to 13.1) | 261 (222 to 283) | 4.0 (4.0 to 4.0) 100%; 8.8 (8.8 to 8.9) 97% | 312 (195 to 582) | 0 (0 to 0) |
+| b:Rell | 100.0% | 10.4 (7.9 to 12.0) | 999 (624 to 1448) | 2.5 (2.5 to 4.5) 100%; 8.4 (6.8 to 10.0) 96%; 10.5 (9.0 to 12.0) 29% | 4061 (3516 to 4578) | 1862 (1754 to 2157) |
+| b:Leona | 100.0% | 5.5 (3.3 to 7.3) | 175 (35 to 274) | 3.4 (2.7 to 5.4) 82% | 1898 (1341 to 2467) | 669 (0 to 669) |
+| b:K'Sante | 100.0% | 6.4 (5.6 to 9.6) | 276 (181 to 347) | 5.2 (3.0 to 6.7) 96% | 2167 (1924 to 2623) | 749 (749 to 749) |
+| b:Wukong | 100.0% | 10.4 (9.5 to 13.0) | 642 (563 to 985) | 5.2 (3.4 to 5.4) 100%; 7.6 (6.6 to 8.8) 100%; 10.6 (10.3 to 12.4) 33% | 8998 (8158 to 12346) | 1060 (1060 to 1851) |
+| a:Pentakill Ghoul | 12.3% | 7.9 (7.1 to 10.9) | 82 (27 to 127) |  | 37 (0 to 129) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 0.0% |  | 46 (0 to 111) |  | 15 (0 to 38) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 0.0% |  | 31 (0 to 70) |  | 0 (0 to 29) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -591,31 +590,31 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 5-2
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 17.1 (15.6 to 18.6)s.
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 17.2 (15.9 to 19.4)s.
 
-Survivors: a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 39.0%; a Yorick+Mordekaiser+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 29.2%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul 13.0%; a Yorick+Mordekaiser+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul 11.5%; a Yorick+Mordekaiser+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul 2.8%
+Survivors: a Yorick+Mordekaiser+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 35.5%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 28.2%; a Yorick+Mordekaiser+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul 12.3%; a Yorick+Mordekaiser+Olaf+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul 11.2%; a Yorick+Viego+Karthus+Nidalee+Garen+Mel+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 4.8%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Yorick | 0.0% |  | 1733 (1354 to 2194) | 2.4 (2.3 to 2.4) 100%; 11.4 (10.7 to 14.4) 98% | 5272 (3321 to 6514) | 1421 (1162 to 1466) |
-| a:Mordekaiser | 2.8% | 11.2 (8.7 to 15.0) | 3811 (2782 to 4755) | 6.5 (6.5 to 8.0) 100% | 1778 (1145 to 2366) | 1785 (1395 to 2219) |
-| a:Olaf | 46.0% | 16.6 (15.6 to 17.5) | 547 (359 to 762) |  | 1431 (945 to 1595) | 1463 (254 to 1581) |
-| a:Viego | 0.0% |  | 1338 (1070 to 2050) | 4.2 (4.2 to 4.2) 100%; 10.4 (9.3 to 10.9) 100%; 15.7 (14.5 to 17.4) 42% | 510 (344 to 686) | 0 (0 to 0) |
-| a:Karthus | 0.0% |  | 1876 (1296 to 2774) | 5.5 (5.5 to 6.0) 100%; 13.0 (12.1 to 14.3) 100% | 0 (0 to 53) | 0 (0 to 0) |
-| a:Nidalee | 0.0% |  | 11031 (9464 to 12301) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.3) 100%; 6.1 (6.1 to 6.1) 100%; 8.9 (8.9 to 9.6) 100%; 11.6 (11.6 to 12.9) 100%; 14.7 (14.3 to 15.9) 96%; 16.5 (16.2 to 17.8) 21% | 414 (240 to 832) | 0 (0 to 792) |
-| a:Garen | 0.3% | 17.4 (14.1 to 17.4) | 296 (197 to 438) | 14.5 (11.7 to 17.6) 55% | 451 (275 to 887) | 387 (0 to 681) |
-| a:Mel | 0.0% |  | 3079 (2464 to 4239) | 4.2 (4.2 to 4.2) 100%; 10.1 (10.1 to 10.3) 100%; 16.1 (15.9 to 17.1) 69% | 0 (0 to 38) | 0 (0 to 0) |
-| b:Seraphine | 100.0% | 16.1 (10.3 to 18.0) | 870 (413 to 1356) | 5.5 (5.5 to 5.5) 100%; 13.5 (13.5 to 13.5) 85% | 961 (724 to 1357) | 0 (0 to 0) |
-| b:Jax | 100.0% | 11.8 (6.9 to 14.8) | 1916 (825 to 2633) | 2.6 (2.6 to 2.6) 100%; 4.4 (4.4 to 4.4) 100%; 6.4 (6.4 to 7.1) 95%; 9.0 (8.5 to 9.2) 88%; 10.6 (10.1 to 10.8) 79%; 12.1 (11.8 to 12.4) 47% | 3924 (3010 to 5410) | 767 (531 to 1014) |
-| b:Nasus | 100.0% | 15.5 (11.5 to 17.4) | 1456 (861 to 2368) | 4.6 (3.0 to 6.4) 100%; 12.6 (10.7 to 14.5) 98% | 11189 (8950 to 13842) | 3102 (2480 to 3914) |
-| b:Lillia | 100.0% | 11.5 (6.4 to 15.0) | 681 (363 to 984) | 3.1 (2.6 to 3.6) 100%; 8.2 (6.3 to 11.2) 79% | 4550 (2999 to 5817) | 1039 (295 to 1455) |
-| b:K'Sante | 100.0% | 11.3 (8.3 to 14.7) | 148 (116 to 193) | 7.7 (4.7 to 10.9) 100% | 5099 (4497 to 6292) | 1188 (1188 to 1188) |
-| b:Leona | 100.0% | 13.2 (9.2 to 16.6) | 395 (282 to 617) | 5.4 (3.4 to 5.9) 100%; 13.3 (10.9 to 15.3) 42% | 6615 (5553 to 8921) | 1386 (1277 to 2231) |
-| b:Vi | 100.0% | 16.1 (7.9 to 18.4) | 2282 (1231 to 3050) | 2.9 (2.9 to 2.9) 100%; 9.7 (8.4 to 9.9) 94%; 15.8 (15.0 to 16.4) 53% | 2512 (1620 to 3219) | 2056 (1120 to 2503) |
-| b:Kennen | 100.0% | 6.4 (4.5 to 11.5) | 235 (173 to 407) |  | 2340 (1716 to 2810) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 18.7% | 13.3 (10.3 to 18.0) | 73 (28 to 122) |  | 89 (0 to 203) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 5.3% | 15.1 (12.3 to 16.3) | 52 (0 to 87) |  | 44 (0 to 196) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 1.7% | 15.4 (12.7 to 16.5) | 38 (0 to 81) |  | 25 (0 to 113) | 0 (0 to 0) |
+| a:Yorick | 0.0% |  | 1893 (1474 to 2297) | 2.4 (2.3 to 2.4) 100%; 10.7 (9.9 to 14.0) 99% | 5990 (3266 to 7415) | 1405 (1174 to 1457) |
+| a:Mordekaiser | 9.0% | 10.1 (8.4 to 13.1) | 3791 (1732 to 4724) | 6.5 (6.5 to 8.0) 100% | 1686 (1160 to 2874) | 1677 (1317 to 2178) |
+| a:Olaf | 58.2% | 16.6 (15.2 to 17.5) | 561 (368 to 798) |  | 1467 (1057 to 1610) | 1501 (293 to 1583) |
+| a:Viego | 0.7% | 14.8 (14.1 to 17.0) | 1413 (1102 to 2058) | 4.2 (4.2 to 4.2) 100%; 10.3 (9.3 to 10.9) 100%; 15.7 (14.5 to 17.7) 56% | 580 (366 to 786) | 0 (0 to 0) |
+| a:Karthus | 0.0% |  | 1824 (1321 to 2768) | 5.5 (5.5 to 6.0) 100%; 12.6 (12.1 to 14.4) 100% | 0 (0 to 48) | 0 (0 to 0) |
+| a:Nidalee | 0.0% |  | 11267 (9753 to 12733) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.3) 100%; 6.1 (6.1 to 6.4) 100%; 8.9 (8.9 to 9.7) 100%; 11.7 (11.6 to 13.1) 100%; 14.7 (14.3 to 16.0) 98%; 16.6 (16.2 to 18.4) 33% | 417 (233 to 839) | 0 (0 to 891) |
+| a:Garen | 1.0% | 15.7 (14.5 to 16.6) | 304 (195 to 466) | 14.9 (11.6 to 17.8) 62% | 485 (297 to 994) | 531 (0 to 681) |
+| a:Mel | 0.0% |  | 3184 (2440 to 4423) | 4.2 (4.2 to 4.2) 100%; 10.1 (10.1 to 10.3) 100%; 16.0 (15.9 to 17.2) 81% | 0 (0 to 96) | 0 (0 to 0) |
+| b:Seraphine | 100.0% | 16.2 (9.6 to 18.2) | 859 (402 to 972) | 5.5 (5.5 to 5.5) 100%; 13.5 (13.5 to 13.5) 83% | 976 (715 to 1332) | 0 (0 to 0) |
+| b:Jax | 100.0% | 11.6 (6.4 to 16.0) | 2135 (893 to 3857) | 2.5 (2.5 to 2.5) 100%; 4.3 (4.3 to 4.3) 100%; 6.9 (6.3 to 6.9) 93%; 8.8 (8.3 to 9.3) 86%; 10.4 (9.9 to 10.9) 74%; 11.9 (11.4 to 12.4) 44%; 13.4 (12.9 to 14.0) 20% | 4250 (3239 to 6199) | 867 (561 to 1349) |
+| b:Nasus | 100.0% | 15.6 (11.3 to 17.5) | 1503 (865 to 2391) | 4.7 (3.0 to 6.7) 100%; 12.6 (10.7 to 14.8) 97% | 11265 (9008 to 14016) | 3157 (2540 to 4013) |
+| b:Lillia | 100.0% | 11.6 (6.4 to 15.7) | 693 (363 to 1001) | 3.1 (2.6 to 3.6) 100%; 8.3 (6.4 to 11.3) 82% | 4539 (3076 to 5951) | 1035 (295 to 1474) |
+| b:K'Sante | 100.0% | 11.4 (9.1 to 15.8) | 152 (118 to 200) | 7.7 (4.7 to 12.3) 100% | 5039 (4293 to 6452) | 1188 (1188 to 1188) |
+| b:Leona | 100.0% | 13.4 (10.1 to 17.0) | 400 (290 to 628) | 5.4 (3.4 to 5.9) 100%; 13.4 (10.9 to 16.0) 52% | 7127 (5616 to 8947) | 2058 (1288 to 2245) |
+| b:Vi | 100.0% | 16.1 (10.6 to 19.0) | 2333 (1399 to 3097) | 2.9 (2.9 to 2.9) 100%; 9.7 (8.6 to 9.7) 96%; 16.1 (15.0 to 16.4) 56% | 2514 (1607 to 3180) | 2080 (1228 to 2498) |
+| b:Kennen | 100.0% | 6.4 (4.5 to 11.7) | 235 (173 to 423) |  | 2354 (1753 to 2932) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 22.0% | 13.0 (9.9 to 17.5) | 69 (30 to 118) |  | 91 (0 to 205) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 4.2% | 15.0 (12.0 to 18.9) | 52 (0 to 92) |  | 44 (0 to 167) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 1.0% | 16.2 (12.9 to 16.4) | 39 (0 to 87) |  | 18 (0 to 110) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -626,7 +625,7 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Olaf | a r3c3 100% | a r3c3 100% | a r3c3 100% |
 | a:Viego | a r3c4 100% | a r2c4 100% | a r2c4 100% |
 | a:Karthus | a r4c5 100% | a r4c5 100% | a r4c5 100% |
-| a:Nidalee | a r4c7 100% | a r4c7 100% | b r2c2 39%, b r1c1 32%, b r2c3 29% |
+| a:Nidalee | a r4c7 100% | a r4c7 100% | b r1c1 35%, b r2c2 34%, b r2c3 31% |
 | a:Garen | a r3c5 100% | a r3c4 100% | a r3c4 100% |
 | a:Mel | a r4c6 100% | a r4c6 100% | a r4c6 100% |
 | b:Seraphine | b r4c1 100% | b r4c1 100% | b r4c1 100% |
@@ -753,58 +752,58 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 5-6
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 16.5 (15.1 to 19.1)s.
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 17.8 (16.1 to 19.8)s.
 
-Survivors: a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 20.3%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 17.3%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 16.2%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul 10.2%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul 8.8%
+Survivors: a Karthus+Nidalee+Mel+Yorick+Garen+Mordekaiser+Pentakill Ghoul 10.7%; a Karthus+Nidalee+Mel+Yorick+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 9.3%; a Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul 8.8%; a Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 8.7%; a Karthus+Nidalee+Mel+Yorick+Garen+Mordekaiser 8.2%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Olaf | 3.5% | 18.3 (17.1 to 19.5) | 1218 (869 to 1642) |  | 792 (443 to 1822) | 221 (182 to 1049) |
-| a:Viego | 8.7% | 16.1 (13.8 to 18.3) | 1412 (1200 to 2448) | 4.2 (4.2 to 4.2) 100%; 9.4 (9.4 to 9.4) 100%; 14.5 (14.5 to 16.6) 22% | 595 (437 to 822) | 0 (0 to 0) |
-| a:Karthus | 0.2% | 19.0 (19.0 to 19.0) | 2100 (1632 to 4030) | 5.5 (5.5 to 5.5) 100%; 12.3 (12.1 to 13.8) 99% | 89 (17 to 249) | 0 (0 to 0) |
-| a:Nidalee | 0.0% |  | 14315 (11568 to 16029) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 5.0) 100%; 6.1 (6.1 to 7.7) 100%; 9.7 (8.9 to 12.3) 100%; 13.1 (11.9 to 15.3) 98%; 15.1 (14.7 to 17.3) 55% | 756 (456 to 1279) | 783 (590 to 1595) |
-| a:Mel | 0.0% |  | 5492 (4579 to 6277) | 3.2 (2.9 to 3.6) 100%; 8.1 (7.7 to 8.7) 100%; 12.9 (12.4 to 14.2) 100% | 31 (5 to 87) | 632 (485 to 829) |
-| a:Rell | 0.5% | 18.4 (18.4 to 18.5) | 622 (354 to 944) | 10.6 (8.8 to 12.9) 100% | 787 (506 to 1516) | 806 (780 to 1184) |
-| a:Yorick | 49.0% | 15.2 (13.8 to 17.5) | 2904 (2475 to 3363) | 1.2 (1.1 to 1.2) 100%; 6.1 (6.1 to 6.4) 100%; 11.9 (11.5 to 12.9) 97% | 13571 (12117 to 14281) | 2590 (2491 to 2614) |
-| a:Garen | 0.0% |  | 638 (415 to 921) | 12.5 (10.4 to 13.7) 85% | 609 (400 to 1003) | 633 (0 to 803) |
-| a:Mordekaiser | 0.0% |  | 4750 (3465 to 7047) | 6.7 (6.7 to 7.0) 100% | 884 (642 to 1242) | 917 (683 to 1304) |
-| b:Jhin | 100.0% | 16.4 (14.2 to 19.1) | 3179 (1819 to 5256) |  | 834 (690 to 1088) | 0 (0 to 0) |
-| b:Bard | 100.0% | 13.9 (9.5 to 15.7) | 1981 (445 to 2349) | 11.7 (11.7 to 12.0) 76% | 579 (429 to 819) | 0 (0 to 0) |
-| b:Nunu & Willump | 100.0% | 10.7 (7.6 to 14.5) | 1560 (653 to 2921) | 5.7 (5.7 to 5.7) 100%; 13.2 (13.2 to 13.2) 26% | 1854 (1570 to 2293) | 0 (0 to 0) |
-| b:Lucian | 100.0% | 11.8 (3.3 to 14.9) | 337 (57 to 379) | 3.0 (3.0 to 3.0) 100%; 5.6 (5.6 to 5.6) 85%; 8.2 (8.2 to 8.5) 74%; 11.1 (11.1 to 11.1) 54% | 312 (204 to 525) | 0 (0 to 0) |
-| b:Dr. Mundo | 100.0% | 14.0 (12.9 to 15.0) | 2654 (2156 to 3213) | 5.4 (3.5 to 5.4) 100%; 12.2 (10.6 to 13.2) 98% | 12024 (10558 to 14987) | 2531 (2187 to 2811) |
-| b:Leona | 100.0% | 7.9 (6.4 to 9.2) | 837 (748 to 975) | 3.5 (2.9 to 4.4) 100% | 4912 (4569 to 5952) | 891 (891 to 891) |
-| b:Vi | 100.0% | 10.4 (7.4 to 14.4) | 1896 (1691 to 3650) | 4.0 (4.0 to 4.0) 100%; 11.5 (11.5 to 12.5) 28% | 1847 (1521 to 2380) | 953 (909 to 1902) |
-| b:Galio | 100.0% | 8.9 (6.9 to 10.6) | 352 (260 to 430) | 6.3 (3.0 to 7.9) 99% | 1555 (1329 to 1874) | 632 (632 to 632) |
-| b:Jax | 100.0% | 6.3 (3.3 to 9.3) | 409 (199 to 621) | 2.6 (2.6 to 2.6) 100%; 5.6 (5.6 to 5.6) 65% | 1353 (1130 to 1797) | 23 (12 to 45) |
-| b:Training Dummy | 100.0% | 15.5 (13.8 to 17.6) | 0 (0 to 0) |  | 680 (517 to 876) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 55.8% | 12.7 (8.0 to 16.4) | 117 (69 to 170) |  | 174 (74 to 218) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 29.8% | 14.6 (11.7 to 17.6) | 102 (38 to 157) |  | 141 (37 to 214) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 23.0% | 15.2 (12.4 to 17.7) | 80 (0 to 142) |  | 122 (0 to 212) | 0 (0 to 0) |
+| a:Olaf | 97.3% | 9.4 (9.0 to 13.8) | 1044 (535 to 1508) |  | 1688 (1438 to 2100) | 913 (878 to 1421) |
+| a:Viego | 65.8% | 14.5 (11.7 to 17.4) | 1633 (1270 to 2598) | 4.2 (4.2 to 4.2) 100%; 9.4 (9.4 to 9.4) 100%; 15.7 (14.5 to 17.0) 30% | 715 (552 to 803) | 0 (0 to 0) |
+| a:Karthus | 0.3% | 20.2 (18.4 to 20.2) | 2336 (1729 to 4106) | 5.5 (5.5 to 5.5) 100%; 12.3 (12.1 to 13.9) 100% | 104 (17 to 273) | 0 (0 to 0) |
+| a:Nidalee | 2.2% | 16.3 (12.7 to 19.1) | 13485 (11342 to 15486) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 5.0) 100%; 6.1 (6.1 to 7.7) 100%; 9.6 (8.9 to 12.3) 100%; 12.8 (11.7 to 15.6) 100%; 15.6 (14.7 to 18.4) 88% | 1611 (804 to 2559) | 2007 (787 to 2727) |
+| a:Mel | 0.0% |  | 5661 (4739 to 6436) | 3.2 (2.9 to 3.6) 100%; 8.1 (7.7 to 8.7) 100%; 12.9 (12.4 to 14.1) 100% | 36 (5 to 167) | 568 (337 to 808) |
+| a:Rell | 50.0% | 13.9 (12.8 to 18.4) | 592 (367 to 861) | 11.6 (10.1 to 13.2) 98% | 2050 (671 to 2487) | 1163 (806 to 1466) |
+| a:Yorick | 12.5% | 14.8 (12.9 to 18.7) | 2999 (2552 to 3567) | 1.1 (1.1 to 1.2) 100%; 6.1 (5.9 to 6.1) 100%; 12.0 (10.5 to 14.3) 97% | 11625 (10126 to 13960) | 2596 (2483 to 2636) |
+| a:Garen | 3.5% | 17.6 (16.1 to 18.8) | 896 (656 to 1196) | 10.4 (8.8 to 11.9) 100% | 1165 (696 to 2333) | 696 (526 to 1246) |
+| a:Mordekaiser | 0.0% |  | 5886 (4345 to 7756) | 6.7 (6.7 to 7.0) 100% | 925 (683 to 1427) | 1075 (787 to 1519) |
+| b:Jhin | 100.0% | 17.7 (15.6 to 19.7) | 3815 (2489 to 5164) |  | 801 (645 to 1108) | 0 (0 to 0) |
+| b:Twisted Fate | 100.0% | 16.9 (15.2 to 18.9) | 3084 (2386 to 3900) | 3.6 (3.6 to 3.6) 100%; 9.9 (9.9 to 10.0) 100%; 15.9 (15.7 to 16.2) 85% | 1577 (1275 to 2035) | 65 (8 to 145) |
+| b:Bard | 100.0% | 14.6 (10.3 to 17.7) | 1661 (271 to 1985) | 11.7 (11.7 to 12.0) 84% | 593 (429 to 819) | 0 (0 to 0) |
+| b:Nunu & Willump | 100.0% | 11.4 (7.4 to 14.7) | 1779 (697 to 3079) | 5.7 (5.7 to 5.7) 100%; 13.2 (13.2 to 13.2) 31% | 1872 (1566 to 2345) | 0 (0 to 0) |
+| b:Smeech | 100.0% | 13.9 (7.4 to 15.5) | 2776 (1348 to 3285) | 4.0 (4.0 to 4.0) 100%; 10.8 (9.4 to 10.9) 87% | 1691 (1359 to 2187) | 699 (359 to 766) |
+| b:Dr. Mundo | 100.0% | 13.7 (12.3 to 14.9) | 2238 (1811 to 2737) | 5.4 (3.4 to 5.7) 100%; 12.5 (10.6 to 13.4) 90% | 10407 (8928 to 12692) | 2455 (1944 to 2735) |
+| b:Leona | 100.0% | 7.9 (6.4 to 9.3) | 837 (742 to 977) | 3.5 (2.9 to 4.5) 100% | 4919 (4585 to 5861) | 891 (891 to 891) |
+| b:Vi | 100.0% | 10.7 (7.4 to 14.8) | 1518 (1285 to 2970) | 4.0 (4.0 to 4.0) 100%; 11.5 (11.5 to 12.6) 36% | 1848 (1512 to 2411) | 921 (880 to 1858) |
+| b:Galio | 100.0% | 9.0 (6.8 to 11.1) | 355 (242 to 436) | 6.3 (3.0 to 7.9) 97% | 1569 (1357 to 1942) | 632 (632 to 632) |
+| b:Jax | 100.0% | 6.9 (3.3 to 9.8) | 412 (201 to 643) | 2.6 (2.6 to 2.6) 100%; 5.6 (5.6 to 5.6) 70%; 8.5 (8.3 to 9.1) 21% | 1346 (1146 to 1729) | 23 (12 to 49) |
+| a:Pentakill Ghoul | 76.3% | 12.7 (6.9 to 16.8) | 105 (56 to 164) |  | 191 (101 to 234) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 54.7% | 13.8 (11.5 to 17.2) | 103 (33 to 166) |  | 190 (78 to 237) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 46.7% | 14.4 (11.8 to 17.4) | 71 (0 to 151) |  | 174 (35 to 229) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
 | Walk | 0.4 s | 1 s | 2.5 s |
 |---|---|---|---|
-| a:Olaf | a r3c2 100% | a r2c2 100% | a r1c3 100% |
+| a:Olaf | a r3c2 100% | a r2c2 100% | a r2c2 100% |
 | a:Viego | a r3c4 100% | a r2c4 100% | a r2c4 100% |
 | a:Karthus | a r4c5 100% | a r4c5 100% | a r4c5 100% |
 | a:Nidalee | a r4c7 100% | a r4c7 100% | a r2c5 50%, b r1c2 50% |
 | a:Mel | a r4c6 100% | a r4c6 100% | a r4c6 100% |
-| a:Rell | a r4c2 100% | a r3c2 100% | b r1c6 100% |
+| a:Rell | a r4c2 100% | a r3c2 100% | a r2c1 100% |
 | a:Yorick | a r1c5 100% | a r1c5 100% | a r1c5 100% |
 | a:Garen | a r2c3 100% | a r2c3 100% | a r2c3 100% |
 | a:Mordekaiser | a r2c6 100% | a r2c6 100% | a r2c6 100% |
 | b:Jhin | b r4c7 100% | b r4c7 100% | b r4c7 100% |
+| b:Twisted Fate | b r4c6 100% | b r4c6 100% | b r4c6 100% |
 | b:Bard | b r4c1 100% | b r4c1 100% | b r4c1 100% |
 | b:Nunu & Willump | b r2c6 100% | b r2c5 100% | b r1c5 100% |
-| b:Lucian | b r3c6 100% | b r3c6 100% | b r3c6 100% |
+| b:Smeech | b r2c5 100% | b r1c6 100% | a r1c2 100% |
 | b:Dr. Mundo | a r1c4 100% | a r1c4 100% | a r1c4 100% |
 | b:Leona | a r1c6 100% | a r1c6 100% | a r1c6 100% |
 | b:Vi | b r1c4 100% | b r1c4 100% | b r1c4 100% |
 | b:Galio | a r1c7 100% | a r1c7 100% | a r1c7 100% |
 | b:Jax | b r1c3 100% | b r1c3 100% | b r1c3 100% |
-| b:Training Dummy | b r4c6 100% | b r4c6 100% | b r4c6 100% |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
@@ -985,37 +984,37 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 6-5
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 19.2 (17.8 to 20.7)s.
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 20.4 (19.0 to 22.2)s.
 
-Survivors: a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 14.0%; a Olaf+Karthus+Nidalee+Mel+Rell+Yorick+Mordekaiser+Pentakill Ghoul 12.7%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 12.0%; a Olaf+Karthus+Nidalee+Mel+Rell+Yorick+Mordekaiser 10.7%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul 6.2%
+Survivors: a Olaf+Karthus+Nidalee+Mel+Rell+Yorick+Mordekaiser 45.3%; a Olaf+Karthus+Nidalee+Mel+Rell+Yorick+Mordekaiser+Pentakill Ghoul 28.3%; a Olaf+Karthus+Nidalee+Mel+Rell+Yorick+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 5.3%; a Olaf+Karthus+Nidalee+Mel+Rell+Yorick+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 2.0%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Yorick+Mordekaiser 1.8%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Olaf | 1.0% | 16.9 (16.3 to 18.6) | 994 (597 to 1444) |  | 524 (366 to 1081) | 336 (254 to 420) |
-| a:Viego | 45.5% | 14.4 (10.6 to 18.2) | 1541 (803 to 2519) | 4.2 (4.2 to 4.2) 100%; 10.7 (10.0 to 12.2) 97%; 16.7 (15.5 to 18.7) 43% | 914 (606 to 1108) | 0 (0 to 0) |
-| a:Karthus | 0.0% |  | 1785 (1333 to 2713) | 6.2 (6.2 to 6.2) 100%; 13.4 (13.4 to 14.8) 100% | 0 (0 to 191) | 0 (0 to 0) |
-| a:Nidalee | 0.5% | 14.4 (14.4 to 18.5) | 14884 (12168 to 17003) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.3) 100%; 6.1 (6.1 to 6.3) 100%; 8.9 (8.9 to 9.8) 100%; 11.6 (11.6 to 13.3) 100%; 14.7 (14.3 to 16.2) 100%; 18.0 (16.5 to 19.2) 76% | 1143 (580 to 2204) | 1315 (603 to 3064) |
-| a:Mel | 0.0% |  | 5827 (4681 to 7553) | 3.2 (2.9 to 3.6) 100%; 8.1 (7.7 to 8.7) 100%; 12.9 (12.2 to 13.5) 100%; 18.2 (17.3 to 19.0) 79% | 0 (0 to 335) | 513 (326 to 816) |
-| a:Rell | 0.0% |  | 2126 (1511 to 2787) | 5.6 (5.6 to 5.6) 100%; 17.7 (14.1 to 19.7) 39% | 2365 (1842 to 3942) | 1121 (1121 to 2401) |
-| a:Yorick | 0.0% |  | 955 (564 to 1139) | 11.4 (11.4 to 13.6) 100% | 951 (605 to 1166) | 721 (513 to 783) |
-| a:Garen | 46.0% | 14.5 (13.4 to 18.7) | 1557 (1265 to 1910) | 1.6 (1.1 to 1.6) 100%; 6.0 (5.8 to 6.9) 100%; 11.4 (8.8 to 14.7) 99% | 9198 (7153 to 10587) | 3677 (3335 to 4047) |
-| a:Mordekaiser | 0.2% | 17.6 (17.6 to 17.6) | 10220 (8485 to 12627) | 6.7 (6.7 to 6.7) 100% | 4587 (2987 to 6174) | 4196 (2940 to 5421) |
-| b:Nasus | 100.0% | 14.3 (6.3 to 16.6) | 846 (187 to 1048) | 7.8 (4.7 to 8.2) 100% | 3934 (2294 to 5039) | 884 (73 to 1016) |
-| b:Lillia | 100.0% | 6.9 (5.0 to 8.7) | 258 (214 to 366) | 5.4 (3.4 to 5.4) 97% | 2590 (2178 to 3065) | 428 (287 to 428) |
-| b:Kennen | 100.0% | 14.6 (7.9 to 16.5) | 1069 (568 to 1250) |  | 6257 (3847 to 7245) | 0 (0 to 0) |
-| b:Vi | 100.0% | 14.1 (10.5 to 18.1) | 5280 (3304 to 7183) | 4.2 (4.2 to 4.2) 100%; 12.3 (12.1 to 12.4) 80% | 4007 (3089 to 5144) | 5630 (4681 to 5899) |
-| b:Dr. Mundo | 100.0% | 11.4 (9.2 to 13.9) | 1822 (1460 to 2456) | 3.9 (3.0 to 4.5) 100%; 10.7 (9.3 to 11.8) 60% | 7932 (6438 to 10702) | 1278 (913 to 1607) |
-| b:Seraphine | 100.0% | 17.2 (7.9 to 19.8) | 2283 (1238 to 3320) | 4.2 (4.2 to 4.2) 100%; 10.8 (10.8 to 10.8) 90%; 17.3 (17.3 to 17.3) 47% | 1224 (963 to 1680) | 0 (0 to 0) |
-| b:Leona | 100.0% | 18.5 (12.2 to 19.9) | 920 (668 to 1143) | 7.5 (5.2 to 7.5) 100%; 16.8 (10.9 to 18.7) 89% | 5895 (4268 to 6970) | 1938 (922 to 1938) |
-| b:Alune | 100.0% | 18.6 (15.6 to 20.6) | 1315 (619 to 1635) | 6.1 (6.1 to 6.3) 100%; 15.8 (15.8 to 16.2) 94% | 942 (730 to 1281) | 0 (0 to 0) |
-| b:Jax | 100.0% | 14.4 (11.4 to 18.4) | 4667 (3222 to 6542) | 2.9 (2.9 to 2.9) 100%; 4.7 (4.7 to 4.7) 100%; 6.5 (6.5 to 6.5) 100%; 8.5 (8.5 to 8.9) 100%; 10.1 (10.1 to 10.5) 100%; 11.7 (11.7 to 12.3) 93%; 13.2 (13.2 to 13.8) 74% | 7628 (5901 to 10862) | 1632 (1210 to 2484) |
-| b:K'Sante | 100.0% | 9.3 (7.1 to 13.9) | 216 (158 to 294) | 7.3 (4.7 to 7.3) 99% | 3966 (3497 to 5285) | 749 (749 to 749) |
-| b:Training Dummy | 100.0% | 10.4 (3.3 to 17.1) | 0 (0 to 0) |  | 596 (453 to 963) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 9.6 (3.3 to 17.1) | 0 (0 to 0) |  | 598 (444 to 927) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 7.4 (3.3 to 13.2) | 0 (0 to 0) |  | 581 (470 to 841) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 69.2% | 13.0 (7.3 to 18.0) | 95 (36 to 248) |  | 243 (66 to 306) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 50.3% | 14.8 (9.5 to 18.4) | 104 (42 to 185) |  | 214 (36 to 322) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 37.3% | 15.1 (12.3 to 18.5) | 93 (26 to 173) |  | 161 (0 to 312) | 0 (0 to 0) |
+| a:Olaf | 3.7% | 18.6 (17.1 to 20.4) | 880 (620 to 1372) |  | 701 (510 to 1343) | 351 (257 to 1079) |
+| a:Viego | 94.7% | 12.4 (10.1 to 14.8) | 1170 (687 to 1749) | 4.2 (4.2 to 4.2) 100%; 10.7 (10.5 to 12.1) 84% | 989 (961 to 1043) | 0 (0 to 0) |
+| a:Karthus | 2.3% | 15.2 (14.3 to 20.1) | 1897 (1355 to 2844) | 6.2 (6.2 to 6.2) 100%; 14.1 (13.4 to 14.8) 100% | 180 (66 to 368) | 0 (0 to 0) |
+| a:Nidalee | 0.8% | 16.7 (14.3 to 20.1) | 14739 (12429 to 17010) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.3) 100%; 6.1 (6.1 to 6.1) 100%; 8.9 (8.9 to 10.0) 100%; 11.8 (11.6 to 13.5) 100%; 14.7 (14.3 to 16.2) 100%; 18.2 (16.2 to 19.8) 95% | 1381 (708 to 2506) | 1591 (643 to 3064) |
+| a:Mel | 0.2% | 18.2 (18.2 to 18.2) | 6631 (4995 to 8031) | 3.2 (2.9 to 3.6) 100%; 8.4 (7.7 to 9.3) 100%; 13.4 (12.5 to 14.2) 100%; 18.6 (17.4 to 20.0) 95% | 44 (0 to 635) | 763 (479 to 1096) |
+| a:Rell | 0.2% | 18.7 (18.7 to 18.7) | 3242 (2446 to 4340) | 5.6 (5.6 to 5.6) 100%; 16.9 (13.3 to 19.6) 92% | 3626 (2517 to 6186) | 2305 (1121 to 2433) |
+| a:Yorick | 0.0% |  | 1058 (706 to 1339) | 11.4 (11.4 to 11.9) 100% | 1040 (728 to 1255) | 720 (543 to 774) |
+| a:Garen | 91.8% | 13.3 (12.7 to 18.4) | 1215 (1066 to 1581) | 1.2 (1.1 to 1.6) 100%; 6.0 (5.7 to 7.2) 100%; 10.0 (8.8 to 11.8) 100% | 11155 (9510 to 11559) | 3600 (3528 to 4129) |
+| a:Mordekaiser | 1.7% | 19.4 (15.6 to 20.5) | 11253 (9179 to 13450) | 7.2 (6.7 to 7.2) 100% | 5053 (2823 to 6311) | 4595 (2844 to 5747) |
+| b:Nasus | 100.0% | 15.6 (7.0 to 18.1) | 902 (209 to 1137) | 7.8 (4.7 to 8.2) 100% | 3797 (2313 to 4901) | 935 (90 to 1257) |
+| b:Lillia | 100.0% | 7.0 (5.0 to 9.0) | 250 (205 to 357) | 5.4 (3.6 to 5.8) 98% | 2651 (2144 to 2972) | 428 (287 to 428) |
+| b:Kennen | 100.0% | 15.7 (8.0 to 18.1) | 1152 (584 to 1324) |  | 6070 (3894 to 7037) | 0 (0 to 0) |
+| b:Vi | 100.0% | 15.6 (12.8 to 18.8) | 6202 (3825 to 7419) | 4.2 (4.2 to 4.2) 100%; 11.7 (11.7 to 12.7) 96% | 3992 (3269 to 5188) | 5891 (5631 to 6111) |
+| b:Dr. Mundo | 100.0% | 12.7 (9.5 to 15.4) | 2091 (1530 to 2840) | 4.0 (3.0 to 4.5) 100%; 11.2 (9.4 to 12.1) 76% | 8171 (6382 to 10451) | 1388 (913 to 1878) |
+| b:Seraphine | 100.0% | 19.2 (8.0 to 21.7) | 2776 (1133 to 3432) | 4.2 (4.2 to 4.2) 100%; 10.8 (10.8 to 10.8) 93%; 17.3 (17.3 to 17.3) 80% | 1183 (937 to 1691) | 0 (0 to 0) |
+| b:Leona | 100.0% | 19.4 (13.4 to 21.1) | 965 (715 to 1179) | 7.5 (5.7 to 7.5) 100%; 18.0 (12.5 to 19.8) 92% | 5608 (4218 to 7005) | 1938 (922 to 1938) |
+| b:Alune | 100.0% | 19.9 (16.0 to 22.0) | 1243 (676 to 1613) | 6.1 (6.1 to 6.3) 100%; 15.8 (15.8 to 16.2) 95% | 907 (720 to 1256) | 0 (0 to 0) |
+| b:Jax | 100.0% | 15.4 (13.1 to 19.0) | 4949 (3645 to 6631) | 2.9 (2.9 to 2.9) 100%; 4.7 (4.7 to 4.7) 100%; 6.5 (6.5 to 6.5) 100%; 9.0 (8.4 to 9.3) 100%; 10.6 (10.0 to 10.9) 99%; 12.2 (11.6 to 12.5) 97%; 13.7 (13.1 to 14.2) 89% | 7522 (6024 to 10550) | 1638 (1248 to 2414) |
+| b:Rakan | 100.0% | 12.7 (9.1 to 15.2) | 1074 (852 to 1834) | 6.2 (6.2 to 6.3) 100%; 12.4 (12.2 to 12.5) 52% | 3097 (2476 to 4021) | 990 (990 to 990) |
+| b:K'Sante | 100.0% | 10.1 (7.1 to 14.3) | 213 (162 to 301) | 7.3 (4.7 to 7.3) 99% | 4001 (3504 to 5422) | 749 (749 to 749) |
+| b:Rakan | 100.0% | 10.1 (6.9 to 14.9) | 281 (69 to 559) | 6.5 (6.5 to 6.8) 96%; 12.5 (12.5 to 12.9) 32% | 1739 (1332 to 2644) | 495 (495 to 495) |
+| b:Rakan | 100.0% | 10.2 (6.0 to 14.6) | 279 (32 to 496) | 6.5 (6.5 to 7.1) 92%; 12.5 (12.5 to 13.6) 20% | 1680 (1170 to 2353) | 495 (495 to 495) |
+| a:Pentakill Ghoul | 89.8% | 13.3 (7.3 to 17.0) | 71 (19 to 121) |  | 253 (133 to 326) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 76.3% | 14.2 (12.4 to 18.0) | 82 (30 to 125) |  | 249 (55 to 330) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 72.0% | 14.6 (13.3 to 18.4) | 72 (25 to 121) |  | 249 (39 to 332) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -1024,7 +1023,7 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Olaf | a r3c3 100% | a r3c3 100% | a r3c3 100% |
 | a:Viego | a r3c4 100% | a r2c4 100% | a r2c4 100% |
 | a:Karthus | a r4c4 100% | a r4c4 100% | a r4c4 100% |
-| a:Nidalee | a r4c7 100% | a r4c7 100% | b r1c5 39%, b r1c2 22%, b r2c2 20% |
+| a:Nidalee | a r4c7 100% | a r4c7 100% | b r1c2 33%, b r1c5 32%, b r3c3 18% |
 | a:Mel | a r4c6 100% | a r4c6 100% | a r4c6 100% |
 | a:Rell | a r2c3 100% | a r2c3 100% | a r2c3 100% |
 | a:Yorick | a r3c2 100% | a r3c2 100% | a r3c2 100% |
@@ -1039,47 +1038,47 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | b:Leona | b r3c7 100% | b r2c6 100% | a r2c1 100% |
 | b:Alune | b r4c6 100% | b r4c6 100% | b r4c6 100% |
 | b:Jax | b r3c1 100% | b r1c1 100% | a r1c7 100% |
+| b:Rakan | b r2c3 100% | b r2c3 100% | b r2c3 100% |
 | b:K'Sante | b r1c4 100% | b r1c4 100% | b r1c4 100% |
-| b:Training Dummy | b r3c4 100% | b r3c4 100% | b r3c4 100% |
-| b:Training Dummy | b r3c3 100% | b r3c3 100% | b r3c3 100% |
-| b:Training Dummy | b r2c3 100% | b r2c3 100% | b r2c3 100% |
+| b:Rakan | b r2c4 100% | b r2c4 100% | b r2c4 100% |
+| b:Rakan | b r2c2 100% | b r2c2 100% | b r2c2 100% |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
 
 ## 6-6
 
-Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 19.1 (17.3 to 20.3)s.
+Win odds: a 100.0%, b 0.0%, draw 0.0%. Length 20.9 (19.0 to 22.7)s.
 
-Survivors: a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 21.3%; a Olaf+Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul 14.5%; a Olaf+Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul 13.7%; a Olaf+Viego+Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul 10.0%; a Olaf+Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul+Pentakill Ghoul+Pentakill Ghoul 7.7%
+Survivors: a Karthus+Nidalee+Mel+Rell+Mordekaiser 17.8%; a Olaf+Karthus+Nidalee+Mel+Rell+Mordekaiser 13.3%; a Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser 9.5%; a Karthus+Nidalee+Mel+Rell+Garen+Mordekaiser+Pentakill Ghoul 9.0%; a Karthus+Nidalee+Mel+Rell+Mordekaiser+Pentakill Ghoul 8.7%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Olaf | 3.7% | 19.5 (15.7 to 20.1) | 1052 (589 to 1373) |  | 711 (371 to 1448) | 312 (238 to 1082) |
-| a:Viego | 57.5% | 14.0 (13.3 to 17.1) | 1492 (1136 to 2300) | 4.2 (4.2 to 4.2) 100%; 9.9 (9.3 to 11.3) 100%; 15.7 (14.9 to 18.6) 39% | 976 (767 to 1034) | 0 (0 to 0) |
-| a:Karthus | 0.0% |  | 2040 (1372 to 3625) | 6.2 (6.2 to 6.2) 100%; 14.8 (13.4 to 16.5) 100% | 29 (15 to 68) | 0 (0 to 0) |
-| a:Nidalee | 0.3% | 19.0 (17.2 to 19.0) | 14836 (12633 to 17222) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.4) 100%; 6.1 (6.1 to 6.2) 100%; 8.9 (8.9 to 10.3) 100%; 11.7 (11.6 to 13.3) 100%; 14.7 (14.3 to 16.2) 100%; 17.5 (16.2 to 19.2) 67% | 1003 (439 to 1687) | 949 (0 to 1821) |
-| a:Mel | 0.0% |  | 5572 (4814 to 7012) | 3.2 (2.9 to 3.6) 100%; 8.1 (7.7 to 8.7) 100%; 13.0 (12.3 to 13.7) 100%; 18.7 (17.3 to 19.7) 49% | 61 (42 to 86) | 308 (163 to 525) |
-| a:Rell | 0.0% |  | 1157 (836 to 1628) | 6.0 (5.7 to 6.0) 100% | 1543 (1087 to 3035) | 1121 (1121 to 2369) |
-| a:Yorick | 99.0% | 12.5 (12.4 to 14.1) | 794 (605 to 939) | 5.3 (5.3 to 5.3) 100% | 2706 (2669 to 2739) | 682 (682 to 682) |
-| a:Garen | 15.0% | 17.0 (13.9 to 18.0) | 1878 (1577 to 2352) | 1.6 (1.6 to 1.7) 100%; 6.0 (5.7 to 6.2) 100%; 10.2 (9.7 to 11.0) 100%; 14.6 (14.1 to 18.3) 57% | 12698 (11053 to 15644) | 5285 (3945 to 5662) |
-| a:Mordekaiser | 0.0% |  | 10429 (7817 to 12504) | 6.7 (6.7 to 6.7) 100% | 1118 (904 to 1481) | 1122 (900 to 1492) |
-| b:Nasus | 100.0% | 8.4 (6.3 to 13.8) | 290 (133 to 771) | 7.3 (4.5 to 7.6) 99% | 2916 (2289 to 4497) | 179 (0 to 1124) |
-| b:Lillia | 100.0% | 6.3 (4.5 to 7.1) | 245 (206 to 268) | 5.4 (3.2 to 5.4) 97% | 2698 (2199 to 3341) | 428 (287 to 428) |
-| b:Kennen | 100.0% | 15.9 (9.5 to 17.8) | 1179 (729 to 1367) |  | 5609 (3798 to 7003) | 0 (0 to 0) |
-| b:Vi | 100.0% | 13.5 (10.4 to 17.1) | 4428 (3121 to 6607) | 4.2 (4.2 to 4.2) 100%; 12.3 (12.3 to 12.3) 75% | 3918 (3127 to 4926) | 5537 (4685 to 5868) |
-| b:Dr. Mundo | 100.0% | 9.8 (8.8 to 12.2) | 1574 (1291 to 2080) | 3.9 (3.0 to 4.5) 100%; 9.5 (8.9 to 11.6) 31% | 7834 (6571 to 10061) | 913 (913 to 1388) |
-| b:Seraphine | 100.0% | 18.9 (15.4 to 20.3) | 3767 (2599 to 4088) | 3.7 (3.7 to 3.7) 100%; 9.4 (9.4 to 9.4) 100%; 15.0 (15.0 to 15.0) 96% | 1136 (878 to 1500) | 0 (0 to 0) |
-| b:K'Sante | 100.0% | 16.5 (10.1 to 19.2) | 430 (260 to 564) | 15.1 (6.8 to 17.0) 99% | 4180 (3475 to 5340) | 749 (749 to 749) |
-| b:Leona | 100.0% | 12.8 (9.6 to 15.5) | 583 (422 to 750) | 7.9 (4.2 to 8.6) 100%; 13.4 (12.5 to 14.4) 33% | 5190 (4062 to 8194) | 829 (829 to 1659) |
-| b:Alune | 100.0% | 17.5 (13.7 to 19.2) | 1075 (550 to 1341) | 6.1 (6.1 to 6.1) 100%; 15.8 (15.8 to 15.9) 87% | 937 (757 to 1245) | 0 (0 to 0) |
-| b:Jax | 100.0% | 14.5 (11.9 to 18.5) | 4264 (3063 to 5896) | 1.6 (1.6 to 1.6) 100%; 3.5 (3.5 to 3.5) 100%; 5.3 (5.3 to 5.3) 100%; 7.0 (7.0 to 7.0) 100%; 8.6 (8.6 to 9.3) 100%; 10.2 (10.2 to 10.8) 99%; 11.7 (11.7 to 12.3) 95% | 7120 (6145 to 9601) | 1413 (1121 to 1991) |
-| b:Training Dummy | 100.0% | 12.3 (3.3 to 16.4) | 0 (0 to 0) |  | 583 (464 to 935) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 12.3 (4.0 to 16.4) | 0 (0 to 0) |  | 598 (453 to 926) | 0 (0 to 0) |
-| b:Training Dummy | 100.0% | 7.4 (3.1 to 12.2) | 0 (0 to 0) |  | 535 (450 to 758) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 64.2% | 12.5 (7.1 to 17.3) | 76 (0 to 192) |  | 226 (34 to 274) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 47.0% | 16.0 (10.4 to 17.5) | 78 (0 to 146) |  | 186 (0 to 264) | 0 (0 to 0) |
-| a:Pentakill Ghoul | 25.8% | 16.3 (14.0 to 17.7) | 79 (0 to 123) |  | 120 (0 to 251) | 0 (0 to 0) |
+| a:Olaf | 58.2% | 19.6 (18.8 to 20.4) | 1058 (604 to 1405) |  | 1418 (593 to 1590) | 1092 (299 to 1167) |
+| a:Viego | 99.2% | 9.5 (8.8 to 13.0) | 818 (655 to 1356) | 4.2 (4.2 to 4.2) 100%; 9.8 (9.7 to 11.1) 40% | 995 (979 to 1028) | 0 (0 to 0) |
+| a:Karthus | 0.2% | 13.5 (13.5 to 13.5) | 2301 (1513 to 3708) | 6.2 (6.2 to 6.2) 100%; 15.2 (13.4 to 17.6) 100% | 202 (117 to 303) | 0 (0 to 0) |
+| a:Nidalee | 0.2% | 17.9 (17.9 to 17.9) | 14760 (12503 to 17174) | 1.5 (1.5 to 1.5) 100%; 4.3 (4.3 to 4.3) 100%; 6.1 (6.1 to 6.1) 100%; 8.9 (8.9 to 9.9) 100%; 11.7 (11.6 to 13.5) 100%; 14.7 (14.3 to 16.2) 100%; 17.8 (16.2 to 20.3) 98% | 1313 (807 to 2044) | 1564 (692 to 2542) |
+| a:Mel | 0.0% |  | 6576 (5006 to 8024) | 3.2 (2.9 to 3.6) 100%; 8.8 (8.0 to 9.1) 100%; 13.6 (12.6 to 14.5) 100%; 19.1 (17.7 to 20.6) 86% | 94 (69 to 139) | 604 (350 to 857) |
+| a:Rell | 0.0% |  | 1928 (1276 to 3105) | 6.0 (5.8 to 6.0) 100%; 17.7 (16.3 to 20.6) 72% | 2451 (1852 to 4177) | 2337 (1121 to 2433) |
+| a:Yorick | 99.8% | 12.4 (12.1 to 13.0) | 1007 (792 to 1249) | 5.3 (5.3 to 5.3) 100% | 2709 (2689 to 2739) | 682 (682 to 682) |
+| a:Garen | 52.8% | 16.1 (13.8 to 21.0) | 1836 (1472 to 2081) | 1.6 (1.6 to 2.1) 100%; 6.0 (5.7 to 6.0) 100%; 9.8 (9.1 to 10.6) 100%; 14.0 (13.6 to 15.3) 93% | 15848 (13800 to 16679) | 5499 (4713 to 5644) |
+| a:Mordekaiser | 0.0% |  | 11599 (9361 to 13710) | 7.2 (7.2 to 7.2) 100% | 1678 (1395 to 1957) | 1741 (1447 to 2077) |
+| b:Nasus | 100.0% | 13.9 (7.1 to 16.4) | 682 (157 to 878) | 7.6 (4.5 to 7.7) 100% | 3972 (2381 to 4904) | 1027 (0 to 1285) |
+| b:Lillia | 100.0% | 7.1 (5.1 to 7.1) | 242 (208 to 260) | 5.4 (3.2 to 5.4) 99% | 2789 (2261 to 3418) | 428 (287 to 428) |
+| b:Kennen | 100.0% | 17.5 (10.6 to 19.6) | 1217 (828 to 1469) |  | 5248 (4045 to 6299) | 0 (0 to 0) |
+| b:Vi | 100.0% | 15.0 (12.7 to 18.3) | 5936 (3518 to 6752) | 4.2 (4.2 to 4.2) 100%; 11.7 (11.7 to 11.7) 97% | 3902 (3252 to 5390) | 5840 (5595 to 6019) |
+| b:Dr. Mundo | 100.0% | 10.4 (9.5 to 13.9) | 1607 (1339 to 2324) | 4.0 (3.0 to 4.5) 100%; 10.3 (9.4 to 11.2) 58% | 7270 (6362 to 10075) | 1278 (913 to 1715) |
+| b:Seraphine | 100.0% | 20.9 (16.8 to 22.7) | 3971 (3341 to 4903) | 3.7 (3.7 to 3.7) 100%; 9.4 (9.4 to 9.4) 100%; 15.0 (15.0 to 15.1) 99%; 20.2 (20.2 to 20.2) 68% | 1109 (888 to 1445) | 0 (0 to 0) |
+| b:K'Sante | 100.0% | 18.2 (10.3 to 20.6) | 481 (251 to 609) | 16.2 (6.6 to 18.8) 99% | 4172 (3520 to 5138) | 749 (749 to 749) |
+| b:Leona | 100.0% | 13.6 (10.4 to 16.7) | 588 (462 to 768) | 8.5 (4.2 to 10.1) 100%; 14.2 (12.1 to 16.0) 31% | 5218 (4051 to 7692) | 829 (829 to 1659) |
+| b:Alune | 100.0% | 19.8 (15.9 to 21.4) | 1094 (565 to 1318) | 6.1 (6.1 to 6.1) 100%; 15.8 (15.8 to 15.8) 95% | 884 (728 to 1253) | 0 (0 to 0) |
+| b:Rakan | 100.0% | 11.9 (9.1 to 15.0) | 1056 (947 to 1912) | 6.2 (6.2 to 6.2) 100%; 12.4 (12.2 to 13.0) 38% | 2974 (2389 to 3688) | 990 (990 to 990) |
+| b:Jax | 100.0% | 16.1 (14.7 to 19.3) | 4924 (4133 to 6485) | 1.6 (1.6 to 1.6) 100%; 3.5 (3.5 to 3.5) 100%; 5.3 (5.3 to 5.3) 100%; 7.0 (7.0 to 7.0) 100%; 8.6 (8.6 to 9.0) 100%; 10.2 (10.2 to 10.6) 100%; 11.7 (11.7 to 12.1) 99% | 7250 (6475 to 9188) | 1576 (1333 to 2012) |
+| b:Rakan | 100.0% | 9.1 (7.0 to 13.1) | 301 (83 to 379) | 6.5 (6.5 to 6.5) 95% | 1637 (1117 to 2213) | 495 (495 to 495) |
+| b:Rakan | 100.0% | 8.5 (6.0 to 14.4) | 275 (34 to 507) | 6.5 (6.5 to 6.5) 91% | 1780 (1428 to 2314) | 495 (495 to 495) |
+| a:Pentakill Ghoul | 85.2% | 12.4 (7.0 to 17.6) | 66 (0 to 116) |  | 248 (124 to 275) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 71.3% | 15.8 (12.9 to 20.9) | 68 (0 to 128) |  | 240 (73 to 270) | 0 (0 to 0) |
+| a:Pentakill Ghoul | 59.5% | 16.7 (14.2 to 21.1) | 68 (0 to 117) |  | 223 (39 to 279) | 0 (0 to 0) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -1088,7 +1087,7 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Olaf | a r3c2 100% | a r2c1 100% | a r2c1 100% |
 | a:Viego | a r3c4 100% | a r2c4 100% | a r2c4 100% |
 | a:Karthus | a r4c4 100% | a r4c4 100% | a r4c4 100% |
-| a:Nidalee | a r4c7 100% | a r4c7 100% | b r1c2 38%, a r2c7 21%, a r2c5 21% |
+| a:Nidalee | a r4c7 100% | a r4c7 100% | b r1c2 45%, b r2c4 26%, a r2c7 16% |
 | a:Mel | a r4c6 100% | a r4c6 100% | a r4c6 100% |
 | a:Rell | a r2c3 100% | a r2c3 100% | a r2c3 100% |
 | a:Yorick | a r2c2 100% | a r2c2 100% | a r2c2 100% |
@@ -1103,10 +1102,10 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | b:K'Sante | b r3c1 100% | b r3c2 100% | b r1c5 100% |
 | b:Leona | b r3c2 100% | b r2c1 100% | a r1c7 100% |
 | b:Alune | b r4c6 100% | b r4c6 100% | b r4c6 100% |
+| b:Rakan | b r1c1 100% | b r1c1 100% | b r1c1 100% |
 | b:Jax | b r1c4 100% | b r1c4 100% | b r1c4 100% |
-| b:Training Dummy | b r3c4 100% | b r3c4 100% | b r3c4 100% |
-| b:Training Dummy | b r3c3 100% | b r3c3 100% | b r3c3 100% |
-| b:Training Dummy | b r1c1 100% | b r1c1 100% | b r1c1 100% |
+| b:Rakan | b r2c3 100% | b r2c3 100% | b r2c3 100% |
+| b:Rakan | b r2c2 100% | b r2c2 100% | b r2c2 100% |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |
 | a:Pentakill Ghoul |  |  |  |

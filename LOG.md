@@ -2,11 +2,17 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 27, 2026
+
+**The gaps on the new boards are filled**
+- agrim named the 19 units Codex couldn't, which raised the fights scored in full from 20 to 35 of 41. Six stay on their openings only, because an item goes on after the start. The predictions were saved again before any fight was read ([Akali game](sim/predictions/2026-12-26_akali_game_23_fights.md), [Ashe and Lulu game](sim/predictions/2026-12-26b_ashe_lulu_game_18_fights.md)).
+- Comparing all units by picture showed eight wrong names, five of them Locke read as Vayne. The enemies' Health bars turned out to show a unit's most Health, which confirmed the names and found an augment effect (Hugeify). Both checks are in the [reader's guide](vod-fights/reader/GUIDE.md).
+
 ## December 26, 2026
 
 **A new blind test: agrim's two new games** (boards read by Codex, 0014)
 - 41 fights are predicted before anyone reads them ([Akali game](sim/predictions/2026-12-26_akali_game_23_fights.md), [Ashe and Lulu game](sim/predictions/2026-12-26b_ashe_lulu_game_18_fights.md)). Two are left out because agrim had shown them as screenshots.
-- agrim: scoring a whole fight is a waste when part of the board isn't in the sim. So every item, trait and augment on the boards was checked first, and all that do something in a fight are built. In 21 fights something the video doesn't show is missing, such as a unit's name, and those are scored on their openings only.
+- agrim: scoring a whole fight is a waste when part of the board isn't in the sim. So every item, trait and augment on the boards was checked first, and all that do something in a fight are built. In 21 fights something was missing at first, such as a unit's name (see December 27).
 - [Request 0017](research/requests/0017-openings-of-two-new-games.md) asks for the first seconds of all 41.
 
 **Request 0016 for Codex: True Damage Akali's ability**
