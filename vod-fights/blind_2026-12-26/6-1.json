@@ -1,0 +1,190 @@
+{
+ "name": "Game 15, December 26, round 6-1",
+ "about": "Opponent: player 3. b42 and b21 tentative. b46 emblem small.",
+ "patch": "19.2b",
+ "stage": 6,
+ "arena": "home",
+ "a": {
+  "level": 9,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "Rock Emblem"
+    ]
+   },
+   {
+    "champion": "Nidalee",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Nashor's Tooth",
+     "Archangel's Staff",
+     "Giant Slayer"
+    ]
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 2,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 2,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Edge of Night",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Champ Delivery",
+   "Management Track",
+   "Royalties"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Manager Emblem"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Spear of Shojin",
+     "Titan's Resolve",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Tacticians Crown"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Nasus",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Kennen",
+    "star": 3,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Warmog's Armor",
+     "Gargoyle Stoneplate",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Alune",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Vi",
+    "star": 2,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Warmog's Armor",
+     "Sterak's Gage",
+     "Sterak's Gage"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}

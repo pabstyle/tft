@@ -1,0 +1,137 @@
+{
+ "name": "Game 16, December 26, round 4-1",
+ "about": "Opponent: player 6. Gargoyle Stoneplate held over Taric at zero. Third item visible by +3 s. Syndra and Ziggs under tooltip, checked in planning. b13 less clear.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "home",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Ashe",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "B.F. Sword",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "hype": 88,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Silver Destiny",
+   "Slightly Magic Roll",
+   "Salvage Bin"
+  ],
+  "units": [
+   {
+    "champion": "Kayle",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Striker's Flail",
+     "Jeweled Gauntlet",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Nasus",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ }
+}

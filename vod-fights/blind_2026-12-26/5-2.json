@@ -1,0 +1,180 @@
+{
+ "name": "Game 15, December 26, round 5-2",
+ "about": "Opponent: player 5. b12 gold border. Cannot distinguish radiant slot. Rolled pairs shown as displayed.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "visitor",
+ "a": {
+  "level": 8,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Edge of Night",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Rock Emblem"
+    ]
+   },
+   {
+    "champion": "Nidalee",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Archangel's Staff",
+     "Giant Slayer"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Pandora's Bench",
+   "Radiant Relics",
+   "Call To Chaos"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Archangel's Staff",
+     "Kraken's Fury",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 2,
+    "row": 3,
+    "col": 1,
+    "items": [
+     "Spear of Shojin",
+     "Bloodthirster",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Nasus",
+    "star": 3,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Warmog's Armor",
+     "Crownguard",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Edge of Night",
+     "Protector's Vow",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Crownguard",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Dragon's Claw",
+     "Bloodthirster",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Edge of Night",
+     "Protector's Vow",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   }
+  ]
+ }
+}

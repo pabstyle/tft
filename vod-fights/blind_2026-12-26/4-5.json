@@ -1,0 +1,149 @@
+{
+ "name": "Game 15, December 26, round 4-5",
+ "about": "Opponent: player 7. Rock Emblem held at zero, visible by +3 s on a. Likely Leona from next planning. b14 pale model, b42 and b24 tentative.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "visitor",
+ "a": {
+  "level": 8,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Protector's Vow",
+     "Adaptive Helm",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Nidalee",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Crafted Crafting",
+   "TONS of Stats!",
+   "Verticality III"
+  ],
+  "units": [
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Briar",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Spirit Visage"
+    ]
+   }
+  ]
+ }
+}

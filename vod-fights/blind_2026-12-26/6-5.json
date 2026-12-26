@@ -1,0 +1,221 @@
+{
+ "name": "Game 15, December 26, round 6-5",
+ "about": "Opponent: player 3. Three double-Crownguard figures, two alike and one gold. Stars by badges. b42 emblem uncertain. b34 name can't be read. b33 name can't be read. b23 name can't be read.",
+ "patch": "19.2b",
+ "stage": 6,
+ "arena": "visitor",
+ "a": {
+  "level": 9,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 4,
+    "items": [
+     "K/DA Emblem"
+    ]
+   },
+   {
+    "champion": "Nidalee",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Nashor's Tooth",
+     "Archangel's Staff",
+     "Giant Slayer"
+    ]
+   },
+   {
+    "champion": "Rell",
+    "star": 2,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Garen",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Protector's Vow",
+     "Protector's Vow",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 2,
+    "row": 2,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Edge of Night",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 10,
+  "augments": [
+   "Champ Delivery",
+   "Management Track",
+   "Royalties"
+  ],
+  "units": [
+   {
+    "champion": "Nasus",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Kennen",
+    "star": 3,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Vi",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Sterak's Gage",
+     "Sterak's Gage",
+     "Sterak's Gage"
+    ]
+   },
+   {
+    "champion": "Dr. Mundo",
+    "star": 2,
+    "row": 1,
+    "col": 2,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Warmog's Armor"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Crownguard",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 3,
+    "col": 3,
+    "items": [
+     "Crownguard",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 3,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Manager Emblem"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Alune",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Jax",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Spear of Shojin",
+     "Titan's Resolve",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 2,
+    "col": 3,
+    "items": [
+     "Crownguard",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Tacticians Crown"
+    ]
+   }
+  ]
+ }
+}

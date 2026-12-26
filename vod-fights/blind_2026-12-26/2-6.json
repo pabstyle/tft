@@ -1,0 +1,73 @@
+{
+ "name": "Game 15, December 26, round 2-6",
+ "about": "Opponent: player 5. Only three green units. Nasus less certain.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "home",
+ "a": {
+  "level": 4,
+  "augments": [
+   "One Twos Three"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 128
+  }
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Pandora's Bench"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Chain Vest",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Nasus",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

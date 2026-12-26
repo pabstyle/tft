@@ -1,0 +1,132 @@
+{
+ "name": "Game 16, December 26, round 3-2",
+ "about": "Opponent: player 2. Enemy under upper tag. b41 and b47 by portraits.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Ashe",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "hype": 25,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Latent Forge",
+   "Spirit Of Redemption"
+  ],
+  "units": [
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "B.F. Sword",
+     "Guinsoo's Rageblade",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Recurve Bow"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Sett",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Spirit Visage",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Amumu",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   }
+  ]
+ }
+}

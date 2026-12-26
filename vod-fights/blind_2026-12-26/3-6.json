@@ -1,0 +1,124 @@
+{
+ "name": "Game 15, December 26, round 3-6",
+ "about": "Opponent: player 3. a45 Aurora by ears, Collab and Renegade. b47 centre emblem and b14 identity less certain.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "home",
+ "a": {
+  "level": 7,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Aurora",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 378
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Management Track"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Jax",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Bloodthirster",
+     "Manager Emblem",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Chain Vest",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

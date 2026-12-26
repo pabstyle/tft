@@ -1,0 +1,125 @@
+{
+ "name": "Game 16, December 26, round 3-3",
+ "about": "Opponent: player 3. Six red bars with level 5 shown. Annie badge near overlay.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Ashe",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   }
+  ],
+  "options": {
+   "hype": 38,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Backup Bows",
+   "Money Hungry"
+  ],
+  "units": [
+   {
+    "champion": "Gnar",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Evenshroud",
+     "Sterak's Gage"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ }
+}

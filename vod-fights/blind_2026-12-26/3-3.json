@@ -1,0 +1,108 @@
+{
+ "name": "Game 15, December 26, round 3-3",
+ "about": "Opponent: player 2. Bongos at a36. Blue glow by Ekko is on the grid.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II"
+  ],
+  "units": [
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Zoe",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 266,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Caretaker's Ally",
+   "Prismatic Ticket"
+  ],
+  "units": [
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Blue Buff",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

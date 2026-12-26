@@ -1,0 +1,117 @@
+{
+ "name": "Game 15, December 26, round 3-5",
+ "about": "Opponent: player 7. Akali at a32 by feet. b41 and b23 less certain.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 320
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Crafted Crafting",
+   "TONS of Stats!"
+  ],
+  "units": [
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Swain",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Negatron Cloak",
+     "Spirit Visage"
+    ]
+   }
+  ]
+ }
+}

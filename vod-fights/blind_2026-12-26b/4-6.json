@@ -1,0 +1,154 @@
+{
+ "name": "Game 16, December 26, round 4-6",
+ "about": "Opponent: player 6. a47 gold badge against Hype display. b14 less certain.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "home",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+",
+   "Espresso"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Lulu",
+    "star": 3,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Tear Of The Goddess",
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Syndra",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Ashe",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   }
+  ],
+  "options": {
+   "hype": 158,
+   "instruments": [
+    {
+     "row": 2,
+     "col": 5
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Silver Destiny",
+   "Slightly Magic Roll",
+   "Salvage Bin",
+   "Big Grab Bag"
+  ],
+  "units": [
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Striker's Flail",
+     "Jeweled Gauntlet",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Spear of Shojin",
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Jhin",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Vayne",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Jeweled Gauntlet",
+     "Rabadon's Deathcap",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Olaf",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}
