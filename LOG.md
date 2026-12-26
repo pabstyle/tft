@@ -7,8 +7,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **Whom units attack first when two enemies are equally close** (Codex's readings 0010 and 0012, blind)
 - The sim picks the enemy with less Health. That is right in 42 of 67 openings, so it isn't the real rule. The one that costs more gold is right in 43 of 58. On the 24 held-back fights gold passed its mark (18 of 25), but the sim's rule got 20 of the same 25, so nothing changes. Neither is the real rule ([0010](research/discussion/0010-first-targets.md), [0012](research/discussion/0012-first-targets-2.md)).
 
-**Request 0013 for Codex: when agrim gets some of their units**
-- The [request](research/requests/0013-when-units-arrive.md) is about the time between fights. What it is for is added here once the finding is in.
+**Requests 0013 and 0014 for Codex: when agrim gets some of their units, and two new games**
+- The [request](research/requests/0013-when-units-arrive.md) is about the time between fights. The finding is in. What it was for and what came of it are added here later, because the next readings have to stay blind.
+- [Request 0014](research/requests/0014-boards-of-two-new-games.md) asks for the starting boards of two new normal games. They are the next blind test: the sim's predictions are saved before anyone reads the fights.
 
 **Melee units walk at once when their target leaps away** (Codex's reading 0011, blind)
 - Seven of seven clear cases set off within 0.07s, as in the sim, so nothing changes. The idea that a recent attack makes a melee unit wait is wrong, and our own readings had made some waits look longer. Units that shoot may wait until their next attack is ready, which rests on three cases and isn't in the sim ([comparison](research/discussion/0011-target-leaps-away.md)).
