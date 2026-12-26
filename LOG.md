@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 26, 2026
 
+**Melee units walk at once when their target leaps away** (Codex's reading 0011, blind)
+- Seven of seven clear cases set off within 0.07s, as in the sim, so nothing changes. The idea that a recent attack makes a melee unit wait is wrong, and our own readings had made some waits look longer. Units that shoot may wait until their next attack is ready, which rests on three cases and isn't in the sim ([comparison](research/discussion/0011-target-leaps-away.md)).
+
 **Attacks fly at each champion's own speed** (follows Codex's reading 0007, blind)
 - The sim had 10 hexes a second for everyone, a guess. The middle of 21 champions is 9.8, but they run from 7 (Gnar, Draven) to 19 (Senna), and the sim now uses each one's own. Our damage panels, from other fights, mostly agree. Abilities stay at 10. Over 113 fights nothing moves more than luck does ([comparison](research/discussion/0007-projectile-flight.md)).
 
