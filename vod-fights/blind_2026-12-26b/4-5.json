@@ -1,0 +1,163 @@
+{
+ "name": "Game 16, December 26, round 4-5",
+ "about": "Opponent: player 5. Idol by floating model. Enemy gold unavailable. b11 less clear.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+",
+   "Espresso"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Syndra",
+    "star": 2,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Ashe",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "B.F. Sword",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 3,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Tear Of The Goddess",
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "hype": 137,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ],
+   "gold": 51
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Silver Spoon",
+   "All That Shimmers",
+   "Tons of Stats!"
+  ],
+  "units": [
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Gambler's Blade",
+     "Guinsoo's Rageblade",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Red Buff",
+     "Striker's Flail",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Idol",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Negatron Cloak",
+     "Spirit Visage",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Vayne",
+    "star": 1,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 1,
+    "col": 4
+   }
+  }
+ }
+}

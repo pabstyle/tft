@@ -1,0 +1,75 @@
+{
+ "name": "Game 15, December 26, round 2-3",
+ "about": "Opponent: player 3. Jax and Ziggs less certain. No fourth green unit visible.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "visitor",
+ "a": {
+  "level": 4,
+  "augments": [
+   "One Twos Three"
+  ],
+  "units": [
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 56
+  }
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Champ Delivery"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 3,
+    "col": 2,
+    "items": [
+     "Chain Vest"
+    ]
+   },
+   {
+    "champion": "Kennen",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Morellonomicon"
+    ]
+   }
+  ]
+ }
+}

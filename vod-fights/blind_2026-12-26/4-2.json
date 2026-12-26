@@ -1,0 +1,147 @@
+{
+ "name": "Game 15, December 26, round 4-2",
+ "about": "Opponent: player 6. b43 behind level tag. Mixer not visible. Middle back unit and Swain less clear. b42 name can't be read. b43 name can't be read.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "home",
+ "a": {
+  "level": 8,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Protector's Vow",
+     "Adaptive Helm",
+     "Bloodthirster"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 446
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Quick Streaks",
+   "Prismatic Ticket",
+   "Call To Chaos"
+  ],
+  "units": [
+   {
+    "champion": "Draven",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Striker's Flail",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Illaoi",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Sunfire Cape",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

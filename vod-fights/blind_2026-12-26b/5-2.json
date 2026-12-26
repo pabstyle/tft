@@ -1,0 +1,180 @@
+{
+ "name": "Game 16, December 26, round 5-2",
+ "about": "Opponent: player 3. b36 overlaps b46. b35 behind the front pair. Top-left Gnar appears on bench. Enemy bongos at b25, Idol near right edge, both less certain. b36 name can't be read. b24 name can't be read. b35 name can't be read. b level can't be read.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "visitor",
+ "a": {
+  "level": 7,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+",
+   "Espresso"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Ashe",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Giant Slayer",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 3,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Archangel's Staff",
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Syndra",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "K'Sante",
+    "star": 1,
+    "row": 2,
+    "col": 1
+   }
+  ],
+  "options": {
+   "hype": 206,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 2
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": null,
+  "augments": [
+   "Backup Bows",
+   "Money Hungry",
+   "Celestial Blessing II"
+  ],
+  "units": [
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 2,
+    "row": 3,
+    "col": 6,
+    "items": [
+     "Infinity Edge",
+     "Kraken's Fury",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Zac",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Evenshroud"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Giant's Belt"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": null,
+    "star": 2,
+    "row": 2,
+    "col": 4,
+    "items": [
+     "Sterak's Gage",
+     "Hand Of Justice"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Idol",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 2,
+     "col": 5
+    }
+   ],
+   "idol": {
+    "row": 3,
+    "col": 1
+   }
+  }
+ }
+}

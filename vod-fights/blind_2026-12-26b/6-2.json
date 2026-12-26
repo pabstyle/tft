@@ -1,0 +1,205 @@
+{
+ "name": "Game 16, December 26, round 6-2",
+ "about": "Opponent: player 5. Eleven enemy bars including Idol. Enemy level unclear, 9 at previous sighting. Enemy gold unavailable. b17 item uncertain.",
+ "patch": "19.2b",
+ "stage": 6,
+ "arena": "home",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+",
+   "Espresso"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Zac",
+    "star": 2,
+    "row": 2,
+    "col": 2,
+    "items": [
+     "Protector's Vow",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Syndra",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 3,
+    "col": 4
+   },
+   {
+    "champion": "Taliyah",
+    "star": 1,
+    "row": 3,
+    "col": 2
+   },
+   {
+    "champion": "Ashe",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Giant Slayer",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 3,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Archangel's Staff",
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   }
+  ],
+  "options": {
+   "instruments": [
+    {
+     "row": 2,
+     "col": 3
+    },
+    {
+     "row": 4,
+     "col": 2
+    }
+   ],
+   "gold": 18
+  }
+ },
+ "b": {
+  "level": null,
+  "augments": [
+   "Silver Spoon",
+   "All That Shimmers",
+   "Tons of Stats!"
+  ],
+  "units": [
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Gambler's Blade",
+     "Guinsoo's Rageblade",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Striker's Flail",
+     "Spear of Shojin",
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Jhin",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Idol",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Rell",
+    "star": 2,
+    "row": 1,
+    "col": 7,
+    "items": [
+     "Dragon's Claw"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Vayne",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Sterak's Gage",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 1,
+    "col": 3
+   }
+  }
+ }
+}

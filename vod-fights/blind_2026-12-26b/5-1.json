@@ -1,0 +1,153 @@
+{
+ "name": "Game 16, December 26, round 5-1",
+ "about": "Opponent: player 2. b13 star covered. Left edge tag over Syndra. Items moved from Taric to Annie in planning.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+",
+   "Espresso"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Ashe",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Giant Slayer",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 3,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Archangel's Staff",
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Syndra",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   }
+  ],
+  "options": {
+   "hype": 180,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 2
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Latent Forge",
+   "Spirit Of Redemption",
+   "Gilded Steel"
+  ],
+  "units": [
+   {
+    "champion": "Lucian",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Negatron Cloak"
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Infinity Edge",
+     "Flickerblades",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Hand Of Justice",
+     "Red Buff",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Yuumi",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Briar",
+    "star": null,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Braum",
+    "star": 2,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ }
+}

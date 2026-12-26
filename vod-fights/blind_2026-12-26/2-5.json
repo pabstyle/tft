@@ -1,0 +1,82 @@
+{
+ "name": "Game 15, December 26, round 2-5",
+ "about": "Opponent: player 4. Only three green units. b41 purple fan or bow. Unclear extra crop at +3 s. b41 name can't be read.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "visitor",
+ "a": {
+  "level": 4,
+  "augments": [
+   "One Twos Three"
+  ],
+  "units": [
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 6
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 90
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Champ Delivery"
+  ],
+  "units": [
+   {
+    "champion": null,
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Sparring Gloves"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

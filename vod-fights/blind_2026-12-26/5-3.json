@@ -1,0 +1,166 @@
+{
+ "name": "Game 15, December 26, round 5-3",
+ "about": "Opponent: player 7. b34 and b14 overlap. b34 identity and first item uncertain. b33 outlined, no clear icon.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "visitor",
+ "a": {
+  "level": 9,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Edge of Night",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Rock Emblem"
+    ]
+   },
+   {
+    "champion": "Nidalee",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Archangel's Staff",
+     "Giant Slayer"
+    ]
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   }
+  ]
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Crafted Crafting",
+   "TONS of Stats!",
+   "Verticality III"
+  ],
+  "units": [
+   {
+    "champion": "Jinx",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Striker's Flail",
+     "Guinsoo's Rageblade",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Aurora",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Gwen",
+    "star": 1,
+    "row": 3,
+    "col": 4,
+    "items": [
+     "Hand Of Justice",
+     "Last Whisper",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Elise",
+    "star": 2,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Tibbers",
+    "star": 2,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Briar",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Spirit Visage"
+    ]
+   }
+  ]
+ }
+}

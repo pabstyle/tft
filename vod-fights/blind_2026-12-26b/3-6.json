@@ -1,0 +1,137 @@
+{
+ "name": "Game 16, December 26, round 3-6",
+ "about": "Opponent: player 5. Enemy gold and Mixer settings not visible. b15 by speaker.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Ashe",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "B.F. Sword",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "hype": 69,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ],
+   "gold": 51
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Silver Spoon",
+   "All That Shimmers"
+  ],
+  "units": [
+   {
+    "champion": "Kayle",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Guinsoo's Rageblade",
+     "Gambler's Blade",
+     "Striker's Flail"
+    ]
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "B.F. Sword",
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

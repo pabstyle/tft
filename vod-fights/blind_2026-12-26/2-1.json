@@ -1,0 +1,72 @@
+{
+ "name": "Game 15, December 26, round 2-1",
+ "about": "Opponent: player 1. Tear Of The Goddess appears on b by +3 s and at +7 s. Holder unclear.",
+ "patch": "19.2b",
+ "stage": 2,
+ "arena": "home",
+ "a": {
+  "level": 3,
+  "augments": [
+   "One Twos Three"
+  ],
+  "units": [
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 0
+  }
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "3/4 Time"
+  ],
+  "units": [
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Lillia",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   }
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "name": "Game 15, December 26, round 3-1",
+ "about": "Opponent: player 6. Read at 590.03 s before the camera switches. b42 is behind the banner. b13 and the augment are tentative. Cannot verify both item checks on this board. No Mixer settings seen. b42 name can't be read.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 5,
+  "augments": [
+   "One Twos Three"
+  ],
+  "units": [
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 170
+  }
+ },
+ "b": {
+  "level": 5,
+  "augments": [
+   "Quick Streaks"
+  ],
+  "units": [
+   {
+    "champion": "Draven",
+    "star": 1,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Needlessly Large Rod",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Braum",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 1,
+    "col": 3,
+    "items": [
+     "Giant's Belt",
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

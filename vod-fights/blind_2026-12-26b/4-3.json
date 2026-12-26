@@ -1,0 +1,137 @@
+{
+ "name": "Game 16, December 26, round 4-3",
+ "about": "Opponent: player 1. b37 overlaps augment icons. Booster Pack suffix unclear.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+",
+   "Espresso"
+  ],
+  "units": [
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Ashe",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "B.F. Sword",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "hype": 124,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Silver Destiny",
+   "Dancin' n' Prancin'",
+   "Booster Pack",
+   "Max Build"
+  ],
+  "units": [
+   {
+    "champion": "Neeko",
+    "star": 3,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Jeweled Gauntlet",
+     "Spear of Shojin",
+     "Nashor's Tooth"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 3,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Ahri",
+    "star": 1,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Lillia",
+    "star": 3,
+    "row": 3,
+    "col": 7,
+    "items": [
+     "Bloodthirster",
+     "Archangel's Staff",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Chain Vest",
+     "Crownguard"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}

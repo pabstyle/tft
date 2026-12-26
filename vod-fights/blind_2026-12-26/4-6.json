@@ -1,0 +1,169 @@
+{
+ "name": "Game 15, December 26, round 4-6",
+ "about": "Opponent: player 4. Rock Emblem held over Rell at zero, on a by +3 s. Nidalee icons covered at zero, read either side. b42 may have another item. b47 obscured. b42 name can't be read. b47 name can't be read.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "home",
+ "a": {
+  "level": 8,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Edge of Night",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Nidalee",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Champ Delivery",
+   "Luxury Subscription",
+   "Royalties"
+  ],
+  "units": [
+   {
+    "champion": "Jhin",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Striker's Flail"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Tacticians Crown"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Morellonomicon",
+     "Spear of Shojin",
+     "Bard's Horn of the Traveler"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Nunu & Willump",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Ionic Spark",
+     "Crownguard",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   },
+   {
+    "champion": "Vi",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Jax",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}

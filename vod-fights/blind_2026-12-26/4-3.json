@@ -1,0 +1,141 @@
+{
+ "name": "Game 15, December 26, round 4-3",
+ "about": "Opponent: player 2. b31 red winged model. Rock Emblem visible by zero. b13 and b31 partly covered.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "visitor",
+ "a": {
+  "level": 8,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Protector's Vow",
+     "Adaptive Helm",
+     "Bloodthirster"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Mel",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Rock Emblem",
+     "Guinsoo's Rageblade"
+    ]
+   }
+  ]
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "Caretaker's Ally",
+   "Prismatic Ticket",
+   "K/DA Crown"
+  ],
+  "units": [
+   {
+    "champion": "Seraphine",
+    "star": 2,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "K/DA Emblem",
+     "Jeweled Gauntlet",
+     "Spear of Shojin"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Void Staff",
+     "Blue Buff",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Lillia",
+    "star": 3,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Sunfire Cape"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ekko",
+    "star": 2,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}

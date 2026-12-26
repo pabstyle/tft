@@ -1,0 +1,152 @@
+{
+ "name": "Game 15, December 26, round 4-1",
+ "about": "Opponent: player 4. b42 red suit, b33 purple, b47 under tag. b42 item and b12 tentative. b41 first slot obscured. Checks show another purple icon. b42 name can't be read. b47 name can't be read. b33 name can't be read.",
+ "patch": "19.2b",
+ "stage": 4,
+ "arena": "home",
+ "a": {
+  "level": 8,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II"
+  ],
+  "units": [
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Akali (True Damage)",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Void Staff",
+     "Morellonomicon",
+     "Edge of Night"
+    ]
+   },
+   {
+    "champion": "Gnar",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Senna",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Bloodthirster"
+    ]
+   }
+  ],
+  "options": {
+   "trueDamageSide": "A",
+   "bling": 394
+  }
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "Champ Delivery",
+   "Luxury Subscription"
+  ],
+  "units": [
+   {
+    "champion": "Bard",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Spear of Shojin",
+     "Bard's Horn of the Traveler"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Ionic Spark"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": null,
+    "star": 1,
+    "row": 3,
+    "col": 3
+   },
+   {
+    "champion": "Sett",
+    "star": 2,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Giant's Belt",
+     "Crownguard",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Jax",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Galio",
+    "star": 1,
+    "row": 1,
+    "col": 2
+   }
+  ]
+ }
+}

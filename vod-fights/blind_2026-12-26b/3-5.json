@@ -1,0 +1,134 @@
+{
+ "name": "Game 16, December 26, round 3-5",
+ "about": "Opponent: player 4. b45 and b46 close. Capital Gains tier unclear.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 6,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 2,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 2,
+    "row": 2,
+    "col": 6
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 3,
+    "col": 7
+   },
+   {
+    "champion": "Ashe",
+    "star": 2,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "B.F. Sword",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "hype": 51,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 6
+    }
+   ]
+  }
+ },
+ "b": {
+  "level": 7,
+  "augments": [
+   "Silver Destiny",
+   "Capital Gains",
+   "Our Hearts Aligned"
+  ],
+  "units": [
+   {
+    "champion": "Jinx",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Striker's Flail",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Lux",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Karthus",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Yunara",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Elise",
+    "star": 1,
+    "row": 3,
+    "col": 6
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 3,
+    "col": 5
+   },
+   {
+    "champion": "Annie",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Protector's Vow",
+     "Evenshroud",
+     "Gargoyle Stoneplate"
+    ]
+   }
+  ]
+ }
+}

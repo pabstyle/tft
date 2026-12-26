@@ -1,0 +1,159 @@
+{
+ "name": "Game 15, December 26, round 5-1",
+ "about": "Opponent: player 1. b47 gold-framed slot unclear. Another pale blue icon on a at +3 s looks like Giant Slayer. Check on Mel at 5-2. b has an unreadable item.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "home",
+ "a": {
+  "level": 8,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II",
+   "Baron's Lair"
+  ],
+  "units": [
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Adaptive Helm",
+     "Gargoyle Stoneplate",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Mordekaiser",
+    "star": 1,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Bloodthirster",
+     "Edge of Night",
+     "Guinsoo's Rageblade"
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Viego",
+    "star": 2,
+    "row": 4,
+    "col": 3
+   },
+   {
+    "champion": "Karthus",
+    "star": 2,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Rock Emblem"
+    ]
+   },
+   {
+    "champion": "Nidalee",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Void Staff",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Garen",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Mel",
+    "star": 2,
+    "row": 4,
+    "col": 6
+   }
+  ]
+ },
+ "b": {
+  "level": 8,
+  "augments": [
+   "3/4 Time",
+   "Supercombobulator",
+   "Promised Protection",
+   "Radiant Relics"
+  ],
+  "units": [
+   {
+    "champion": "Xayah",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Last Whisper",
+     "Infinity Edge",
+     null
+    ]
+   },
+   {
+    "champion": "Alune",
+    "star": 1,
+    "row": 4,
+    "col": 5,
+    "items": [
+     "Void Staff",
+     "Morellonomicon"
+    ]
+   },
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "Neeko",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "Rell",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Protector's Vow",
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "K'Sante",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Wukong",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor"
+    ]
+   }
+  ]
+ }
+}

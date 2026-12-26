@@ -1,0 +1,196 @@
+{
+ "name": "Game 16, December 26, round 5-6",
+ "about": "Opponent: player 5. b17 items cannot be distinguished from background. b15 gloves clearer at +3 s. Enemy gold unavailable.",
+ "patch": "19.2b",
+ "stage": 5,
+ "arena": "visitor",
+ "a": {
+  "level": 8,
+  "augments": [
+   "Champ Delivery",
+   "Bonus Gifts+",
+   "Espresso"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 3,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Warmog's Armor",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 3,
+    "row": 2,
+    "col": 2
+   },
+   {
+    "champion": "Ashe",
+    "star": 3,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Giant Slayer",
+     "Last Whisper",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Lulu",
+    "star": 3,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Archangel's Staff",
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Syndra",
+    "star": 2,
+    "row": 3,
+    "col": 1
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Zac",
+    "star": 1,
+    "row": 2,
+    "col": 1,
+    "items": [
+     "Spirit Visage"
+    ]
+   },
+   {
+    "champion": "Renekton",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   }
+  ],
+  "options": {
+   "hype": 284,
+   "instruments": [
+    {
+     "row": 3,
+     "col": 2
+    },
+    {
+     "row": 3,
+     "col": 4
+    }
+   ],
+   "gold": 7
+  }
+ },
+ "b": {
+  "level": 9,
+  "augments": [
+   "Silver Spoon",
+   "All That Shimmers",
+   "Tons of Stats!"
+  ],
+  "units": [
+   {
+    "champion": "Kayle",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Gambler's Blade",
+     "Guinsoo's Rageblade",
+     "Jeweled Gauntlet"
+    ]
+   },
+   {
+    "champion": "Bard",
+    "star": 1,
+    "row": 4,
+    "col": 3,
+    "items": [
+     "Red Buff"
+    ]
+   },
+   {
+    "champion": "Mel",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Striker's Flail",
+     "Spear of Shojin",
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Idol",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   },
+   {
+    "champion": "Vayne",
+    "star": 2,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Infinity Edge",
+     "Sunfire Cape",
+     "Thief's Gloves"
+    ]
+   },
+   {
+    "champion": "Rell",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "Yorick",
+    "star": 2,
+    "row": 1,
+    "col": 6,
+    "items": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Protector's Vow"
+    ]
+   },
+   {
+    "champion": "Swain",
+    "star": 2,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Galio",
+    "star": 2,
+    "row": 1,
+    "col": 2
+   },
+   {
+    "champion": "Olaf",
+    "star": 2,
+    "row": 1,
+    "col": 1
+   }
+  ],
+  "options": {
+   "idol": {
+    "row": 1,
+    "col": 3
+   }
+  }
+ }
+}

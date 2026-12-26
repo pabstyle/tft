@@ -1,0 +1,101 @@
+{
+ "name": "Game 16, December 26, round 3-1",
+ "about": "Opponent: player 1. b27 front edge of the hex. b45 no clear icon.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "visitor",
+ "a": {
+  "level": 5,
+  "augments": [
+   "Champ Delivery"
+  ],
+  "units": [
+   {
+    "champion": "Annie",
+    "star": 1,
+    "row": 1,
+    "col": 5,
+    "items": [
+     "Giant's Belt",
+     "Gargoyle Stoneplate"
+    ]
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 2,
+    "col": 5
+   },
+   {
+    "champion": "Ziggs",
+    "star": 2,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Lulu",
+    "star": 1,
+    "row": 4,
+    "col": 6,
+    "items": [
+     "Blue Buff",
+     "Adaptive Helm"
+    ]
+   },
+   {
+    "champion": "Ashe",
+    "star": 1,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Infinity Edge"
+    ]
+   }
+  ],
+  "options": {
+   "hype": 12
+  }
+ },
+ "b": {
+  "level": 4,
+  "augments": [
+   "Silver Destiny",
+   "Dancin' n' Prancin'"
+  ],
+  "units": [
+   {
+    "champion": "Neeko",
+    "star": 2,
+    "row": 4,
+    "col": 7,
+    "items": [
+     "Sparring Gloves",
+     "Nashor's Tooth"
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Lillia",
+    "star": 2,
+    "row": 2,
+    "col": 7,
+    "items": [
+     "B.F. Sword",
+     "Archangel's Staff",
+     "Titan's Resolve"
+    ]
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 1,
+    "col": 5
+   }
+  ]
+ }
+}

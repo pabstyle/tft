@@ -1,0 +1,108 @@
+{
+ "name": "Game 15, December 26, round 3-2",
+ "about": "Opponent: player 1. b42 rides a board. b14 partly covered. Extra icon included as displayed.",
+ "patch": "19.2b",
+ "stage": 3,
+ "arena": "home",
+ "a": {
+  "level": 5,
+  "augments": [
+   "One Twos Three",
+   "Jeweled Lotus II"
+  ],
+  "units": [
+   {
+    "champion": "Qiyana",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "Taric",
+    "star": 1,
+    "row": 4,
+    "col": 4
+   },
+   {
+    "champion": "Kennen",
+    "star": 1,
+    "row": 4,
+    "col": 5
+   },
+   {
+    "champion": "Ekko",
+    "star": 1,
+    "row": 4,
+    "col": 6
+   },
+   {
+    "champion": "Syndra",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   }
+  ],
+  "options": {
+   "trueDamageSide": "B",
+   "bling": 216
+  }
+ },
+ "b": {
+  "level": 6,
+  "augments": [
+   "3/4 Time",
+   "Supercombobulator",
+   "Promised Protection"
+  ],
+  "units": [
+   {
+    "champion": "Lucian",
+    "star": 1,
+    "row": 4,
+    "col": 7
+   },
+   {
+    "champion": "Yuumi",
+    "star": 1,
+    "row": 4,
+    "col": 2,
+    "items": [
+     "Void Staff"
+    ]
+   },
+   {
+    "champion": "Senna",
+    "star": 2,
+    "row": 4,
+    "col": 1,
+    "items": [
+     "Hextech Gunblade",
+     "Infinity Edge"
+    ]
+   },
+   {
+    "champion": "Illaoi",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "Gragas",
+    "star": 1,
+    "row": 2,
+    "col": 3
+   },
+   {
+    "champion": "Yorick",
+    "star": 1,
+    "row": 1,
+    "col": 4,
+    "items": [
+     "Negatron Cloak",
+     "Protector's Vow",
+     "Gargoyle Stoneplate"
+    ]
+   }
+  ]
+ }
+}
