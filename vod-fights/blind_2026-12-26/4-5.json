@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 4-5",
- "about": "Opponent: player 7. Rock Emblem held at zero, visible by +3 s on a. Likely Leona from next planning. b14 pale model, b42 and b24 tentative.",
+ "about": "Opponent: player 7. Rock Emblem held at zero, visible by +3 s on a. Likely Leona from next planning. b14 pale model, b42 and b24 tentative. Corrected December 27: b14 is Shyvana, not Briar.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "visitor",
@@ -134,7 +134,7 @@
     "col": 4
    },
    {
-    "champion": "Briar",
+    "champion": "Shyvana",
     "star": 1,
     "row": 1,
     "col": 4,

@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 5-3",
- "about": "Opponent: player 7. b34 and b14 overlap. b34 identity and first item uncertain. b33 outlined, no clear icon.",
+ "about": "Opponent: player 7. b34 and b14 overlap. b34 identity and first item uncertain. b33 outlined, no clear icon. Corrected December 27: b14 is Shyvana, not Briar.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "visitor",
@@ -151,7 +151,7 @@
     "col": 4
    },
    {
-    "champion": "Briar",
+    "champion": "Shyvana",
     "star": 2,
     "row": 1,
     "col": 4,

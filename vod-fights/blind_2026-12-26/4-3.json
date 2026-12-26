@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 4-3",
- "about": "Opponent: player 2. b31 red winged model. Rock Emblem visible by zero. b13 and b31 partly covered.",
+ "about": "Opponent: player 2. b31 red winged model. Rock Emblem visible by zero. b13 and b31 partly covered. Corrected December 27: b31 is Kai'Sa, not Leona.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "visitor",
@@ -110,7 +110,7 @@
     ]
    },
    {
-    "champion": "Leona",
+    "champion": "Kai'Sa",
     "star": 2,
     "row": 3,
     "col": 1

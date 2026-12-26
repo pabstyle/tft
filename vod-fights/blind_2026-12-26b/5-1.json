@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 5-1",
- "about": "Opponent: player 2. b13 star covered. Left edge tag over Syndra. Items moved from Taric to Annie in planning. Corrected December 27: b13 has the one-star badge.",
+ "about": "Opponent: player 2. b13 star covered. Left edge tag over Syndra. Items moved from Taric to Annie in planning. Corrected December 27: b13 has the one-star badge. b13 is Shyvana, not Briar.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "visitor",
@@ -120,7 +120,7 @@
     "col": 3
    },
    {
-    "champion": "Briar",
+    "champion": "Shyvana",
     "star": 1,
     "row": 1,
     "col": 3,

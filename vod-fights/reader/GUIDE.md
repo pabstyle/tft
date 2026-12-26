@@ -51,6 +51,8 @@ These changed fights and were found late, so look for each one in every game.
 - **Radiant items** match their normal version. A gold frame gives them away.
 - **Health bars give a unit's most Health.** An enemy's bar has a dark line at every 1,200, agrim's own at every 300. On 41 starting frames 118 of 164 enemies came out within 4% of the sim, many within 1%. A unit that doesn't fit may have the wrong name, star or item, or the board misses an augment (Hugeify was found this way).
 - **Same figure, same name.** Put all units with one name side by side before sending the boards: eight wrong names in recordings 15 and 16 showed at once.
+- **The Mana bar at the start names a unit too.** Compare its filled share with starting Mana over full Mana in the game data, for every unit, also those whose bar sits above their items. Side by side doesn't help when all units with one name are wrong in the same way: all seven Briars in recordings 15 and 16 were Shyvana, and their bars were 40% full where Briar's is empty. Augments can raise the start a little (TONS of Stats!, All That Shimmers), and Bard's Horn raises his full Mana from 80 to 210.
+- **A whole team a bit above the sim's Health** means a trait is missing, so look for a wrong name. Two Frontmen give the team 100 Health.
 - **A bar over the enemy's bench** can belong to a benched unit (Gnar in 4-5 of the Kayle game). Compare the count with the level on the name tag.
 - **The Infernal Idol floats**, with his feet about half a hex above his own hex and his bar far higher.
 - Two copies of a champion: the reader calls the second one `Malzahar (a)'`.
