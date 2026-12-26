@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 6-6",
- "about": "Opponent: player 3. Three double-Crownguard figures. b11 overlaps augment icons. b47 emblem uncertain. b34 name can't be read. b33 name can't be read. b11 name can't be read. Corrected December 27: the three are Rakan and his two clones (agrim). The gold one is Rakan: only his bar passes 1,000 Health.",
+ "about": "Opponent: player 3. Three double-Crownguard figures. b11 overlaps augment icons. b47 emblem uncertain. b34 name can't be read. b33 name can't be read. b11 name can't be read. Corrected December 27: the three are Rakan and his two clones (agrim). The gold one is Rakan: only his bar passes 1,000 Health. agrim's Rell is at a34, not a23 (request 0017).",
  "patch": "19.2b",
  "stage": 6,
  "arena": "visitor",
@@ -58,8 +58,8 @@
    {
     "champion": "Rell",
     "star": 2,
-    "row": 2,
-    "col": 3,
+    "row": 3,
+    "col": 4,
     "items": [
      "Gargoyle Stoneplate",
      "Adaptive Helm"

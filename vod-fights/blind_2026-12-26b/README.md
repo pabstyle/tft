@@ -10,5 +10,7 @@
 
 **Corrected again later on December 27, still before any fight was read:** every Briar is Shyvana (4-2, 5-1, 5-5, 6-1, 6-3), and the Shyvana of 5-5, 6-1 and 6-3 is Xayah.
 
+**A starting hex corrected on December 27:** the enemy Lillia of 4-3 stands at b27, not b37. Codex saw it when it read the openings ([0017](../../research/findings/0017-openings-of-two-new-games.md)), and the frames agree.
+
 **How the names were checked:** every unit of both sides on the 41 starting frames next to the others with its name, and the enemies' Health bars. An enemy bar has a dark line at every 1,200 Health, agrim's own at every 300, so a bar gives a unit's most Health to about 2%. In game 15's 5-6 the bars give 1,900 for Twisted Fate and 1,550 for Smeech; the sim has 1,901 and 1,547.
 

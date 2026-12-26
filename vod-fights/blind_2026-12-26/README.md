@@ -9,5 +9,7 @@
 
 **Corrected again later on December 27:** b31 in 4-3 is Kai'Sa, not Leona, and the Briar of 4-5 and 5-3 is Shyvana. Codex had read the openings of 4-1 to 4-6 by then, and no result.
 
+**Two starting hexes corrected on December 27:** agrim's Rell stands at a34 in 6-5 and 6-6, not a23. Codex saw it when it read the openings ([0017](../../research/findings/0017-openings-of-two-new-games.md)), and in 6-5 the frames were looked at again.
+
 **How the names were checked:** every unit of both sides on the 41 starting frames next to the others with its name, and the enemies' Health bars. An enemy bar has a dark line at every 1,200 Health, agrim's own at every 300, so a bar gives a unit's most Health to about 2%. In game 15's 5-6 the bars give 1,900 for Twisted Fate and 1,550 for Smeech; the sim has 1,901 and 1,547.
 

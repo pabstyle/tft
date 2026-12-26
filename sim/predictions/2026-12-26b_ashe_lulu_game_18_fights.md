@@ -8,6 +8,8 @@ Saved before any result, path or cast time was read. 600 runs per fight. Commit 
 
 **4-2, 5-1, 5-5, 6-1 and 6-3 saved a third time, later on December 27,** because Shyvana had been read as Briar in all five, and Xayah as Shyvana in the last three. Same code, and still no fight of this game had been read.
 
+**4-3 saved a third time, later on December 27,** because the enemy Lillia stood on the wrong hex. Same code. The openings had been read by then, but no result, so its opening is scored on the second save (commit 61959ba) and everything after it on this one.
+
 **Scored on first targets, first steps and places only,** because an item goes on after the start: 4-1.
 
 **Scored in full:** the other 17. The enemy's gold for Gambler's Blade (3-6, 4-5, 5-6, 6-2) is known to within 10, which is at most 5% Attack Speed on one unit.
@@ -23,7 +25,7 @@ Saved before any result, path or cast time was read. 600 runs per fight. Commit 
 | 3-6 | 100.0% | 21.9 (21.1 to 23.8) |
 | 4-1 | 100.0% | 18.0 (17.2 to 18.8) |
 | 4-2 | 100.0% | 20.3 (19.1 to 21.5) |
-| 4-3 | 0.0% | 22.2 (20.7 to 24.9) |
+| 4-3 | 0.0% | 22.3 (20.7 to 24.9) |
 | 4-5 | 0.0% | 23.2 (22.8 to 27.3) |
 | 4-6 | 12.0% | 23.4 (21.9 to 26.4) |
 | 5-1 | 100.0% | 20.5 (20.0 to 21.0) |
@@ -311,24 +313,24 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 
 ## 4-3
 
-Win odds: a 0.0%, b 100.0%, draw 0.0%. Length 22.2 (20.7 to 24.9)s.
+Win odds: a 0.0%, b 100.0%, draw 0.0%. Length 22.3 (20.7 to 24.9)s.
 
-Survivors: b Neeko+Seraphine+Ahri+Lillia+Gragas 55.3%; b Neeko+Seraphine+Ahri+Gragas 38.8%; b Neeko+Seraphine+Ahri+Lillia 5.8%
+Survivors: b Neeko+Seraphine+Ahri+Lillia+Gragas 55.5%; b Neeko+Seraphine+Ahri+Gragas 38.0%; b Neeko+Seraphine+Ahri+Lillia 6.5%
 
 | Unit | Dies in | When it dies, s | Total damage | Casts, s (share of runs) | Blocked | Shields and healing |
 |---|---|---|---|---|---|---|
-| a:Taric | 100.0% | 21.1 (20.7 to 23.6) | 1483 (1331 to 1903) | 4.1 (4.0 to 4.2) 100%; 10.6 (9.8 to 10.8) 100%; 15.3 (13.7 to 16.0) 100%; 20.4 (19.2 to 22.5) 29% | 17156 (16778 to 18899) | 4034 (3963 to 5154) |
-| a:Annie | 100.0% | 19.6 (19.0 to 21.4) | 846 (727 to 932) | 13.4 (13.4 to 14.7) 100% | 2184 (1744 to 2197) | 717 (717 to 750) |
-| a:Syndra | 100.0% | 11.8 (11.8 to 12.0) | 828 (598 to 860) | 3.3 (3.3 to 3.3) 100%; 7.4 (7.4 to 7.4) 100%; 11.5 (11.5 to 11.5) 100% | 300 (299 to 327) | 26 (26 to 26) |
-| a:Ashe | 100.0% | 14.3 (14.3 to 16.6) | 4747 (4221 to 6145) | 2.8 (2.8 to 3.1) 100%; 8.4 (8.4 to 9.4) 100%; 13.8 (13.8 to 14.5) 88% | 487 (485 to 661) | 59 (59 to 79) |
-| a:Lulu | 100.0% | 13.4 (13.4 to 16.9) | 1032 (997 to 1244) | 1.7 (1.7 to 1.7) 100%; 4.1 (4.1 to 4.1) 100%; 6.6 (6.6 to 6.6) 100%; 9.2 (9.2 to 9.2) 100%; 11.9 (11.9 to 11.9) 100% | 582 (580 to 589) | 65 (65 to 87) |
-| a:Ziggs | 100.0% | 20.7 (20.6 to 24.7) | 1600 (1550 to 2229) | 5.3 (5.1 to 5.3) 100%; 10.2 (10.0 to 10.2) 100%; 14.6 (14.5 to 14.6) 100%; 18.9 (18.7 to 19.1) 100%; 23.2 (23.0 to 23.2) 23% | 251 (250 to 393) | 0 (0 to 0) |
-| b:Neeko | 0.0% |  | 2956 (2829 to 3781) | 2.9 (2.9 to 2.9) 100%; 5.6 (5.2 to 5.6) 100%; 8.1 (8.0 to 8.1) 100%; 10.3 (10.2 to 10.6) 100%; 12.5 (12.4 to 12.9) 100%; 14.9 (14.8 to 15.3) 100%; 17.4 (17.3 to 17.8) 100% | 0 (0 to 0) | 531 (531 to 531) |
-| b:Seraphine | 0.0% |  | 941 (913 to 1021) | 7.7 (7.7 to 7.7) 100%; 16.2 (16.2 to 16.2) 100% | 86 (86 to 86) | 0 (0 to 0) |
-| b:Ahri | 0.0% |  | 671 (653 to 1086) | 3.2 (3.2 to 3.2) 100%; 6.6 (6.6 to 6.6) 100%; 9.4 (9.4 to 9.4) 100%; 12.7 (12.7 to 12.7) 100%; 16.3 (16.3 to 16.3) 100%; 21.1 (21.1 to 21.6) 66% | 0 (0 to 0) | 255 (255 to 255) |
-| b:Lillia | 38.8% | 15.3 (14.9 to 17.3) | 8912 (8484 to 9194) | 3.9 (3.9 to 3.9) 100%; 6.2 (6.2 to 6.2) 100%; 9.3 (9.3 to 9.3) 100%; 11.5 (11.5 to 11.5) 100%; 13.7 (13.7 to 13.7) 100%; 16.0 (16.0 to 16.0) 76%; 19.5 (19.5 to 19.5) 61% | 4928 (3859 to 5136) | 4355 (3301 to 4431) |
-| b:Gragas | 5.8% | 14.9 (14.7 to 15.1) | 881 (836 to 1345) | 8.1 (5.4 to 8.3) 100%; 18.9 (11.5 to 22.0) 56% | 1407 (1187 to 4483) | 2248 (1986 to 3471) |
-| b:Leona | 100.0% | 4.6 (4.2 to 4.9) | 191 (153 to 211) | 2.5 (2.4 to 2.5) 100% | 1641 (1565 to 1773) | 820 (820 to 820) |
+| a:Taric | 100.0% | 21.1 (20.7 to 23.6) | 1474 (1327 to 1898) | 4.1 (4.0 to 4.2) 100%; 10.6 (9.8 to 10.8) 100%; 15.2 (13.7 to 16.0) 100%; 20.4 (19.1 to 22.5) 30% | 17155 (16817 to 18947) | 4034 (3963 to 5154) |
+| a:Annie | 100.0% | 19.6 (18.8 to 21.4) | 846 (726 to 919) | 13.4 (13.4 to 14.7) 100% | 2184 (1744 to 2198) | 717 (717 to 750) |
+| a:Syndra | 100.0% | 11.8 (11.8 to 14.3) | 828 (598 to 1137) | 3.3 (3.3 to 3.3) 100%; 7.4 (7.4 to 7.4) 100%; 11.5 (11.5 to 11.5) 100% | 300 (299 to 495) | 26 (26 to 39) |
+| a:Ashe | 100.0% | 14.3 (14.3 to 16.6) | 4747 (4244 to 6066) | 2.8 (2.8 to 3.1) 100%; 8.4 (8.4 to 9.3) 100%; 13.8 (13.8 to 14.5) 90% | 487 (485 to 661) | 59 (59 to 79) |
+| a:Lulu | 100.0% | 13.4 (13.4 to 16.9) | 1032 (997 to 1259) | 1.7 (1.7 to 1.7) 100%; 4.1 (4.1 to 4.1) 100%; 6.6 (6.6 to 6.6) 100%; 9.2 (9.2 to 9.2) 100%; 11.9 (11.9 to 11.9) 100% | 582 (580 to 589) | 65 (65 to 87) |
+| a:Ziggs | 100.0% | 20.7 (20.6 to 24.7) | 1601 (1550 to 2232) | 5.3 (5.1 to 5.3) 100%; 10.2 (10.0 to 10.2) 100%; 14.6 (14.5 to 14.6) 100%; 18.9 (18.7 to 19.1) 100%; 23.2 (22.0 to 23.2) 23% | 250 (250 to 393) | 0 (0 to 0) |
+| b:Neeko | 0.0% |  | 2960 (2838 to 3782) | 2.9 (2.9 to 2.9) 100%; 5.2 (5.2 to 5.6) 100%; 8.1 (8.0 to 8.1) 100%; 10.3 (10.2 to 10.6) 100%; 12.5 (12.4 to 12.9) 100%; 14.9 (14.8 to 15.3) 100%; 17.4 (17.3 to 17.8) 100% | 0 (0 to 0) | 531 (531 to 531) |
+| b:Seraphine | 0.0% |  | 941 (913 to 1026) | 7.7 (7.7 to 7.7) 100%; 16.2 (16.2 to 16.2) 100% | 86 (86 to 128) | 0 (0 to 0) |
+| b:Ahri | 0.0% |  | 669 (653 to 1086) | 3.2 (3.2 to 3.2) 100%; 6.6 (6.6 to 6.6) 100%; 9.4 (9.4 to 9.4) 100%; 12.7 (12.7 to 12.7) 100%; 16.3 (16.3 to 16.3) 100%; 21.1 (21.1 to 21.5) 66% | 0 (0 to 0) | 255 (255 to 255) |
+| b:Lillia | 38.0% | 15.3 (14.9 to 17.3) | 8910 (8484 to 9202) | 3.9 (3.9 to 3.9) 100%; 6.2 (6.2 to 6.2) 100%; 9.3 (9.3 to 9.3) 100%; 11.5 (11.5 to 11.5) 100%; 13.7 (13.7 to 13.7) 100%; 16.0 (16.0 to 16.0) 77%; 19.5 (19.5 to 19.5) 62% | 4950 (3752 to 5137) | 4353 (3299 to 4436) |
+| b:Gragas | 6.5% | 14.9 (14.7 to 15.1) | 874 (829 to 1345) | 8.1 (5.4 to 8.3) 100%; 17.5 (11.5 to 22.0) 55% | 1410 (1187 to 4492) | 2248 (1986 to 3488) |
+| b:Leona | 100.0% | 4.6 (4.2 to 4.9) | 191 (153 to 211) | 2.5 (2.4 to 2.5) 100% | 1695 (1566 to 1772) | 820 (820 to 820) |
 
 Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on whose half (a or b) they lie, and in how many runs.
 
@@ -340,10 +342,10 @@ Where units stand 0.4, 1, 2.5 s after the fight starts: the likeliest hexes, on 
 | a:Ashe | a r4c6 100% | a r4c6 100% | a r4c6 100% |
 | a:Lulu | a r4c5 100% | a r4c5 100% | a r4c5 100% |
 | a:Ziggs | a r4c7 100% | a r4c7 100% | a r4c7 100% |
-| b:Neeko | b r3c7 100% | b r3c6 100% | b r3c6 100% |
+| b:Neeko | b r4c6 100% | b r3c6 100% | b r3c6 100% |
 | b:Seraphine | b r3c5 100% | b r3c5 100% | b r3c5 100% |
 | b:Ahri | b r4c3 100% | b r4c3 100% | b r4c3 100% |
-| b:Lillia | b r3c6 100% | b r1c5 100% | a r2c4 100% |
+| b:Lillia | b r2c6 100% | b r1c5 100% | a r2c4 100% |
 | b:Gragas | b r1c4 100% | a r1c5 100% | a r1c5 100% |
 | b:Leona | a r1c6 100% | a r1c6 100% | a r1c6 100% |
 

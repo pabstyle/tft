@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 4-3",
- "about": "Opponent: player 1. b37 overlaps augment icons. Booster Pack suffix unclear.",
+ "about": "Opponent: player 1. b37 overlaps augment icons. Booster Pack suffix unclear. Corrected December 27: the enemy Lillia is at b27, not b37 (request 0017).",
  "patch": "19.2b",
  "stage": 4,
  "arena": "visitor",
@@ -108,7 +108,7 @@
    {
     "champion": "Lillia",
     "star": 3,
-    "row": 3,
+    "row": 2,
     "col": 7,
     "items": [
      "Bloodthirster",
