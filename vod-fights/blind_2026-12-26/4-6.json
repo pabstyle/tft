@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 4-6",
- "about": "Opponent: player 4. Rock Emblem held over Rell at zero, on a by +3 s. Nidalee icons covered at zero, read either side. b42 may have another item. b47 obscured. b42 name can't be read. b47 name can't be read.",
+ "about": "Opponent: player 4. Rock Emblem held over Rell at zero, on a by +3 s. Nidalee icons covered at zero, read either side. b42 may have another item. b47 obscured. b42 name can't be read. b47 name can't be read. Corrected December 27: b42 and b47 named by agrim.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "home",
@@ -95,7 +95,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Twisted Fate",
     "star": 2,
     "row": 4,
     "col": 2,
@@ -115,7 +115,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Ezreal",
     "star": 1,
     "row": 4,
     "col": 7,

@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 4-1",
- "about": "Opponent: player 4. b42 red suit, b33 purple, b47 under tag. b42 item and b12 tentative. b41 first slot obscured. Checks show another purple icon. b42 name can't be read. b47 name can't be read. b33 name can't be read.",
+ "about": "Opponent: player 4. b42 red suit, b33 purple, b47 under tag. b42 item and b12 tentative. b41 first slot obscured. Checks show another purple icon. b42 name can't be read. b47 name can't be read. b33 name can't be read. Corrected December 27: b42, b47 and b33 named by agrim.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "home",
@@ -95,7 +95,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Twisted Fate",
     "star": 1,
     "row": 4,
     "col": 2,
@@ -110,7 +110,7 @@
     "col": 4
    },
    {
-    "champion": null,
+    "champion": "Ezreal",
     "star": 1,
     "row": 4,
     "col": 7,
@@ -119,7 +119,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Locke",
     "star": 1,
     "row": 3,
     "col": 3

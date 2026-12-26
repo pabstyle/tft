@@ -8,6 +8,7 @@ import { statLine } from '../src/content/items.js';
 import { parseAbility, READING_IDS } from '../src/content/standin.js';
 import { lineUp, readLuck } from '../src/lineup.js';
 import { runMany, summarise, compare } from '../src/batch.js';
+import { fillGaps } from '../predictions/extras.mjs';
 
 const files = loadRules(), patch = loadPatch('19.2b');
 const near = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} should be ${b}`);
@@ -1006,4 +1007,12 @@ test('the event log, the counters and the board agree after every tick of every 
       };
       S._overtime = () => { if (S.tick > 1) check(); tick(); }; S.run(); check();
     } }
+});
+
+test('a board with units whose name could not be read still plays: a Training Dummy stands in for each, and the Idol joins once', () => {
+  const read = (f, unread = []) => { const spec = JSON.parse(readFileSync(new URL(`../../vod-fights/${f}.json`, import.meta.url))); for (const u of spec.b.units) if (unread.includes(u.champion)) u.champion = null; return fillGaps(spec); }, names = spec => build(prepare(spec, patch, files), 1).units.map(u => u.name);
+  const board = read('blind_2026-12-26/4-1', ['Twisted Fate', 'Ezreal', 'Locke']), dummies = board.b.others.filter(o => o.name === 'Training Dummy');
+  assert.deepEqual(dummies.map(o => [o.row, o.col, o.health]), [[4, 2, 1000], [4, 7, 1000], [3, 3, 1000]]);
+  assert.equal(names(board).filter(n => n === 'Training Dummy').length, 3);
+  assert.equal(names(read('blind_2026-12-26b/4-5')).filter(n => n === 'Infernal Idol').length, 1);
 });

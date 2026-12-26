@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 4-1",
- "about": "Opponent: player 6. Gargoyle Stoneplate held over Taric at zero. Third item visible by +3 s. Syndra and Ziggs under tooltip, checked in planning. b13 less clear.",
+ "about": "Opponent: player 6. Gargoyle Stoneplate held over Taric at zero. Third item visible by +3 s. Syndra and Ziggs under tooltip, checked in planning. b13 less clear. Corrected December 27: b13 is Olaf, not Yorick. The die gave Hugeify: their Health bars show 160 more Health than the board gives without it.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "home",
@@ -109,7 +109,7 @@
     "col": 2
    },
    {
-    "champion": "Yorick",
+    "champion": "Olaf",
     "star": 1,
     "row": 1,
     "col": 3
@@ -132,6 +132,11 @@
     "row": 1,
     "col": 4
    }
-  ]
+  ],
+  "options": {
+   "stored": {
+    "Slightly Magic Roll": 1
+   }
+  }
  }
 }

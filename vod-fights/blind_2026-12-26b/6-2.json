@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 6-2",
- "about": "Opponent: player 5. Eleven enemy bars including Idol. Enemy level unclear, 9 at previous sighting. Enemy gold unavailable. b17 item uncertain.",
+ "about": "Opponent: player 5. Eleven enemy bars including Idol. Enemy level unclear, 9 at previous sighting. Enemy gold unavailable. b17 item uncertain. Corrected December 27: the unit read as Vayne is Locke, the same figure agrim named in the other game (4-1). Enemy gold for Gambler's Blade from the interest markers beside their bench: 0 to 9, taken as 5.",
  "patch": "19.2b",
  "stage": 6,
  "arena": "home",
@@ -166,7 +166,7 @@
     ]
    },
    {
-    "champion": "Vayne",
+    "champion": "Locke",
     "star": 2,
     "row": 1,
     "col": 5,
@@ -199,7 +199,8 @@
    "idol": {
     "row": 1,
     "col": 3
-   }
+   },
+   "gold": 5
   }
  }
 }

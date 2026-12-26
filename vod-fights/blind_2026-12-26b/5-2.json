@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 5-2",
- "about": "Opponent: player 3. b36 overlaps b46. b35 behind the front pair. Top-left Gnar appears on bench. Enemy bongos at b25, Idol near right edge, both less certain. b36 name can't be read. b24 name can't be read. b35 name can't be read. b level can't be read.",
+ "about": "Opponent: player 3. b36 overlaps b46. b35 behind the front pair. Top-left Gnar appears on bench. Enemy bongos at b25, Idol near right edge, both less certain. b36 name can't be read. b24 name can't be read. b35 name can't be read. b level can't be read. Corrected December 27: b36, b35 and b24 named by agrim. b46 is Twisted Fate, the same figure agrim named in the other game, not Lucian.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "visitor",
@@ -89,7 +89,7 @@
   ],
   "units": [
    {
-    "champion": "Lucian",
+    "champion": "Twisted Fate",
     "star": 2,
     "row": 4,
     "col": 6,
@@ -99,7 +99,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Vayne",
     "star": 2,
     "row": 3,
     "col": 6,
@@ -142,7 +142,7 @@
     "col": 6
    },
    {
-    "champion": null,
+    "champion": "Graves",
     "star": 2,
     "row": 2,
     "col": 4,
@@ -152,7 +152,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Pyke",
     "star": 1,
     "row": 3,
     "col": 5

@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 5-6",
- "about": "Opponent: player 4. b46 partially behind b36. b37 and b11 bars overlap other art. b46 emblem uncertain. b46 name can't be read.",
+ "about": "Opponent: player 4. b46 partially behind b36. b37 and b11 bars overlap other art. b46 emblem uncertain. b46 name can't be read. Corrected December 27: b46 and b36 named by agrim; b36 was read as Lucian.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "home",
@@ -111,7 +111,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Twisted Fate",
     "star": 2,
     "row": 4,
     "col": 6,
@@ -138,7 +138,7 @@
     "col": 7
    },
    {
-    "champion": "Lucian",
+    "champion": "Smeech",
     "star": 1,
     "row": 3,
     "col": 6

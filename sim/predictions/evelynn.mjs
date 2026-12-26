@@ -5,12 +5,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { NEIGHBOURS, X, Y } from '../src/hex.js';
 import { loadPatch, loadRules } from '../src/load.js';
 import { build, prepare } from '../src/setup.js';
+import { fillGaps } from './extras.mjs';
 const dir = new URL(`../../vod-fights/${process.argv[2]}/`, import.meta.url), patch = loadPatch('19.2b'), rules = loadRules();
 const name = h => { const r = 4 - Math.round(Y[h] / (Math.sqrt(3) / 2)); return `${r}.${Math.round(r % 2 ? X[h] + 1 : X[h] + 0.5)}`; };
 const apart = (x, y, h) => Math.hypot(X[h] - x, Y[h] - y);
 console.log('Hexes are row.column on the shared grid: agrim\'s rows 1 (front) to 4, the enemy\'s 0 (front) to -3, columns from agrim\'s left.\n\n| Round | Side | Starts | Target at the start | Target walks | Sim lands | The idea |\n|---|---|---|---|---|---|---|');
 for (const file of readdirSync(dir).filter(f => /^\d-\d+\.json$/.test(f) && (!process.argv[3] || process.argv[3].split(',').includes(f.slice(0, -5)))).sort()) {
-  const S = build(prepare(JSON.parse(readFileSync(new URL(file, dir))), patch, rules), 1, true);
+  const S = build(prepare(fillGaps(JSON.parse(readFileSync(new URL(file, dir)))), patch, rules), 1, true);
   const eves = S.units.filter(u => u.name === 'Evelynn'), start = S.units.map(u => u.hex), dash = S.dash.bind(S), rows = [];
   S.dash = (u, h, ...rest) => {
     const row = rows.find(r => r.u === u);

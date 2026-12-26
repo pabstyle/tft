@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 3-1",
- "about": "Opponent: player 6. Read at 590.03 s before the camera switches. b42 is behind the banner. b13 and the augment are tentative. Cannot verify both item checks on this board. No Mixer settings seen. b42 name can't be read.",
+ "about": "Opponent: player 6. Read at 590.03 s before the camera switches. b42 is behind the banner. b13 and the augment are tentative. Cannot verify both item checks on this board. No Mixer settings seen. b42 name can't be read. Corrected December 27: b42 named by agrim.",
  "patch": "19.2b",
  "stage": 3,
  "arena": "visitor",
@@ -63,7 +63,7 @@
     ]
    },
    {
-    "champion": null,
+    "champion": "Samira",
     "star": 1,
     "row": 4,
     "col": 2

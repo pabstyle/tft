@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 5-6",
- "about": "Opponent: player 5. b17 items cannot be distinguished from background. b15 gloves clearer at +3 s. Enemy gold unavailable.",
+ "about": "Opponent: player 5. b17 items cannot be distinguished from background. b15 gloves clearer at +3 s. Enemy gold unavailable. Corrected December 27: the unit read as Vayne is Locke, the same figure agrim named in the other game (4-1). Enemy gold for Gambler's Blade from the interest markers beside their bench: 10 to 19, taken as 15.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "visitor",
@@ -140,7 +140,7 @@
     "col": 3
    },
    {
-    "champion": "Vayne",
+    "champion": "Locke",
     "star": 2,
     "row": 1,
     "col": 5,
@@ -190,7 +190,8 @@
    "idol": {
     "row": 1,
     "col": 3
-   }
+   },
+   "gold": 15
   }
  }
 }

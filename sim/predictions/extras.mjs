@@ -33,8 +33,21 @@ export const TRUE_DAMAGE = { 'blind_2026-12-23b': { '6-1': 'B', '6-5': 'B' } };
 /** Rounds kept in the app although an item went on during the fight. agrim's rule leaves them out of scores and tuning, so the app labels them. */
 export const LATE_ITEMS = { 'blind_2026-12-23': { '5-1': "K'Sante's Bramble Vest" } };
 
+/** A board can hold units whose name couldn't be read (champion: null). Each becomes a Training Dummy with a usual champion's Health, so
+ *  that it still stands in the way and can be attacked. An unread star counts as 2, and an unread item is left out. Codex lists the Infernal
+ *  Idol among the units as well as in the options, which is once too many. */
+export function fillGaps(spec) {
+  for (const T of [spec.a, spec.b]) {
+    for (const u of T.units) { u.star ??= 2; if (u.items) u.items = u.items.filter(Boolean); }
+    const nameless = T.units.filter(u => !u.champion);
+    if (nameless.length) T.others = [...(T.others ?? []), ...nameless.map(u => ({ name: 'Training Dummy', star: 1, row: u.row, col: u.col, health: Math.round(1000 * 1.8 ** (u.star - 1)) }))];
+    T.units = T.units.filter(u => u.champion && u.champion !== 'Idol'); T.level ??= undefined;
+  }
+  return spec;
+}
 /** Adds it to a fight file's spec, in place. gloves: what Thief's Gloves held. charms: what agrim used, and the first round each counts in. */
 export function addExtras(spec, folder, round, { charms = true } = {}) {
+  fillGaps(spec);
   const R = RECORDINGS[folder]; if (!R) return spec;
   for (const [r, side, name, items] of R.gloves ?? []) if (r === round) { const u = spec[side].units.find(u => u.champion === name); if (!u) throw new Error(`${folder} ${round}: no ${name}`); (u.items ??= []).push(...items); }
   if (charms) for (const [from, name, charm] of R.charms ?? []) { const u = round >= from && spec.a.units.find(u => u.champion === name); if (u) (u.consumables ??= []).push(charm); }

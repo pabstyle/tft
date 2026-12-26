@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 5-1",
- "about": "Opponent: player 1. b47 gold-framed slot unclear. Another pale blue icon on a at +3 s looks like Giant Slayer. Check on Mel at 5-2. b has an unreadable item.",
+ "about": "Opponent: player 1. b47 gold-framed slot unclear. Another pale blue icon on a at +3 s looks like Giant Slayer. Check on Mel at 5-2. b has an unreadable item. Corrected December 27: b47's third item named by agrim. b15's Warmog's Armor has a gold frame, so it is radiant.",
  "patch": "19.2b",
  "stage": 5,
  "arena": "home",
@@ -97,7 +97,7 @@
     "items": [
      "Last Whisper",
      "Infinity Edge",
-     null
+     "Deathblade"
     ]
    },
    {
@@ -151,7 +151,7 @@
     "col": 5,
     "items": [
      "Gargoyle Stoneplate",
-     "Warmog's Armor"
+     "Radiant Warmog's Armor"
     ]
    }
   ]

@@ -1,6 +1,6 @@
 {
  "name": "Game 16, December 26, round 4-5",
- "about": "Opponent: player 5. Idol by floating model. Enemy gold unavailable. b11 less clear.",
+ "about": "Opponent: player 5. Idol by floating model. Enemy gold unavailable. b11 less clear. Corrected December 27: the unit read as Vayne is Locke, the same figure agrim named in the other game (4-1). Enemy gold for Gambler's Blade from the interest markers beside their bench: 20 to 29, taken as 25.",
  "patch": "19.2b",
  "stage": 4,
  "arena": "visitor",
@@ -135,7 +135,7 @@
     "col": 5
    },
    {
-    "champion": "Vayne",
+    "champion": "Locke",
     "star": 1,
     "row": 1,
     "col": 1
@@ -157,7 +157,8 @@
    "idol": {
     "row": 1,
     "col": 4
-   }
+   },
+   "gold": 25
   }
  }
 }

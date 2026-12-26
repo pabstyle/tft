@@ -1,6 +1,6 @@
 {
  "name": "Game 15, December 26, round 2-5",
- "about": "Opponent: player 4. Only three green units. b41 purple fan or bow. Unclear extra crop at +3 s. b41 name can't be read.",
+ "about": "Opponent: player 4. Only three green units. b41 purple fan or bow. Unclear extra crop at +3 s. b41 name can't be read. Corrected December 27: b41 named by agrim.",
  "patch": "19.2b",
  "stage": 2,
  "arena": "visitor",
@@ -41,7 +41,7 @@
   ],
   "units": [
    {
-    "champion": null,
+    "champion": "Varus",
     "star": 2,
     "row": 4,
     "col": 1,
