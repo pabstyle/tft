@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 26, 2026
 
+**Request 0016 for Codex: True Damage Akali's ability**
+- agrim wants to see where her cast leaves her and how units treat her during it. The [request](research/requests/0016-true-damage-akali.md) uses the five fights we already have with her, so that agrim's two new games stay unread until their predictions are saved. Her rounds there come after that, as a check.
+
 **Beach Pop's instruments, the Infernal Idol and Pentakill's ghouls join by themselves**
 - agrim: an instrument or the Idol comes with its trait, and that is the only way to get one. The sim and the app put them on the board when the trait turns on and take them off when it turns off. In the app they can be dragged to another hex, but not added or removed. The 43 recorded teams that have one keep the hexes read from the recording; they are in all sorts of places, so the hex is the player's choice and only the starting one is ours.
 - Pentakill now summons its ghouls, and the Iron Maiden at (7). The Idol has his blast at Rock (5) and his bolts at Rock (7). No recorded fight has either of those tiers, so the Maiden, blast and bolts are checked against the texts only.
