@@ -514,12 +514,13 @@ export class Fight {
     }
     if (u.roll) { this.tryCast(u); u.roll(); return; } // never stops to attack (Nunu)
     if (u.taunt && u.taunt.until > t && this.targetable(u.taunt.by)) u.target = u.taunt.by;
+    if (u.plan >= 0 && this.aboutToJump(u)) u.plan = -1;
     if (u.plan >= 0) { // the first step, planned before anyone moved. If another unit has the hex, try again a tick later on the new board
       const to = u.plan;
       if (!this.units.some(e => e.team !== u.team && this.targetable(e) && this.inRange(u, e))) { if (this.grid[to] === -1 && !(R.first_step_waits_for_shorter_way && this.shorterWayOpened(u, to))) { this.stepTo(u, to); u.plan = -1; } return; }
       u.plan = -1;
     }
-    if (!this.canHit(u, u.target)) { u.lastHit = null; if (this.chooseTarget(u) > 0 || !u.target) { if (u.canAttack || u.canMove) { u.ready = Math.min(1, u.ready); this.step(u); } if (!(u.usesMana && u.castAnywhere)) return; } }
+    if (!this.canHit(u, u.target)) { u.lastHit = null; if (this.chooseTarget(u) > 0 || !u.target) { if (this.aboutToJump(u)) { this.tryCast(u); return; } if (u.canAttack || u.canMove) { u.ready = Math.min(1, u.ready); this.step(u); } if (!(u.usesMana && u.castAnywhere)) return; } }
     if (this.tryCast(u)) return;
     if (u.canAttack && u.target && u.ready >= 1 - EPS && t >= R.first_swing_start - EPS && !(t < u.castFrom - EPS && this.aboutToCast(u)) && !(R.attack_waits_for_walker && this.walking(u, u.target))) {
       u.ready = Math.max(0, u.ready - 1);
@@ -530,6 +531,8 @@ export class Fight {
   }
   /** Full Mana, only waiting for the short delay before a cast. */
   aboutToCast(u) { return !!u.ability && u.usesMana && u.mana >= this.maxMana(u) - 1e-6 && this.time >= u.abilityBusyUntil - EPS && !(u.ability.ready && !u.ability.ready(this, u)); }
+  /** Full Mana and an ability that jumps to the target (Jax): it stays where it is until the cast instead of walking there. */
+  aboutToJump(u) { return !!u.ability?.jumps && !!u.target && this.dist(u, u.target) > 1 && this.aboutToCast(u); }
   tryCast(u) {
     if (!u.ability || !u.usesMana || u.mana < this.maxMana(u) - 1e-6 || this.time < u.abilityBusyUntil - EPS) return false;
     if (this.time < u.castFrom - EPS) return false;

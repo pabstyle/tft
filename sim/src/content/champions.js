@@ -89,8 +89,11 @@ export const CHAMPIONS = {
     },
   },
   DA_Jax19: {
-    status: 'built', notes: ['Each EDM beam goes 3 hexes past the enemy it is aimed at (guess)'],
-    cast: { time: 0.4, lock: 0.4, at: 0.5, run(S, u, t, v) { // his Mana is back and his next swing starts at 0.4 (42 casts, cast_gaps.csv)
+    // With full Mana and his target more than 1 hex away he doesn't walk, he jumps to it (agrim). One jump is timed, onto Kai'Sa in 3-3 of the second recording: he kills Draven,
+    // and the bash lands 0.47s after that attack. In 8 casts of that fight on an enemy next to him it is 0.46 to 0.50s, so jumping costs no extra time.
+    status: 'built', notes: ['Each EDM beam goes 3 hexes past the enemy it is aimed at (guess)', 'He can jump any distance, onto the free hex beside his target nearest to him, and only to a target he could also walk to (guesses)'],
+    init(S, u) { S.on(u, 'castStart', () => { if (u.target && S.dist(u, u.target) > 1) S.dash(u, S.freeHexBeside(u, u.target), 0.2); }); },
+    cast: { jumps: true, time: 0.4, lock: 0.4, at: 0.5, run(S, u, t, v) { // his Mana is back and his next swing starts at 0.4 (42 casts, cast_gaps.csv)
       if (u.edm) for (const b of S.nearest(u, S.enemies(u).filter(e => S.targetable(e)), v('EDM_NumBeams'))) S.onLine(u, b, S.dist(u, b) + 3).forEach((e, k) => S.damage(u, e, S.ap(u, v('EDM_APDamage')) * (1 - v('EDM_DamageReductionPerEnemyHit')) ** k, 'magic', 'ability', { by: 'EDM' }));
       S.heal(u, u, v('PercentHeal') * S.damage(u, t, S.ap(u, v('APDamage')), 'magic')); S.mod(u, 'as', v('ASonCast')); } },
   },

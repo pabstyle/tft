@@ -821,6 +821,14 @@ const timed = (champion, x = {}, foes = [['Sett', 1, 4]], opt = {}) => {
   for (const e of S.units.slice(1)) { e.base.hp = 1e6; S.refreshHp(e); e.canAttack = e.canMove = e.usesMana = false; e.ability = null; e.hooks = {}; e.s.armor = e.s.mr = 0; } u.base.hp = 1e6; S.refreshHp(u);
   return { S, u, run() { S.run(); const c = S.log.filter(e => e.type === 'cast' && e.u === 0).map(e => e.t); return { c, hits: n => S.log.filter(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.t > c[n] - 0.01 && e.t < (c[n + 1] ?? 99)).map(e => ({ v: e.v, t: e.t - c[n], amt: e.amt })) }; } };
 };
+test('Jax jumps to a target more than 1 hex away once his Mana is full, and only then', () => {
+  const go = (mana, foe) => { const { S, u } = timed('Jax', {}, [foe]); u.mana = mana; S.on(u, 'start', () => { u.mana = mana; }); S.run(); return { S, of: type => S.log.filter(e => e.type === type && e.u === 0), hit: S.log.find(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability') }; };
+  const far = go(30, ['Sett', 4, 4]), [cast] = far.of('cast'), [jump] = far.of('dash');
+  assert.equal(far.of('move').length, 0); near(jump.t, cast.t); assert.equal(far.of('dash').length, 1); assert.equal(DIST[jump.to][far.S.units[1].hex], 1); assert.ok(DIST[jump.from][jump.to] > 1);
+  near(far.hit.t - cast.t, 0.2, 0.04); assert.ok(far.of('damage').some(e => e.by === 'attack' && e.t > cast.t)); // he goes on attacking from there
+  const near1 = go(30, ['Sett', 1, 4]); assert.equal(near1.of('dash').length, 0); assert.ok(near1.of('cast').length); near(near1.hit.t - near1.of('cast')[0].t, 0.2, 0.04);
+  const empty = go(0, ['Sett', 4, 4]); assert.ok(empty.of('move').length > 1); assert.equal(empty.of('dash').length, 0);
+});
 test('Pyke hits at 0.3s and costs little attack time; an execute is another cast that costs no Mana', () => {
   const a = timed('Pyke'), r = a.run(); near(r.hits(0)[0].t, 0.3, 0.05);
   const b = timed('Pyke'); let mana; b.S.after(1, () => { const e = b.S.units[1]; mana = b.u.mana; e.hp = 0.09 * e.maxHp; b.S.damage(b.u, e, 1, 'true', 'item'); b.S.after(0.2, () => { assert.ok(!e.dead); assert.equal(b.u.mana, mana); }); b.S.after(0.45, () => assert.ok(e.dead)); }); b.S.run();
