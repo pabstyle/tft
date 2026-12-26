@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 26, 2026
 
+**Seven artifacts that only gave stats**
+- Aegis of Dusk, Hellfire Hatchet, Hullcrusher, Luden's Tempest, Sniper's Focus, Statikk Shiv and Titanic Hydra now do what their texts say (agrim asked for the easy ones). No recorded fight has any of them, so they are checked against the texts only; three guesses are in [sim/README.md](sim/README.md). Mittens, Fishbones, Cappa Juice and Zz'Rot Portal still give only stats.
+
 **The Manager Emblem gives Mana over time**
 - agrim saw a holder gain too little Mana per second. Our game data read the emblem's 2 Mana Regen as 2 Mana at the start of the fight, and the sim left out its other effect: 20% of the Mana spent on each cast goes to the ally in the spotlight. Both are in now. That a holder standing in the spotlight gets the 20% too is a guess. No recorded fight has this emblem, so nothing else changes. The build compared only the numbers in item stats with agrim's reference, never their names; it checks both now, and no other item differs.
 
