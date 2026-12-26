@@ -66,7 +66,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 
 **From a guide or wiki**, and not measured: `move_speed`, `targeting` and its tolerance, Tank Mana from hits (its rounding is measured), `tank_mana_cap`, `mana_overflow`, `attack_speed_cap`, `crit_overflow`, `flat_health_3_star`, everything on overtime.
 
-**Guesses never measured**, some of them only because they hardly moved win odds: `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. Fighter Attack Speed and the extra Move Speed of Fighters were guesses of this kind and turned out wrong, so expect errors here.
+**Guesses never measured**, some of them only because they hardly moved win odds: that a Manager Emblem's holder in the spotlight gets their own 20% of Mana spent, `cast_time` for champions without their own, `target_leash`, `leave_hex_when_moving`, `tick_rate`, `attacks_in_flight_hit_untargetable`, K'Sante's taunt length (1.5s), and that a stun during a wind-up loses the attack. Fighter Attack Speed and the extra Move Speed of Fighters were guesses of this kind and turned out wrong, so expect errors here.
 
 ## Dropped rules
 

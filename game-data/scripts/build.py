@@ -238,7 +238,8 @@ def build_items(raw, ref, base, live):
         out.append({
             "id": i["apiName"], "name": i["name"], "group": r.get("group"),
             "recipe": [names.get(c, c) for c in i["composition"]],
-            "stats": render(i, i.get("statLine"), "flat"), "text": text, "details": r.get("text"), "unique": i["unique"],
+            # The Manager Emblem marks its Mana Regen with the icon for plain Mana.
+            "stats": render(i, re.sub(r'(row="\w*ManaRegen" icon="icon\.)Mana"', r'\1ManaRegen"', i.get("statLine") or ""), "flat"), "text": text, "details": r.get("text"), "unique": i["unique"],
             "values": rows_by_name(i),
             "sources": stamp(i, base, i["apiName"] in live["items"], from_ref + ["group", "details"] * bool(r)),
         })

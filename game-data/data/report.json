@@ -1,6 +1,6 @@
 {
  "patch": "19.2b",
- "built": "2026-12-23",
+ "built": "2026-12-26",
  "sources": {
   "base": "snapshots/metatft/19.2.0.6144448_2026-12-15_4cadea27.json",
   "corrections": [

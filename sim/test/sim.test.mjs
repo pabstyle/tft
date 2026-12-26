@@ -243,7 +243,7 @@ test('emblems: extra effects, and the missing ones are listed', () => {
   const go = item => { const P = prepare(spec([one('Lucian', { row: 3, items: [item] })], [one('Sett'), one('Nasus', { col: 3 })]), patch, files), S = build(P, 1, true); S.run(); return { P, S, u: S.units[0], hits: S.log.filter(e => e.type === 'damage' && e.u === 0 && e.by === item) }; };
   let r = go('Swiftstriker Emblem'); assert.ok(r.hits.length > 3); near(r.hits[0].amt, 33, 0.05); // stage 4
   r = go('Frontman Emblem'); assert.ok(r.hits.length >= 1 && r.hits[0].t >= 5); for (let k = 1; k < r.hits.length; k++) assert.ok(r.hits[k].t - r.hits[k - 1].t >= 5 - 1e-6);
-  assert.deepEqual(simplified(go('Manager Emblem').P).items_with_stats_only, ['Manager Emblem']); assert.deepEqual(simplified(r.P).items_with_stats_only, []);
+  assert.deepEqual(simplified(go('Heartsteel Emblem').P).items_with_stats_only, ['Heartsteel Emblem']); assert.deepEqual(simplified(r.P).items_with_stats_only, []);
 });
 
 test("Evelynn's openings land where they did in agrim's recording", () => {
@@ -544,6 +544,12 @@ test('Giant and Mighty adds 225 Health and 10%, It\'s Me, Baby and the Manager s
 test('the Manager spotlight is in the back right corner unless the fight says otherwise, and only with 2 Managers', () => {
   const gain = (first, col, options) => { const M = board({ options, units: [{ champion: first, row: 1, col: 4 }, { champion: 'Dr. Mundo', row: 1, col: 5 }, { champion: 'Zeri', row: 4, col }] }, wall), z = M.units[2], ad = z.s.ad; M.fire(z, 'start'); return +(z.s.ad - ad).toFixed(6); };
   assert.equal(gain('Leona', 7), 0.06); assert.equal(gain('Leona', 6), 0); assert.equal(gain('Sett', 7), 0); assert.equal(gain('Leona', 6, { spotlight: { row: 4, col: 6 } }), 0.06);
+});
+test('the Manager Emblem gives 2 Mana a second, and 20% of the Mana spent to whoever stands in the spotlight', () => {
+  const hold = (items, col = 7) => { const S = board({ units: [{ champion: 'Leona', row: 1, col: 4 }, { champion: 'Yone', row: 4, col, items }, { champion: 'Dr. Mundo', row: 4, col: col === 7 ? 1 : 7 }] }, wall); return { S, u: S.units[1], hex: S.units[col === 7 ? 1 : 2] }; };
+  assert.equal(hold([]).u.s.manaRegen, 0); const own = hold(['Manager Emblem']); assert.equal(own.u.s.manaRegen, 2); assert.equal(own.u.mana, 0); // none of it at the start
+  const got = ({ S, u, hex }) => { const was = hex.mana; S.fire(u, 'cast', 30); return hex.mana - was; };
+  near(got(own), 6, 1e-9); near(got(hold(['Manager Emblem'], 1)), 6, 1e-9); assert.equal(got(hold([])), 0);
 });
 test('Strange Duet II counts only allies who stand in pairs with nobody else beside them', () => {
   const S = board({ augments: ['Strange Duet II'], units: [[1, 1], [1, 2], [1, 4], [1, 5], [1, 6], [4, 7]].map(([row, col], k) => ({ champion: ['Sett', 'Jax', 'Olaf', 'Braum', 'Illaoi', 'Zoe'][k], row, col })) }, wall), was = S.units.map(u => u.s.amp); S.fireTeam(0, 'start');

@@ -4867,7 +4867,7 @@
   "name": "Manager Emblem",
   "group": "Emblems",
   "recipe": [],
-  "stats": "250 Health 2 Mana",
+  "stats": "250 Health 2 Mana Regen",
   "text": "The holder gains the Manager trait.\nOn cast, grant the ally in the Spotlight Hex 20% of Mana spent.\nElusive - Cannot be crafted.",
   "details": "The holder gains the Manager trait. On cast, grant the ally in the Spotlight Hex 20% of Mana spent. Elusive - Cannot be crafted.",
   "unique": false,
