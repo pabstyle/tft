@@ -117,6 +117,7 @@ export const ITEMS = {
     const k = v('MRSteal'), p = v('MRDamagePercent') * (1 + v('StageScalingModifier') * (S.stage - 1));
     S.every(u, v(u.items.includes('Aegis of Dawn') ? 'DawnFrequency' : 'Frequency'), () => { const l = S.enemiesNear(u, 1); for (const e of l) { S.mod(e, 'mr', -k); S.mod(u, 'mr', k); } for (const e of l) S.damage(u, e, p * u.s.mr, 'magic', 'item', { by: 'Aegis of Dusk' }); });
   },
+  DA_Artifact_Fishbones(S, u, v) { S.mod(u, 'range', v('BaseRangeIncrease')); u.randomAttacks = true; }, // each attack picks any enemy in range (agrim)
   DA_Artifact_HellfireHatchet(S, u, v) {
     const p = v('PercentHPDamage'), k = v('AttackSpeedPerMissingHealthPercent'), step = v('MissingHealthInterval'); let has = 0;
     S.on(u, 'hit', (e, a) => S.damage(u, e, p * u.maxHp * share(a), 'physical', 'item', { by: 'Hellfire Hatchet' }));
