@@ -25,6 +25,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - A kill by one of its bolts sends out two more (agrim). The sim had guessed it doesn't. agrim finds the Statikk Shiv guess reasonable and leaves Aegis of Dusk until there is footage of it. The saved predictions stay as they are.
 - The app now says that a taunt overriding Fishbones is unconfirmed, on the item and in the fight's list of what's simplified. The sim already did it, and agrim is pretty sure it's right, because a taunt is crowd control that overrides normal targeting.
 
+**Request 0022 for Codex: how units change place between 4.5 and 10 seconds**
+- [The request](research/requests/0022-moves-after-the-opening.md) covers 124 units in 34 fights of the two new games, also units that may not move at all.
+
 **Request 0019 for Codex: where four champions are when they cast**
 - agrim wants the places of units later in the opening looked at next. [The request](research/requests/0019-where-abilities-land.md) asks for 85 casts of Kayn, Briar, Lucian and Qiyana in the older recordings.
 
