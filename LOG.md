@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**The two games Codex read are in the scoring tool** (its review asked for this)
+- `node tools/mechanics.mjs --games` in `sim/` scores all 41 openings and 35 results, by starting hex. It keeps the blind reading and the later corrections apart, and `--follow` takes casts, deaths and the places at 4.5s from the recording ([sim/README.md](sim/README.md)).
+- Where movement stands on them: first steps 92%, first targets 81%, and units off their first hex in the right place in 79% at 4.5s, 69% at 7s and 58% at 10s. With `--follow` 85% at 7s. In 36 of 41 fights a first target or first step is the first thing to go wrong, so first targets are next.
+- [Request 0024](research/requests/0024-attacks-while-the-target-is-away.md) asks Codex what attackers do while their target is away from its hex.
+
 **Two engine bugs fixed after Codex's review of the last days' work** (pull request 115)
 - Nidalee stayed in the air for the rest of a fight if nobody was left for her last pounce, and a route could take a step too many or name an end it couldn't reach. The scores of all recorded fights stay the same.
 - `mechanics.mjs --first` also names an attack that was off before the first wrong decision, and "opening target" is now called "target at 2.5s", which is what it measures.

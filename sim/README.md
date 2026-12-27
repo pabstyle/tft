@@ -15,6 +15,8 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node tools/mechanics.mjs --before origin/main          # before and after a change, from single hits down to winners: use this to accept or drop a rule
     node tools/mechanics.mjs --noise                       # how much moves by luck alone, to read a before and after against
     node tools/mechanics.mjs --first                       # the first thing that goes wrong in every recorded fight
+    node tools/mechanics.mjs --games                       # the same for games 15 and 16, read hex by hex by Codex. Goes with --before, --noise and --first
+    node tools/mechanics.mjs --games --follow              # the same with casts, deaths and the places at 4.5s as recorded, so only later movement is the sim's
     node tools/attack_gaps.mjs OUT.csv FOLDER=BARS         # time between attacks, from Mana bars
     node tools/windups.mjs --role Fighter                  # how late each first attack is, standing or after walking, and the wind-up it gives in seconds
     node tools/walk_speed.mjs                              # how fast units walk in the recordings, by role

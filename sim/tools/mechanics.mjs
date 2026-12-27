@@ -5,6 +5,9 @@
 //   node tools/mechanics.mjs --before origin/main --after '{"cast_time":1}'
 //   node tools/mechanics.mjs --first                              the earliest difference in every fight, which is where to look next
 //   node tools/mechanics.mjs --noise                              the same code with other luck: how much moves without any change. Read better / worse against it
+//   node tools/mechanics.mjs --games                              the games Codex read hex by hex (15 and 16) instead of the older ones. Goes with everything above
+//     --reading first                                             as handed in blind, without the corrections made later
+//     --follow                                                    casts, deaths and the places at 4.5s as recorded: only how units move after that is still the sim's
 // --runs 40   --only 23d/5-3,24b/6-5   --changed: list each measurement that moved
 //
 // The five levels are Astra's, passed on by agrim. The further down, the more unrelated errors can produce or hide the same number:
@@ -13,7 +16,7 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync, symlinkSync
 import { execFileSync } from 'node:child_process';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism, tmpdir } from 'node:os';
-import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import { playHexGame, readHexGames } from './hex_games.mjs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SIM = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), FIGHTS = path.join(SIM, '../vod-fights');
 const FOLDERS = ['blind_2026-12-23', 'blind_2026-12-23b', 'blind_2026-12-23c', 'blind_2026-12-23d', 'blind_2026-12-24', 'blind_2026-12-24b'], PANEL = ['R2', 'R3', 'R4', 'R5', 'R6', 'R7'];
@@ -76,7 +79,8 @@ export async function simulate({ root = SIM, rules = {}, runs, firstSeed = 1, jo
   const load = f => import(pathToFileURL(path.join(root, f)).href);
   const [{ prepare, build }, { loadPatch, loadRules }, { X, Y, DIST }, { addExtras, LATE_ITEMS, TRUE_DAMAGE }] = await Promise.all(['src/setup.js', 'src/load.js', 'src/hex.js', 'predictions/extras.mjs'].map(load));
   const nearestHex = p => { let b = 0, d = 9; for (let h = 0; h < X.length; h++) { const k = Math.hypot(X[h] - p[0], Y[h] - p[1]); if (k < d) { d = k; b = h; } } return b; };
-  for (const { id, folder, round, real } of jobs) {
+  for (const { id, folder, round, real, hexes, follow } of jobs) {
+    if (hexes) { done({ id, rows: playHexGame({ prepare, build, addExtras, patch: loadPatch('19.2b'), rulesFile: loadRules(), X, Y }, { folder, round, real, follow }, JSON.parse(readFileSync(path.join(FIGHTS, folder, `${round}.json`))), { runs, firstSeed, rules }) }); continue; }
     if (LATE_ITEMS?.[folder]?.[round]) { done({ id, rows: [] }); continue; } // agrim leaves these rounds out
     const spec = addExtras(JSON.parse(readFileSync(path.join(FIGHTS, folder, `${round}.json`))), folder, round), side = TRUE_DAMAGE?.[folder]?.[round];
     if (side) spec.b.options = { ...(spec.b.options ?? {}), trueDamageSide: side };
@@ -182,10 +186,11 @@ export async function runSide(side, jobs, runs) {
   })));
   return out;
 }
-const KINDS = [[1, 'first attack'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'target at 2.5s'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [3, 'place at 2.5s'], [3, 'place at 4.5s'], [3, 'time between casts'], [3, 'order of deaths'],
-  [4, 'time of death'], [4, 'damage total'], [4, 'blocked total'], [4, 'healing and shields total'], [4, 'length'], [5, 'lives or dies'], [5, 'winner']];
+const KINDS = [[1, 'first attack'], [1, 'first attack lands'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'first target'], [2, 'first target, one of two'], [2, 'target at 2.5s'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [2, 'first cast, Tanks'], [2, 'first cast, others'],
+  [3, 'still on its first hex'], [3, 'place at 2.5s'], [3, 'place at 4.5s'], [3, 'place at 7s'], [3, 'place at 10s'], [3, 'time between casts'], [3, 'order of deaths'],
+  [4, 'time of death'], [4, 'Health at 5s'], [4, 'Health at 10s'], [4, 'Health at 15s'], [4, 'damage at 5s'], [4, 'damage at 10s'], [4, 'damage total'], [4, 'blocked total'], [4, 'healing and shields total'], [4, 'length'], [5, 'lives or dies'], [5, 'winner']];
 const LEVELS = ['', '1. Direct observations', '2. Single decisions', '3. Sequences', '4. Totals', '5. Outcomes (never a reason for a rule)'];
-const UNIT = { 'first attack': 's', 'time between attacks': 's', 'first cast': 's', 'time between casts': 's', 'time of death': 's', length: 's' };
+const UNIT = { 'first attack': 's', 'first attack lands': 's', 'time between attacks': 's', 'first cast': 's', 'first cast, Tanks': 's', 'first cast, others': 's', 'time between casts': 's', 'time of death': 's', length: 's' };
 const tidy = (kind, x) => x == null ? '' : UNIT[kind] ? `${x.toFixed(2)}s` : `${(100 * x).toFixed(0)}%`;
 
 function table(sides, names) {
@@ -204,7 +209,7 @@ function table(sides, names) {
 function shared(sides, kind) {
   return sides.map(s => s.map((rows, i) => { const walks = new Set(sides.flatMap(x => (x[i] ?? []).filter(r => r.kind === kind && !r.still).map(r => r.key))); return rows.filter(r => r.kind === kind && walks.has(r.key)); }));
 }
-const ENOUGH = { 'first attack': 0.03, 'time between attacks': 0.03 }; // seconds: about one reading step. Casts and deaths need 0.15
+const ENOUGH = { 'first attack': 0.03, 'first attack lands': 0.03, 'time between attacks': 0.03 }; // seconds: about one reading step. Casts and deaths need 0.15
 /** Measurements of one kind that moved clearly closer to the recording, and further away. */
 export function compare(before, after, kind) {
   const better = [], worse = [], [old, now] = shared([before, after], kind);
@@ -225,7 +230,8 @@ export const earlierAttack = rows => { const t = earliest(rows)[0]?.t ?? 99; ret
 
 async function main() {
   const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; }, runs = +opt('--runs', 40), only = opt('--only')?.split(',');
-  const jobs = readRecordings().filter(j => !only || only.includes(`${j.folder.slice(14)}/${j.round}`)), temps = [];
+  const games = args.includes('--games'), all = games ? readHexGames(FIGHTS, { first: opt('--reading') === 'first', follow: args.includes('--follow') }) : readRecordings();
+  const jobs = all.filter(j => !only || only.includes(`${j.folder.slice(14)}/${j.round}`)), temps = [];
   const side = x => {
     if (x == null) return { root: SIM, rules: {} }; if (x.startsWith('{')) return { root: SIM, rules: JSON.parse(x) };
     const dir = mkdtempSync(path.join(tmpdir(), 'sim-')); temps.push(dir); execFileSync('sh', ['-c', 'git -C "$1" archive "$2" sim | tar x -C "$3"', '-', path.join(SIM, '..'), x, dir]); symlinkSync(FIGHTS, path.join(dir, 'vod-fights'));
@@ -239,7 +245,7 @@ async function main() {
       for (const [i, l] of now.map((rows, i) => [i, earliest(rows)]).filter(([, l]) => l.length).sort((a, b) => a[1][0].t - b[1][0].t)) console.log(`| ${name(i)} | ${l[0].t.toFixed(1)}s | ${l[0].what} | ${l.slice(1, 4).map(r => `${r.what} (${r.t.toFixed(1)}s)`).join(', ')} | ${(a => a ? `${a.what} at ${a.t.toFixed(1)}s, by ${a.off.toFixed(2)}s` : '')(earlierAttack(now[i]))} |`);
       console.log(`\nNothing different: ${now.map((rows, i) => rows.length && !earliest(rows).length ? name(i) : null).filter(Boolean).join(', ') || 'no fight'}`); return;
     }
-    console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. All of them have been used for tuning, so this is no blind result.\n`);
+    console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. ${games ? 'Read blind, but rules have been changed because of them since' : 'All of them have been used for tuning'}, so this is no blind result.\n`);
     table(sides, args.includes('--noise') ? ['Other seeds', 'Now'] : sides.length > 1 ? ['Before', 'After'] : ['Now']);
     if (args.includes('--changed') && sides.length > 1) for (const [, kind] of KINDS) { const [b, w] = compare(...sides, kind); for (const [word, l] of [['better', b], ['worse', w]]) for (const { i, was, now: r } of l) console.log(`${word}: ${name(i)} ${r.what}, ${was.off != null ? `off by ${tidy(kind, was.off)}, now ${tidy(kind, r.off)}` : `right in ${(100 * was.ok).toFixed(0)}% of runs, now ${(100 * r.ok).toFixed(0)}%`}`); }
   } finally { for (const d of temps) rmSync(d, { recursive: true, force: true }); }

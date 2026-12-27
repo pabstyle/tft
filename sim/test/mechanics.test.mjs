@@ -1,5 +1,7 @@
 // The comparison tool's own tests (agrim's review, December 25): the tool decides about rules, so it has to be shown to measure what it says.
 import test from 'node:test'; import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { fromSeat } from '../src/hex.js';
+import { hexName, hexNumber, measureHexGame, playHexGame, readHexGames } from '../tools/hex_games.mjs';
 import { compare, earlierAttack, earliest, kinds, matchHits, measure, simulate, readRecordings } from '../tools/mechanics.mjs';
 
 const jobs = readRecordings(), pick = l => jobs.filter(j => l.includes(`${j.folder.slice(14)}/${j.round}`)), RUNS = 6;
@@ -56,4 +58,35 @@ test('the report of the first difference also names an attack that was off befor
   const { rows } = made({ late: 0.3, dies: 5 }), attack = earlierAttack(rows); // the first decision that is off comes much later than the first attack
   assert.equal(attack.kind, 'first attack'); assert.ok(attack.t < earliest(rows)[0].t); assert.ok(earliest(rows).every(r => r.level > 1));
   assert.equal(earlierAttack(made({ dies: 5 }).rows), undefined);
+});
+
+// The games read hex by hex (--games).
+const FIGHTS_DIR = fileURLToPath(new URL('../../vod-fights', import.meta.url)), hexJobs = (o = {}, l = ['5-2', '6-5']) => readHexGames(FIGHTS_DIR, o).filter(j => j.folder.endsWith('26') && l.includes(j.round));
+test('every unit in the readings stands on the board, under the same name', async () => {
+  const all = readHexGames(FIGHTS_DIR), out = await play(all, { runs: 1 }); assert.equal(all.length, 41); assert.ok(out.every(rows => rows.length > 20)); // a unit that isn't there is an error
+  for (const h of Array(56).keys()) assert.equal(hexNumber(hexName(h)), h);
+  assert.deepEqual([[4, 7], [2, 5]].flatMap(([r, c]) => [0, 1].map(team => hexName(fromSeat(team, r, c)))), ['A47', 'E47', 'A25', 'E25']);
+});
+test('the readings as handed in blind stay apart from the later corrections', () => {
+  const [now, first] = [false, true].map(f => readHexGames(FIGHTS_DIR, { first: f }).find(j => j.folder.endsWith('26b') && j.round === '4-3').real.units.E27); // Lillia, corrected by 0022
+  assert.deepEqual(first.places['4.5'], ['A35']); assert.deepEqual(now.places['4.5'], ['A36']); assert.deepEqual(first.places['1'], now.places['1']);
+});
+test('hex by hex, a sim that does what was recorded is right in every row, and an error shows up where it was put', () => {
+  const unit = { unit: 'Sett', target: ['E14'], hits: 0.5, step: 'A25', places: { 0.4: ['A25'], 1: ['A25', 'A15'], 2.5: ['A15'], 7: ['A15'], 10: 'dead' }, dies: 9, casts: [3, 6], damage: { 5: 300, end: 700 }, health: { 5: 80 } }, real = { winner: 'a', length: 20, units: { A35: unit } };
+  const run = (o = {}) => { const s = { name: 'Sett', role: 'Tank', target: two('E14'), lands: two(0.6), step: two('A25'), places: { 0.4: two('A35'), 1: two('A15'), 2.5: two('A15'), 4.5: two('A15'), 7: two('A15'), 10: two('dead') }, casts: two([3.1, 6.1]), died: two(9.1), total: two(700), damage: { 5: two(300), 10: two(0) }, health: { 5: two(80), 10: two(0), 15: two(0) }, ...o }; return measureHexGame(real, { A35: s }, { folder: '', runs: 4, lengths: two(20.1), wins: 1 }); };
+  const wrong = o => run(o).filter(r => r.ok < 0.5).map(r => r.kind).sort(); assert.equal(run().length, 15); assert.deepEqual(wrong(), []);
+  assert.deepEqual(wrong({ target: two('E15') }), ['first target']); assert.deepEqual(wrong({ lands: two(0.8) }), ['first attack lands']); assert.deepEqual(wrong({ died: two(11) }), ['time of death']); assert.deepEqual(wrong({ casts: two([4.1, 7.1]) }), ['first cast, Tanks']);
+  assert.deepEqual(wrong({ places: { 0.4: two('A25'), 1: two('A35'), 2.5: two('A35'), 4.5: two('A35'), 7: two('A15'), 10: two('dead') } }), ['place at 1s', 'place at 2.5s']);
+  assert.throws(() => measureHexGame(real, {}, { folder: '', runs: 4, lengths: two(20), wins: 1 }), /no unit on A35/);
+});
+test('with --follow, casts, deaths and the places at 4.5s are the recorded ones', async () => {
+  const [job] = hexJobs({ follow: true }, ['6-5']), load = f => import(`../${f}`), [{ prepare, build }, { loadPatch, loadRules }, { X, Y }, { addExtras }] = await Promise.all(['src/setup.js', 'src/load.js', 'src/hex.js', 'predictions/extras.mjs'].map(load));
+  let last; const spy = (...a) => (last = build(...a)); playHexGame({ prepare, build: spy, addExtras, patch: loadPatch('19.2b'), rulesFile: loadRules(), X, Y }, job, JSON.parse(readFileSync(`${FIGHTS_DIR}/${job.folder}/6-5.json`)), { runs: 1, firstSeed: 1, rules: {} });
+  let casts = 0, deaths = 0;
+  for (const u of last.units.filter(u => job.real.units[hexName(u.startHex)])) {
+    const r = job.real.units[hexName(u.startHex)], real = r.casts?.[0], cast = last.log.find(e => e.type === 'cast' && e.u === u.i)?.t;
+    if (r.dies != null && r.dies + 0.2 < last.time) { assert.ok(Math.abs(u.stats.diedAt - r.dies - 0.1) < 0.05, `${u.name} dies at ${u.stats.diedAt}, really ${r.dies}`); deaths++; }
+    if (real != null && !r.castsUnsure && cast != null) { assert.ok(cast > real, `${u.name} casts at ${cast}, really ${real}`); casts++; }
+  }
+  assert.ok(deaths > 5 && casts > 5, `${deaths} deaths, ${casts} casts`);
 });
