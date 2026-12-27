@@ -42,6 +42,9 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | `attack_windup` (0.33s) and `attack_windup_tank` (0.40s), for the rest | The middle of the champions with a few readings each | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
 | Where Kayn and Briar end when they cast | Kayn, agrim's rule, where his swipe hits the most enemies: 29 of 29 casts where he can hit two, 7 of 9 where he can only hit one. Briar 13 of 20 casts read blind by Codex. Whom Briar picks: the farthest by hexes within 3, 19 of 20, ties a guess ([0019](../research/discussion/0019-where-abilities-land.md)) | 2 |
+| Where Lucian, Rakan and Nidalee go when they cast | Lucian, agrim's idea, away from all enemies together: 43 of 48 casts, 4 of them read blind. Rakan and his clones, the free hex with the most enemies beside it: 6 of 6 landings. Nidalee's second to fourth pounce: 10 of 15 on rounds kept for the test, 4 of 15 before ([0022](../research/discussion/0022-moves-after-the-opening.md)) | 2 |
+| Aurora's blink, Zac's spring back, Rell landing on a target that has died | 2, 3 and 2 casts, read blind by Codex (0022) | 2, few cases |
+| After a kill, on to the closest enemy by hexes | About 22 of 24 walks from 4.5 to 10s, read blind by Codex (0022) | 2 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
 | `stun_interrupts_cast` | 9 of 9 stunned casts carried on | 2 |
 | `range_multiplier` | Where units stop and walk, 30 fights | 2 |
@@ -60,7 +63,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | Jax jumps when his Mana is full and his target is more than 1 hex away | agrim's rule. That a jump costs no extra time rests on one jump: damage 0.47s after his last attack, against 0.46 to 0.50 in 8 casts without one (damage panel, 3-3 of the second recording). How far and where he lands are guesses, asked in [0018](../research/requests/0018-jax-casts.md). It is rare, 67 of 5,314 casts in the sim's runs of recorded fights, and moves far fewer readings than luck does | 1, one case |
 | Locke lands behind the farthest enemy, not in front | 12 of 14 landings, 10 of 12 in normal games, none held back ([readings](../vod-fights/locke_landing_2026-12-26.md)) | 2 |
 | A full targeting tie goes to less Health | 42 of 67 openings, read blind by Codex ([0012](../research/discussion/0012-first-targets-2.md)), and 7 of 10 ties read earlier. Better than a coin, but not the real rule. More gold gets 43 of 58 and isn't clearly better | 2, weak |
-| Bard's wave through most enemies, Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
+| Bard's wave through most enemies, who gets Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
 | Pentakill's ghouls hit like a 1-star at every step | Their row in the damage panel, 11 fights: 2,502 in all, 2,456 in the sim, though single fights are off by about a third. In 4-1 of the Kayle game, the one at (5), 290 against 322; 2-star ghouls would do about 480. It isn't certain that the row holds only their attacks | 4, weak |
 

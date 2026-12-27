@@ -863,9 +863,30 @@ test("Taliyah's rocks land about 0.4s apart, and her third cast is a wave from b
   const foes = [['Sett', 1, 4], ['Zoe', 4, 4]], r = timed('Taliyah', { row: 3 }, foes).run(), rocks = r.hits(0).slice(0, 3); near(rocks[1].t - rocks[0].t, 0.415, 0.05);
   const wave = r.hits(2), front = wave.find(h => h.v === 1), back = wave.find(h => h.v === 2); assert.ok(back.t > 1.9 && back.t < 2.35, `${back.t}`); assert.ok(front.t > 2.3 && front.t < 2.7, `${front.t}`);
 });
-test('Nidalee pounces four times, never twice running on one enemy', () => {
+test('Zac lands on his target, hurts everyone around it and springs back', () => {
+  const { S, run } = timed('Zac', {}, [['Sett', 1, 4], ['Zoe', 2, 4]]), [home, sett, zoe] = S.units.map(u => u.hex), r = run(), d = S.log.filter(e => e.type === 'dash' && e.u === 0).slice(0, 2); assert.equal(DIST[home][zoe], 2);
+  assert.deepEqual([d[0].from, d[0].to, d[1].from, d[1].to], [home, sett, sett, home]); assert.deepEqual(r.hits(0).map(h => h.v).sort(), [1, 2]);
+});
+test('Aurora blinks away 0.27s into her cast and is back at 1.5, on her own hex', () => {
+  const { S, u, run } = timed('Aurora', { row: 3 }, [['Sett', 1, 4], ['Zoe', 1, 5], ['Neeko', 1, 6]]), home = u.hex, r = run(), d = S.log.filter(e => e.type === 'dash' && e.u === 0).slice(0, 2);
+  near(d[0].t - r.c[0], 0.27, 0.04); near(d[1].t - r.c[0], 1.5, 0.04); assert.equal(d[1].to, home); assert.equal(u.hex, home); assert.equal(r.hits(0).length, 3); near(r.hits(0)[0].t, 0.87, 0.04);
+});
+test('Rakan lands on the free hex with the most enemies beside it', () => {
+  const { S, run } = timed('Rakan', { row: 1 }, [['Sett', 1, 4], ['Zoe', 3, 2], ['Neeko', 3, 3], ['Lux', 4, 2]]), foes = S.units.slice(1, 5).map(e => e.hex), beside = h => foes.filter(f => DIST[h][f] === 1).length; run();
+  const d = S.log.find(e => e.type === 'dash' && e.u === 0), free = [...Array(N).keys()].filter(h => !foes.includes(h)); assert.equal(beside(d.to), Math.max(...free.map(beside)));
+});
+test('Mounted, Rell lands on the hex of a target that has just died', () => {
+  const { S, u, run } = timed('Rell', {}, [['Sett', 1, 4], ['Zoe', 1, 3]]); let at; S.after(3, () => S.damage(S.units[2], u, 0.6 * u.hp, 'true')); S.on(u, 'cast', () => { if (u.mounted && at === undefined) { at = u.target.hex; const e = u.target; S.after(0.3, () => { e.hp = 1; S.damage(u, e, 1e5, 'true'); }); } });
+  run(); const d = S.log.find(e => e.type === 'dash' && e.u === 0); assert.equal(d.to, at);
+});
+test('Nidalee pounces on her target, then the closest new enemies near it, then her target again, and lands back on her own hex', () => {
   const l = timed('Nidalee', { row: 3 }, [['Sett', 1, 4], ['Zoe', 1, 3], ['Neeko', 2, 4]]).run().hits(0).slice(0, 4); assert.equal(l.length, 4);
-  for (let k = 1; k < 4; k++) assert.notEqual(l[k].v, l[k - 1].v); near(l[3].t, 1.75, 0.08);
+  near(l[3].t, 1.66, 0.08); assert.equal(l[3].v, l[0].v); assert.equal(new Set(l.map(e => e.v)).size, 3);
+  // Two hexes from her target she lands beside it in the end. Beside it she comes back to where she was.
+  for (const far of [true, false]) {
+    const { S, run } = timed('Nidalee', { row: far ? 2 : 1 }, [['Sett', 1, 4], ['Zoe', 1, 3], ['Neeko', 2, 4]]), foes = S.units.slice(1).map(e => e.hex), home = S.units[0].hex; run();
+    const d = S.log.filter(e => e.type === 'dash' && e.u === 0).slice(0, 5); assert.equal(d[0].from, home); assert.deepEqual([d[0].to, d[3].to], [foes[0], foes[0]]); assert.equal(DIST[d[4].to][foes[0]], 1); if (!far) assert.equal(d[4].to, home);
+  }
 });
 test("Rell's speakers blast four times, but only at enemies next to her", () => {
   const h = timed('Rell', {}, [['Sett', 1, 4], ['Zoe', 3, 4]]).run().hits(0); assert.equal(h.length, 4); assert.ok(h.every(x => x.v === 1)); near(h[0].t, 0.3, 0.05); near(h[3].t, 3.4, 0.08);
@@ -908,10 +929,10 @@ test('Olaf lands his next attack about 1.1s after he is back at full Health', ()
   const { S, u } = timed('Olaf'); S.after(3, () => S.damage(S.units[1], u, 1e9, 'true', 'item')); S.run();
   const at = S.log.find(e => e.type === 'revive').t, hit = S.log.find(e => e.type === 'damage' && e.u === 0 && e.t > at); near(hit.t - at, 1.9, 0.1);
 });
-test('With one enemy to hit, Kayn moves to the nearest other hex beside it; Lucian dashes 2 to 4 hexes along his row', () => {
+test('With one enemy to hit, Kayn moves to the nearest other hex beside it; Lucian dashes 2 to 4 hexes along his row or further back', () => {
   const dashes = (c, x, foes) => { const { S, run } = timed(c, x, foes); run(); return S.log.filter(e => e.type === 'dash' && e.u === 0); };
   const k = dashes('Kayn')[0]; near(Math.hypot(X[k.to] - X[k.from], Y[k.to] - Y[k.from]), 1, 0.01);
-  for (const d of dashes('Lucian', { row: 2 }).slice(0, 1)) { const n = Math.abs(d.to - d.from); assert.equal((d.to / 7) | 0, (d.from / 7) | 0); assert.ok(n >= 2 && n <= 4, `${n}`); }
+  for (const d of dashes('Lucian', { row: 2 }).slice(0, 1)) { assert.ok((d.to / 7 | 0) <= (d.from / 7 | 0)); assert.ok(DIST[d.from][d.to] >= 2 && DIST[d.from][d.to] <= 4); }
 });
 test('Kayn moves to where his swipe hits the most enemies, and stays if he already stands there', () => {
   let seen = 0; const lineUp = (from, a, b) => Math.abs((X[a] - X[from]) * (Y[b] - Y[from]) - (Y[a] - Y[from]) * (X[b] - X[from])) < 0.3 && DIST[from][b] === 2;

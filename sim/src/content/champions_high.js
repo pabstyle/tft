@@ -109,10 +109,16 @@ export const HIGH = {
   },
   DA_Aurora19: {
     status: 'built', notes: ['Her best line is the one that hits the most enemies from any free hex within 4', 'Enemies still go for the hex she blinks back to'],
-    cast: { time: 1.8, at: 0.87 / 1.8, run(S, u, _t, v) { // fourth recording: the blast lands at 0.87, Mana is back at 1.8
-      const hexes = [u.hex]; for (let h = 0; h < N; h++) if (S.grid[h] === -1 && DIST[u.hex][h] <= v('MaximumHexMove')) hexes.push(h);
-      const b = bestLine(S, u, hexes, 99); if (!b) return; const big = b.hit.slice().sort((p, q) => q.hp - p.hp).slice(0, 2);
-      for (const e of b.hit) S.damage(u, e, S.ap(u, v(big.includes(e) ? 'PrimaryDamageAP' : 'AOEDamageAP')), 'magic');
+    // Request 0022: she blinks 0.25 to 0.3s after her Mana empties and is back at 1.5. Fourth recording: the blast lands at 0.87, Mana is back at 1.8.
+    cast: { time: 1.8, at: 0, run(S, u, _t, v) {
+      later(S, u, 0.27, () => {
+        const hexes = [u.hex]; for (let h = 0; h < N; h++) if (S.grid[h] === -1 && DIST[u.hex][h] <= v('MaximumHexMove')) hexes.push(h);
+        const b = bestLine(S, u, hexes, 99); if (!b) return; if (b.hex !== u.hex) { S.hover(u, b.hex, 0.05); later(S, u, 1.23, () => S.hover(u, u.hex, 0.05)); }
+        later(S, u, 0.6, () => {
+          const hit = S.onLine(b.from, b.to, 99), big = hit.slice().sort((p, q) => q.hp - p.hp).slice(0, 2);
+          for (const e of hit) S.damage(u, e, S.ap(u, v(big.includes(e) ? 'PrimaryDamageAP' : 'AOEDamageAP')), 'magic');
+        });
+      });
     } },
   },
   DA_Garen19: {
@@ -207,7 +213,7 @@ export const HIGH = {
     cast: { time: 1.63, at: 0.45 / 1.63, run(S, u, t, v) { // fourth recording: nails at 0.45, 0.78 and 1.12, beside the target at 1.13, his hit at 1.27
       const l = S.enemiesNear(u, v('SearchHexRange')).filter(e => S.targetable(e)), far = l.length ? S.farthest(u, l) : t, line = S.onLine(u, far, S.dist(u, far)); if (!line.includes(far)) line.push(far);
       repeat(S, u, 3, 0.335, () => { for (const e of line) if (!e.dead) { S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); u.nails.set(e, (u.nails.get(e) ?? 0) + 1); } });
-      later(S, u, 0.68, () => { const e = live(S, u, far); if (!e) return; const h = S.freeHexBehind(u, e); if (h >= 0) S.dash(u, h, 0.1); later(S, u, 0.14, () => { if (!e.dead) S.damage(u, e, S.ap(u, v('FinalAPDamage')), 'magic'); }); });
+      later(S, u, 0.68, () => { const e = live(S, u, far); if (!e) return; let h = S.freeHexBehind(u, e); if (h < 0) h = S.freeHexNear(e.hex); if (h >= 0) S.dash(u, h, 0.1); later(S, u, 0.14, () => { if (!e.dead) S.damage(u, e, S.ap(u, v('FinalAPDamage')), 'magic'); }); });
     } },
   },
   DA_Mel19: {
@@ -315,10 +321,13 @@ export const HIGH = {
     } },
   },
   DA_Zac19: {
-    status: 'built', notes: ['He leaps to a free hex beside his target'],
+    status: 'built', notes: [],
+    // Request 0022, three casts: he lands on his target, hits everyone around it and springs back to his own hex, or beside the target if he came from further off.
     cast: { noTarget: true, time: 3, at: 0, run(S, u, _t, v) { // third recording: the landing hits at 2.45, Mana is back at 3.0
       const d = v('ChargeDuration'); S.durability(u, v('Durability'), d); healOver(S, u, S.ap(u, v('HealAP')) + v('HealHPPercent') * u.maxHp, v('HealPercentInitial'), d, v('HealTickRate'));
-      later(S, u, d, () => { const e = live(S, u, u.target ?? u); if (!e) return; jumpTo(S, u, e, 0.45); later(S, u, 0.45, () => { for (const k of adjacent(S, u, v('HexRangeAOE'))) { knock(S, u, k, v('KnockupDuration')); S.damage(u, k, S.ap(u, v('DamageAP')), 'magic'); } }); });
+      later(S, u, d, () => { const e = live(S, u, u.target ?? u); if (!e) return; const at = e.hex; S.hover(u, at, 0.45); u.target = u.prevTarget = e;
+        later(S, u, 0.45, () => { for (const k of S.enemiesNear(u, v('HexRangeAOE'), at)) { knock(S, u, k, v('KnockupDuration')); S.damage(u, k, S.ap(u, v('DamageAP')), 'magic'); } });
+        later(S, u, 0.75, () => { if (e.dead || S.dist(u, e) <= 1) S.hover(u, u.hex, 0.25); else { u.hover = undefined; jumpTo(S, u, e, 0.25); } }); });
     } },
   },
 
@@ -423,19 +432,25 @@ export const HIGH = {
   },
   DA_Nidalee19: {
     // agrim: she doesn't drop aggro. She only gets out of reach by jumping away.
-    status: 'built', notes: ['Which enemy within 2 hexes she pounces on next is random (guess)', 'All 3 flowers hit everyone within 1 hex of her target (guess)'], ownTrait: true,
+    status: 'built', notes: ['All 3 flowers hit everyone within 1 hex of her target (guess)'], ownTrait: true,
     init(S, u, v) {
       u.human = away => { if (!u.cougar) return; u.cougar = false; S.mod(u, 'range', 5); u.base.maxMana += v('CougarManaReduction'); if (away) { let best = -1, b = -1; for (let h = 0; h < N; h++) if (S.grid[h] === -1 && DIST[u.hex][h] <= 4) { const d = Math.min(...S.enemies(u).map(e => Math.hypot(X[h] - e.x, Y[h] - e.y))); if (d > b) { b = d; best = h; } } if (best >= 0) S.dash(u, best, 0.4); } S.ev('form', { v: u.i, name: 'Human Form' }); };
       S.on(u, 'taken', () => { if (u.cougar && u.hp > 0 && S.frac(u) < v('HealthThresholdHuman')) S.after(S.dt, () => { if (!u.dead) u.human(true); }); });
     },
-    // Read December 24: pounces land at 0.2, 0.7, 1.2 and 1.75, never twice running on one enemy, and Mana is back at 1.25. As a human her javelin leaves at 0.55, lands at 0.9 and the flowers go off 0.9 later.
+    // Read December 24: Mana is back at 1.25. Request 0022: pounces land at 0.12, 0.59, 1.10 and 1.66. As a human her javelin leaves at 0.55, lands at 0.9 and the flowers go off 0.9 later.
     cast: { time: 1.25, at: 0, run(S, u, t, v) {
       if (S.frac(u) > v('HealthThresholdCougar')) {
         if (!u.cougar) { u.cougar = true; S.mod(u, 'range', -5); u.base.maxMana -= v('CougarManaReduction'); S.ev('form', { v: u.i, name: 'Cougar Form' }); }
-        const n = Math.min(20, v('NumPounces')); let last = null; S.keepCasting(u, 0.5 * n - 0.75);
-        later(S, u, 0.2, () => repeat(S, u, n, 0.52, k => {
-          const e0 = last && !last.dead ? last : live(S, u, t); if (!e0) return; const l = S.enemiesNear(u, v('PounceSearchRadius'), e0.hex).filter(e => e !== last && S.targetable(e)), e = !last || !l.length ? e0 : l[(S.rand() * l.length) | 0];
-          last = e; jumpTo(S, u, e, 0.2); S.damage(u, e, S.ap(u, v('PounceDamageAP')) * (1 + v('ExtraDamagePercentPerPounce') * k), 'magic');
+        // Request 0022, 14 casts: first her target, then enemies within 2 hexes of it whom she hasn't hit, the closest to the last one first, and with the last pounce back to her
+        // target if it lives. She lands on them, keeps her own hex and goes back there, or takes the hex of the last one if it has died.
+        const n = Math.min(20, v('NumPounces')), hit = new Set(); let last = null; S.keepCasting(u, 0.5 * n - 0.75);
+        later(S, u, 0.12, () => repeat(S, u, n, 0.515, k => {
+          const first = S.targetable(t) ? t : null, from = last ?? u, l = S.enemiesNear(u, v('PounceSearchRadius'), t.hex).filter(e => e !== last && !hit.has(e) && S.targetable(e));
+          const e = (k === 0 || k === n - 1) && first ? first : S.nearest(from, l)[0] ?? first ?? live(S, u, t); if (!e) return;
+          hit.add(e); last = e; S.hover(u, e.hex, 0.2); u.target = u.prevTarget = e; S.damage(u, e, S.ap(u, v('PounceDamageAP')) * (1 + v('ExtraDamagePercentPerPounce') * k), 'magic');
+          if (k === n - 1) later(S, u, 0.1, () => {
+            if (last.dead && S.grid[last.hex] === -1) S.dash(u, last.hex, 0.15); else if (S.dist(u, last) > 1) { u.hover = undefined; jumpTo(S, u, last, 0.15); } else S.hover(u, u.hex, 0.15);
+          });
         }));
       } else {
         S.heal(u, u, S.ap(u, v('HealAP')));
@@ -497,8 +512,8 @@ export const HIGH = {
     },
     cast: { time: 1.1, at: 0, run(S, u, t, v) {
       const x = () => v('PercentArmorMRSpeakerDamage') * u.resist();
-      if (u.mounted) { // slam at 0.78, Mana back at 1.23 (one cast, read December 24)
-        S.keepCasting(u, 1.23); later(S, u, 0.78, () => { const c = live(S, u, t); if (!c) return; const at = c.hex; S.damage(u, c, x() * v('SlamSingleTargetDamageMultOfConeDamage'), 'magic'); const l = S.enemiesNear(u, 2, at); if (l.length) split(S, u, l, x() * v('SlamDamageMultOfConeDamage'), 'magic'); }); return;
+      if (u.mounted) { // slam at 0.78, Mana back at 1.23 (one cast, read December 24). If her target has just died she lands on its hex (15's 6-5 and 6-6, request 0022)
+        S.keepCasting(u, 1.23); later(S, u, 0.65, () => { if (t.dead && S.grid[t.hex] === -1) S.dash(u, t.hex, 0.13); }); later(S, u, 0.78, () => { const c = live(S, u, t); if (!c) return; const at = c.hex; S.damage(u, c, x() * v('SlamSingleTargetDamageMultOfConeDamage'), 'magic'); const l = S.enemiesNear(u, 2, at); if (l.length) split(S, u, l, x() * v('SlamDamageMultOfConeDamage'), 'magic'); }); return;
       }
       // Four blasts, at 0.30 and then every 1.03s, all around her but only on enemies next to her (two casts, read December 24).
       S.shield(u, u, S.ap(u, v('ShieldAmount')), v('ShieldDuration')); later(S, u, 0.3, () => repeat(S, u, v('ShieldDuration'), 1.03, () => { for (const e of adjacent(S, u)) S.damage(u, e, x(), 'magic'); }));
@@ -597,7 +612,9 @@ export const HIGH = {
     },
     // Clones cast on their own Mana (own casts, 3-3).
     cast: { time: 0.9, at: 0, run(S, u, t, v) { // read December 24: he is there as the bar empties, feathers hit from 0.2 to 0.7, Mana back at 0.5 to 1.2
-      const best = open(S, u).map(e => ({ e, n: S.enemiesNear(u, 2, e.hex).length - DIST[u.hex][e.hex] * 0.1 })).sort((a, b) => b.n - a.n)[0]?.e ?? t; jumpTo(S, u, best, 0.1);
+      // To the biggest clump (agrim): the free hex with the most enemies within 1, then within 2, then the nearest. Fits all six landings of request 0022, his clones' too.
+      const at = h => { const l = S.enemies(u); return l.filter(e => DIST[h][e.hex] <= 1).length * 1e4 + l.filter(e => DIST[h][e.hex] <= 2).length * 100 - Math.hypot(X[h] - u.x, Y[h] - u.y); };
+      let best = u.hex; for (let h = 0; h < N; h++) if (S.grid[h] === -1 && at(h) > at(best)) best = h; if (best !== u.hex) S.dash(u, best, 0.1);
       later(S, u, 0.2, () => { const l = S.enemiesNear(u, u.clone ? 1 : 2), n = v('NumFeathers'); if (!u.clone) for (const e of l) knock(S, u, e, v('KnockupDuration')); repeat(S, u, n, 0.5 / n, k => { const o = l.filter(e => !e.dead), e = o[k % Math.max(1, o.length)]; if (e) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); }); });
     } },
   },

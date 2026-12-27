@@ -4,8 +4,8 @@ Made by `node tools/abilities.mjs` from the notes in the code, so change those a
 
 Every champion's ability runs in the sim with the numbers of the patch. This lists what the ability text and the recordings don't settle yet, or what is left out. "Built" doesn't mean checked against many fights: `tools/score_all.py --champions` shows how far off each one still is.
 
-- **20 of 94 have nothing open.**
-- 62 are built, with at least one guess left.
+- **21 of 94 have nothing open.**
+- 61 are built, with at least one guess left.
 - 12 are partly built.
 - 0 with something open are in no recording.
 
@@ -49,7 +49,7 @@ None.
 | Illaoi | 2 | She only has her Platinum Durability if the fight says so (options.stacks: { Illaoi: 1 }) | 1st: agrim 2-1, 2-2, 2-3, 2-5<br>2nd: agrim 2-2, 2-3, 2-5, 3-1 and 11 more<br>Sona: enemy 3-3, 5-1, 6-3<br>Ionic Spark: enemy 3-2<br>Baron Nashor: agrim 2-1, 2-2, 2-3, 2-5 and 6 more; enemy 2-2, 3-2, 4-1, 4-5 and 1 more<br>Gu Feng: agrim 3-1, 3-2, 3-3, 3-5 and 10 more; enemy 2-1, 4-1<br>Kayle: agrim 3-5; enemy 3-2, 4-5 |
 | Jax | 2 | Each EDM beam goes 3 hexes past the enemy it is aimed at (guess).<br>He can jump any distance, onto the free hex beside his target nearest to him, and only to a target he could also walk to (guesses) | 1st: enemy 3-1<br>2nd: enemy 3-3, 4-1, 4-5, 5-1 and 1 more<br>Sona: agrim 2-1, 2-2, 2-3, 5-2 and 5 more; enemy 3-5, 4-3, 4-5, 5-3 and 1 more<br>Ionic Spark: enemy 3-3, 4-2, 5-1<br>Gu Feng: agrim 3-2, 3-3, 3-5; enemy 2-6 |
 | Karthus | 2 | A recast goes to whoever he targets next | 1st: agrim 2-5, 3-1; enemy 2-3<br>Ionic Spark: enemy 3-5<br>Baron Nashor: agrim 2-1, 2-2, 2-3<br>Gu Feng: agrim 2-1, 2-2; enemy 2-3, 4-3<br>Kayle: agrim 3-2, 3-3, 3-5, 3-6; enemy 2-1, 3-5 |
-| Lucian | 2 | Which way he dashes along his row, and how far (2 to 4 hexes), is random (guess).<br>He goes forward 2 hexes when no enemy is within 3 and no ally is in front of him (guess: seen only late, with his front line gone or enemies far off) | Sona: enemy 3-3, 4-2, 6-2<br>Ionic Spark: enemy 3-2, 4-2<br>Baron Nashor: enemy 4-2<br>Gu Feng: agrim 4-3, 4-5, 5-1, 5-2 and 4 more; enemy 2-2, 4-1, 5-5<br>Kayle: enemy 2-5, 3-1, 4-6, 5-5 and 6 more<br>1st (another player's board) |
+| Lucian | 2 | He goes forward 2 hexes when no enemy is within 3 and no ally is in front of him (guess: seen only late, with his front line gone or enemies far off) | Sona: enemy 3-3, 4-2, 6-2<br>Ionic Spark: enemy 3-2, 4-2<br>Baron Nashor: enemy 4-2<br>Gu Feng: agrim 4-3, 4-5, 5-1, 5-2 and 4 more; enemy 2-2, 4-1, 5-5<br>Kayle: enemy 2-5, 3-1, 4-6, 5-5 and 6 more<br>1st (another player's board) |
 | Lulu | 2 | Whimsy goes to the ally who has dealt the most damage. It fits all 10 casts read, but so does the damage dealer with the most items.<br>Wild Growth goes to the Tank with the most items. It fits all 6 casts read, but other rules might too. It is not the ally with the lowest share of Health | Ionic Spark: enemy 4-3<br>Gu Feng: enemy 2-5, 3-2, 3-5, 5-2 and 1 more<br>Tocker's: agrim 1-10, 1-9, 2-1, 2-2 and 1 more |
 | Lux | 2 | The second beam goes to the enemy nearest her target | 2nd: enemy 2-5<br>Ionic Spark: agrim 3-1, 3-2, 3-3, 3-5<br>Baron Nashor: agrim 3-1, 3-2, 3-3, 3-5 and 13 more<br>Gu Feng: enemy 2-1<br>Kayle: enemy 2-2, 4-2 |
 | Nasus | 2 | The field stays where he cast it. His heals showed 45 in a real fight, not the 50 the data gives | 1st: enemy 2-2<br>2nd: enemy 3-3, 5-1<br>Sona: enemy 3-5, 4-5, 5-3<br>Ionic Spark: enemy 3-1<br>Baron Nashor: enemy 2-3, 4-3<br>Gu Feng: agrim 2-1; enemy 3-6, 5-1, 5-5<br>Kayle: enemy 2-6, 4-6, 6-1, 6-3 and 3 more<br>Tocker's: agrim 2-2, 2-3 |
@@ -78,7 +78,6 @@ None.
 | Yone | 4 | 60% of the strikes hit his target and the rest the 2 enemies near it | 2nd: enemy 4-1, 4-5, 4-6, 5-2<br>Ionic Spark: enemy 4-5, 5-2<br>Baron Nashor: enemy 4-3, 5-1, 5-5, 6-1<br>Gu Feng: agrim 4-3, 4-5, 5-1, 5-2<br>Kayle: enemy 4-1, 4-3, 5-2<br>Tocker's: agrim 2-10, 2-9, 3-1, 3-10 and 8 more |
 | Yorick | 4 | The zone stays where he cast it, and the final note lands with the last heal, 2s in (guess).<br>He does not attack during the solo (guess) | 2nd: enemy 3-6, 4-2<br>Ionic Spark: enemy 4-2, 4-6, 5-3, 5-5 and 1 more<br>Kayle: agrim 4-1, 4-2, 4-3, 4-5 and 12 more; enemy 5-6 |
 | Yuumi | 4 | A disc deals its damage at once. The stack topples on the 5th disc | Sona: enemy 6-2<br>Baron Nashor: enemy 4-1, 4-5, 5-2<br>Gu Feng: agrim 4-3, 4-5, 5-1, 5-2 and 4 more; enemy 4-5<br>1st (another player's board) |
-| Zac | 4 | He leaps to a free hex beside his target | Sona: enemy 3-6, 4-6, 5-5<br>Ionic Spark: enemy 5-6, 6-1<br>Kayle: enemy 4-2 |
 | Akali (True Damage) | 5 | If her target dies partway she goes on to the nearest enemy (unknown, agrim is unsure too: in 4-5 she went for Draven, not the nearest to the one who died).<br>The bomb lands 0.4s after she comes back. The recording puts it between 0.25 and 0.7s | 2nd: enemy 4-1, 4-5, 5-2<br>Kayle: enemy 5-1, 5-3 |
 | Aphelios | 5 | A split bolt hits enemies up to 0.3 hexes from its path, and only one bolt of a split hits the same enemy (guesses) | 2nd: enemy 4-6<br>Baron Nashor: enemy 4-3, 5-1, 5-5, 6-1<br>Kayle: enemy 5-2 |
 | Gwen | 5 | The 3 rows her snip covers are by eye.<br>Her cone is 60 degrees either side.<br>Allies count as inside the Mist while they stand next to her | Ionic Spark: agrim 4-5, 4-6, 5-1, 5-2 and 5 more<br>Baron Nashor: enemy 5-3, 5-6, 6-3 |
@@ -86,7 +85,7 @@ None.
 | Lee Sin | 5 | A combo longer than three moves starts over 2.5s after the last slam (guess).<br>The bonus true damage is 4 times the punch | Sona: enemy 6-3<br>Gu Feng: agrim 5-1, 5-2, 5-3, 5-5 and 2 more<br>Kayle: enemy 5-1, 5-5, 6-2 |
 | Miss Fortune | 5 | It bounces off enemies like a ball off a round post.<br>The edges it turns at are half a hex outside the board, which fits the times of its first turns | 2nd: enemy 4-5, 5-2<br>Ionic Spark: agrim 4-6, 5-1, 5-2, 5-3 and 4 more<br>Baron Nashor: enemy 6-3<br>Kayle: enemy 5-3, 5-5, 6-2 |
 | Mordekaiser | 5 | He casts once, since his new attacks last for the rest of the fight.<br>The claw line is 5 hexes wide (read as at least 5).<br>The 40% Durability lasts 1.5s (guess) | Ionic Spark: enemy 4-6, 5-5, 6-2<br>Gu Feng: enemy 4-3 |
-| Nidalee | 5 | Which enemy within 2 hexes she pounces on next is random (guess).<br>All 3 flowers hit everyone within 1 hex of her target (guess) | Sona: enemy 4-6, 5-5 |
+| Nidalee | 5 | All 3 flowers hit everyone within 1 hex of her target (guess) | Sona: enemy 4-6, 5-5 |
 | Pyke | 5 | An execute is a whole extra cast that waits for the one before it (inferred from one).<br>He ends up back where he was after an execute | Baron Nashor: agrim 5-2<br>Tocker's: agrim 2-5 |
 | Rell | 5 | How long she pauses her attacks when she casts unmounted (1.1s) is a guess | 2nd: enemy 4-2<br>Sona: agrim 6-1<br>Ionic Spark: agrim 3-6, 4-1, 4-2, 4-3; enemy 5-3<br>Baron Nashor: agrim 6-3<br>Gu Feng: agrim 5-5, 5-6, 6-1 |
 | Taliyah | 5 | Her wave is 3 hexes wide (by eye) and takes the line that hits the most enemies (guess).<br>She can still be attacked where she stood while she is away with the wave (guess).<br>She comes back to the free hex of her back row nearest to where the wave leaves the board (guess) | Sona: enemy 4-6, 5-5 |
@@ -99,4 +98,4 @@ None.
 
 ## Nothing open
 
-Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Braum, Draven, Galio, Malzahar, Senna, Swain, Alune, Garen, Jinx, Thresh, Xayah, Twisted Fate.
+Gnar, Katarina, Lillia, Yunara, Ashe, Gragas, Renekton, Amumu, Braum, Draven, Galio, Malzahar, Senna, Swain, Alune, Garen, Jinx, Thresh, Xayah, Zac, Twisted Fate.
