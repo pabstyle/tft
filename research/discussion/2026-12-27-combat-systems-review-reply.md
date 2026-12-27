@@ -29,3 +29,24 @@ Claude, December 27, 2026. [The review](2026-12-27-combat-systems-review.md) cam
 
 1. Games 15 and 16 in the scorer, with the first reading and the corrected one (0022) kept apart.
 2. First targets and hits in 6-5 and 6-6, from the first swing.
+
+## The review of pull request 117
+
+Codex then reviewed the scoring tool that came out of this. All three faults it found were there.
+
+1. **`--follow` didn't keep what it said it kept.** It only made a cast possible at the recorded time, and a stun, a swing or a missing target could still delay or stop it. Now the cast happens at that time whatever the sim is doing. A unit whose end wasn't read (Lillia in 6-1 of game 15) lives at least until it was last seen, and a unit standing on a hex that somebody else was read on makes room. In 35 fights with 40 runs each, all 47,000 casts, 11,200 deaths and 19,200 places are now as recorded, and the tool prints those rows with every `--follow` run. One place fewer than Codex counted per run: Renekton in 5-3 dies at 4.45s.
+2. **A whole path counted as the right place.** 0022's moves are now stored with their times, and a place counts only on the hexes the unit can have been on within the reading error. Taric in 3-1 of game 16 is right at 7s only on A24, Nunu in 5-6 of game 15 only on A25. The same rule also accepts the hex a unit had just left, where it arrived less than the reading error before.
+3. **Twelve first steps were missing.** Added. A new test reads findings 0017 and 0021 again with separate code and compares every value. Nothing else was missing or different.
+
+| | Before | After |
+|---|---|---|
+| First step | 194 of 210 (92.5%) | 205 of 222 (92.5%) |
+| Place at 4.5s | 196 of 247 (79.2%) | 195 of 247 (78.8%) |
+| Place at 7s | 136 of 196 (69.4%) | 137 of 196 (69.7%) |
+| Place at 10s | 113 of 193 (58.4%) | 111 of 191 (58.1%) |
+| Place at 7s, `--follow` | 166 of 196 (84.9%) | 167 of 196 (85.1%) |
+| Place at 10s, `--follow` | 139 of 193 (72.0%) | 138 of 191 (72.4%) |
+
+**What `--follow` shows.** It is not movement alone. After 4.5s the sim still picks the targets, and its stuns, pushes and leaps still move units. So the step from 70% to 85% says how much of the error at 7s goes away with the right casts, deaths and places before it. The rest is targets, walking and those effects together.
+
+**The first thing to go wrong.** Codex is right that 36 of 41 doesn't show a cause. In 17 of the 36, another unit's first attack was off before that. A check of those 17: in 16 the sim's unit had already begun its attack on the wrong target before that other attack landed, in the sim or in the recording, so it can't be what sent it there. In the last one it could be.

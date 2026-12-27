@@ -12,9 +12,9 @@
       "E15": {"unit": "Gragas", "target": ["A15"], "sure": "fairly sure", "hits": 0.8, "places": {"0.4": ["E15"], "1": ["E15"], "2.5": ["E15"], "4.5": ["E15"], "7": "dead", "10": "dead"}, "dies": 4.95, "casts": [4.6], "damage": {"5": 38, "10": 38, "end": 38}}
     },
     "corrected": {
-      "A15": {"places": {"7": ["E14", "E24", "E35"]}},
-      "A25": {"places": {"7": ["A14", "A24", "A25", "A26"]}},
-      "E27": {"places": {"10": ["A37", "A36"]}}
+      "A15": {"places": {"7": ["E14", "E24", "E35"]}, "legs": [{"how": "walk", "sure": true, "at": [[6.55, "E14"], [6.95, "E24"], [7.4, "E35"]]}]},
+      "A25": {"places": {"7": ["A14", "A24", "A25", "A26"]}, "legs": [{"how": "walk", "sure": true, "at": [[6.5, "A14"], [6.9, "A24"], [7.3, "A25"], [7.8, "A26"]]}]},
+      "E27": {"places": {"10": ["A37", "A36"]}, "legs": [{"how": "leap", "sure": true, "at": [[6.2, "A15"], [6.6, "A37"]]}, {"how": "leap", "sure": true, "at": [[9.95, "A37"], [10.3, "A36"]]}]}
     }},
   "3-2": {"read": "opening and result", "winner": "a", "length": 21.541,
     "units": {
@@ -30,6 +30,9 @@
       "E14": {"unit": "Sett", "target": ["A25"], "sure": "fairly sure", "hits": 0.8, "step": "A15", "places": {"0.4": ["A15"], "1": ["A15"], "2.5": ["A15"], "4.5": ["A15"], "7": ["A15"], "10": ["A15"]}, "dies": 11.65, "casts": [10.4], "damage": {"5": 59, "10": 129, "end": 207}, "health": {"10": 65}},
       "E13": {"unit": "Elise", "target": ["A25"], "sure": "fairly sure", "hits": 0.8, "step": "A16", "places": {"0.4": ["A16"], "1": ["A16"], "2.5": ["A16"], "4.5": ["A16"], "7": ["A16"], "10": "dead"}, "dies": 9.45, "casts": [4.3], "damage": {"5": 108, "10": 165, "end": 165}, "health": {"5": 50}},
       "E15": {"unit": "Amumu", "target": ["A35"], "sure": "fairly sure", "hits": 1.1, "step": "A14", "places": {"0.4": ["A14"], "1": ["A14"], "2.5": ["A14"], "4.5": ["A14"], "7": ["A14"], "10": ["A14"]}, "dies": 15.85, "casts": [11.3], "damage": {"5": 87, "10": 208, "end": 552}, "health": {"5": 85, "10": 75, "15": 15}}
+    },
+    "corrected": {
+
     }},
   "3-3": {"read": "opening and result", "winner": "a", "length": 18.642,
     "units": {
@@ -45,6 +48,9 @@
       "E11": {"unit": "Gragas", "target": ["A35"], "sure": "fairly sure", "hits": 2.5, "step": "E12", "places": {"0.4": ["E12"], "1": ["E13"], "2.5": ["A24"], "4.5": ["A24"], "7": ["A24"], "10": ["A24"]}, "dies": 12.55, "casts": [11.7], "damage": {"5": 46, "10": 91, "end": 114}, "health": {"5": 70, "10": 35}},
       "E12": {"unit": "Annie", "target": ["A26"], "sure": "fairly sure", "hits": 0.95, "step": "A17", "places": {"0.4": ["A17"], "1": ["A17"], "2.5": ["A17"], "4.5": ["A17"], "7": ["A17"], "10": ["A17"]}, "dies": 12.95, "casts": [9.4], "damage": {"5": 95, "10": 336, "end": 553}, "health": {"5": 70, "10": 30}},
       "E14": {"unit": "Olaf", "target": ["A25"], "sure": "fairly sure", "hits": 0.65, "step": "A15", "places": {"0.4": ["A15"], "1": ["A15"], "2.5": ["A15"], "4.5": ["A15"], "7": ["A15"], "10": ["A15"]}, "dies": 16.75, "casts": [], "damage": {"5": 105, "10": 210, "end": 318}, "health": {"5": 100, "10": 75, "15": 45}}
+    },
+    "corrected": {
+
     }},
   "3-5": {"read": "opening and result", "winner": "a", "length": 27.375,
     "units": {
@@ -61,6 +67,9 @@
       "E36": {"unit": "Elise", "target": ["A25"], "sure": "fairly sure", "hits": 1.6, "step": "E25", "places": {"0.4": ["E25"], "1": ["A14", "E15"], "2.5": ["A14"], "4.5": ["A14"], "7": ["A14"], "10": ["A14"]}, "dies": 18.25, "casts": [13.1], "damage": {"5": 51, "10": 143, "end": 321}, "health": {"5": 100, "10": 60, "15": 50}},
       "E35": {"unit": "Gragas", "target": ["A26"], "sure": "fairly sure", "hits": 1.35, "step": "E24", "places": {"0.4": ["E24"], "1": ["E23"], "2.5": ["E23"], "4.5": ["E23"], "7": ["E23"], "10": ["E23"]}, "dies": 19.75, "casts": [14.8], "damage": {"5": 76, "10": 183, "end": 535}, "health": {"5": 100, "10": 80, "15": 65}},
       "E15": {"unit": "Annie", "target": ["A25"], "sure": "fairly sure", "hits": 0.8, "step": "E14", "places": {"0.4": ["E14"], "1": ["E14"], "2.5": ["E14"], "4.5": ["E14"], "7": ["E14"], "10": ["E14"]}, "dies": 17.35, "casts": [3.7, 8.4, 15.6], "damage": {"5": 310, "10": 706, "end": 1263}, "health": {"5": 80, "10": 40, "15": 10}}
+    },
+    "corrected": {
+
     }},
   "3-6": {"read": "opening and result", "winner": "a", "length": 22.508,
     "units": {
@@ -77,6 +86,9 @@
       "E14": {"unit": "Braum", "target": ["A25"], "sure": "fairly sure", "hits": 0.85, "step": "A15", "places": {"0.4": ["A15"], "1": ["A15"], "2.5": ["A15"], "4.5": ["A15"], "7": ["A15"], "10": ["A15"]}, "dies": 17.95, "casts": [14.4], "damage": {"5": 77, "10": 146, "end": 318}, "health": {"5": 100, "10": 80, "15": 65}},
       "E15": {"unit": "Illaoi", "target": ["A25"], "sure": "fairly sure", "hits": 1.25, "step": "A14", "places": {"0.4": ["A14"], "1": ["A24"], "2.5": ["A24"], "4.5": ["A24"], "7": ["A24"], "10": ["A24"]}, "dies": 14.75, "casts": [12.4], "damage": {"5": 63, "10": 125, "end": 240}, "health": {"5": 100, "10": 65}},
       "E12": {"unit": "Gragas", "target": ["A26"], "sure": "fairly sure", "hits": 0.9, "step": "A17", "places": {"0.4": ["A17"], "1": ["A17"], "2.5": ["A17"], "4.5": "dead", "7": "dead", "10": "dead"}, "dies": 4.45, "casts": [4.4], "damage": {"5": 58, "10": 58, "end": 58}}
+    },
+    "corrected": {
+
     }},
   "4-1": {"read": "opening only",
     "units": {
@@ -111,7 +123,8 @@
       "E14": {"unit": "Annie", "target": ["A25"], "sure": "fairly sure", "hits": 0.85, "step": "A15", "places": {"0.4": ["A15"], "1": ["A15"], "2.5": ["A15"], "4.5": ["A15"], "7": ["A15"], "10": ["A15"]}, "dies": 12.55, "casts": [7.5], "damage": {"5": 49, "10": 120, "end": 152}, "health": {"10": 15}}
     },
     "corrected": {
-      "E13": {"places": {"7": ["E13", "A16"]}}
+      "E47": {"legs": [{"how": "walk", "sure": true, "at": [[6.85, "E45"], [7.3, "E36"]]}, {"how": "dash", "sure": true, "at": [[7.35, "E36"], [7.5, "E44"]]}]},
+      "E13": {"places": {"7": ["E13", "A16"]}, "legs": [{"how": "walk", "sure": true, "at": [[6.85, "E13"], [7.3, "A16"]]}]}
     }},
   "4-3": {"read": "opening and result", "winner": "b", "length": 22.209,
     "units": {
@@ -129,7 +142,7 @@
       "E13": {"unit": "Leona", "target": ["A25"], "sure": "fairly sure", "hits": 0.8, "step": "A16", "places": {"0.4": ["A16"], "1": ["A16"], "2.5": ["A16"], "4.5": "dead", "7": "dead", "10": "dead"}, "dies": 4.45, "casts": [2.3], "damage": {"5": 241, "10": 241, "end": 241}}
     },
     "corrected": {
-      "E27": {"places": {"4.5": ["A36"]}}
+      "E27": {"places": {"4.5": ["A36"]}, "legs": [{"how": "leap", "sure": true, "at": [[5.85, "A36"], [6.2, "A16"]]}, {"how": "leap", "sure": true, "at": [[9.05, "A16"], [9.45, "A36"]]}]}
     }},
   "4-5": {"read": "opening and result", "winner": "b", "length": 24.841,
     "units": {
@@ -148,6 +161,9 @@
       "E11": {"unit": "Locke", "target": ["A45"], "sure": "fairly sure", "step": "E12", "places": {"0.4": ["E12"], "1": ["E14"], "2.5": ["A44"], "4.5": ["A44"], "7": ["A26"], "10": ["A44"]}, "lives": true, "casts": [4.8, 7.9, 11.6], "damage": {"end": 1171}, "health": {"5": 100, "10": 90}},
       "E12": {"unit": "Galio", "target": ["A26"], "sure": "fairly sure", "hits": 0.85, "step": "A17", "places": {"0.4": ["A17"], "1": ["A17"], "2.5": ["A17"], "4.5": ["A17"]}, "dies": 13.85, "casts": [3.4]},
       "E16": {"unit": "Olaf", "target": ["A45"], "sure": "fairly sure", "hits": 2.0, "step": "A13", "places": {"0.4": ["A13"], "1": ["A34", "A23"], "2.5": ["A35"], "4.5": ["A35"], "7": ["A35"], "10": ["A35"]}, "dies": 10.55, "casts": [], "damage": {"end": 189}, "health": {"10": 45}}
+    },
+    "corrected": {
+      "E11": {"legs": [{"how": "blink", "sure": false, "at": [[5.95, "A44"], [5.95, "A26"]]}, {"how": "blink", "sure": false, "at": [[8.9, "A26"], [9.0, "A44"]]}]}
     }},
   "4-6": {"read": "opening and result", "winner": "b", "length": 18.225,
     "units": {
@@ -165,6 +181,10 @@
       "E14": {"unit": "Locke", "target": ["A15"], "sure": "fairly sure", "hits": 0.5, "places": {"0.4": ["E14"], "1": ["E14"], "2.5": ["E14"], "4.5": ["A46"], "7": ["E14"], "10": ["A46"]}, "dies": 16.55, "casts": [2.5, 5.3, 8.8, 11.5, 14.7], "damage": {"end": 4538}, "health": {"5": 50, "10": 40, "15": 30}},
       "E12": {"unit": "Galio", "target": ["A26"], "sure": "fairly sure", "hits": 0.8, "step": "A16", "places": {"0.4": ["A16"], "1": ["A16"], "2.5": ["A16"], "4.5": "dead"}, "casts": [], "damage": {"end": 71}},
       "E13": {"unit": "Olaf", "target": ["A15"], "sure": "fairly sure", "hits": 0.4, "places": {"0.4": ["E13"], "1": ["E13"], "2.5": ["E13"], "4.5": ["E13"]}, "casts": [], "damage": {"end": 93}}
+    },
+    "corrected": {
+      "A26": {"legs": [{"how": "walk", "sure": true, "at": [[5.15, "A16"], [null, "A25"], [6.0, "A24"]]}]},
+      "E14": {"legs": [{"how": "blink", "sure": false, "at": [[6.4, "A46"], [6.45, "E14"]]}, {"how": "blink", "sure": false, "at": [[9.85, "E14"], [10.0, "A46"]]}]}
     }},
   "5-1": {"read": "opening and result", "winner": "a", "length": 21.008,
     "units": {
@@ -184,6 +204,7 @@
       "E14": {"unit": "Annie", "target": ["A14"], "sure": "fairly sure", "hits": 0.5, "places": {"0.4": ["E14"], "1": ["E14"], "2.5": ["E14"], "4.5": ["E14"], "7": ["E47"], "10": ["E44"]}, "dies": 17.45, "casts": [3.1, 5.8, 8.6, 12.2, 14.7], "damage": {"5": 67, "10": 302, "end": 417}, "health": {"5": 100, "10": 100, "15": 100}}
     },
     "corrected": {
+      "A22": {"legs": [{"how": "walk", "sure": true, "at": [[4.35, "A22"], [4.8, "A13"]]}, {"how": "walk", "sure": true, "at": [[7.5, "A13"], [7.9, "E15"]]}]},
       "E14": {"places": {"7": ["E14"], "10": ["E14"]}}
     }},
   "5-2": {"read": "opening and result", "winner": "a", "length": 23.242,
@@ -207,6 +228,10 @@
     },
     "corrected": {
       "A14": {"places": {"7": ["A14"]}},
+      "A22": {"legs": [{"how": "walk", "sure": true, "at": [[7.9, "A22"], [8.35, "A13"]]}]},
+      "A21": {"legs": [{"how": "charge", "sure": true, "at": [[7.7, "A12"], [7.9, "E17"]]}, {"how": "walk", "sure": true, "at": [[8.65, "E17"], [9.1, "E16"]]}]},
+      "E36": {"legs": [{"how": "roll", "sure": true, "at": [[9.25, "E43"], [null, "E42"], [9.45, "E41"]]}]},
+      "E15": {"legs": [{"how": "leap", "sure": true, "at": [[6.15, "E15"], [6.75, "A14"]]}, {"how": "recoil", "sure": true, "at": [[7.05, "A14"], [7.3, "E15"]]}]},
       "E31": {"places": {"4.5": ["E13"]}}
     }},
   "5-3": {"read": "opening and result", "winner": "a", "length": 23.225,
@@ -229,6 +254,7 @@
       "E16": {"unit": "Olaf", "target": ["A22"], "sure": "fairly sure", "hits": 0.75, "step": "A13", "places": {"0.4": ["A13"], "1": ["A13"], "2.5": ["A13"]}, "casts": []}
     },
     "corrected": {
+      "E14": {"legs": [{"how": "blink", "sure": false, "at": [[6.5, "A32"], [6.5, "A13"]]}]},
       "E13": {"places": {"10": ["A15"]}}
     }},
   "5-5": {"read": "opening and result", "winner": "a", "length": 27.642,
@@ -252,7 +278,11 @@
       "E14": {"unit": "Shyvana", "target": ["A14"], "sure": "fairly sure", "hits": 0.6, "places": {"0.4": ["E14"], "1": ["E14"], "2.5": ["E14"], "4.5": ["E14"], "7": ["E14"], "10": ["E14", "E24"]}, "dies": 21.55, "casts": [2.1, 5.1, 8.2, 16.1, 20.0], "damage": {"end": 2521}, "health": {"5": 55, "10": 45, "15": 40}}
     },
     "corrected": {
-      "E44": {"places": {"10": ["E44"]}}
+      "A22": {"legs": [{"how": "walk", "sure": true, "at": [[9.65, "A13"], [10.05, "E16"]]}]},
+      "A21": {"legs": [{"how": "leap", "sure": true, "at": [[7.45, "E16"], [null, "E15"], [8.05, "A14"]]}, {"how": "recoil", "sure": true, "at": [[8.35, "A14"], [8.6, "E15"]]}]},
+      "E44": {"places": {"10": ["E44"]}, "legs": [{"how": "portal", "sure": true, "at": [[8.8, "E44"], [8.8, "E32"]]}, {"how": "portal", "sure": true, "at": [[10.05, "E32"], [10.05, "E44"]]}]},
+      "E41": {"legs": [{"how": "walk", "sure": true, "at": [[7.7, "E41"], [8.15, "E31"]]}]},
+      "E34": {"legs": [{"how": "dash", "sure": true, "at": [[8.15, "E23"], [null, "E14"], [null, "A14"], [null, "A24"], [8.4, "A34"]]}]}
     }},
   "5-6": {"read": "opening and result", "winner": "b", "length": 24.008,
     "units": {
@@ -274,6 +304,9 @@
       "E14": {"unit": "Swain", "target": ["A14"], "sure": "fairly sure", "hits": 0.5, "places": {"0.4": ["E14"], "1": ["E14"], "2.5": ["E14"], "4.5": ["E14"], "7": ["E14"], "10": ["E14"]}, "lives": true, "casts": [5.4, 18.0], "damage": {"end": 651}, "health": {"5": 80, "10": 55, "15": 30}},
       "E12": {"unit": "Galio", "target": ["A33"], "sure": "fairly sure", "hits": 1.7, "step": "A16", "places": {"0.4": ["A16"], "1": ["A25", "A24"], "2.5": ["A24"], "4.5": ["A24"], "7": ["A24"], "10": ["A24"]}, "lives": true, "casts": [11.9], "damage": {"end": 499}, "health": {"5": 100, "10": 85, "15": 80}},
       "E11": {"unit": "Olaf", "target": ["A47"], "sure": "fairly sure", "hits": 1.9, "step": "A17", "places": {"0.4": ["A17"], "1": ["A27", "A37"], "2.5": ["A37"], "4.5": ["A37"], "7": ["A37"], "10": ["A37"]}, "lives": true, "casts": [], "damage": {"end": 1481}, "health": {"5": 95, "10": 70, "15": 40}}
+    },
+    "corrected": {
+      "E15": {"legs": [{"how": "blink", "sure": false, "at": [[6.8, "A32"], [6.85, "E15"]]}]}
     }},
   "6-1": {"read": "opening and result", "winner": "a", "length": 29.275,
     "units": {
@@ -296,8 +329,8 @@
       "E15": {"unit": "Shyvana", "target": ["A14"], "sure": "fairly sure", "hits": 0.5, "places": {"0.4": ["E15"], "1": ["E15"], "2.5": ["E15"], "4.5": ["E15"], "7": ["E15"], "10": ["E15"]}, "dies": 22.85, "casts": [2.2, 5.7, 9.0, 15.2, 21.4], "damage": {"5": 71, "10": 737, "end": 2517}, "health": {"5": 50, "10": 40, "15": 30}}
     },
     "corrected": {
-      "A22": {"places": {"4.5": ["A13", "E15"]}},
-      "E35": {"places": {"10": ["E24", "E15", "A13", "A23", "A33"]}}
+      "A22": {"places": {"4.5": ["A13", "E15"]}, "legs": [{"how": "leap", "sure": true, "at": [[4.35, "A13"], [5.0, "E15"]]}, {"how": "recoil", "sure": true, "at": [[5.3, "E15"], [5.5, "A13"]]}]},
+      "E35": {"places": {"10": ["E24", "E15", "A13", "A23", "A33"]}, "legs": [{"how": "dash", "sure": false, "at": [[9.95, "E24"], [null, "E15"], [null, "A13"], [null, "A23"], [10.2, "A33"]]}]}
     }},
   "6-2": {"read": "opening and result", "winner": "b", "length": 25.275,
     "units": {
@@ -322,7 +355,7 @@
       "E11": {"unit": "Olaf", "target": ["A34"], "sure": "fairly sure", "hits": 1.3, "step": "A17", "places": {"0.4": ["A17"], "1": ["A26"], "2.5": ["A26"], "4.5": ["A26"], "7": ["A26"], "10": ["A26"]}, "lives": true, "casts": [], "damage": {"end": 703}, "health": {"5": 100, "10": 100, "15": 100}}
     },
     "corrected": {
-      "E15": {"casts": [2.4, 5.2, 8.3, 13.7, 16.1, 18.8, 21.2, 23.9]}
+      "E15": {"casts": [2.4, 5.2, 8.3, 13.7, 16.1, 18.8, 21.2, 23.9], "legs": [{"how": "blink", "sure": false, "at": [[6.2, "A31"], [6.3, "A35"]]}, {"how": "blink", "sure": false, "at": [[9.4, "A35"], [9.45, "A31"]]}]}
     }},
   "6-3": {"read": "opening and result", "winner": "b", "length": 23.691,
     "units": {
@@ -345,7 +378,12 @@
       "E13": {"unit": "Shyvana", "target": ["A15"], "sure": "fairly sure", "hits": 0.65, "places": {"0.4": ["E13"], "1": ["E13"], "2.5": ["E13"], "4.5": ["E13"], "7": ["E13"], "10": ["A16"]}, "lives": true, "casts": [2.2, 5.3, 8.6, 16.8], "damage": {"end": 1654}, "health": {"5": 55, "10": 45, "15": 50}}
     },
     "corrected": {
-      "E42": {"places": {"10": ["E42"]}},
-      "E22": {"places": {"10": ["E12", "A17", "A27"]}}
+      "A15": {"legs": [{"how": "pushed", "sure": true, "at": [[8.8, "A15"], [9.25, "A25"]]}]},
+      "E42": {"places": {"10": ["E42"]}, "legs": [{"how": "portal", "sure": true, "at": [[8.85, "E42"], [8.85, "E45"]]}, {"how": "portal", "sure": true, "at": [[10.05, "E45"], [10.05, "E42"]]}]},
+      "E33": {"legs": [{"how": "dash", "sure": true, "at": [[9.15, "E22"], [null, "E23"], [9.4, "E14"]]}]},
+      "E32": {"legs": [{"how": "walk", "sure": true, "at": [[9.5, "A17"], [9.9, "A26"]]}]},
+      "E22": {"places": {"10": ["E12", "A17", "A27"]}, "legs": [{"how": "walk", "sure": false, "at": [[9.55, "E12"], [9.9, "A17"], [10.35, "A27"]]}]},
+      "E23": {"legs": [{"how": "charge", "sure": true, "at": [[8.6, "E14"], [8.75, "A15"]]}]},
+      "E13": {"legs": [{"how": "walk", "sure": false, "at": [[9.2, "E13"], [9.65, "A16"]]}]}
     }}
 }

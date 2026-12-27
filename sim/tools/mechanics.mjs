@@ -7,7 +7,7 @@
 //   node tools/mechanics.mjs --noise                              the same code with other luck: how much moves without any change. Read better / worse against it
 //   node tools/mechanics.mjs --games                              the games Codex read hex by hex (15 and 16) instead of the older ones. Goes with everything above
 //     --reading first                                             as handed in blind, without the corrections made later
-//     --follow                                                    casts, deaths and the places at 4.5s as recorded: only how units move after that is still the sim's
+//     --follow                                                    casts, deaths and the places at 4.5s as recorded. Whom units go for, how they move and what stuns or moves them is still the sim's
 // --runs 40   --only 23d/5-3,24b/6-5   --changed: list each measurement that moved
 //
 // The five levels are Astra's, passed on by agrim. The further down, the more unrelated errors can produce or hide the same number:
@@ -186,16 +186,16 @@ export async function runSide(side, jobs, runs) {
   })));
   return out;
 }
-const KINDS = [[1, 'first attack'], [1, 'first attack lands'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'first target'], [2, 'first target, one of two'], [2, 'target at 2.5s'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [2, 'first cast, Tanks'], [2, 'first cast, others'],
+const KINDS = [[0, 'recorded cast'], [0, 'recorded death'], [0, 'still seen alive'], [0, 'recorded place at 4.5s'], [1, 'first attack'], [1, 'first attack lands'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'first target'], [2, 'first target, one of two'], [2, 'target at 2.5s'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [2, 'first cast, Tanks'], [2, 'first cast, others'],
   [3, 'still on its first hex'], [3, 'place at 2.5s'], [3, 'place at 4.5s'], [3, 'place at 7s'], [3, 'place at 10s'], [3, 'time between casts'], [3, 'order of deaths'],
   [4, 'time of death'], [4, 'Health at 5s'], [4, 'Health at 10s'], [4, 'Health at 15s'], [4, 'damage at 5s'], [4, 'damage at 10s'], [4, 'damage total'], [4, 'blocked total'], [4, 'healing and shields total'], [4, 'length'], [5, 'lives or dies'], [5, 'winner']];
-const LEVELS = ['', '1. Direct observations', '2. Single decisions', '3. Sequences', '4. Totals', '5. Outcomes (never a reason for a rule)'];
+const LEVELS = ['Taken from the recording (has to be 100%)', '1. Direct observations', '2. Single decisions', '3. Sequences', '4. Totals', '5. Outcomes (never a reason for a rule)'];
 const UNIT = { 'first attack': 's', 'first attack lands': 's', 'time between attacks': 's', 'first cast': 's', 'first cast, Tanks': 's', 'first cast, others': 's', 'time between casts': 's', 'time of death': 's', length: 's' };
 const tidy = (kind, x) => x == null ? '' : UNIT[kind] ? `${x.toFixed(2)}s` : `${(100 * x).toFixed(0)}%`;
 
 function table(sides, names) {
   console.log(`| | ${names.map(n => `${n}: right | usual error`).join(' | ')} |${sides.length > 1 ? ' better / worse |' : ''}\n|---|${names.map(() => '---|---|').join('')}${sides.length > 1 ? '---|' : ''}`);
-  let level = 0;
+  let level = -1;
   for (const [l, kind] of KINDS) {
     const lists = shared(sides, kind).map(s => s.flat()); if (!lists.some(x => x.length)) continue;
     if (l !== level) { level = l; console.log(`| **${LEVELS[l]}** |${names.map(() => ' | |').join('')}${sides.length > 1 ? ' |' : ''}`); }

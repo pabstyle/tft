@@ -6,7 +6,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **The two games Codex read are in the scoring tool** (its review asked for this)
 - `node tools/mechanics.mjs --games` in `sim/` scores all 41 openings and 35 results, by starting hex. It keeps the blind reading and the later corrections apart, and `--follow` takes casts, deaths and the places at 4.5s from the recording ([sim/README.md](sim/README.md)).
-- Where movement stands on them: first steps 92%, first targets 81%, and units off their first hex in the right place in 79% at 4.5s, 69% at 7s and 58% at 10s. With `--follow` 85% at 7s. In 36 of 41 fights a first target or first step is the first thing to go wrong, so first targets are next.
+- Codex reviewed it before the merge and found three faults, all real and fixed: `--follow` lost or delayed some recorded casts and places, a unit read while walking counted as right anywhere on its way, and 12 first steps were missing. The scores moved by half a point at most ([details](research/discussion/2026-12-27-combat-systems-review-reply.md)).
+- Where movement stands on them: first steps 92%, first targets 81%, and units off their first hex in the right place in 79% at 4.5s, 70% at 7s and 58% at 10s. With `--follow` 85% at 7s. In 36 of 41 fights a first target or first step is the first decision that differs, so first targets are next. In 17 of the 36 another unit's first attack was off before that, so the count alone doesn't show a cause.
 - Three new requests for Codex: [0024](research/requests/0024-attacks-while-the-target-is-away.md), what attackers do while their target is away from its hex, [0025](research/requests/0025-first-attack-after-walking.md), whom units attack first in crowds, and [0026](research/requests/0026-first-shots-again.md), a second reading of first shots.
 
 **Two engine bugs fixed after Codex's review of the last days' work** (pull request 115)

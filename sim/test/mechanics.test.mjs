@@ -1,7 +1,7 @@
 // The comparison tool's own tests (agrim's review, December 25): the tool decides about rules, so it has to be shown to measure what it says.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { fromSeat } from '../src/hex.js';
-import { hexName, hexNumber, measureHexGame, playHexGame, readHexGames } from '../tools/hex_games.mjs';
+import { hexName, hexNumber, measureHexGame, placesOnTheWay, playHexGame, readHexGames } from '../tools/hex_games.mjs';
 import { compare, earlierAttack, earliest, kinds, matchHits, measure, simulate, readRecordings } from '../tools/mechanics.mjs';
 
 const jobs = readRecordings(), pick = l => jobs.filter(j => l.includes(`${j.folder.slice(14)}/${j.round}`)), RUNS = 6;
@@ -79,14 +79,30 @@ test('hex by hex, a sim that does what was recorded is right in every row, and a
   assert.deepEqual(wrong({ places: { 0.4: two('A25'), 1: two('A35'), 2.5: two('A35'), 4.5: two('A35'), 7: two('A15'), 10: two('dead') } }), ['place at 1s', 'place at 2.5s']);
   assert.throws(() => measureHexGame(real, {}, { folder: '', runs: 4, lengths: two(20), wins: 1 }), /no unit on A35/);
 });
-test('with --follow, casts, deaths and the places at 4.5s are the recorded ones', async () => {
+test('with --follow, every cast, death and place at 4.5s that was read is the recorded one, in every fight', async () => {
+  const taken = (await play(readHexGames(FIGHTS_DIR, { follow: true }), { runs: 3 })).map(rows => rows.filter(r => r.level === 0)), n = {}; assert.equal(taken.length, 35);
+  for (const r of taken.flat()) { n[r.kind] = (n[r.kind] ?? 0) + 1; assert.ok(r.ok > 0.999, `${r.kind}: ${r.what} in ${r.ok} of runs`); }
+  assert.deepEqual(n, { 'recorded place at 4.5s': 480, 'recorded cast': 1175, 'recorded death': 280, 'still seen alive': 225 });
+});
+test('a cast, death or place that --follow fails to keep is reported', async () => {
   const [job] = hexJobs({ follow: true }, ['6-5']), load = f => import(`../${f}`), [{ prepare, build }, { loadPatch, loadRules }, { X, Y }, { addExtras }] = await Promise.all(['src/setup.js', 'src/load.js', 'src/hex.js', 'predictions/extras.mjs'].map(load));
-  let last; const spy = (...a) => (last = build(...a)); playHexGame({ prepare, build: spy, addExtras, patch: loadPatch('19.2b'), rulesFile: loadRules(), X, Y }, job, JSON.parse(readFileSync(`${FIGHTS_DIR}/${job.folder}/6-5.json`)), { runs: 1, firstSeed: 1, rules: {} });
-  let casts = 0, deaths = 0;
-  for (const u of last.units.filter(u => job.real.units[hexName(u.startHex)])) {
-    const r = job.real.units[hexName(u.startHex)], real = r.casts?.[0], cast = last.log.find(e => e.type === 'cast' && e.u === u.i)?.t;
-    if (r.dies != null && r.dies + 0.2 < last.time) { assert.ok(Math.abs(u.stats.diedAt - r.dies - 0.1) < 0.05, `${u.name} dies at ${u.stats.diedAt}, really ${r.dies}`); deaths++; }
-    if (real != null && !r.castsUnsure && cast != null) { assert.ok(cast > real, `${u.name} casts at ${cast}, really ${real}`); casts++; }
-  }
-  assert.ok(deaths > 5 && casts > 5, `${deaths} deaths, ${casts} casts`);
+  const wrong = change => playHexGame({ prepare, build: (...a) => { const S = build(...a); change(S); return S; }, addExtras, patch: loadPatch('19.2b'), rulesFile: loadRules(), X, Y }, job, JSON.parse(readFileSync(`${FIGHTS_DIR}/${job.folder}/6-5.json`)), { runs: 1, firstSeed: 1, rules: {} }).filter(r => r.level === 0 && r.ok < 1);
+  const at = (S, s) => S.units.find(u => hexName(u.startHex) === s), caster = Object.entries(job.real.units).find(([, u]) => u.casts?.length > 1 && !u.castsUnsure)[0], dead = Object.entries(job.real.units).find(([, u]) => u.dies > 5)[0];
+  assert.deepEqual(wrong(() => {}), []);
+  const casts = wrong(S => { const cast = S.cast, u = at(S, caster); S.cast = function (x) { if (x === u) this.after(0.4, () => cast.call(this, x)); else cast.call(this, x); }; }); // 0.4s late
+  assert.ok(casts.length >= 2 && casts.every(r => r.kind === 'recorded cast' && r.what.startsWith(caster)), JSON.stringify(casts));
+  const deaths = wrong(S => { const kill = S.kill, u = at(S, dead); S.kill = function (x, by) { if (x !== u) kill.call(this, x, by); }; }); assert.ok(deaths.some(r => r.kind === 'recorded death' && r.what.startsWith(dead)));
+});
+test('a unit on its way only counts on the hexes it can have been on at that moment', () => {
+  const walk = (at, sure = true, how = 'walk') => [{ how, sure, at }], taric = walk([[6.5, 'A14'], [6.9, 'A24'], [7.3, 'A25'], [7.8, 'A26']]); // Taric in 3-1 of game 16
+  assert.deepEqual([6, 6.9, 6.99, 7.3, 9].map(t => placesOnTheWay(taric, t)), [['A14'], ['A24'], ['A24'], ['A25'], ['A26']]); assert.deepEqual(placesOnTheWay(taric, 7.1).sort(), ['A24', 'A25']);
+  assert.deepEqual(placesOnTheWay(walk([[6, 'A14'], [null, 'A15'], [8, 'A16']]), 7), ['A15']); // no time was read for the hex in between
+  assert.deepEqual(placesOnTheWay(walk([[6.8, 'A14'], [7.1, 'A15']]), 7.25), ['A15']); assert.deepEqual(placesOnTheWay(walk([[6.8, 'A14'], [7.1, 'A15']], false), 7.1), ['A15', 'A14']); // an unclear reading may be further off
+  assert.deepEqual(placesOnTheWay(walk([[7, 'A41'], [7.2, 'A47']], true, 'blink'), 7.1), ['A41', 'A47']); assert.deepEqual(placesOnTheWay(walk([[6, 'A14'], [6.5, 'A15/A16']]), 7), ['A15', 'A16']);
+  const at = (folder, round, s) => readHexGames(FIGHTS_DIR).find(j => j.folder === folder && j.round === round).real.units[s].places['7'];
+  assert.deepEqual(at('blind_2026-12-26b', '3-1', 'A25'), ['A24']); assert.deepEqual(at('blind_2026-12-26', '5-6', 'E37'), ['A25']);
+});
+test('every unit read away from its first hex at 0.4s has a first step, unless it rolled, dashed or was off camera', () => {
+  const none = readHexGames(FIGHTS_DIR, { first: true }).flatMap(({ folder, round, real }) => Object.entries(real.units).filter(([s, u]) => !u.step && [0.4, 1].some(t => Array.isArray(u.places?.[t]) && (u.places[t].length > 1 || u.places[t][0] !== s))).map(([, u]) => `${folder.slice(14)} ${round} ${u.unit}`));
+  assert.deepEqual(none, ['3-1 Taric', '3-1 Kennen', '3-1 Ekko', '3-1 Illaoi', '3-1 Annie', '4-6 Nunu & Willump', '5-3 Gwen', '5-6 Nunu & Willump'].map(x => `26 ${x}`));
 });
