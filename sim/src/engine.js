@@ -595,7 +595,7 @@ export class Fight {
 
   // ---- run -----------------------------------------------------------------------------------
   frame() {
-    this.frames.push([+this.time.toFixed(2), this.units.map(u => u.dead ? 0 : [+u.x.toFixed(2), +u.y.toFixed(2), Math.round(u.hp), u.maxHp,
+    this.frames.push([+this.time.toFixed(2), this.units.map(u => u.dead ? 0 : [+(X[u.hover] ?? u.x).toFixed(2), +(Y[u.hover] ?? u.y).toFixed(2), Math.round(u.hp), u.maxHp,
       Math.round(this.shieldTotal(u)), u.usesMana ? Math.round(100 * Math.min(1, u.mana / this.maxMana(u))) : -1,
       (this.time < u.stunUntil ? 1 : 0) | (this.targetable(u) ? 0 : 2), u.target ? u.target.i : -1]), this.units.map(u => { const p = this.panel(u); return [p.damage, p.blocked, p.magic, p.healed, p.shielded].map(Math.round); })]);
   }
