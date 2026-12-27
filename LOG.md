@@ -2,6 +2,12 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 28, 2026
+
+**Gemini can read fights, slowly** (trial agrim asked for)
+- It read 5-1 of the Ashe and Lulu game without seeing Codex's answers. Places, Health and damage totals are all right, and 50 of 52 casts. Four of 14 first hits and one death are off, and it was sure of them. It is several times slower than Codex and used 7% of a week's limit, clips included ([scores](research/discussion/2026-12-27-gemini-trial.md)).
+- It showed that Codex had mixed up two enemies in that fight (0021): Annie has Lucian's casts and Health. The scoring data still has the mix-up.
+
 ## December 27, 2026
 
 **The two games Codex read are in the scoring tool** (its review asked for this)
