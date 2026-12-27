@@ -4,6 +4,13 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**The first full blind check since the audit** (0021, read blind by Codex)
+- 35 fights of the two new games against the saved predictions: final damage within 10% for 32% of units, deaths within 1s for 36%. That is where the five blind games before were ([scores](research/discussion/0021-results-of-two-new-games.md)).
+- Movement does matter for the rest: damage at 5s is right for 54% of units that opened right and 23% of the others. By the end that lead is gone, because places go on slipping, to 54% at 10s. So what units do after the opening comes next.
+
+**A new idea for first targets failed** (0020, read blind by Codex)
+- The idea: a unit settles on whoever stands closest 0.2s into the fight. It fitted the two new games a little better, but on 28 disputed openings of older fights the sim is right in 23 and the idea in 5. So the first target stays as it is, picked before anyone moves ([comparison](research/discussion/0020-first-targets-3.md)).
+
 **The way further left, checked on the Tocker's runs**
 - agrim remembered units walking up and to the right there. They do, mostly because it was the only shortest way. Where two ways were equally short, agrim's units took the one further left in 143 of 166 steps. The new rule for later steps, made without these runs, gets 37 of 46 of them right, against 29 before, so it stays ([sim/EVIDENCE.md](sim/EVIDENCE.md)). Why the other 23 went the other way isn't known.
 
