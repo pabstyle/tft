@@ -47,7 +47,8 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | `move_order` | 25 of 25 contested hexes, and 13 of 13 within a row | 2 |
 | `first_step_waits_for_shorter_way` | 8 of 8, predicted beforehand | 2 |
 | `path_direction_order` | Turning for the visitor: blind, 59 of 69 fights. The order itself is weaker: level with the best of 720. Taken at its word at every step, the first direction that lies on any shortest way: 239 of 316 choices between equal ways, 229 before (used to find it), first steps 6 better and 1 worse, and 4 of 5 on unread fights ([0017](../research/discussion/0017-openings-of-two-new-games.md)). On agrim's own units in the Tocker's runs (the first full run, test runs 1 to 7, the K/DA run; exact repeats counted once) it is right for 106 of 120 first steps, 105 before, and 37 of 46 later ones, 29 before. Between a seventh and a quarter of these choices is still unexplained, and in the 23 Tocker's cases nothing tried sets them apart (distance to the target, teammates beside the hex, a teammate taking the other hex, the middle of the board) | 2 |
-| `first_target_before_moving`, `attack_waits_for_walker`, `opening_teleport_holds_hex` | 1 to 3 cases each | 2 |
+| `first_target_before_moving` | Against a rule that waits 0.2s and goes by where everyone really stands: right in 23 of 28 disputed openings, read blind ([0020](../research/discussion/0020-first-targets-3.md)) | 2 |
+| `attack_waits_for_walker`, `opening_teleport_holds_hex` | 1 to 3 cases each | 2 |
 | `cast_resets_attack`, `full_mana_stops_attack` | 14 casts, and 2 | 2 |
 | Whom a taunt reaches (Olaf, K'Sante) | Rings in 15 taunts | 2 |
 | `first_step_switches` | First steps: 12 fewer right without it, 2 more. Level by 1.0s | 2 |
@@ -99,6 +100,8 @@ The numbers are the game's own (`game-data/data/other_units.json`). These parts 
 | Planning the first step again when the way is blocked, versions (a) and (b) | First steps in 1,403 openings and 387 Tocker's openings, with winners beside them | 2 | Tocker's runs 8 and 9 test it |
 | Late units act late | Places at 0.4 to 2.5s | 2, 3 | The same runs |
 | Ties go to the lowest percent of Health | 4 of 6 held-back cases, pass mark 3 in 4 | 2 | With new cases |
+| Ties go to the unit that joined its team last | 14 of 21 cases, pass mark 90% ([0017](../research/discussion/0017-openings-of-two-new-games.md)) | 2 | With new cases |
+| The first target is the closest enemy 0.2s in, Tanks a little closer | 5 of 28 disputed openings, pass mark 75% ([0020](../research/discussion/0020-first-targets-3.md)) | 2 | No |
 | Other move orders and path searches | Places in five recordings | 2 | No |
 | Later steps from left to right | Places, two cases | 2 | With new cases |
 | Evelynn takes the free hex next to her target | One case, and slightly worse scores over 19 fights | 4, 5 | No: later recordings show her on the hex behind it |
