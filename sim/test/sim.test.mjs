@@ -926,7 +926,7 @@ test('Kayn moves to where his swipe hits the most enemies, and stays if he alrea
 test('Briar picks either of two enemies equally far away', () => {
   const picks = new Set();
   for (let seed = 1; seed <= 20; seed++) {
-    const S = build(prepare(spec([one('Briar', { row: 1, col: 4 })], [one('Sett', { row: 1, col: 4 }), one('Lux', { row: 3, col: 2 }), one('Zoe', { row: 3, col: 5 })]), patch, files), seed, true), u = S.units[0];
+    const S = build(prepare(spec([one('Briar', { row: 1, col: 4 })], [one('Sett', { row: 1, col: 4 }), one('Lux', { row: 3, col: 3 }), one('Zoe', { row: 3, col: 6 })]), patch, files), seed, true), u = S.units[0];
     for (const e of S.units) { e.base.hp = 1e6; S.refreshHp(e); if (e !== u) e.canAttack = e.canMove = e.usesMana = false; } S.run();
     const d = S.log.find(e => e.type === 'dash' && e.u === 0), at = [2, 3].map(i => DIST[d.from][S.units[i].hex]); assert.equal(at[0], at[1]); picks.add(S.log.find(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.t >= d.t).v);
   }
