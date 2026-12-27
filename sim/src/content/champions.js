@@ -6,7 +6,7 @@
 //   v('Key') reads a number from the patch file at the unit's star level.
 // If a patch changes how an ability works, turn its entry into a list of { since: '19.3', ... }.
 
-import { NEIGHBOURS, X, Y } from '../hex.js';
+import { DIST, N, NEIGHBOURS, X, Y } from '../hex.js';
 import { adjacent, later, live, repeat, stacks, volley } from './kit.js';
 import { MID } from './champions_mid.js';
 import { HIGH } from './champions_high.js';
@@ -34,13 +34,13 @@ export const CHAMPIONS = {
   },
   DA_Briar19: {
     // Her 3 fast attacks give no Mana: in agrim's round 2-1 she cast every 5.1s.
-    status: 'built', notes: ['Of enemies equally many hexes away, which one she takes is a guess'],
+    status: 'built', notes: ['Of enemies equally many hexes away she takes either, with equal chance (agrim, from what the community says; ten recorded ties show no pattern)'],
     init(S, u, v) {
       S.on(u, 'attack', a => { if (!u.frenzy) return; a.noMana = true; a.kind = 'ability'; a.amount = S.ad(u, v('DamageFrenzyAD')); if (!--u.frenzy) S.mod(u, 'as', -v('FrenzyAS')); });
     },
     cast: { time: 1.1, at: 0.32, run(S, u, t, v) { // she lands about 0.65s after her Mana empties (three casts, 2-1)
       S.heal(u, u, S.ap(u, v('HealFrenzyAP')));
-      const near = S.enemiesNear(u, v('HexRangeSnack')).filter(e => S.targetable(e)), e = near.length ? S.farthest(u, near) : t;
+      const near = S.enemiesNear(u, v('HexRangeSnack')).filter(e => S.targetable(e)), far = Math.max(...near.map(k => S.dist(u, k))), ties = near.filter(k => S.dist(u, k) === far), e = ties.length ? ties[(S.rand() * ties.length) | 0] : t;
       // She flies onto that enemy and ends on the free hex behind it (13 of 20 later casts, research 0019; the nearest free hex, as before, in 2).
       if (S.dist(u, e) > 1) { const h = S.freeHexBehind(u, e); if (h >= 0) S.dash(u, h, 0.3); }
       if (S.dist(u, e) <= 1) u.target = u.prevTarget = e;
@@ -146,23 +146,21 @@ export const CHAMPIONS = {
     cast: { time: 1.05, at: 0, run(S, u, t, v) { S.heal(u, u, S.ap(u, v('APHeal'))); S.after(0.65, () => { const e = live(S, u, t); if (e && !u.dead) this.slam(S, u, e, v); }); }, slam(S, u, t, v) { const line = S.onLine(u, t, 2); if (!line.includes(t)) line.push(t); for (const e of line) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); } },
   },
   DA_Kayn19: {
-    status: 'built', notes: ['He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
+    status: 'built', notes: ['Of two equally good hexes, equally near, he takes either (guess)', 'He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
     init(S, u, v) {
       if (!u.bias) return; const m = v('HeartsteelStan_MagicDamagePostTransform'); let on = false;
       S.on(u, 'taken', () => { if (!on && !u.dead && u.hp > 0 && S.frac(u) <= v('HeartsteelStan_PercentHealthTrigger')) { on = true; S.ev('form', { v: u.i, name: 'Shadow Assassin' }); S.untargetable(u, 0.5); } });
       S.on(u, 'dealt', i => { if (on && (i.kind === 'attack' || i.kind === 'ability') && i.raw > 0) S.damage(u, i.tgt, i.raw * m, 'magic', 'trait', { by: 'Shadow Assassin' }); });
     },
-    cast: { time: 0.65, at: 0.15, run(S, u, t, v) { // he is past his target by 0.1s (11 casts, read December 24)
-      const line = S.onLine(u, t, v('SpellHexLength'), v('SpellWidth') / 2 / S.R.hex_size + 0.25);
-      if (!line.includes(t)) line.push(t);
-      for (const e of line) S.damage(u, e, S.ad(u, v('SpellPhysicalDamage')) + S.ap(u, v('SpellMagicDamage')), 'physical');
-      if (!u.dead) { const L = Math.hypot(t.x - u.x, t.y - u.y) || 1, x = u.x + 2 * (t.x - u.x) / L, y = u.y + 2 * (t.y - u.y) / L, past = X.findIndex((_, k) => Math.hypot(X[k] - x, Y[k] - y) < 0.55);
-        // With the hex past his target free he ends beside the target, on the free hex nearest to him. With it taken he stays (19 of 23 later casts, research 0019; ending on that far hex, as before, in 12).
-        if (past >= 0 && S.grid[past] === -1) {
-          const from = u.hex, far = h => Math.hypot(X[h] - u.x, Y[h] - u.y), free = NEIGHBOURS[t.hex].filter(h => h !== from && S.grid[h] === -1).sort((p, q) => far(p) - far(q));
-          if (free.length) S.dash(u, free[0], 0.1);
-        }
-      }
+    // He moves to where his swipe hits the most enemies (agrim), then swipes: where two can be lined up he went there, or stayed if he already stood there, in 29 of 29 casts.
+    // With only one to hit he still moves: to the nearest other hex beside his target in 7 of 9. He has moved by the time his Mana empties, and the damage shows 0.25 to 0.3s later (research 0019).
+    cast: { time: 0.65, at: 0, run(S, u, t, v) {
+      const reach = v('SpellHexLength'), wide = v('SpellWidth') / 2 / S.R.hex_size + 0.25, swipe = (from, e) => { const l = S.onLine(from, e, reach, wide); if (!e.dead && !l.includes(e)) l.push(e); return l; };
+      const from = u.hex, most = S.range(u) + v('ExtraDashRangeAboveAttackRange'), spots = [], hits = h => swipe({ team: u.team, x: X[h], y: Y[h] }, t).length;
+      for (let h = 0; h < N; h++) if (h !== from && S.grid[h] === -1 && DIST[from][h] <= most && DIST[h][t.hex] <= S.range(u)) spots.push({ h, n: hits(h), d: Math.hypot(X[h] - X[from], Y[h] - Y[from]) });
+      const best = Math.max(...spots.map(o => o.n)), now = hits(from);
+      if (spots.length && !(now > 1 && now >= best)) { const l = spots.filter(o => o.n === best), near = Math.min(...l.map(o => o.d)), ties = l.filter(o => o.d < near + 0.01); S.dash(u, ties[(S.rand() * ties.length) | 0].h, 0.1); }
+      later(S, u, 0.28, () => { for (const k of swipe(u, t)) S.damage(u, k, S.ad(u, v('SpellPhysicalDamage')) + S.ap(u, v('SpellMagicDamage')), 'physical'); });
     } },
   },
   DA_Kennen19: {

@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**Kayn moves to where his cast hits the most enemies** (agrim's rule)
+- It replaces this morning's rule. Wherever he could line up two enemies he went there, or stayed if he already did: 29 of 29 casts. Over all 38 casts it is right in 36, the earlier rule in 32. With only one enemy to hit he still moves, mostly to the nearest other hex beside it ([scores](research/discussion/0019-where-abilities-land.md)).
+
+**Briar picks at random between enemies equally far away** (agrim, from what the community says)
+- Ten recorded ties show no pattern, which fits. It isn't proven.
+
 **Kayn and Briar land where they do in the recordings** (0019, read by Codex, who didn't know the rules)
 - Kayn ends beside his target and not past it, right in 19 of 23 later casts (the sim had 12). Briar flies over her target and ends behind it, right in 13 of 20 (the sim had 2). Both marks were fixed beforehand, and Briar only just reaches hers. A new rule for whom Briar picks failed, so that stays ([scores](research/discussion/0019-where-abilities-land.md)).
 

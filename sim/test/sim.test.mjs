@@ -908,14 +908,31 @@ test('Olaf lands his next attack about 1.1s after he is back at full Health', ()
   const { S, u } = timed('Olaf'); S.after(3, () => S.damage(S.units[1], u, 1e9, 'true', 'item')); S.run();
   const at = S.log.find(e => e.type === 'revive').t, hit = S.log.find(e => e.type === 'damage' && e.u === 0 && e.t > at); near(hit.t - at, 1.9, 0.1);
 });
-test('Kayn ends beside his target, on the free hex nearest to him; Lucian dashes 2 to 4 hexes along his row', () => {
+test('With one enemy to hit, Kayn moves to the nearest other hex beside it; Lucian dashes 2 to 4 hexes along his row', () => {
   const dashes = (c, x, foes) => { const { S, run } = timed(c, x, foes); run(); return S.log.filter(e => e.type === 'dash' && e.u === 0); };
-  const k = dashes('Kayn')[0]; near(Math.hypot(X[k.to] - X[k.from], Y[k.to] - Y[k.from]), 1, 0.01); // the hex past his target is free, and so are all six beside it
+  const k = dashes('Kayn')[0]; near(Math.hypot(X[k.to] - X[k.from], Y[k.to] - Y[k.from]), 1, 0.01);
   for (const d of dashes('Lucian', { row: 2 }).slice(0, 1)) { const n = Math.abs(d.to - d.from); assert.equal((d.to / 7) | 0, (d.from / 7) | 0); assert.ok(n >= 2 && n <= 4, `${n}`); }
 });
-test('Kayn stays where he is if the hex past his target is taken; Briar flies over her target and ends behind it', () => {
-  const kayn = timed('Kayn', {}, [['Sett', 1, 4]]), [at, foe] = kayn.S.units, past = NEIGHBOURS[foe.hex].find(h => Math.abs(X[h] - 2 * X[foe.hex] + X[at.hex]) < 0.01 && Math.abs(Y[h] - 2 * Y[foe.hex] + Y[at.hex]) < 0.01);
-  kayn.S.grid[past] = 1; const from = at.hex; kayn.run(); assert.equal(kayn.S.log.filter(e => e.type === 'dash' && e.u === 0).length, 0); assert.equal(at.hex, from);
+test('Kayn moves to where his swipe hits the most enemies, and stays if he already stands there', () => {
+  let seen = 0; const lineUp = (from, a, b) => Math.abs((X[a] - X[from]) * (Y[b] - Y[from]) - (Y[a] - Y[from]) * (X[b] - X[from])) < 0.3 && DIST[from][b] === 2;
+  for (const second of [[2, 3], [2, 4], [1, 5], [1, 3]]) {
+    const { S, run } = timed('Kayn', {}, [['Sett', 1, 4], ['Lux', ...second]]), foes = S.units.slice(1).map(u => u.hex), from = S.units[0].hex, there = lineUp(from, ...foes), r = run(), d = S.log.filter(e => e.type === 'dash' && e.u === 0);
+    assert.equal(d.length, there ? 0 : 1); if (there) seen++; // once there, he stays for every later cast
+    if (!there) { near(d[0].t, r.c[0], 0.05); assert.equal(DIST[d[0].to][foes[0]], 1); assert.ok(DIST[from][d[0].to] <= 2); assert.ok(lineUp(d[0].to, ...foes)); }
+    assert.deepEqual([...new Set(r.hits(0).map(e => e.v))].sort(), [1, 2]);
+  }
+  assert.equal(seen, 1);
+});
+test('Briar picks either of two enemies equally far away', () => {
+  const picks = new Set();
+  for (let seed = 1; seed <= 20; seed++) {
+    const S = build(prepare(spec([one('Briar', { row: 1, col: 4 })], [one('Sett', { row: 1, col: 4 }), one('Lux', { row: 3, col: 3 }), one('Zoe', { row: 3, col: 6 })]), patch, files), seed, true), u = S.units[0];
+    for (const e of S.units) { e.base.hp = 1e6; S.refreshHp(e); if (e !== u) e.canAttack = e.canMove = e.usesMana = false; } S.run();
+    const d = S.log.find(e => e.type === 'dash' && e.u === 0), at = [2, 3].map(i => DIST[d.from][S.units[i].hex]); assert.equal(at[0], at[1]); picks.add(S.log.find(e => e.type === 'damage' && e.u === 0 && e.kind === 'ability' && e.t >= d.t).v);
+  }
+  assert.deepEqual([...picks].sort(), [2, 3]);
+});
+test('Briar flies over her target and ends on the free hex behind it', () => {
   const { S, run } = timed('Briar', {}, [['Sett', 1, 4], ['Lux', 3, 4]]); run(); const d = S.log.find(e => e.type === 'dash' && e.u === 0), lux = S.units[2].hex;
   assert.equal(DIST[d.to][lux], 1); assert.equal(DIST[d.from][d.to], DIST[d.from][lux] + 1);
 });
