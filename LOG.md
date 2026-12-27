@@ -4,6 +4,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+Codex [reviewed the combat simulator after PR 114](research/discussion/2026-12-27-combat-systems-review.md). The notes trace two Rakan landings back to earlier decisions and give reproducible cases for a stalled pounce and a pathfinding error.
+
 **Units drift in the sim because of abilities, not because of walking** (0022, read blind by Codex)
 - Of 168 moves after 4.5s, 132 belong to an ability. Walking on after a kill already works. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
 - The replay shows a unit where it is while it is in the air or away from its hex. The first version left it on its own hex.
