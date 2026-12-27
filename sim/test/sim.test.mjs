@@ -870,6 +870,7 @@ test('Zac lands on his target, hurts everyone around it and springs back', () =>
 test('Aurora blinks away 0.27s into her cast and is back at 1.5, on her own hex', () => {
   const { S, u, run } = timed('Aurora', { row: 3 }, [['Sett', 1, 4], ['Zoe', 1, 5], ['Neeko', 1, 6]]), home = u.hex, r = run(), d = S.log.filter(e => e.type === 'dash' && e.u === 0).slice(0, 2);
   near(d[0].t - r.c[0], 0.27, 0.04); near(d[1].t - r.c[0], 1.5, 0.04); assert.equal(d[1].to, home); assert.equal(u.hex, home); assert.equal(r.hits(0).length, 3); near(r.hits(0)[0].t, 0.87, 0.04);
+  const seen = S.frames.find(f => f[0] > d[0].t + 0.5)[1][0]; near(seen[0], X[d[0].to], 0.01); near(seen[1], Y[d[0].to], 0.01); // and the replay shows her there
 });
 test('Rakan lands on the free hex with the most enemies beside it', () => {
   const { S, run } = timed('Rakan', { row: 1 }, [['Sett', 1, 4], ['Zoe', 3, 2], ['Neeko', 3, 3], ['Lux', 4, 2]]), foes = S.units.slice(1, 5).map(e => e.hex), beside = h => foes.filter(f => DIST[h][f] === 1).length; run();

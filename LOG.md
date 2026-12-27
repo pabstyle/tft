@@ -6,6 +6,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **Units drift in the sim because of abilities, not because of walking** (0022, read blind by Codex)
 - Of 168 moves after 4.5s, 132 belong to an ability. Walking on after a kill already works. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
+- The replay shows a unit where it is while it is in the air or away from its hex. The first version left it on its own hex.
 - Places at 7s, for units off their first hex, go from 66% to 70%. With real casts, deaths and places at 4.5s they reach 85%, short of the 90% aimed for.
 
 **Lucian dashes away from the enemies** (agrim's idea)
