@@ -161,7 +161,7 @@ export function measure(real, seen, { roster, speeds, lengths, wins, runs, neare
     const near = Object.entries(real.places).filter(([e, q]) => e[0] !== u[0] && ['2.0', '2.5', '3.0'].some(t => q[t] && DIST[nearestHex(q[t])][still[0]] === 1)).map(([e]) => e);
     // Every enemy on the board has to be seen or known to be dead. One nobody saw could have been the target. That includes training dummies, which the sim leaves out. Two of the same champion can't be told apart.
     const foe = e => e[0] !== u[0], enemies = [...roster.filter(foe), ...Object.keys(real.places).filter(e => foe(e) && !roster.includes(e))], everyone = new Set(enemies).size === enemies.length && enemies.every(e => real.places[e]?.['2.5'] || real.units[e]?.dies != null && real.units[e].dies < 2.6);
-    if (s.melee && near.length === 1 && everyone) add(2, 'opening target', `${u} on ${near[0]}`, 2.5, share(s.target, e => e === near[0]));
+    if (s.melee && near.length === 1 && everyone) add(2, 'target at 2.5s', `${u} on ${near[0]}`, 2.5, share(s.target, e => e === near[0]));
   }
   // Order of deaths: pairs that really died at least a second apart.
   const dead = Object.entries(real.units).filter(([u, r]) => r.dies != null && seen[u]);
@@ -182,7 +182,7 @@ export async function runSide(side, jobs, runs) {
   })));
   return out;
 }
-const KINDS = [[1, 'first attack'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'opening target'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [3, 'place at 2.5s'], [3, 'place at 4.5s'], [3, 'time between casts'], [3, 'order of deaths'],
+const KINDS = [[1, 'first attack'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'target at 2.5s'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [3, 'place at 2.5s'], [3, 'place at 4.5s'], [3, 'time between casts'], [3, 'order of deaths'],
   [4, 'time of death'], [4, 'damage total'], [4, 'blocked total'], [4, 'healing and shields total'], [4, 'length'], [5, 'lives or dies'], [5, 'winner']];
 const LEVELS = ['', '1. Direct observations', '2. Single decisions', '3. Sequences', '4. Totals', '5. Outcomes (never a reason for a rule)'];
 const UNIT = { 'first attack': 's', 'time between attacks': 's', 'first cast': 's', 'time between casts': 's', 'time of death': 's', length: 's' };
@@ -219,7 +219,9 @@ export function compare(before, after, kind) {
   return [better, worse];
 }
 /** The first decision, cast, gap or death in a fight that isn't as recorded. What comes after it may only follow from it. */
-const earliest = rows => rows.filter(r => r.t < 99 && r.level > 1 && !r.still && r.ok < 0.5).sort((a, b) => a.t - b.t || a.level - b.level);
+export const earliest = rows => rows.filter(r => r.t < 99 && r.level > 1 && !r.still && r.ok < 0.5).sort((a, b) => a.t - b.t || a.level - b.level);
+/** The first attack in a fight that is off and comes before that. A small error in time, but it can be where the rest starts. */
+export const earlierAttack = rows => { const t = earliest(rows)[0]?.t ?? 99; return rows.filter(r => /attack/.test(r.kind) && r.level === 1 && r.off != null && UNIT[r.kind] === 's' && r.ok < 0.5 && r.t < t).sort((a, b) => a.t - b.t)[0]; };
 
 async function main() {
   const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; }, runs = +opt('--runs', 40), only = opt('--only')?.split(',');
@@ -233,8 +235,8 @@ async function main() {
     const sides = []; if (args.includes('--before')) sides.push(await runSide(side(opt('--before')), jobs, runs)); else if (args.includes('--noise')) sides.push(await runSide({ ...side(opt('--after')), firstSeed: 1001 }, jobs, runs)); sides.push(await runSide(side(opt('--after')), jobs, runs));
     const now = sides.at(-1), name = i => `${jobs[i].folder.slice(14)} ${jobs[i].round}`;
     if (args.includes('--first')) {
-      console.log('| Fight | From | First difference | Next |\n|---|---|---|---|');
-      for (const [i, l] of now.map((rows, i) => [i, earliest(rows)]).filter(([, l]) => l.length).sort((a, b) => a[1][0].t - b[1][0].t)) console.log(`| ${name(i)} | ${l[0].t.toFixed(1)}s | ${l[0].what} | ${l.slice(1, 4).map(r => `${r.what} (${r.t.toFixed(1)}s)`).join(', ')} |`);
+      console.log('| Fight | From | First difference | Next | An attack off before that |\n|---|---|---|---|---|');
+      for (const [i, l] of now.map((rows, i) => [i, earliest(rows)]).filter(([, l]) => l.length).sort((a, b) => a[1][0].t - b[1][0].t)) console.log(`| ${name(i)} | ${l[0].t.toFixed(1)}s | ${l[0].what} | ${l.slice(1, 4).map(r => `${r.what} (${r.t.toFixed(1)}s)`).join(', ')} | ${(a => a ? `${a.what} at ${a.t.toFixed(1)}s, by ${a.off.toFixed(2)}s` : '')(earlierAttack(now[i]))} |`);
       console.log(`\nNothing different: ${now.map((rows, i) => rows.length && !earliest(rows).length ? name(i) : null).filter(Boolean).join(', ') || 'no fight'}`); return;
     }
     console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. All of them have been used for tuning, so this is no blind result.\n`);

@@ -422,7 +422,7 @@ export class Fight {
     if (u.target) {
       // A spot a teammate is already walking to is left alone while there is another one.
       const spots = inReach(u.target.hex, r), taken = this.R.reserve_end_hex ? this.units.filter(k => k !== u && !k.dead && k.team === u.team && k.goal >= 0).map(k => k.goal) : [];
-      const way = this.route(u, spots.filter(h => !taken.includes(h)), u.target.hex) ?? this.route(u, spots, u.target.hex);
+      const way = this.route(u, spots.filter(h => !taken.includes(h))) ?? this.route(u, spots);
       if (plan) { u.planSteps = way ? way.steps : Infinity; return way ? way.step : -1; }
       if (way) { u.goal = way.end; this.stepTo(u, way.step); }
       return;
@@ -461,18 +461,12 @@ export class Fight {
     const order = this.R.path_direction_order, at = (a, n) => order.indexOf(turn ? direction(n, a) : direction(a, n)); // for a visitor each direction is the opposite one
     return (this._next ??= [])[u.team] ??= NEIGHBOURS.map((ns, a) => ns.slice().sort((p, q) => at(a, p) - at(a, q)));
   }
-  /** Shortest way to a free hex among `goals`: its first step and where it ends. Null if there is none.
-   *  The step is the first hex in path_direction_order that lies on any of the shortest ways. */
-  route(u, goals, to) {
-    const next = this.hexesNextTo(u);
-    const from = this._dist, steps = this._q, open = []; from.fill(-1); from[u.hex] = u.hex; steps[u.hex] = 0; open.push(u.hex);
-    while (open.length) {
-      let k = 0; for (let j = 1; j < open.length; j++) if (steps[open[j]] + DIST[open[j]][to] < steps[open[k]] + DIST[open[k]][to]) k = j;
-      const h = open.splice(k, 1)[0];
-      if (h !== u.hex && goals.includes(h)) { const n = steps[h], D = this._back(u, goals, false); return { step: next[u.hex].find(k => this.grid[k] === -1 && D[k] === n - 1), end: h, steps: n }; }
-      for (const n of next[h]) if (from[n] === -1 && this.grid[n] === -1) { from[n] = h; steps[n] = steps[h] + 1; open.push(n); }
-    }
-    return null;
+  /** Shortest way to a free hex among `goals`: its first step, where it ends and how long it is. Null if there is none.
+   *  Every step is the first hex in path_direction_order that is one step closer. */
+  route(u, goals) {
+    const next = this.hexesNextTo(u), D = this._back(u, goals.filter(h => h !== u.hex), false), steps = D[u.hex]; if (steps < 1) return null;
+    const closer = h => next[h].find(k => this.grid[k] === -1 && D[k] === D[h] - 1), step = closer(u.hex); let end = step; while (D[end] > 0) end = closer(end);
+    return { step, end, steps };
   }
   /** Start walking to the free hex next door. */
   stepTo(u, best) {

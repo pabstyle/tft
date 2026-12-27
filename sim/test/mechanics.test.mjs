@@ -1,6 +1,6 @@
 // The comparison tool's own tests (agrim's review, December 25): the tool decides about rules, so it has to be shown to measure what it says.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { compare, kinds, matchHits, measure, simulate, readRecordings } from '../tools/mechanics.mjs';
+import { compare, earlierAttack, earliest, kinds, matchHits, measure, simulate, readRecordings } from '../tools/mechanics.mjs';
 
 const jobs = readRecordings(), pick = l => jobs.filter(j => l.includes(`${j.folder.slice(14)}/${j.round}`)), RUNS = 6;
 const FIGHTS = pick(['24/3-6', '24/5-2', '23c/5-3', '23b/3-6', '24b/5-2']); // Xayah, Fighters, and many hits of the same size
@@ -33,7 +33,7 @@ function made({ late = 0, slower = 1, swing = 0, bigger = 1, cast = 0, dies = 0,
   const of = kind => rows.filter(r => r.kind === kind); return { rows, of, off: kind => of(kind).map(r => Math.round(r.off * 1000) / 1000), ok: kind => of(kind).map(r => r.ok) };
 }
 test('a sim that does exactly what was recorded is right in every measurement', () => {
-  const m = made(); assert.ok(['first attack', 'time between attacks', 'attack speed', 'hit size', 'opening target', 'first cast', 'time between casts', 'time of death', 'damage total'].every(k => m.of(k).length)); assert.deepEqual(m.rows.filter(r => r.ok !== 1 && r.kind !== 'lives or dies'), []);
+  const m = made(); assert.ok(['first attack', 'time between attacks', 'attack speed', 'hit size', 'target at 2.5s', 'first cast', 'time between casts', 'time of death', 'damage total'].every(k => m.of(k).length)); assert.deepEqual(m.rows.filter(r => r.ok !== 1 && r.kind !== 'lives or dies'), []);
 });
 test('a timing error put in on purpose is measured as that error, and only where it belongs', () => {
   const late = made({ late: 0.2 }); assert.deepEqual(late.off('first attack'), [0.2]); assert.deepEqual(late.ok('first attack'), [0]); assert.deepEqual(late.off('time between attacks'), [0, 0, 0, 0]); assert.deepEqual(late.off('attack speed'), [0]);
@@ -48,7 +48,12 @@ test("a wind-up error in the engine shows up in Xayah's attacks, and not in her 
   const l = r => r.filter(x => x.kind === 'time between attacks').slice(0, 4).map(x => x.off); assert.ok(Math.max(...l(now)) <= 0.05, l(now)); assert.ok(Math.min(...l(before)) >= 0.15, l(before));
   const speed = r => r.find(x => x.kind === 'attack speed').off; assert.equal(speed(now), speed(before));
 });
-test('an opening target only counts when every enemy was seen or is known to have died', () => {
-  assert.deepEqual(made().ok('opening target'), [1]); assert.deepEqual(made({ target: 'b Other' }).ok('opening target'), [0]);
-  assert.equal(made({ unseen: true }).of('opening target').length, 0); // no position and no time of death: it could have been the target
+test('the target at 2.5s only counts when every enemy was seen or is known to have died', () => {
+  assert.deepEqual(made().ok('target at 2.5s'), [1]); assert.deepEqual(made({ target: 'b Other' }).ok('target at 2.5s'), [0]);
+  assert.equal(made({ unseen: true }).of('target at 2.5s').length, 0); // no position and no time of death: it could have been the target
+});
+test('the report of the first difference also names an attack that was off before it, however small', () => {
+  const { rows } = made({ late: 0.3, dies: 5 }), attack = earlierAttack(rows); // the first decision that is off comes much later than the first attack
+  assert.equal(attack.kind, 'first attack'); assert.ok(attack.t < earliest(rows)[0].t); assert.ok(earliest(rows).every(r => r.level > 1));
+  assert.equal(earlierAttack(made({ dies: 5 }).rows), undefined);
 });

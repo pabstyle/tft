@@ -4,8 +4,13 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
-**Units drift in the sim because of abilities, not because of walking** (0022, read blind by Codex)
-- Of 168 moves after 4.5s, 132 belong to an ability. Walking on after a kill already works. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
+**Two engine bugs fixed after Codex's review of the last days' work** (pull request 115)
+- Nidalee stayed in the air for the rest of a fight if nobody was left for her last pounce, and a route could take a step too many or name an end it couldn't reach. The scores of all recorded fights stay the same.
+- `mechanics.mjs --first` also names an attack that was off before the first wrong decision, and "opening target" is now called "target at 2.5s", which is what it measures.
+- Some claims about 0022 were too strong and are corrected here and in the [reply](research/discussion/2026-12-27-combat-systems-review-reply.md). Next: the two new games in the scorer, then first targets in 6-5 and 6-6.
+
+**Most units that drift in the sim are moved by abilities** (0022, read blind by Codex)
+- Of 168 moves after 4.5s, 132 belong to an ability, 70 of them Nidalee's. Of the 82 units that moved, 24 only walked, and no fault was found in how they do. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
 - The replay shows a unit where it is while it is in the air or away from its hex. The first version left it on its own hex.
 - Places at 7s, for units off their first hex, go from 66% to 70%. With real casts, deaths and places at 4.5s they reach 85%, short of the 90% aimed for.
 

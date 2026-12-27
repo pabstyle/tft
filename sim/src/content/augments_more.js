@@ -73,7 +73,7 @@ export const MORE = {
       S.on(u, 'start', gain);
       onTakedown(S, u, () => { gain(); S.after(S.dt, () => {
         if (u.dead || S.over || u.cast || u.ghost || !u.canAttack || S.time < u.stunUntil || S.canHit(u, u.target) || !(S.chooseTarget(u) > 0) || !u.target) return;
-        const way = S.route(u, S.hexesInReach(u, u.target), u.target.hex); if (way && S.dash(u, way.end, 0.3)) u.attack = null;
+        const way = S.route(u, S.hexesInReach(u, u.target)); if (way && S.dash(u, way.end, 0.3)) u.attack = null;
       }); });
     }
   },
