@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Fight } from '../src/engine.js';
-import { fromSeat, DIST, X, Y, N, direction } from '../src/hex.js';
+import { fromSeat, DIST, X, Y, N, NEIGHBOURS, direction } from '../src/hex.js';
 import { loadFight, loadPatch, loadRules } from '../src/load.js';
 import { resolveRules, build, prepare, simplified, traitSummons } from '../src/setup.js';
 import { statLine } from '../src/content/items.js';
@@ -908,10 +908,16 @@ test('Olaf lands his next attack about 1.1s after he is back at full Health', ()
   const { S, u } = timed('Olaf'); S.after(3, () => S.damage(S.units[1], u, 1e9, 'true', 'item')); S.run();
   const at = S.log.find(e => e.type === 'revive').t, hit = S.log.find(e => e.type === 'damage' && e.u === 0 && e.t > at); near(hit.t - at, 1.9, 0.1);
 });
-test('Kayn lands on the far side of his target; Lucian dashes 2 to 4 hexes along his row', () => {
+test('Kayn ends beside his target, on the free hex nearest to him; Lucian dashes 2 to 4 hexes along his row', () => {
   const dashes = (c, x, foes) => { const { S, run } = timed(c, x, foes); run(); return S.log.filter(e => e.type === 'dash' && e.u === 0); };
-  const k = dashes('Kayn')[0]; near(Math.hypot(X[k.to] - X[k.from], Y[k.to] - Y[k.from]), 2, 0.01);
+  const k = dashes('Kayn')[0]; near(Math.hypot(X[k.to] - X[k.from], Y[k.to] - Y[k.from]), 1, 0.01); // the hex past his target is free, and so are all six beside it
   for (const d of dashes('Lucian', { row: 2 }).slice(0, 1)) { const n = Math.abs(d.to - d.from); assert.equal((d.to / 7) | 0, (d.from / 7) | 0); assert.ok(n >= 2 && n <= 4, `${n}`); }
+});
+test('Kayn stays where he is if the hex past his target is taken; Briar flies over her target and ends behind it', () => {
+  const kayn = timed('Kayn', {}, [['Sett', 1, 4]]), [at, foe] = kayn.S.units, past = NEIGHBOURS[foe.hex].find(h => Math.abs(X[h] - 2 * X[foe.hex] + X[at.hex]) < 0.01 && Math.abs(Y[h] - 2 * Y[foe.hex] + Y[at.hex]) < 0.01);
+  kayn.S.grid[past] = 1; const from = at.hex; kayn.run(); assert.equal(kayn.S.log.filter(e => e.type === 'dash' && e.u === 0).length, 0); assert.equal(at.hex, from);
+  const { S, run } = timed('Briar', {}, [['Sett', 1, 4], ['Lux', 3, 4]]); run(); const d = S.log.find(e => e.type === 'dash' && e.u === 0), lux = S.units[2].hex;
+  assert.equal(DIST[d.to][lux], 1); assert.equal(DIST[d.from][d.to], DIST[d.from][lux] + 1);
 });
 test("Gwen's snip covers three rows; Kayle's area hit lands 5s after her Mana empties; Jhin starts with one violin", () => {
   const g = timed('Gwen', {}, [['Sett', 1, 4], ['Zoe', 2, 1], ['Lux', 4, 7]]), h = g.run().hits(0).filter(e => Math.abs(e.t - 1.3) < 0.06); assert.deepEqual([...new Set(h.map(e => e.v))].sort(), [1, 2]);

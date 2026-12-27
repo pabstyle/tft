@@ -41,6 +41,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | `projectile_speed_by_champion`, `projectile_speed` (10) | Flights of 21 champions' attacks, 1 to 3 each in one fight, and 11 of abilities, read blind by Codex ([0007](../research/discussion/0007-projectile-flight.md)). Damage panels of other fights mostly agree | 1 |
 | `attack_windup` (0.33s) and `attack_windup_tank` (0.40s), for the rest | The middle of the champions with a few readings each | 1, weak |
 | `durability_stacking`, `panel_counts_overkill`, `ability_crit_roll`, Infernal Idol ignores Armor | Numbers on screen. The first three are one case each | 1 |
+| Where Kayn and Briar end when they cast | Later casts than the rules were made from, read blind by Codex: Kayn 19 of 23, Briar 13 of 20. Whom Briar picks: the farthest by hexes within 3, 19 of 20, ties a guess ([0019](../research/discussion/0019-where-abilities-land.md)) | 2 |
 | `trait_clock_start`, `opening_teleport_at`, `ball_half_width` | Timed or measured on frames | 1 |
 | `stun_interrupts_cast` | 9 of 9 stunned casts carried on | 2 |
 | `range_multiplier` | Where units stop and walk, 30 fights | 2 |

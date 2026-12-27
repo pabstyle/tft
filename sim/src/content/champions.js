@@ -34,14 +34,15 @@ export const CHAMPIONS = {
   },
   DA_Briar19: {
     // Her 3 fast attacks give no Mana: in agrim's round 2-1 she cast every 5.1s.
-    status: 'built', notes: ['She jumps to the nearest free hex beside her new target'],
+    status: 'built', notes: ['Of enemies equally many hexes away, which one she takes is a guess'],
     init(S, u, v) {
       S.on(u, 'attack', a => { if (!u.frenzy) return; a.noMana = true; a.kind = 'ability'; a.amount = S.ad(u, v('DamageFrenzyAD')); if (!--u.frenzy) S.mod(u, 'as', -v('FrenzyAS')); });
     },
     cast: { time: 1.1, at: 0.32, run(S, u, t, v) { // she lands about 0.65s after her Mana empties (three casts, 2-1)
       S.heal(u, u, S.ap(u, v('HealFrenzyAP')));
       const near = S.enemiesNear(u, v('HexRangeSnack')).filter(e => S.targetable(e)), e = near.length ? S.farthest(u, near) : t;
-      if (S.dist(u, e) > 1) { const h = S.freeHexBeside(u, e); if (h >= 0) S.dash(u, h, 0.3); }
+      // She flies onto that enemy and ends on the free hex behind it (13 of 20 later casts, research 0019; the nearest free hex, as before, in 2).
+      if (S.dist(u, e) > 1) { const h = S.freeHexBehind(u, e); if (h >= 0) S.dash(u, h, 0.3); }
       if (S.dist(u, e) <= 1) u.target = u.prevTarget = e;
       for (const k of S.enemiesNear(u, v('HexRangeAOE'), e.hex)) S.damage(u, k, S.ad(u, v('DamageAOE_AD')), 'physical');
       if (!u.frenzy) S.mod(u, 'as', v('FrenzyAS')); u.frenzy = v('NumFrenzyAttacks'); u.ready = 1;
@@ -145,7 +146,7 @@ export const CHAMPIONS = {
     cast: { time: 1.05, at: 0, run(S, u, t, v) { S.heal(u, u, S.ap(u, v('APHeal'))); S.after(0.65, () => { const e = live(S, u, t); if (e && !u.dead) this.slam(S, u, e, v); }); }, slam(S, u, t, v) { const line = S.onLine(u, t, 2); if (!line.includes(t)) line.push(t); for (const e of line) S.damage(u, e, S.ap(u, v('APDamage')), 'magic'); } },
   },
   DA_Kayn19: {
-    status: 'built', notes: ['He stays where he is if the hex on the far side of his target is taken (guess: he stayed in 5 of 11 casts)', 'He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
+    status: 'built', notes: ['He uses his Heartsteel form only if he is picked as a Heartsteel Bias, and how long he is untargetable (0.5s) is a guess'],
     init(S, u, v) {
       if (!u.bias) return; const m = v('HeartsteelStan_MagicDamagePostTransform'); let on = false;
       S.on(u, 'taken', () => { if (!on && !u.dead && u.hp > 0 && S.frac(u) <= v('HeartsteelStan_PercentHealthTrigger')) { on = true; S.ev('form', { v: u.i, name: 'Shadow Assassin' }); S.untargetable(u, 0.5); } });
@@ -155,7 +156,13 @@ export const CHAMPIONS = {
       const line = S.onLine(u, t, v('SpellHexLength'), v('SpellWidth') / 2 / S.R.hex_size + 0.25);
       if (!line.includes(t)) line.push(t);
       for (const e of line) S.damage(u, e, S.ad(u, v('SpellPhysicalDamage')) + S.ap(u, v('SpellMagicDamage')), 'physical');
-      if (!u.dead) { const L = Math.hypot(t.x - u.x, t.y - u.y) || 1, x = u.x + 2 * (t.x - u.x) / L, y = u.y + 2 * (t.y - u.y) / L, h = X.findIndex((_, k) => Math.hypot(X[k] - x, Y[k] - y) < 0.55); if (h >= 0 && S.grid[h] === -1) S.dash(u, h, 0.1); }
+      if (!u.dead) { const L = Math.hypot(t.x - u.x, t.y - u.y) || 1, x = u.x + 2 * (t.x - u.x) / L, y = u.y + 2 * (t.y - u.y) / L, past = X.findIndex((_, k) => Math.hypot(X[k] - x, Y[k] - y) < 0.55);
+        // With the hex past his target free he ends beside the target, on the free hex nearest to him. With it taken he stays (19 of 23 later casts, research 0019; ending on that far hex, as before, in 12).
+        if (past >= 0 && S.grid[past] === -1) {
+          const from = u.hex, far = h => Math.hypot(X[h] - u.x, Y[h] - u.y), free = NEIGHBOURS[t.hex].filter(h => h !== from && S.grid[h] === -1).sort((p, q) => far(p) - far(q));
+          if (free.length) S.dash(u, free[0], 0.1);
+        }
+      }
     } },
   },
   DA_Kennen19: {
