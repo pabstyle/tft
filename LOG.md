@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**Kayn and Briar land where they do in the recordings** (0019, read by Codex, who didn't know the rules)
+- Kayn ends beside his target and not past it, right in 19 of 23 later casts (the sim had 12). Briar flies over her target and ends behind it, right in 13 of 20 (the sim had 2). Both marks were fixed beforehand, and Briar only just reaches hers. A new rule for whom Briar picks failed, so that stays ([scores](research/discussion/0019-where-abilities-land.md)).
+
 **The first full blind check since the audit** (0021, read blind by Codex)
 - 35 fights of the two new games against the saved predictions: final damage within 10% for 32% of units, deaths within 1s for 36%. That is where the five blind games before were ([scores](research/discussion/0021-results-of-two-new-games.md)).
 - Movement does matter for the rest: damage at 5s is right for 54% of units that opened right and 23% of the others. By the end that lead is gone, because places go on slipping, to 54% at 10s. So what units do after the opening comes next.
