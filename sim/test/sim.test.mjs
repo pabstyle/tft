@@ -308,7 +308,7 @@ test('of equally short ways, a unit takes the first direction in the order that 
     for (let k = 0; k < N; k++) for (const h of all) if (free(h)) for (const n of all) if (by(h, n) && D[n] + 1 < D[h]) D[h] = D[n] + 1;
     const next = all.filter(h => by(u.hex, h) && free(h)), least = Math.min(...next.map(h => D[h])); if (least === Infinity || by(u.hex, e.hex)) continue;
     const good = next.filter(h => D[h] === least), at = h => rules.path_direction_order.indexOf(direction(u.hex, h)); if (good.length > 1) several++;
-    assert.equal(S.route(u, all.filter(h => by(h, e.hex)), e.hex).step, good.sort((a, b) => at(a) - at(b))[0], `board ${seed}`);
+    assert.equal(S.route(u, all.filter(h => by(h, e.hex))).step, good.sort((a, b) => at(a) - at(b))[0], `board ${seed}`);
   }
   assert.ok(several > 10);
 });
@@ -760,6 +760,18 @@ test('walking: a unit behind its teammates waits a tick and takes a hex one of t
   const first = i => S.log.find(e => e.type === 'move' && e.u === i), left = [1, 2, 3].map(i => first(i));
   assert.ok(left.every(e => Math.round(e.t * 30) === 1)); assert.equal(Math.round(first(0).t * 30), 2); assert.ok(left.some(e => e.from === first(0).to));
 });
+test('a route is as short as it can be, and its end can be reached from its first step in the steps it says', () => {
+  let ways = 0;
+  for (let seed = 1; seed <= 400; seed++) {
+    const S = fight(), rand = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(seed), u = unit(S, 0, 4, 1 + (rand() * 7 | 0)), e = unit(S, 1, 3, 1 + (rand() * 7 | 0));
+    for (let k = 0; k < 22; k++) { const h = rand() * N | 0; if (S.grid[h] === -1) unit(S, h % 2, 1, 1, { hex: h }); }
+    const steps = from => { const D = new Map([[from, 0]]); for (const h of D.keys()) for (const n of NEIGHBOURS[h]) if (S.grid[n] === -1 && !D.has(n)) D.set(n, D.get(h) + 1); return D; };
+    const goals = [...Array(N).keys()].filter(h => S.grid[h] === -1 && DIST[h][e.hex] <= 1 + seed % 3), all = steps(u.hex), least = Math.min(...goals.map(h => all.get(h) ?? Infinity)), way = S.route(u, goals);
+    if (least === Infinity) { assert.equal(way, null); continue; }
+    ways++; assert.equal(way.steps, least, `board ${seed}`); assert.ok(goals.includes(way.end)); assert.equal(steps(way.step).get(way.end), least - 1, `board ${seed}`);
+  }
+  assert.ok(ways > 100);
+});
 test('walking: the enemies in Tocker\'s Trials take the other one of two equally short ways', () => {
   const step = arena => { const S = build(prepare({ ...spec([one('Lux', { row: 4, col: 4 })], [one('Leona', { row: 3, col: 4 })]), arena }, patch, files), 1, true); S.run(); return S.log.find(e => e.type === 'move' && e.u === 1).to; };
   assert.notEqual(step('home'), step('tockers'));
@@ -888,6 +900,12 @@ test('Nidalee pounces on her target, then the closest new enemies near it, then 
     const { S, run } = timed('Nidalee', { row: far ? 2 : 1 }, [['Sett', 1, 4], ['Zoe', 1, 3], ['Neeko', 2, 4]]), foes = S.units.slice(1).map(e => e.hex), home = S.units[0].hex; run();
     const d = S.log.filter(e => e.type === 'dash' && e.u === 0).slice(0, 5); assert.equal(d[0].from, home); assert.deepEqual([d[0].to, d[3].to], [foes[0], foes[0]]); assert.equal(DIST[d[4].to][foes[0]], 1); if (!far) assert.equal(d[4].to, home);
   }
+});
+test('Nidalee comes down again when nobody is left for her last pounce, and goes on fighting once there is', () => {
+  const { S, u, run } = timed('Nidalee', { row: 1 }, [['Sett', 1, 4], ['Zoe', 1, 3], ['Neeko', 2, 4]]); let cast;
+  S.on(u, 'cast', () => { cast ??= S.time; if (cast === S.time) S.after(1.5, () => S.units.slice(1).forEach(e => S.untargetable(e, 1))); }); run();
+  const down = S.log.find(e => e.type === 'dash' && e.u === 0 && e.t > cast + 1.6); assert.ok(down.t < cast + 2, `down after ${down.t - cast}s`);
+  assert.ok(S.log.some(e => e.type === 'damage' && e.u === 0 && e.t > cast + 2.5 && e.t < cast + 5));
 });
 test("Rell's speakers blast four times, but only at enemies next to her", () => {
   const h = timed('Rell', {}, [['Sett', 1, 4], ['Zoe', 3, 4]]).run().hits(0); assert.equal(h.length, 4); assert.ok(h.every(x => x.v === 1)); near(h[0].t, 0.3, 0.05); near(h[3].t, 3.4, 0.08);

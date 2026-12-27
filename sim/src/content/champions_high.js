@@ -446,11 +446,12 @@ export const HIGH = {
         const n = Math.min(20, v('NumPounces')), hit = new Set(); let last = null; S.keepCasting(u, 0.5 * n - 0.75);
         later(S, u, 0.12, () => repeat(S, u, n, 0.515, k => {
           const first = S.targetable(t) ? t : null, from = last ?? u, l = S.enemiesNear(u, v('PounceSearchRadius'), t.hex).filter(e => e !== last && !hit.has(e) && S.targetable(e));
-          const e = (k === 0 || k === n - 1) && first ? first : S.nearest(from, l)[0] ?? first ?? live(S, u, t); if (!e) return;
-          hit.add(e); last = e; S.hover(u, e.hex, 0.2); u.target = u.prevTarget = e; S.damage(u, e, S.ap(u, v('PounceDamageAP')) * (1 + v('ExtraDamagePercentPerPounce') * k), 'magic');
-          if (k === n - 1) later(S, u, 0.1, () => {
-            if (last.dead && S.grid[last.hex] === -1) S.dash(u, last.hex, 0.15); else if (S.dist(u, last) > 1) { u.hover = undefined; jumpTo(S, u, last, 0.15); } else S.hover(u, u.hex, 0.15);
+          const e = (k === 0 || k === n - 1) && first ? first : S.nearest(from, l)[0] ?? first ?? live(S, u, t);
+          if (k === n - 1) later(S, u, 0.1, () => { // whether or not there was anyone left to pounce on
+            if (last?.dead && S.grid[last.hex] === -1) S.dash(u, last.hex, 0.15); else if (last && S.dist(u, last) > 1) { u.hover = undefined; jumpTo(S, u, last, 0.15); } else if (u.hover !== undefined) S.hover(u, u.hex, 0.15);
           });
+          if (!e) return;
+          hit.add(e); last = e; S.hover(u, e.hex, 0.2); u.target = u.prevTarget = e; S.damage(u, e, S.ap(u, v('PounceDamageAP')) * (1 + v('ExtraDamagePercentPerPounce') * k), 'magic');
         }));
       } else {
         S.heal(u, u, S.ap(u, v('HealAP')));

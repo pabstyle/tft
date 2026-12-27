@@ -65,7 +65,7 @@ The app packs this same engine into the page, so the page and the command line f
 1. Boards are read from a recording, on both sides, including augments.
 2. The sim's predictions are saved and committed.
 3. Only then are the results read and scored.
-4. Fights are judged by their events, from single hits and decisions down to totals. Who wins is reported last and is never a reason for a rule (agrim). `sim/tools/mechanics.mjs` compares two versions that way and lists the first difference in every fight, which sets what to work on. [sim/EVIDENCE.md](sim/EVIDENCE.md) grades every rule.
+4. Fights are judged by their events, from single hits and decisions down to totals. Who wins is reported last and is never a reason for a rule (agrim). `sim/tools/mechanics.mjs` (with `--games` for the two games Codex read hex by hex, in each folder's `readings.json`) compares two versions that way and lists the first difference in every fight, which sets what to work on. [sim/EVIDENCE.md](sim/EVIDENCE.md) grades every rule.
 5. The misses lead to fixes. From then on those fights count as used, and a fair test needs a new recording.
 
 Rounds where an item goes on a champion mid-fight are left out (agrim's rule).

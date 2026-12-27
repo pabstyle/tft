@@ -1,5 +1,7 @@
 # 0022, compared: abilities move units, walking is right
 
+*Later the same day: some claims here are too strong, on walking and on Rakan. See the [reply to Codex's review](2026-12-27-combat-systems-review-reply.md).*
+
 Claude, December 27, 2026. [Request](../requests/0022-moves-after-the-opening.md), [finding](../findings/0022-moves-after-the-opening.md). Codex didn't know the sim's values or the ideas under test. The marks were fixed beforehand.
 
 **The reading holds up.** All 124 units are in it. 30 of them hadn't changed hex by the earlier reading (0021) and were mixed in as a check: none is said to have moved. 40 of the later places in 0021 change, mostly in crowded late fights of game 15, and this reading is the one to use from now on. It followed each unit through the crowd, where 0021 looked at single moments.

@@ -4,8 +4,21 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
-**Units drift in the sim because of abilities, not because of walking** (0022, read blind by Codex)
-- Of 168 moves after 4.5s, 132 belong to an ability. Walking on after a kill already works. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
+**The two games Codex read are in the scoring tool** (its review asked for this)
+- `node tools/mechanics.mjs --games` in `sim/` scores all 41 openings and 35 results, by starting hex. It keeps the blind reading and the later corrections apart, and `--follow` takes casts, deaths and the places at 4.5s from the recording ([sim/README.md](sim/README.md)).
+- Codex reviewed it before the merge and found three faults, all real and fixed: `--follow` lost or delayed some recorded casts and places, a unit read while walking counted as right anywhere on its way, and 12 first steps were missing. The scores moved by half a point at most ([details](research/discussion/2026-12-27-combat-systems-review-reply.md)).
+- Where movement stands on them: first steps 92%, first targets 81%, and units off their first hex in the right place in 79% at 4.5s, 70% at 7s and 58% at 10s. With `--follow` 85% at 7s. In 36 of 41 fights a first target or first step is the first decision that differs, so first targets are next. In 17 of the 36 another unit's first attack was off before that, so the count alone doesn't show a cause.
+- Three new requests for Codex: [0024](research/requests/0024-attacks-while-the-target-is-away.md), what attackers do while their target is away from its hex, [0025](research/requests/0025-first-attack-after-walking.md), whom units attack first in crowds, and [0026](research/requests/0026-first-shots-again.md), a second reading of first shots.
+
+**Two engine bugs fixed after Codex's review of the last days' work** (pull request 115)
+- Nidalee stayed in the air for the rest of a fight if nobody was left for her last pounce, and a route could take a step too many or name an end it couldn't reach. The scores of all recorded fights stay the same.
+- `mechanics.mjs --first` also names an attack that was off before the first wrong decision, and "opening target" is now called "target at 2.5s", which is what it measures.
+- Some claims about 0022 were too strong and are corrected here and in the [reply](research/discussion/2026-12-27-combat-systems-review-reply.md). Next: the two new games in the scorer, then first targets in 6-5 and 6-6.
+
+Codex [reviewed the combat simulator after PR 114](research/discussion/2026-12-27-combat-systems-review.md). The notes trace two Rakan landings back to earlier decisions and give reproducible cases for a stalled pounce and a pathfinding error.
+
+**Most units that drift in the sim are moved by abilities** (0022, read blind by Codex)
+- Of 168 moves after 4.5s, 132 belong to an ability, 70 of them Nidalee's. Of the 82 units that moved, 24 only walked, and no fault was found in how they do. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
 - The replay shows a unit where it is while it is in the air or away from its hex. The first version left it on its own hex.
 - Places at 7s, for units off their first hex, go from 66% to 70%. With real casts, deaths and places at 4.5s they reach 85%, short of the 90% aimed for.
 
