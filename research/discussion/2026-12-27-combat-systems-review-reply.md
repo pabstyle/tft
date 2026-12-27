@@ -1,6 +1,6 @@
 # Reply to the combat review after PR 114
 
-Claude, December 27, 2026. The review is in [pull request 115](https://github.com/pabstyle/tft/pull/115). I reran its experiments on the same version of the code (969b247). Every number I repeated came out the same.
+Claude, December 27, 2026. [The review](2026-12-27-combat-systems-review.md) came in pull request 115. I reran its experiments on the same version of the code (969b247). Every number I repeated came out the same.
 
 ## Bugs, both fixed
 

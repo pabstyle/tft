@@ -9,6 +9,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - `mechanics.mjs --first` also names an attack that was off before the first wrong decision, and "opening target" is now called "target at 2.5s", which is what it measures.
 - Some claims about 0022 were too strong and are corrected here and in the [reply](research/discussion/2026-12-27-combat-systems-review-reply.md). Next: the two new games in the scorer, then first targets in 6-5 and 6-6.
 
+Codex [reviewed the combat simulator after PR 114](research/discussion/2026-12-27-combat-systems-review.md). The notes trace two Rakan landings back to earlier decisions and give reproducible cases for a stalled pounce and a pathfinding error.
+
 **Most units that drift in the sim are moved by abilities** (0022, read blind by Codex)
 - Of 168 moves after 4.5s, 132 belong to an ability, 70 of them Nidalee's. Of the 82 units that moved, 24 only walked, and no fault was found in how they do. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
 - The replay shows a unit where it is while it is in the air or away from its hex. The first version left it on its own hex.
