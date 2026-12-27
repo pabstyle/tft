@@ -7,21 +7,31 @@ agrim asked for the trial. Gemini 4 Neon ran in Google's Antigravity CLI on agri
 - **The fight:** 5-1 of game 16 (`2026-12-26 19-34-51.mp4`), which Codex read in 0017, 0021 and 0022. Where the two differed, I looked at the frames without assuming either was right.
 - **Three clips** from [0001](0001-calibration.md), whose values had been checked on the frames.
 
-Frames below are the recording's. "Right" means the same as Codex within the mark, or right on the frames where the two differed or Codex had no value. Where they agree I looked at the panel totals, first hits, deaths and some Health bars again, not at every place, target and cast.
+Frames below are the recording's.
+
+**How each kind was checked.** The first version of this page counted an answer as right when Gemini and Codex agreed. Agreement isn't proof, since both can make the same mistake, and agrim asked what the ground truth was. So the answers were then worked out from the frames:
+
+- **Measured or printed on screen:** casts (a script finds the frame where a full Mana bar empties), Health (the bar's length in pixels), damage totals and first hits (the numbers in the damage panel), deaths (the frame where the bar is gone).
+- **Judged by eye:** starting hexes and places, against a grid of the hexes. A second look can disagree.
+- **Not checked beyond agreement:** most first targets. Nothing on screen gives them.
+
+I had seen Gemini's answers before measuring, so this wasn't blind. agrim is judging a random sample of 24 reads without seeing the answers, and the result will be added here.
 
 ## The fight
 
-| Kind | Right | Mark | |
-|---|---|---|---|
-| Start, end, who still stands | all | | |
-| Starting hexes | 14 of 14 | 14 | Pass |
-| First steps, and places at 1, 2.5, 4.5, 7 and 10s | all 14 units | 90% | Pass |
-| First targets | 13 of 13, one of which Codex couldn't read. One more is in an open request, so it is left out for now | 90% | Pass |
-| Casts | 50 of 52 | 90% | Pass |
-| Health at 5, 10 and 15s | 34 of 34, two more given as unreadable | 85% | Pass |
-| Damage totals | 42 of 42 | 95% | Pass |
-| Deaths | 8 of 9 | 90% | Just misses |
-| When the first hit lands | 10 of 14 | 80% | Fails |
+| Kind | Right | Checked by | Mark | |
+|---|---|---|---|---|
+| Start, end, who still stands | all | frames | | |
+| Starting hexes | 14 of 14 | eye | 14 | Pass |
+| First steps, and places at 1, 2.5, 4.5, 7 and 10s | all 14 units | eye | 90% | Pass |
+| First targets | 13 of 13, one of which Codex couldn't read. One more is in an open request, so it is left out for now | mostly agreement only | 90% | Pass |
+| Casts | 50 of 52 | Mana bar | 90% | Pass |
+| Health at 5, 10 and 15s | 34 of 34, two more given as unreadable | bar length | 85% | Pass |
+| Damage totals | 42 of 42 | panel | 95% | Pass |
+| Deaths | 8 of 9 | Health bar | 90% | Just misses |
+| When the first hit lands | 10 of 14 | panel | 80% | Fails |
+
+The 50 casts are each within 2 frames of the bar emptying, and the Health values within about 3 points. The script also went through the whole fight for full Mana bars that empty at any other time and found no cast Gemini had missed. It can't see the enemy Annie's and Shyvana's bars, which are partly covered.
 
 **What Gemini got wrong, nearly all marked "sure":**
 
@@ -57,4 +67,4 @@ In [0021](../findings/0021-results-of-two-new-games.md), 5-1 of game 16, the ene
 
 ## What I'd use it for
 
-As a second reader, not instead of Codex: for places, first targets, casts, Health and totals, above all where units with plain bars are easy to mix up. Not yet for when single hits land, or for bars behind a name tag. This is one fight, so the next one it reads should be checked the same way.
+As a second reader, not instead of Codex: for casts, Health and totals, and probably places and first targets, above all where units with plain bars are easy to mix up. Not yet for when single hits land, or for bars behind a name tag. This is one fight, so the next one it reads should be checked the same way.
