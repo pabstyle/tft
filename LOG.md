@@ -4,6 +4,13 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 27, 2026
 
+**Units drift in the sim because of abilities, not because of walking** (0022, read blind by Codex)
+- Of 168 moves after 4.5s, 132 belong to an ability. Walking on after a kill already works. So the abilities are fixed: Nidalee's pounces, Rakan and his clones (agrim: the largest clump), Aurora, Zac and Rell. The sim left some of them standing ([scores](research/discussion/0022-moves-after-the-opening.md)).
+- Places at 7s, for units off their first hex, go from 66% to 70%. With real casts, deaths and places at 4.5s they reach 85%, short of the 90% aimed for.
+
+**Lucian dashes away from the enemies** (agrim's idea)
+- He takes the hex farthest from all enemies together, in his row or further back: 43 of 48 casts. On the older fights place at 4.5s is closer for 16 units and further off for 1, mostly thanks to him.
+
 **Kayn moves to where his cast hits the most enemies** (agrim's rule)
 - It replaces this morning's rule. Wherever he could line up two enemies he went there, or stayed if he already did: 29 of 29 casts. Over all 38 casts it is right in 36, the earlier rule in 32. With only one enemy to hit he still moves, mostly to the nearest other hex beside it ([scores](research/discussion/0019-where-abilities-land.md)).
 

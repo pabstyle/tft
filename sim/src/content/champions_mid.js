@@ -106,12 +106,14 @@ export const MID = {
     } },
   },
   DA_Lucian19: {
-    status: 'built', notes: ['Which way he dashes along his row, and how far (2 to 4 hexes), is random (guess)', 'He goes forward 2 hexes when no enemy is within 3 and no ally is in front of him (guess: seen only late, with his front line gone or enemies far off)'],
+    status: 'built', notes: ['He goes forward 2 hexes when no enemy is within 3 and no ally is in front of him (guess: seen only late, with his front line gone or enemies far off)'],
     cast: { time: 0.81, at: 0, run(S, u, t, v) {
-      // About 18 casts, read December 24: sideways along his own row, 2 to 4 hexes, or 1.7 to 1.8 forward. The dash is over by 0.07s, shots at 0.20 and 0.33s (December 22).
+      // About 18 casts, read December 24: sideways along his own row, 2 to 4 hexes, or 1.7 to 1.8 forward. From row 3 he goes back to row 4 (two of two). The dash is over by 0.07s, shots at 0.20 and 0.33s (December 22).
       const far = (h, e) => Math.hypot(X[h] - X[e.hex], Y[h] - Y[e.hex]), ok = h => S.grid[h] === -1 && far(h, t) <= S.reach(u), side = [], front = [];
-      for (let h = 0; h < N; h++) { if (!ok(h)) continue; const d = DIST[u.hex][h]; if (Y[h] === Y[u.hex] && d >= 2 && d <= 4) side.push(h); if (d === 2 && far(h, t) < far(u.hex, t) - 1.4) front.push(h); }
-      const way = front.length && S.enemies(u).every(e => S.dist(u, e) > 3) && !S.allies(u).some(k => k !== u && S.dist(k, t) < S.dist(u, t)) ? front : side, h = way.length ? way[(S.rand() * way.length) | 0] : sidestep(S, u, t); if (h >= 0) S.dash(u, h, 0.07);
+      for (let h = 0; h < N; h++) { if (!ok(h)) continue; const d = DIST[u.hex][h]; if ((Y[h] - Y[u.hex]) * (u.team ? 1 : -1) >= 0 && d >= 2 && d <= 4) side.push(h); if (d === 2 && far(h, t) < far(u.hex, t) - 1.4) front.push(h); }
+      const way = front.length && S.enemies(u).every(e => S.dist(u, e) > 3) && !S.allies(u).some(k => k !== u && S.dist(k, t) < S.dist(u, t)) ? front : side;
+      // Away from the enemies (agrim): of the hexes he can dash to, the one with the most distance to all of them together. 43 of 48 casts.
+      const away = k => S.enemies(u).reduce((sum, e) => sum + Math.hypot(X[k] - e.x, Y[k] - e.y), 0), h = way.length ? way.reduce((a, b) => (away(b) > away(a) ? b : a)) : sidestep(S, u, t); if (h >= 0) S.dash(u, h, 0.07);
       later(S, u, 0.2, () => volley(S, u, 2, 0.13, m => { const e = live(S, u, t); if (e) S.projectile(u, e, k => S.damage(u, k, m * (S.ad(u, v('ADDamage')) + S.ap(u, v('APDamage'))), 'physical')); }));
     } },
   },

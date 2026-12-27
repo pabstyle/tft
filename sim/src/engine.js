@@ -167,9 +167,12 @@ export class Fight {
     if (u.ghost && !u.dead && hex >= 0) { u.hex = hex; u.x = X[hex]; u.y = Y[hex]; return true; } // rolls through others, so it holds no hex (Nunu)
     if (u.dead || hex < 0 || (this.grid[hex] !== -1 && this.grid[hex] !== u.i)) return false;
     this.grid[u.hex] = -1; if (u.move) { if (this.grid[u.move.from] === u.i) this.grid[u.move.from] = -1; u.move = null; }
-    this.ev('dash', { u: u.i, from: u.hex, to: hex, dur });
+    this.ev('dash', { u: u.i, from: u.hover ?? u.hex, to: hex, dur }); u.hover = undefined;
     u.hex = hex; this.grid[hex] = u.i; u.x = X[hex]; u.y = Y[hex]; return true;
   }
+
+  /** A unit leaves its hex for a moment and keeps it: a jump onto an enemy, or a blink that comes back. The hex it is over may be taken. */
+  hover(u, hex, dur = 0.2) { this.ev('dash', { u: u.i, from: u.hover ?? u.hex, to: hex, dur }); u.hover = hex === u.hex ? undefined : hex; }
 
   // ---- damage, healing, shields --------------------------------------------------------------
   /** kind: attack | ability | item | trait | burn. Only attacks and abilities use amp and crits. */
@@ -506,6 +509,7 @@ export class Fight {
       if (!(R.keep_target_reached && this.canHit(u, u.target))) u.target = null; // otherwise re-picked after every hex
     }
     if (u.cast) { if (t >= u.cast.end - EPS) u.cast = null; else return; }
+    if (u.hover !== undefined) return; // not back on its hex yet
     if (u.attack) {
       if (R.full_mana_stops_attack && this.aboutToCast(u)) { u.attack = null; u.ready = Math.min(1, u.ready + 1); return; }
       if (!this.canHit(u, u.attack.tgt)) { u.attack = null; u.ready = 1; }
