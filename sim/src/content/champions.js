@@ -34,13 +34,13 @@ export const CHAMPIONS = {
   },
   DA_Briar19: {
     // Her 3 fast attacks give no Mana: in agrim's round 2-1 she cast every 5.1s.
-    status: 'built', notes: ['Of enemies equally many hexes away, which one she takes is a guess'],
+    status: 'built', notes: ['Of enemies equally many hexes away she takes either, with equal chance (agrim, from what the community says; ten recorded ties show no pattern)'],
     init(S, u, v) {
       S.on(u, 'attack', a => { if (!u.frenzy) return; a.noMana = true; a.kind = 'ability'; a.amount = S.ad(u, v('DamageFrenzyAD')); if (!--u.frenzy) S.mod(u, 'as', -v('FrenzyAS')); });
     },
     cast: { time: 1.1, at: 0.32, run(S, u, t, v) { // she lands about 0.65s after her Mana empties (three casts, 2-1)
       S.heal(u, u, S.ap(u, v('HealFrenzyAP')));
-      const near = S.enemiesNear(u, v('HexRangeSnack')).filter(e => S.targetable(e)), e = near.length ? S.farthest(u, near) : t;
+      const near = S.enemiesNear(u, v('HexRangeSnack')).filter(e => S.targetable(e)), far = Math.max(...near.map(k => S.dist(u, k))), ties = near.filter(k => S.dist(u, k) === far), e = ties.length ? ties[(S.rand() * ties.length) | 0] : t;
       // She flies onto that enemy and ends on the free hex behind it (13 of 20 later casts, research 0019; the nearest free hex, as before, in 2).
       if (S.dist(u, e) > 1) { const h = S.freeHexBehind(u, e); if (h >= 0) S.dash(u, h, 0.3); }
       if (S.dist(u, e) <= 1) u.target = u.prevTarget = e;

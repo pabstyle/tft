@@ -36,3 +36,5 @@ agrim: Kayn moves to hit the most enemies with his cast. His swipe is 2 hexes lo
 - The swipe now leaves from the hex he lands on, 0.28s after his Mana empties, as the three readable numbers above show. Until now it left from his old hex at 0.1s.
 
 On the 113 older fights place at 4.5s is closer for 3 units and further off for none. The rest is within luck.
+
+**Briar between enemies equally many hexes away.** agrim has heard from the community that it is 50/50, still to be verified. In 10 of the 20 casts there was such a tie. Among those, straight-line distance and side show no pattern: she took the one farther in a straight line once, the nearer one three times, and six times they were equally far. That fits a coin flip but can't prove one. The sim now flips a coin, where it used to take the last in the list.
