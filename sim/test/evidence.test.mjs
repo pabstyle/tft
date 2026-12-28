@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 import { FIGHTS, NAMES, PANELS, SOURCES, counts, filesOf, readBy } from '../tools/sources.mjs'; import { INDEPENDENT, SOURCE, render } from '../tools/rules_table.mjs';
-import { CHECKS, RIOT_CHECKS, builtOn, check, codeOf, engineRules, fingerprint, restsOn, codeToReread, toReread, traces, unfollowed, usesOf, verdicts } from '../tools/evidence.mjs'; import { RIVALS, exactTies, judged, openings, score } from '../tools/rival_targets.mjs';
+import { CHECKS, RIOT_CHECKS, builtOn, check, codeOf, engineRules, fingerprint, restsOn, codeToReread, toReread, traces, unfollowed, usesOf, verdicts } from '../tools/evidence.mjs'; import { Fight } from '../src/engine.js'; import { CHANGED, RIVALS, exactTies, judged, openings, score } from '../tools/rival_targets.mjs';
 import { changes, compare, kinds, readRecordings, withoutTies } from '../tools/mechanics.mjs'; import { hexNumber, readHexGames } from '../tools/hex_games.mjs';
 
 const read = f => readFileSync(fileURLToPath(new URL(f, import.meta.url)), 'utf8'), evidence = JSON.parse(read('../rules/evidence.json')), rules = JSON.parse(read('../rules/set19.json')).rules;
@@ -133,7 +133,9 @@ test('the list of what changed names no winner and no survivor', () => {
   assert.equal(compare(side(0), side(1), 'winner')[0].length, 1); assert.deepEqual(changes([side(0), side(1)], () => 'x'), ['better: x damage total, right in 0% of runs, now 100%']);
 });
 test('the chosen targets are scored against the rules, without Sona and without the main score', () => {
-  const all = openings(), s = score(all, judged()); assert.equal(s.cases, 169); assert.equal(s.sim, 169); assert.equal(s['fewest hexes, then Tanks up to half a hex further'], 169); assert.ok(!all.some(o => o.unit === 'Sona')); assert.ok(judged().every(j => j.target));
+  const run = Fight.prototype.run; Fight.prototype.run = () => assert.fail('a fight was run'); let all; try { all = openings(); } finally { Fight.prototype.run = run; } // no rule of the sim may have a say in this test (agrim, December 29, 2026)
+  const s = score(all, judged()); assert.equal(s.cases, 169); assert.equal(s.sim, 169); assert.equal(s['the same, without Assassins last'], 167);
+  const rule = 'straight line only, Tanks up to half a hex further', other = CHANGED.map(([, how]) => score(openings(undefined, how), judged())); assert.deepEqual(other.map(o => [o.cases, o[rule]]), [[160, 160], [164, 163], [169, 169], [169, 169]]); assert.equal(s['fewest hexes, then Tanks up to half a hex further'], 169); assert.ok(!all.some(o => o.unit === 'Sona')); assert.ok(judged().every(j => j.target));
   assert.equal(RIVALS['fewest hexes, then Tanks up to half a hex further']([{ hex: 'a', role: 'Fighter', hexes: 4, line: 3.46 }, { hex: 'b', role: 'Tank', hexes: 4, line: 3.85 }])[0].hex, 'b');
   assert.equal(RIVALS['fewest hexes, then Tanks up to half a hex further']([{ hex: 'a', role: 'Fighter', hexes: 4, line: 3.46 }, { hex: 'b', role: 'Tank', hexes: 4, line: 4 }])[0].hex, 'a');
   assert.equal(readHexGames(FIGHTS).reduce((n, j) => n + Object.keys(j.real.judged).length, 0), 26);

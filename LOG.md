@@ -4,6 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 29, 2026
 
+**Foundational rules are tested without the sim** (agrim: "the sim is only really necessary when checking implementation right")
+- A sim test runs dozens of unproven rules at once, so its result can't be pinned on one. A tool that reran the sim with each of them changed was started and dropped.
+- The test on agrim's 169 openings no longer runs a fight. It still fits all 169, whether units reach exactly their range or 1.25 times. In 72 of them the rule had to choose and names a single enemy, in 7 only one was in reach, and in 90 it calls several equal.
+- Running the fight had let four openings in that weren't any: nobody was in reach until an enemy walked up. agrim had judged none of them. There are 1,069 openings, not 1,073.
+- [OLD_GUESSES.md](sim/OLD_GUESSES.md) lists the guesses and known faults still in the targeting and movement code, for agrim to decide on. The sim itself is unchanged.
+
 **Two holes in the evidence tools are closed** (found by Codex's review, passed on by agrim)
 - Turning the Health tie-break around made 25 of agrim's 26 random targets right instead of 22, and nothing asked anyone to read the targeting rule again. The tool followed a rule's name, and the targeting code doesn't carry it. It now follows that code too, and lists any change to general sim code that belongs to no single rule. Champion, item, trait and augment files are only followed where they name a rule. The list starts from today's code, which doesn't mean anyone has checked that code.
 - A script could be approved with the hash of an unrelated file. A check now has to name exactly the files its measurement is read from. No script was approved, so no result is affected.

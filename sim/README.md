@@ -16,7 +16,7 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node tools/mechanics.mjs --trusted                     # the main score alone: what agrim judged, from all games
     node tools/evidence.mjs                                # the proven rules (none yet), and every rule to read again because its entry, readings or code changed
     node tools/evidence.mjs --impact targeting             # everything built on a rule or a reading, so it is known what falls with it
-    node tools/rival_targets.mjs                           # which targeting rules agrim's judged targets can tell apart
+    node tools/rival_targets.mjs                           # which targeting rules agrim's judged targets can tell apart. Runs no fight
     node tools/rules_table.mjs                             # writes RULES.md, what every rule rests on, from rules/evidence.json
     node tools/mechanics.mjs --noise                       # how much moves by luck alone, to read a before and after against
     node tools/mechanics.mjs --first                       # the first thing that goes wrong in every recorded fight
