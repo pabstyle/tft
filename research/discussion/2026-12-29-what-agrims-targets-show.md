@@ -102,18 +102,18 @@ No rule found. The target was always one of the level enemies. 78 of the ties ar
 | Some champions draw more attacks (agrim's "aggro"): a fixed ranking, learned from 52 earlier ties | 20 of 34 | 25 to go on, 20 or fewer out | Out in this form |
 | Less Health (the sim) | 13 of 35 | 26 | Fails |
 | The one further right, seen from the unit's own team | 22 of 36 | 27 | Fails |
-| More expensive | 23 of 31 | 23 | Goes on to another test |
+| More expensive | 23 of 31 | 23 | Out: 8 clear misses |
 | The same pair goes the same way as in an earlier fight of that game | 9 of 11 | 10 speaks against a coin flip, 7 or fewer says nothing special | Open |
 | Joined agrim's team later | 9 of 9 | None: too few cases, and it failed a test before | A lead |
 
-Six ideas were tried, so one passing by luck isn't rare.
+Six ideas were tried, so one passing by luck isn't rare. The marks only asked whether an idea beats a coin. That is too weak for a rule: one that decides every tie can't miss (agrim, on the 8 misses of cost). So cost is out although it reached its mark, and the next test ends at the first clear miss.
 
 - **What agrim noticed while judging:** item count, star level and unit cost weren't a consistent deciding factor, and "it could well be a 50/50".
 - **All 78 melee ties,** the attacked Tank against the other one: further right 46, left 32. More Health 38, less 39. More items 21, fewer 28, the same 29. More expensive 47, cheaper 17, the same 14. More stars 10, fewer 32, the same 36. Cost and stars lean one way but have 17 and 10 exceptions, so neither can be the rule by itself.
 - **Fewer stars failed a test of its own** on the 22 ties of part 7: 14 right, mark 20.
 - **Less Health,** the sim's guess, is right in 45 of 91 judged ties (one has equal Health).
 
-**Joined the team later.** Only agrim's own units can be checked, because nobody knows when the other players bought theirs. By the first recorded round with that unit, the Tank that joined later was attacked in 26 of the 30 judged ties where the rounds differ. Many of those repeat a pair: it is 16 of 20 counting each pair once a game. The exceptions are Twisted Fate in 15 4-6, Jhin in 14 4-6, Bard in 4 4-2 and Sett in 4 3-6, and the first three shoot from range. Reasons to doubt it:
+**Joined the team later.** Only agrim's own units can be checked, because nobody knows when the other players bought theirs. By the first recorded round with that unit, the Tank that joined later was attacked in 26 of the 30 judged ties where the rounds differ. Many of those repeat a pair: it is 16 of 20 counting each pair once a game. The exceptions are Twisted Fate in 15 4-6, Jhin in 14 4-6, Bard in 4 4-2 and Sett in 4 3-6, and the first three shoot from range. With four misses it is out as a rule for every unit. For melee units alone it is 24 of 25, and the one miss, Sett in 4 3-6, fits if the first copy bought counts ([0013](../findings/0013-when-units-arrive.md)). Both narrowings were made after the answers were in. Reasons to doubt it:
 
 - The same idea failed before, 14 of 21, on targets Codex read ([0017](0017-openings-of-two-new-games.md)).
 - When units joined comes from boards an AI read.
