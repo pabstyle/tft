@@ -51,6 +51,7 @@ test('a proven rule lapses when its value, its code, its cases or a rule under i
   assert.deepEqual(of({}, { code: ref => codeOf(ref) + (ref.endsWith('gainMana') ? 'x' : '') }).missing, ['its code changed']);
   assert.deepEqual(of({ [k]: { ...r, verified: { ...r.verified, cases: { agrim: 'something else' } } } }).missing, ['its cases changed']);
   assert.deepEqual(of({ [k]: { ...r, assumes: ['tick_rate'] } }), { missing: ['assumptions'], lapsed: true }); // a guess under it
+  assert.deepEqual(of({ [k]: { ...r, independent: 'held out' } }), { missing: ['independence'], lapsed: true }); // used recordings can't prove it
   assert.deepEqual(of({ [k]: { ...r, settles: false } }), { missing: ['settles'], lapsed: true }); assert.deepEqual(of({ [k]: { ...r, precision: { error: 0.03, needs: 0.03, unit: 's' } } }).missing, ['precision']);
 });
 test('two rules that rest on each other prove neither, and tidying code up changes nothing', () => {

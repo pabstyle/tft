@@ -48,7 +48,7 @@ export function fingerprint(name, r, { value = JSON.parse(read('rules/set19.json
 // ---- the verdict ------------------------------------------------------------------------------
 export const enough = p => p.error == null ? null : 2 * p.error <= p.needs + 1e-9; // null: nobody knows how far off the measurement can be
 export const reliable = r => ['agrim', 'riot', 'printed'].includes(r.rests_on) || r.rests_on === 'script' && !!r.checked_by_agrim;
-export const independent = r => r.independent === 'stated' || r.independent === 'held out';
+export const independent = r => r.independent === 'stated' || r.independent === 'new games';
 /** Everything that keeps each rule from being proven. An empty list is a proven rule. `lapsed` marks one that was, before its cases or its code changed. */
 export function verdicts(rules, { R = engineRules(), code } = {}) {
   const out = {}, open = new Set();

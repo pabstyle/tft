@@ -4,7 +4,7 @@ import { SIM, enough, independent, reliable, verdicts } from './evidence.mjs';
 
 const json = f => JSON.parse(readFileSync(path.join(SIM, f), 'utf8'));
 export const SOURCE = { agrim: 'agrim', riot: 'Riot', printed: 'number on screen', script: 'script', ai: 'AI', guide: 'website', none: 'nothing' };
-export const INDEPENDENT = { stated: 'stated', 'held out': 'yes', 'same cases': 'no', none: 'no cases' };
+export const INDEPENDENT = { stated: 'stated', 'new games': 'yes, on new games', 'held out': 'only in used recordings', 'same cases': 'no', none: 'no cases' };
 const cell = x => String(x ?? '').replaceAll('|', '/'), tick = b => b ? 'yes' : '**no**';
 const precise = r => !r.precision ? '' : enough(r.precision) == null ? '**not known**' : `${enough(r.precision) ? 'yes' : '**no**'}: ±${r.precision.error}${r.precision.unit}, has to show ${r.precision.needs}${r.precision.unit}`;
 export function render({ rules, others } = json('rules/evidence.json'), values = json('rules/set19.json').rules) {
@@ -25,14 +25,14 @@ export function render({ rules, others } = json('rules/evidence.json'), values =
 
 Written by \`node tools/rules_table.mjs\` from [rules/evidence.json](rules/evidence.json). Change it there. Nothing here changes what the sim does.
 
-**${n((r, x) => !x.missing.length)} of ${all.length} general rules are proven.** Unproven doesn't mean wrong. How the rest get tested is in [RETEST.md](RETEST.md).
+**${n((r, x) => !x.missing.length)} of ${all.length} general rules are proven.** Unproven doesn't mean wrong, and a correct board or a correct reading doesn't clear a rule: nearly every rule was tuned on these same fights with the others switched on, so one can hide the error of another. How the rest get tested is in [RETEST.md](RETEST.md).
 
 agrim's standard (December 28, 2026, sharpened the same day after two reviews by Codex) asks separate questions, and a good answer to one says nothing about the next:
 
 | Question | Yes for |
 |---|---|
 | Can the reading be trusted? agrim judged it, Riot wrote it, the number is on the screen, or agrim checked a random sample of the script's readings | ${n(reliable)} |
-| Do the cases come from somewhere else than the rule did? Or does agrim, Riot or the screen state the rule itself | ${n(independent)} |
+| Was it tested on games recorded after it was written down? Or does agrim, Riot or the screen state the rule itself | ${n(independent)} |
 | Do they rule out every simpler rule we know of? | ${n(r => r.settles)} |
 | Is the measurement fine enough for the difference it has to show? Asked of ${n(r => r.precision)} rules that rest on a measured size | ${n(r => r.precision && enough(r.precision))} |
 | Are the sim's own rules that were used to get there proven too? Asked of ${n(r => r.assumes)} | ${n((r, x) => r.assumes && !x.missing.includes('assumptions'))} |
