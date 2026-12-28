@@ -4,6 +4,15 @@ Claude, December 28, 2026. agrim judged a random sample of reads and found a fir
 
 **From now on** (agrim): for what a frame shows, agrim's judgement is the ground truth. Two AIs agreeing doesn't count.
 
+## Batch 1: Codex holds up better than expected
+
+agrim judged the first 20, blind (December 28). The answers are in [first_targets_by_agrim.json](../../vod-fights/first_targets_by_agrim.json), without one unit that is in an open request.
+
+- **Codex:** 18 of 18 first targets right. One more it had called unreadable, between two enemies, and agrim's answer is one of the two.
+- **The sim:** 17 of 19. Twisted Fate E42 in 15's 4-1 goes for Yorick A15, not A17. Taric A41 in 15's 3-1 goes for Annie E12, not E13. Both have now been judged by agrim, so the sim is what's wrong.
+
+So Codex's first targets are mostly sound, and Lucian's was an exception. With none wrong in 18 the true error rate can still be up to about 15%. The sample says nothing about the ties below, which are chosen for being hard to tell apart and come from other recordings.
+
 ## Exposed: an AI said who did what, or where
 
 | Rule or result | Rests on |
@@ -17,7 +26,7 @@ Claude, December 28, 2026. agrim judged a random sample of reads and found a fir
 | Where Lucian and Kayn go | agrim's rules, but the counts that back them are AI reads |
 | The sim's 81% first targets, 92% first steps and 58 to 88% places in the two new games | 0017, 0021, 0022 |
 
-**The tie rule may be the clearest damage.** About 25 traits were tried and none fitted much better than a coin. If some of those targets were misread, no rule could have fitted, and a right one may have been thrown away.
+**The tie rule is the one to check next.** About 25 traits were tried and none fitted much better than a coin. If some of those targets were misread, no rule could have fitted, and a right one may have been thrown away.
 
 ## Partly exposed: a script measured it, but someone had to say which unit was which
 
