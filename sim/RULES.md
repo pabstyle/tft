@@ -9,11 +9,11 @@ agrim's bar (December 29, 2026): "proof needs to be something not taken lightly.
 | Question | Yes for |
 |---|---|
 | Does Riot state it, or did agrim judge the cases? | 10 |
-| Is every reading under it checked, down to the boards? | 5 |
+| Is every reading under it checked, down to the boards? | 4 |
 | Does Riot state the rule itself, or was it tested on games recorded after it was written down? | 8 |
 | Does the sim do only what the source says, with nothing of ours added? Asked of 7 rules from Riot | 3 |
 | Do the cases rule out every other rule we know of? | 16 |
-| Is there no miss that nobody has explained? Known misses are listed, but most rules were never searched for them | 63 |
+| Is there no miss that nobody has explained? Known misses are listed, but most rules were never searched for them | 62 |
 | Is the measurement fine enough for the difference it has to show? Asked of 14 rules that rest on a measured size | 5 |
 | Are the sim's own rules that were used to get there proven too? Asked of 33 | 0 |
 
@@ -30,8 +30,9 @@ Every case also stands on the board it was read from: who stood where, with whic
 | `boards`: Who stands where, with which stars, items and augments, in every normal game. agrim only named units nobody else could | AI | **no** | 0 | 41 |
 | `tftips`: tftips.app | website | **no** | 16 | 33 |
 | `first_recording`: The first recording, read frame by frame by Claude | AI | **no** | 19 | 31 |
+| `old_patch_notes`: Riot's 15.1, 15.4, 16.2 and 17.1 notes, read on Riot's pages. They are from before the engine changed. 18.3 says the goal is the same targeting as before, and that bugs had changed whom melee units target at the start | Riot | **no** | 8 | 25 |
 | `game_text`: Riot's role and keyword text, as the game shows it | Riot | Word for word in two copies of the game's own text: MetaTFT's of December 15 (in game-data/snapshots) and the live game files of build 16.24 (CommunityDragon, read December 29, 2026) | 5 | 22 |
-| `old_patch_notes`: Riot's 15.1, 15.4, 16.2 and 17.1 notes, from before the engine changed. Read through a tool that sums pages up | Riot | **no** | 5 | 20 |
+| `patch_18_3`: Riot's 18.3 notes | Riot | Read on Riot's page, December 29, 2026 | 4 | 19 |
 | `places`: Places in the first 5 seconds, from the Health bars | script | **no** | 7 | 19 |
 | `tockers`: agrim's Tocker's Trials runs. The places are a script's, the boards and notes an AI's | script and AI | **no** | 5 | 18 |
 | `agrim_targets`: agrim's 26 judged first targets. Whom each unit goes for is agrim's. Who stands where, with which stars, is an AI's | agrim | agrim judged every one | 2 | 17 |
@@ -45,9 +46,10 @@ Every case also stands on the board it was read from: who stood where, with whic
 | `codex_0004`: Codex's finding 0004: first melee attack | AI | **no** | 2 | 7 |
 | `wiki`: The League of Legends wiki | website | **no** | 4 | 6 |
 | `kayn_length`: The length of Kayn's ability in the game's data, copied into ours | Riot | **no** | 1 | 3 |
+| `patch_19_1`: Riot's 19.1 notes | Riot | Read on Riot's page, December 29, 2026 | 2 | 2 |
 | `panel_by_eye`: Single numbers an AI copied off a panel, and whose they are | AI | **no** | 2 | 2 |
 | `codex_0007`: Codex's finding 0007: flights of shots | AI | **no** | 2 | 2 |
-| `patch_18_1`: Riot's 18.1 notes, the first on this engine. Read through a tool that sums pages up, never on the page itself | Riot | **no** | 1 | 1 |
+| `patch_18_1`: Riot's 18.1 notes, the first on this engine | Riot | Read on Riot's page, December 29, 2026 | 1 | 1 |
 | `agrim_untargetable`: agrim's own words, December 22: "untargetable doesn't mean invincible" | agrim | agrim's own words | 1 | 1 |
 | `agrim_shield`: agrim's confirmation, December 23. Only our summary of it was kept | agrim | **no** | 1 | 1 |
 | `recheck`: Mana bars of stunned units. The bar is a script's, the stun an AI's | script and AI | **no** | 1 | 1 |
@@ -69,7 +71,7 @@ The rules that carry the most others: `mana_per_attack` (17), `range_multiplier`
 
 ## What Riot states
 
-The foundation (agrim, December 28, 2026: "we have the basic few rules that are basically confirmed by riot as a foundation to build on"). Only the sentences marked as checked count as that: they are the game's own current text, compared word for word. The patch notes are strong leads until someone has read the sentence on Riot's page and, for the ones from before the engine changed in 18.1, a recording agrim has judged backs them. What the sim adds to a sentence stays unproven.
+The foundation (agrim, December 28, 2026: "we have the basic few rules that are basically confirmed by riot as a foundation to build on"). Only the sentences marked as checked count as that: the game's own current text, compared word for word, and notes for the current engine. Every patch note was read on Riot's page. The ones from before the engine changed in 18.1 are strong leads until a recording agrim has judged backs them. What the sim adds to a sentence stays unproven.
 
 | From | What Riot says | Checked | Does the sim do it? | What we added, unproven | Rule |
 |---|---|---|---|---|---|
@@ -80,24 +82,26 @@ The foundation (agrim, December 28, 2026: "we have the basic few rules that are 
 | [game text](https://raw.communitydragon.org/latest/game/en_us/data/menu/en_us/tft.stringtable.json) | Fighters: "Gain 5-30% Attack Speed (based on Stage)." | yes | yes | Which stage gives how much | `fighter_attack_speed_by_stage` |
 | [game text](https://raw.communitydragon.org/latest/game/en_us/data/menu/en_us/tft.stringtable.json) | Tanks: "Gain Mana from taking damage." | yes | yes | How much | `tank_mana_pre`, `tank_mana_post` |
 | [game text](https://raw.communitydragon.org/latest/game/en_us/data/menu/en_us/tft.stringtable.json) | Tanks: "More likely to be targeted." | yes | yes | When, and against whom | `targeting` |
-| [18.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-1/) | "Units will no longer retarget after returning from Crowd Control." | **no**, a lead | yes | Nothing | `retarget_after_cc` |
-| [15.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025), old engine | Of two units equally far away: "Tanks > Fighters/Makersman/Caster/Specialists > Assassins". This set's role text still says that Tanks are more likely to be targeted | **no**, a lead | yes | How distance is measured (steps, then hexes, then a straight line, within 0.05), that a Tank as many hexes away goes before a straighter line, and what breaks a full tie | `targeting` |
+| [18.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-1/) | "Units will no longer retarget after returning from Crowd Control." It names stuns and knock-ups | yes | yes | Nothing | `retarget_after_cc` |
+| [18.3](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-3/) | "Our goal is complete parity in champion targeting between Sets 17 and 18, but there have been bugs that have altered melee targeting at the start of combat." The fix of 18.2 was taken back | yes | can't tell | That the older notes on targeting still hold. Riot means them to, but no later note says that melee openings were fixed | `targeting`, `first_target_before_moving`, `target_leash` |
+| [19.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) | "Gilded Steel: Durability applies multiplicatively as intended" | yes | yes | That all Durability does. Riot says it of one item | `durability_stacking` |
+| [15.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025), old engine | "if there are two units equal distance away, it was a 50/50 toss up". Now: "Tanks > Fighters/Makersman/Caster/Specialists > Assassins" | **no**, a lead | yes | How distance is measured (steps, then hexes, then a straight line, within 0.05), that a Tank as many hexes away goes before a straighter line, and what breaks a full tie. This set's role text no longer says that Assassins are less likely to be targeted | `targeting` |
 | [15.4](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-4-notes), old engine | "we've updated ranged champions to target before Melee champions move" | **no**, a lead | yes | That melee units pick before anyone moves too | `first_target_before_moving` |
 | [17.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-17-1/), old engine | "When a champion's current target leaves their Attack Range, they will search for another target within range before moving up to 1-hex to follow the initial target." | **no**, a lead | only the first half | That a target may step 0.25 hexes out of reach first. Riot doesn't mention it | `target_leash` |
 | [16.2](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-2/), old engine | "Fighters gain increased Move Speed", in a note on Singed | **no**, a lead | yes | How much (180), and that Assassins get it too | `move_speed_bonus_fighter_assassin` |
 
 ## Riot states part of it: 7
 
-The sim does more than Riot's sentence says, the sentence is from an older set or engine, or nobody has read it on the page itself.
+The sim does more than Riot's sentence says, the sentence is from an older set or engine, or a later note makes it doubtful.
 
 | Rule | What the sim does | Cases | Read by | Readings | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|---|
 | `hex_size` (214.5) | A hex is 214.5 units wide | Riot's data gives Kayn's ability as 2 hexes and as 429 units | Riot | `kayn_length` | stated: not needed | **no**: One ability. Its length needn't be exactly the two hexes in its text |  |  | a second ability with a length in both hexes and units |
-| `retarget_after_cc` (false) | A unit doesn't pick a new target after a stun | Patch 18.1 notes, the first on the new engine. No note up to 19.2 changes it | Riot | `patch_18_1` | stated: not needed. Nobody has looked at it in a recording | yes: Riot states the rule itself, but we have only seen the sentence through a tool that sums pages up |  |  | read the sentence on Riot's page, then judge clips of stunned units |
+| `retarget_after_cc` (false) | A unit doesn't pick a new target after a stun | Patch 18.1 notes, the first on the new engine. No note up to 19.2 changes it. **Unexplained: 18.3 says the goal is "complete parity in champion targeting between Sets 17 and 18", and in 17 a unit did pick again after a stun. No note up to 19.2 says that this went back** | Riot | `patch_18_1`, `patch_18_3` | stated: not needed. Nobody has looked at it in a recording | yes: Riot states the rule itself |  |  | judge a few clips of stunned units with someone closer than their target |
 | `mana_per_attack` | 5, 7 or 10 Mana per attack by role | The game's role text: Tanks 5, Casters 7, Fighters, Assassins and Marksmen 10. **Ours: 0 for a Specialist. Riot only says that they "generate resources in a unique way"** | Riot | `game_text` | stated: not needed | yes: Riot's text gives the numbers |  |  | judge a Specialist's Mana bar over a few attacks (Nunu or Sona) |
-| `caster_mana_regen` (2) | Casters gain 2 Mana a second | The game's role text. **Ours: That it is 2 every second. The text says "Gain 2 Mana Regen" and no more** | Riot | `game_text` | stated: not needed | yes: Riot's text gives the number |  |  | agrim times a Caster's bar with nothing hitting them |
+| `caster_mana_regen` (2) | Casters gain 2 Mana a second | The game's role text. **Ours: That it is 2 every second, a little at every step. The game's text says "Gain 2 Mana Regen". 15.1 calls that "mana per second", on the old engine** | Riot | `game_text`, `old_patch_notes` | stated: not needed | yes: Riot's text gives the number |  |  | agrim times a Caster's bar with nothing hitting them |
 | `assassin_reduction` (0.15) | Assassins take 15% less damage | The game's role text: "Take 15% less damage from all enemies except the current target". **Ours: That true damage gets through in full, and that the 15% multiplies with other reductions. The text says neither** | Riot | `game_text` | stated: not needed | yes: Riot's text gives the number |  |  | one hit of known true damage on an Assassin |
-| `extra_precision_crit_damage` (0.1) | A second Precision gives 10% crit damage | The game's keyword text: "Extra Precision grants 10% Critical Strike Damage". **Ours: That a third and a fourth give 10% each as well. "Extra Precision grants 10%" can also mean 10% once** | Riot | `game_text` | stated: not needed | yes: Riot's text gives the number |  |  | an info panel with three sources of Precision |
+| `extra_precision_crit_damage` (0.1) | A second Precision gives 10% crit damage | The game's keyword text: "Extra Precision grants 10% Critical Strike Damage". **Ours: That a third and a fourth give 10% each as well. 17.1 says it "can stack with multiple sources", but that was Damage Amp and on the old engine** | Riot | `game_text`, `old_patch_notes` | stated: not needed | yes: Riot's text gives the number |  |  | an info panel with three sources of Precision |
 | `three_star_5_cost_bonus` | 3-star five-costs get 20 Mana regeneration and can't be stopped | Patch 15.1 notes, an older set | Riot | `old_patch_notes` | stated: never | **no**: Notes of an earlier set, not looked at since |  |  | rare. Leave it |
 
 ## agrim said or judged it: 3
@@ -106,8 +110,8 @@ Leads from agrim, or cases agrim judged that leave another rule open.
 
 | Rule | What the sim does | Cases | Read by | Readings | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|---|
-| `targeting` (steps_then_distance_then_role) | Closest enemy by steps, then by straight line. A Tank next to the closest counts first | agrim's 26 judged targets. The sim is right on 22, walkers included. **What breaks a full tie is a rule of its own, and it fails (see the end)**. **Unexplained: 4 of agrim's 26 targets are misses, and not all are explained** | agrim | `agrim_targets`, `old_patch_notes`, `tftips` | only in used recordings: yes: units drawn at random from games recorded after the rule | **no**: In all 15 judged openings with an enemy in reach the target is a Tank, five had nobody else to choose, and "the nearest Tank in reach" fits all 15 as well. Riot's 15.1 notes speak against that one: a Tank goes first when the distance is equal. "Ignore roles" fits 14. In the walking cases other rules decide too |  | `range_multiplier`, `first_target_before_moving` | judge clips where the rules name different enemies (the third part of the session) |
-| `untargetable_blocks_damage` (false) | Untargetable units still take damage | agrim said so. **Unexplained: The game's files hold a line that says otherwise: "Untargetable units won't be affected by enemy Attacks or Abilities unless they've already been hit by them." It may be left over from an older set** | agrim | `agrim_untargetable` | agrim knows it, no case judged: never | **no**: Both can be true if the damage came from something that had hit before. The sim lets every area ability hurt an untargetable unit |  |  | judge clips: a new area ability lands on a unit that is untargetable |
+| `targeting` (steps_then_distance_then_role) | Closest enemy by steps, then by straight line. A Tank next to the closest counts first | agrim's 26 judged targets. The sim is right on 22, walkers included. **What breaks a full tie is a rule of its own, and it fails (see the end)**. **Unexplained: 4 of agrim's 26 targets are misses, and not all are explained** | agrim | `agrim_targets`, `old_patch_notes`, `patch_18_3`, `tftips` | only in used recordings: yes: units drawn at random from games recorded after the rule | **no**: In all 15 judged openings with an enemy in reach the target is a Tank, five had nobody else to choose, and "the nearest Tank in reach" fits all 15 as well. Riot's 15.1 notes speak against that one: a Tank goes first when the distance is equal. "Ignore roles" fits 14. In the walking cases other rules decide too |  | `range_multiplier`, `first_target_before_moving` | judge clips where the rules name different enemies (the third part of the session) |
+| `untargetable_blocks_damage` (false) | Untargetable units still take damage | agrim said so. **Unexplained: The game's files hold a line that says otherwise: "Untargetable units won't be affected by enemy Attacks or Abilities unless they've already been hit by them." It may be left over from an older set** | agrim | `agrim_untargetable`, `patch_19_1` | agrim knows it, no case judged: never | **no**: Both can be true if the damage came from something that had hit before. The sim lets every area ability hurt an untargetable unit. Riot's 19.1 notes speak of units "untargetable to attacks", so there may be more than one kind |  |  | judge clips: a new area ability lands on a unit that is untargetable |
 | `shield_blocks_mana` (true) | No Mana while a unit's own shield is up | agrim confirmed it. Five casts of four champions, from their bars. **Unexplained: One K'Sante cast stayed blocked 0.8s after his shield, and nobody knows why** | agrim | `agrim_shield`, `mana_bars` | agrim knows it, no case judged: the fights it came from | **no**: A block that lasts as long as the cast would fit most of the same bars |  | `mana_per_attack` | judge clips: a shield that breaks early, and one that outlasts the cast |
 
 ## Measured by a script: 25
@@ -148,7 +152,7 @@ Nothing but an AI looking at the picture supports it.
 
 | Rule | What the sim does | Cases | Read by | Readings | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|---|
-| `first_target_before_moving` (true) | The first target is picked before anyone moves | 2-5 of the first recording, and 23 of 28 disputed openings read by Codex (0020) | AI | `first_recording`, `codex_0020`, `old_patch_notes` | only in used recordings: yes, on fights it didn't come from, but only by AI | **no**: Where units stand after the first steps came from the sim |  | `targeting`, `path_direction_order` | judge clips: openings where the enemy that was closest changes with the first steps |
+| `first_target_before_moving` (true) | The first target is picked before anyone moves | 2-5 of the first recording, and 23 of 28 disputed openings read by Codex (0020) | AI | `first_recording`, `codex_0020`, `old_patch_notes`, `patch_18_3` | only in used recordings: yes, on fights it didn't come from, but only by AI | **no**: Where units stand after the first steps came from the sim |  | `targeting`, `path_direction_order` | judge clips: openings where the enemy that was closest changes with the first steps |
 | `keep_target_reached` (true) | A unit that has reached its target keeps it when others come closer | One: Swain stays on Katarina with Lillia beside him (3-1 of the first recording) | AI | `first_recording` | no: never | **no**: One case |  | `targeting` | judge clips: an enemy steps up closer than the target |
 | `attack_waits_for_walker` (true) | A unit waits until a walking target has arrived before it swings | One: Katarina waits for Nasus (2-2 of the first recording) | AI | `first_recording` | no: never | **no**: One case. Her swing may have started late for another reason |  | `attack_windup` | judge clips |
 | `opening_teleport_at` (0.1) | Evelynn vanishes 0.1s into the fight | 4 openings, on frames | AI | `first_recording` | no: the fights it came from | yes: Timed directly | yes: ±0.033s, has to show 0.1s |  | judge clips of Evelynn's openings |
@@ -161,7 +165,7 @@ Nothing but an AI looking at the picture supports it.
 | `stun_interrupts_cast` (false) | A stun doesn't stop an ability that has started | 10 stunned casts, seen on frames by Claude and Codex | AI | `stunned_casts` | no: the fights it came from | yes: All of them carried on |  |  | judge clips: the 10 casts |
 | `ability_crit_roll` (per_hit) | Each hit of an ability rolls its own crit | Damage numbers of Syndra's casts in 3-6 of the third recording: first hit and bounce differ | AI | `panel_by_eye` | no: the fights it came from | **no**: One champion in one fight. Her bounce may be a case of its own |  |  | damage numbers of other champions' abilities |
 | `panel_counts_overkill` (true) | The damage panel counts damage past zero Health | 3,129 damage on 2,950 Health (2-3 of the first recording) | AI | `first_recording` | no: the fights it came from | **no**: Healing or shields nobody saw would raise the total too |  |  | a kill with one big hit and the panel open |
-| `durability_stacking` (multiply) | Damage reductions multiply | Amumu's info panel shows 19% with two items of 10% | AI | `panel_by_eye` | no: never | yes: Adding gives 20%. But an AI read the 19%, on one panel, with the same item twice | yes: ±0.5%, has to show 1% |  | agrim reads the panel, then one with two different sources |
+| `durability_stacking` (multiply) | Damage reductions multiply | Amumu's info panel shows 19% with two items of 10% | AI | `panel_by_eye`, `patch_19_1` | no: never | yes: Adding gives 20%. But an AI read the 19%, on one panel, with the same item twice. Riot's 19.1 notes say it for one item only: "Gilded Steel: Durability applies multiplicatively as intended" | yes: ±0.5%, has to show 1% |  | agrim reads the panel, then one with two different sources |
 
 ## Copied from a website: 13
 
@@ -191,7 +195,7 @@ No reading at all.
 |---|---|---|---|---|---|---|---|---|---|
 | `tick_rate` (30) | The game runs in 30 steps a second | None | nothing |  | no cases: never | **no**: Nothing looked at |  |  |  |
 | `leave_hex_when_moving` (true) | A hex is free as soon as its unit starts to leave | Never tested alone. The 8 units above took a hex a teammate had just left, which fits | nothing | `tockers` | no cases: never | **no**: Never looked at alone |  |  | a Tocker's board |
-| `target_leash` (0.25) | A target may step 0.25 hexes out of reach before it is dropped | tftips.app says it happens, without a number | nothing | `tftips`, `old_patch_notes` | no cases: never | **no**: Nothing looked at |  |  | judge clips: targets that step away |
+| `target_leash` (0.25) | A target may step 0.25 hexes out of reach before it is dropped | tftips.app says it happens, without a number | nothing | `tftips`, `old_patch_notes`, `patch_18_3` | no cases: never | **no**: Nothing looked at |  |  | judge clips: targets that step away |
 | `attacks_in_flight_hit_untargetable` (true) | An attack in the air still hits a unit that becomes untargetable | None | nothing |  | no cases: never | **no**: Nothing looked at |  |  | judge clips |
 | `cast_time` (1.1) | A cast takes 1.1s for a champion without a reading | The middle of the champions that were read | nothing |  | no cases: never | **no**: A middle value |  |  | judge clips of those champions |
 
@@ -201,7 +205,7 @@ Who breaks ties, what happens after a kill, and where single champions go. None 
 
 | Rule | What the sim does | Cases | Read by | Readings | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|---|
-| Full tie | Two enemies equal in everything: the one with less Health | 42 of 67 openings read by Codex (0010, 0012). **Right in 1 of the 5 full ties agrim has judged (Vi E17). Wrong for Lulu A36, Taric A35, Twisted Fate E42 and Lucian E47** | AI | `codex_0010`, `codex_0012`, `agrim_targets` | only in used recordings: barely better than a coin | **no**: Right in 1 of 5 |  |  | judge clips of ties |
+| Full tie | Two enemies equal in everything: the one with less Health | 42 of 67 openings read by Codex (0010, 0012). **Right in 1 of the 5 full ties agrim has judged (Vi E17). Wrong for Lulu A36, Taric A35, Twisted Fate E42 and Lucian E47** | AI | `codex_0010`, `codex_0012`, `agrim_targets`, `old_patch_notes` | only in used recordings: barely better than a coin | **no**: Right in 1 of 5. Before 15.1, Riot says, two units equally far away were "a 50/50 toss up". 15.1 put roles first and says nothing about equal roles |  |  | judge clips of ties |
 | After a kill | On to the closest enemy | About 22 of 24 walks read by Codex (0022) | AI | `codex_0022` | no: the fights it came from | **no**: Closest by steps or by line isn't told apart |  |  | judge clips |
 | Target leaps away | A melee unit walks after it at once | 7 of 7 (0011) | AI | `codex_0011` | no: the fights it came from | **no**: Which other rules would fit hasn't been worked out |  |  | judge clips |
 | When a taunt ends | The unit stays on the taunter | Every readable case fits all three options | nothing | `taunts` | no cases: never | **no**: Which other rules would fit hasn't been worked out |  |  | judge clips |

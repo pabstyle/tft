@@ -44,13 +44,13 @@ Two costs to know. A rare thing, such as one champion's shield, may never reach 
 | Rule | What it lacks |
 |---|---|
 | `mana_per_attack` | Riot's text gives 5, 7 and 10. The 0 for Specialists is ours |
-| `caster_mana_regen` | Riot's text says "Gain 2 Mana Regen". That it means every second is ours |
+| `caster_mana_regen` | Riot's text says "Gain 2 Mana Regen". That this means every second is in the 15.1 notes, from before the engine changed |
 | `assassin_reduction` | Riot's text gives the 15%. Letting true damage through in full, and multiplying with other reductions, is ours |
-| `extra_precision_crit_damage` | Riot's text gives the 10%. Giving it again for a third and fourth is ours |
-| `retarget_after_cc` | Closest to proof. Riot states it for this engine and the sim adds nothing, but the sentence was read through a tool that sums pages up |
+| `extra_precision_crit_damage` | Riot's text gives the 10%. Giving it again for a third and fourth is ours. The 17.1 notes let it stack, but there it was Damage Amp |
+| `retarget_after_cc` | Closest to proof. Riot states it for this engine (18.1, read on the page) and the sim adds nothing. But 18.3 says the goal is "complete parity in champion targeting between Sets 17 and 18", and in 17 units did pick again. No note says the rule went back. A few judged clips would settle it |
 | `shield_blocks_mana` | agrim's word and five casts off a script's bars. One K'Sante cast stayed blocked 0.8s after his shield |
 | `untargetable_blocks_damage` | agrim's word. A line in the game's files says untargetable units aren't affected unless they had already been hit. It may be left over from an older set |
-| `durability_stacking` | An AI read the 19%, on one panel |
+| `durability_stacking` | An AI read the 19%, on one panel. Riot's 19.1 notes say it of one item, "as intended" |
 
 **A script's readings** used to count at 19 of 20. That leaves room for more than 1 in 5 wrong, so the mark is now 59 of 59, and one mistake means fixing the script and drawing again. Even then they only count for the score. A proof uses cases agrim judged one by one.
 

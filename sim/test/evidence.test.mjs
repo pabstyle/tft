@@ -58,7 +58,7 @@ test('a proven rule lapses when any one step under it stops being sure', () => {
   assert.deepEqual(of({}, { code: ref => codeOf(ref) + 'x' }).missing, ['its code changed']);
   assert.deepEqual(of({ verified: { ...whole.verified, cases: { agrim: 'something else' } } }).missing, ['its cases changed']);
   for (const [o, missing] of [[{ assumes: ['tick_rate'] }, 'assumptions'], [{ independent: 'held out' }, 'independence'], [{ settles: false }, 'settles'], [{ precision: { error: 0.03, needs: 0.03, unit: 's' } }, 'precision'],
-    [{ adds: 'something of ours' }, 'adds'], [{ exceptions: 'one miss' }, 'exceptions'], [{ readings: ['patch_18_1'] }, 'unchecked'], [{ readings: [] }, 'unchecked'], [{ readings: ['agrim_targets'] }, 'unchecked']]) assert.deepEqual(of(o), { missing: [missing], lapsed: true }); // the last: agrim judged the targets, but not the boards under them
+    [{ adds: 'something of ours' }, 'adds'], [{ exceptions: 'one miss' }, 'exceptions'], [{ readings: ['old_patch_notes'] }, 'unchecked'], [{ readings: [] }, 'unchecked'], [{ readings: ['agrim_targets'] }, 'unchecked']]) assert.deepEqual(of(o), { missing: [missing], lapsed: true }); // the last: agrim judged the targets, but not the boards under them
   assert.ok(of({ rests_on: 'script' }).missing.includes('reading')); assert.ok(of({ rests_on: 'agrim' }).missing.includes('independence')); // what agrim remembers is a lead, what agrim judged on new games is proof
   const { game_text: g, ...rest } = evidence.sources; assert.ok(of({}, { sources: { ...rest, game_text: { ...g, on: ['tick_rate'] } } }).missing.includes('assumptions')); // a guess under a source
 });

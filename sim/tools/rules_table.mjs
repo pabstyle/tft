@@ -12,7 +12,7 @@ export function render({ rules, sources, foundation, others } = json('rules/evid
   const groups = [
     ['Proven', (r, x) => !x.missing.length, "Every question below is answered, and the sim's code passes a check on the rule's own cases."],
     ['Lapsed', (r, x) => x.missing.length && x.lapsed, 'Proven once. Then the cases, the code or something they rest on changed. Read both again before confirming.'],
-    ["Riot states part of it", (r, x) => x.missing.length && !x.lapsed && r.rests_on === 'riot', "The sim does more than Riot's sentence says, the sentence is from an older set or engine, or nobody has read it on the page itself."],
+    ["Riot states part of it", (r, x) => x.missing.length && !x.lapsed && r.rests_on === 'riot', "The sim does more than Riot's sentence says, the sentence is from an older set or engine, or a later note makes it doubtful."],
     ['agrim said or judged it', (r, x) => x.missing.length && !x.lapsed && r.rests_on === 'agrim', 'Leads from agrim, or cases agrim judged that leave another rule open.'],
     ['Measured by a script', (r, x) => !x.lapsed && !reliable(r) && r.rests_on === 'script', "Nobody has checked a random sample of the script's readings yet. A script measures pixels, but it can follow the wrong unit."],
     ['Seen only by an AI', (r, x) => !x.lapsed && r.rests_on === 'ai', 'Nothing but an AI looking at the picture supports it.'],
@@ -57,7 +57,7 @@ The rules that carry the most others: ${all.map(([k]) => [k, builtOn(k, rules, s
 
 ## What Riot states
 
-The foundation (agrim, December 28, 2026: "we have the basic few rules that are basically confirmed by riot as a foundation to build on"). Only the sentences marked as checked count as that: they are the game's own current text, compared word for word. The patch notes are strong leads until someone has read the sentence on Riot's page and, for the ones from before the engine changed in 18.1, a recording agrim has judged backs them. What the sim adds to a sentence stays unproven.
+The foundation (agrim, December 28, 2026: "we have the basic few rules that are basically confirmed by riot as a foundation to build on"). Only the sentences marked as checked count as that: the game's own current text, compared word for word, and notes for the current engine. Every patch note was read on Riot's page. The ones from before the engine changed in 18.1 are strong leads until a recording agrim has judged backs them. What the sim adds to a sentence stays unproven.
 
 | From | What Riot says | Checked | Does the sim do it? | What we added, unproven | Rule |
 |---|---|---|---|---|---|
