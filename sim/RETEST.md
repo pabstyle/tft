@@ -5,6 +5,7 @@ agrim judged blocks 1 (its first 20), 2 and 2b on December 29, 2026. The other b
 | Block | Result |
 |---|---|
 | 1, ties | No rule found. Less Health is right in 15 of 20, but only 19 of 34 with the other judged ties. Next: replay one tie several times in Tocker's Trials, before drawing the other 20 |
+| Melee openings | Open. 22 judged units start next to two enemies: a Tank beside someone who isn't was picked 2 of 2, and between two Tanks nothing decides the 20 cases yet. Next: 40 more clips, then the same tie between two Tanks played several times in Tocker's Trials |
 | 2, first steps | The enemy closest before anyone moves in 20 of 20, all of them ranged units |
 | 2b, rules that disagree | 19 usable, because Sona has no attack of her own. The sim's rule allows 18, "fewest hexes, then Tanks" 15, "nearest Tank in reach" 11, "closest, whatever the role" 6. The one miss was a Training Dummy. 13 more clips show that it counts as a Tank, and the game's data says so too |
 
