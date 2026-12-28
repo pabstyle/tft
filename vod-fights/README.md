@@ -2,7 +2,7 @@
 
 One fight file per fight, in the simulator's format, with a labelled board picture. Run one from `../sim` with `node sim.mjs ../vod-fights/<file>.json`.
 
-**Who read what** is in [sources.json](sources.json): agrim, a number on the screen, a script or an AI. Only the first two count as evidence until agrim has checked a random sample of a script's readings. A new file needs a line there, and the sim's tests check that it has one.
+**Who read what** is in [sources.json](sources.json): agrim, a number on the screen, a script, a script with an AI's corrections in it, or an AI. Only the first two count as evidence until agrim has checked a random sample of a script's readings. A new file needs a line there, and the sim's tests check that it has one.
 
 ## Round 2-2, December 22 (`2026-12-22_2-2.json`)
 

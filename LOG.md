@@ -4,12 +4,12 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 28, 2026
 
-**Only 13 of the sim's 67 general rules are proven** (agrim asked for an overhaul: bad data may be holding up bad rules)
-- Every reading now says who made it: agrim, the screen, a script or an AI ([sources.json](vod-fights/sources.json)). Only agrim and numbers on the screen count. A script's readings count once agrim has checked a random sample of them, which hasn't happened for any yet.
-- [sim/RULES.md](sim/RULES.md) lists all 67 rules with their cases: 13 proven, 25 measured by a script, 11 seen only by an AI, 13 copied from a website and 5 guessed. The sim itself plays exactly as before.
-- agrim's 26 judged first targets support the main targeting rule: all 15 units that start with an enemy in reach took the closest, or a Tank next to it. The rule for full ties is right in only one of the five they cover.
-- `mechanics.mjs` prints what counts as the main score, from all games, and the rest under it with who read it.
-- agrim will test the unproven rules in one big session. The blocks, the draw and the pass marks are fixed beforehand ([plan](sim/RETEST.md)).
+**Only 7 of the sim's 67 general rules are proven** (agrim asked for an overhaul: bad data may be holding up bad rules)
+- Every reading now says who made it: agrim, the screen, a script, a script with an AI's corrections in it, or an AI ([sources.json](vod-fights/sources.json)). Only agrim and numbers on the screen count. A script's readings count once agrim has checked a random sample, only for the recordings the sample came from. That hasn't happened for any yet.
+- [sim/RULES.md](sim/RULES.md) lists all 67 rules with their cases. The first version called 13 proven because their readings could be trusted. Codex's review showed that a trusted reading doesn't settle a rule: all 15 of agrim's judged openings with an enemy in reach also fit "the nearest Tank in reach". So 6 of the 13 are open again, the main targeting rule among them.
+- A rule drops out of "proven" by itself when its cases, its code or a rule under it changes.
+- `mechanics.mjs` prints what counts as the main score, from all games, and the rest under it. After Codex's review its list of changes no longer mixes the two or names winners, the 4,956 hit sizes don't count (they are worked out from two totals), and neither do casts and deaths, because AI corrections were typed over some of them. What is left is agrim's 26 targets and the end totals of the panel. The sim itself plays exactly as before.
+- agrim will test the unproven rules in a big session ([plan](sim/RETEST.md)), on hold until the pull request is settled. Its third part now asks about openings where targeting rules disagree.
 - Codex's findings 0018 and 0023 to 0026 are merged but not scored, because they are an AI's reading of who does what.
 
 **First targets will be judged by agrim, not by an AI** (agrim: reading fights by eye can't be automated with LLMs)

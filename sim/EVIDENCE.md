@@ -1,6 +1,6 @@
 # What each rule rests on
 
-**Read [RULES.md](RULES.md) first** (agrim, December 28, 2026). It lists all 67 general rules by who read their cases, and only agrim's judgement, Riot's text and numbers on the screen prove a rule. By that standard 13 are proven. The levels below say how directly a case shows a rule, not whether anyone can trust the reading. The plan for testing the rest is [RETEST.md](RETEST.md).
+**Read [RULES.md](RULES.md) first** (agrim, December 28, 2026). It lists all 67 general rules by who read their cases, and only agrim's judgement, Riot's text and numbers on the screen prove a rule. By that standard, and once the other rules that fit the same cases are asked about, 7 are proven. The levels below say how directly a case shows a rule, not whether anyone can trust the reading. The plan for testing the rest is [RETEST.md](RETEST.md).
 
 agrim, December 25, 2026: who wins is not the ground truth for a rule. So every rule here, kept or dropped, is graded by the best evidence it has. The five levels are from a review by Astra that agrim passed on:
 

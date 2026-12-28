@@ -9,9 +9,10 @@
 //   node tools/mechanics.mjs --trusted                            the main score alone: only what agrim judged or the screen prints, from all games. The others print it first too
 //     --reading first                                             as handed in blind, without the corrections made later
 //     --follow                                                    casts, deaths and the places at 4.5s as recorded. Whom units go for, how they move and what stuns or moves them is still the sim's
-// --runs 40   --only 23d/5-3,24b/6-5   --changed: list each measurement that moved
+// --runs 40   --only 23d/5-3,24b/6-5   --changed: list each measurement that moved, what counts apart from what doesn't. Never who lives or wins, and with --trusted only what counts
 //
 // Who read what is in vod-fights/sources.json (agrim, December 28, 2026). Only what agrim judged and what the screen prints counts, and a script's readings once agrim has checked a random sample.
+// It also says which kinds were read with the help of the sim's own rules (`assumes`), and how precise one reading is.
 //
 // The five levels are Astra's, passed on by agrim. The further down, the more unrelated errors can produce or hide the same number:
 // 1 direct observations, 2 single decisions, 3 sequences, 4 totals, 5 outcomes. Don't argue for or against a rule from level 5.
@@ -226,6 +227,10 @@ export function compare(before, after, kind) {
   });
   return [better, worse];
 }
+/** One line for each measurement that moved. Who lives and who wins are left out: a list of those is an invitation to pick rules by them (agrim). */
+export function changes(sides, name) {
+  return KINDS.filter(([level]) => level < 5).flatMap(([, kind]) => { const [b, w] = compare(...sides, kind); return [['better', b], ['worse', w]].flatMap(([word, l]) => l.map(({ i, was, now: r }) => `${word}: ${name(i)} ${r.what}, ${was.off != null ? `off by ${tidy(kind, was.off)}, now ${tidy(kind, r.off)}` : `right in ${(100 * was.ok).toFixed(0)}% of runs, now ${(100 * r.ok).toFixed(0)}%`}`)); });
+}
 /** The first decision, cast, gap or death in a fight that isn't as recorded. What comes after it may only follow from it. */
 export const earliest = rows => rows.filter(r => r.t < 99 && r.level > 1 && !r.still && r.ok < 0.5).sort((a, b) => a.t - b.t || a.level - b.level);
 /** The first attack in a fight that is off and comes before that. A small error in time, but it can be where the rest starts. */
@@ -247,17 +252,20 @@ async function main() {
     const sides = []; if (args.includes('--before')) sides.push(await runSide(side(opt('--before')), jobs, runs)); else if (args.includes('--noise')) sides.push(await runSide({ ...side(opt('--after')), firstSeed: 1001 }, jobs, runs)); sides.push(await runSide(side(opt('--after')), jobs, runs));
     const now = sides.at(-1), name = i => `${jobs[i].folder.slice(14)} ${jobs[i].round}`;
     if (args.includes('--first')) {
-      console.log('| Fight | From | First difference | Next | An attack off before that |\n|---|---|---|---|---|');
+      console.log(`${games ? 'Read by an AI' : "Read by a script, with an AI's corrections"}: a place to look, not evidence for a rule.\n`); console.log('| Fight | From | First difference | Next | An attack off before that |\n|---|---|---|---|---|');
       for (const [i, l] of now.map((rows, i) => [i, earliest(rows)]).filter(([, l]) => l.length).sort((a, b) => a[1][0].t - b[1][0].t)) console.log(`| ${name(i)} | ${l[0].t.toFixed(1)}s | ${l[0].what} | ${l.slice(1, 4).map(r => `${r.what} (${r.t.toFixed(1)}s)`).join(', ')} | ${(a => a ? `${a.what} at ${a.t.toFixed(1)}s, by ${a.off.toFixed(2)}s` : '')(earlierAttack(now[i]))} |`);
       console.log(`\nNothing different: ${now.map((rows, i) => rows.length && !earliest(rows).length ? name(i) : null).filter(Boolean).join(', ') || 'no fight'}`); return;
     }
     const names = args.includes('--noise') ? ['Other seeds', 'Now'] : sides.length > 1 ? ['Before', 'After'] : ['Now'], about = games ? 'Read blind, but rules have been changed because of them since' : 'All of them have been used for tuning';
+    let rest, judged;
     if (split) {
-      const rest = sides.map(s => s.map((rows, i) => rows.filter(r => !!jobs[i].hexes === games && !counts(r.kind, games)))), judged = sides.map(s => s.map((rows, i) => rows.filter(r => counts(r.kind, !!jobs[i].hexes))));
-      console.log(`## Main score: judged by agrim or printed on screen${SOURCES.checked.length ? `, or by a script that agrim checked (${SOURCES.checked.join(', ')})` : ''}\n\n${judged.at(-1).filter(r => r.length).length} fights, ${runs} runs each. Not a blind result.\n`); table(judged, names);
+      rest = sides.map(s => s.map((rows, i) => rows.filter(r => !!jobs[i].hexes === games && !counts(r.kind, games, jobs[i].folder)))); judged = sides.map(s => s.map((rows, i) => rows.filter(r => counts(r.kind, !!jobs[i].hexes, jobs[i].folder))));
+      console.log(`## Main score: judged by agrim or printed on screen${SOURCES.checked.length ? `, or by a script that agrim checked (${SOURCES.checked.map(c => `${c.kind}, ${c.right} of ${c.of}`).join('; ')})` : ''}\n\n${judged.at(-1).filter(r => r.length).length} fights, ${runs} runs each. Not a blind result.\n`); table(judged, names);
       if (!trusted && rest.at(-1).some(r => r.length)) { console.log(`\n## Not checked by agrim yet: doesn't count for or against a rule\n\n${rest.at(-1).filter(r => r.length).length} fights. ${about}.\n`); table(rest, names, games); }
     } else { console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. ${about}, so this is no blind result.\n`); table(sides, names, games); }
-    if (args.includes('--changed') && sides.length > 1) for (const [, kind] of KINDS) { const [b, w] = compare(...sides, kind); for (const [word, l] of [['better', b], ['worse', w]]) for (const { i, was, now: r } of l) console.log(`${word}: ${name(i)} ${r.what}, ${was.off != null ? `off by ${tidy(kind, was.off)}, now ${tidy(kind, r.off)}` : `right in ${(100 * was.ok).toFixed(0)}% of runs, now ${(100 * r.ok).toFixed(0)}%`}`); }
+    if (args.includes('--changed') && sides.length > 1) for (const [title, part] of split ? [['Changed in the main score', judged], ...trusted ? [] : [["Changed in what agrim hasn't checked: doesn't count for or against a rule", rest]]] : [['Changed', sides]]) {
+      console.log(`\n## ${title}\n`); for (const l of changes(part, name)) console.log(l);
+    }
   } finally { for (const d of temps) rmSync(d, { recursive: true, force: true }); }
 }
 export const kinds = KINDS.map(k => k[1]);
