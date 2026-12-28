@@ -10,7 +10,7 @@ agrim judged blocks 1 (its first 20), 2 and 2b on December 29, 2026. The other b
 
 What the targets show without starting from the sim's rules is in [this note](../research/discussion/2026-12-29-what-agrims-targets-show.md). It gives a simpler rule that fits just as well.
 
-agrim called for the overhaul this belongs to (December 28, 2026), and to judge the cases in person instead of leaving them to an AI. Who did what is in [RULES.md](RULES.md).
+agrim called for the overhaul this belongs to (December 28, 2026), and chose to judge the cases personally instead of leaving them to an AI. Who did what is in [RULES.md](RULES.md).
 
 This is Claude's plan for testing the unproven rules, written December 28, 2026, before any of these cases was judged. agrim judges short clips, as with the first targets. The page never shows what the sim or an AI says.
 
