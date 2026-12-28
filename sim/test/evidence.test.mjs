@@ -1,9 +1,9 @@
 // The labels on the readings and the table of rules (agrim, December 28, 2026): nothing may count as evidence without saying who read it.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
-import { FIGHTS, NAMES, SOURCES, counts, readBy } from '../tools/sources.mjs'; import { INDEPENDENT, SOURCE, render } from '../tools/rules_table.mjs';
-import { CHECKS, RIOT_CHECKS, builtOn, check, codeOf, engineRules, fingerprint, restsOn, toReread, traces, usesOf, verdicts } from '../tools/evidence.mjs'; import { RIVALS, judged, openings, score } from '../tools/rival_targets.mjs';
-import { changes, compare, kinds } from '../tools/mechanics.mjs'; import { hexNumber, readHexGames } from '../tools/hex_games.mjs';
+import { FIGHTS, NAMES, PANELS, SOURCES, counts, filesOf, readBy } from '../tools/sources.mjs'; import { INDEPENDENT, SOURCE, render } from '../tools/rules_table.mjs';
+import { CHECKS, RIOT_CHECKS, builtOn, check, codeOf, engineRules, fingerprint, restsOn, codeToReread, toReread, traces, unfollowed, usesOf, verdicts } from '../tools/evidence.mjs'; import { Fight } from '../src/engine.js'; import { CHANGED, RIVALS, exactTies, judged, openings, score } from '../tools/rival_targets.mjs';
+import { changes, compare, kinds, readRecordings, withoutTies } from '../tools/mechanics.mjs'; import { hexNumber, readHexGames } from '../tools/hex_games.mjs';
 
 const read = f => readFileSync(fileURLToPath(new URL(f, import.meta.url)), 'utf8'), evidence = JSON.parse(read('../rules/evidence.json')), rules = JSON.parse(read('../rules/set19.json')).rules;
 
@@ -24,6 +24,29 @@ test('every kind of measurement says who read it, and only agrim counts until a 
   assert.equal(now([]), false); assert.equal(now(ok), true); assert.equal(now(ok, 'time between attacks'), false); assert.equal(now(ok, 'first attack', 'blind_2026-12-23'), false); // no other kind, no other recording
   assert.equal(now({ ...ok, right: 58 }), false); assert.equal(now({ ...ok, right: 20, of: 20 }), false); assert.equal(now({ ...ok, data: { [file]: 'read again' } }), false); assert.equal(now({ ...ok, data: {} }), false);
   for (const x of ['first cast', 'time between casts', 'time of death', 'order of deaths', 'target at 2.5s', 'lives or dies', 'winner']) assert.equal(now(kinds.map(kind => ({ ...ok, kind })), x), false, x); // a mixed kind stays out however much agrim checks: an AI's corrections are in it
+});
+test('a check of a script has to name the files its measurement comes from, and no others', () => {
+  const folder = 'blind_2026-12-23b', script = kinds.filter(k => SOURCES.measurements[k].older === 'script'), hash = f => createHash('sha256').update(readFileSync(`${FIGHTS}/${f}`)).digest('hex').slice(0, 12), was = SOURCES.checked.slice();
+  const now = (kind, files, folders = [folder]) => { SOURCES.checked.splice(0, 99, { kind, folders, right: 59, of: 59, data: Object.fromEntries(files.map(f => [f, hash(f)])) }); try { return counts(kind, false, folder); } finally { SOURCES.checked.splice(0, 99, ...was); } };
+  for (const k of script) {
+    const own = filesOf(k, [folder]); assert.ok(own.length, k); assert.equal(now(k, own), true, k); assert.equal(now(k, ['cast_gaps.csv']), false, k); assert.equal(now(k, [...own, 'cast_gaps.csv']), false, k); // cast_gaps.csv is Codex's own example: it was accepted for every kind
+    if (own.length > 1) assert.equal(now(k, own.slice(1)), false, k);
+  }
+  for (const k of kinds) assert.equal(!!SOURCES.measurements[k].from, script.includes(k), k);
+  assert.equal(now('first step', filesOf('first step', [folder]), [folder, 'blind_2026-12-24']), false); // two recordings, one of them without its file
+});
+test('each kind really comes from the files that sources.json names for it', () => {
+  const folder = 'blind_2026-12-23b', has = { 'attack_gaps.csv': 'gaps', [`${folder}/routes_first_5s.csv`]: 'places', panels: 'hits' }, filled = (jobs, k) => jobs.filter(j => j.folder === folder && Object.keys(j.real[k]).length).length, all = readRecordings();
+  for (const [file, kind] of [['attack_gaps.csv', 'first attack'], [`${folder}/routes_first_5s.csv`, 'first step'], ['panels', 'hit size']]) {
+    const own = filesOf(kind, [folder]).map(f => `${FIGHTS}/${f}`), without = readRecordings(f => { const t = readFileSync(f, 'utf8'); return own.some(o => f.replaceAll('\\', '/').endsWith(o.replaceAll('\\', '/').split('/vod-fights/').at(-1))) ? t.split('\n')[0] : t; });
+    for (const k of Object.values(has)) assert.equal(filled(without, k), k === has[file] ? 0 : filled(all, k), `${kind}: ${k}`); assert.ok(filled(all, has[file]), kind);
+  }
+  assert.ok(Object.keys(PANELS).includes(folder));
+});
+test('exact ties are shown apart from the targets that a rule can decide', () => {
+  const jobs = [{ folder: 'a', round: '2-1' }], row = (key, ok) => ({ kind: 'first target, judged by agrim', key, ok }), side = [[row('A11 X attacks E11 first', 1), row('A12 Y attacks E11 first', 0), { ...row('A12 Y', 1), kind: 'first step' }]];
+  assert.equal(withoutTies([side], jobs, ['Now'], new Set(['a 2-1 A12'])), 'First targets without exact ties, which no known rule decides: Now 1 of 1. The exact ties: Now 0 of 1.');
+  assert.deepEqual([...exactTies()].filter(x => judged().some(j => !j.part && x === `${{ 15: 'blind_2026-12-26', 16: 'blind_2026-12-26b' }[j.game]} ${j.round} ${j.hex}`)).length, 3);
 });
 test("agrim's targets stand on the boards, and replace the AI's reading only where agrim judged", () => {
   const l = JSON.parse(readFileSync(`${FIGHTS}/first_targets_by_agrim.json`)), jobs = readHexGames(FIGHTS), blind = readHexGames(FIGHTS, { first: true });
@@ -67,6 +90,7 @@ test('what falls with a rule or a reading is found however far up it is', () => 
   assert.ok(restsOn('targeting', evidence.rules).has('boards')); assert.ok(!l.includes('mana_per_attack')); assert.deepEqual(builtOn('overtime_length', evidence.rules), []);
 });
 test('nobody has changed a rule, its readings or its code without reading it again', () => {
+  assert.deepEqual(codeToReread(evidence.rules), [], "general code that no rule's trace holds: read it, decide which rules it touches, then node tools/evidence.mjs --reread code");
   assert.deepEqual(Object.entries(toReread(evidence.rules)).map(([k, x]) => `${k} (${x.changed.join(', ')}), under ${x.above.join(', ') || 'nothing'}`), [], 'read these again, and what is built on them, then node tools/evidence.mjs --reread RULE...');
 });
 test('a change to an entry, a value, a file or the code is noticed, for proven and unproven rules alike', () => {
@@ -76,6 +100,14 @@ test('a change to an entry, a value, a file or the code is noticed, for proven a
   const walk = of({}, { ...E, path_direction_order: { ...E.path_direction_order, cases: 'other' } }); assert.deepEqual(Object.keys(walk), ['path_direction_order']); assert.ok(walk.path_direction_order.above.includes('first_target_before_moving'));
   const code = of({ source: f => src(f).replace('shotSpeed ? {', 'shotSpeed ? { odd: 1,') }); assert.ok(code.mana_per_attack.changed.includes('sim') && !code.targeting);
   const file = of({ file: f => f.endsWith('attack_gaps.csv') ? 'read again' : readFileSync(fileURLToPath(new URL(`../../${f}`, import.meta.url))) }); assert.deepEqual(file.fighter_attack_speed_by_stage.changed, ['readings']); assert.ok(!file.mana_per_attack);
+});
+test('a change to what a rule really does is noticed where its name does not appear, and no general code changes unseen', () => {
+  const E = evidence.rules, was = traces(E), code = unfollowed(E), src = f => read(`../${f}`), edit = (file, a, b) => { assert.ok(src(file).includes(a), a); const source = f => f === file ? src(f).replace(a, () => b) : src(f); return [Object.keys(toReread(E, was, { source })), codeToReread(E, code, source)]; };
+  const above = builtOn('targeting', E).filter(k => E[k]); assert.ok(above.length >= 16);
+  for (const [a, b] of [['const health = c => c.e.hp;', 'const health = c => -c.e.hp;'], ['const PRIORITY = { Tank: 0', 'const PRIORITY = { Tank: 3']]) assert.ok(edit('src/targeting.js', a, b)[0].includes('targeting'), a); // the first is Codex's own example
+  assert.deepEqual(edit('src/engine.js', 'if (s < Infinity) c.push({ e, steps: s });', 'if (s < 9) c.push({ e, steps: s });'), [['targeting'], []]); // the engine calls the rule this.pick
+  assert.deepEqual(edit('src/engine.js', 'if (D[h] >= 0 && D[h] < best) best = D[h]; return best;', 'if (D[h] >= 0 && D[h] < best) best = D[h]; return best + 1;'), [[], ['src/engine.js#stepsTo']]); // code of no rule
+  assert.deepEqual(edit('src/hex.js', 'export const COLS = 7', 'export const COLS = 8')[1], ['src/hex.js']); assert.deepEqual(edit('src/engine.js', '  chooseTarget(u, trial = false) {', '  // why\n  chooseTarget(u, trial = false) {'), [[], []]);
 });
 test("Riot's sentences are word for word in the game's text", () => {
   const f = readFileSync(fileURLToPath(new URL('../../game-data/snapshots/metatft/19.2.0.6144448_2026-12-15_4cadea27.json', import.meta.url)), 'utf8'), text = JSON.parse(f), l = evidence.foundation.filter(x => x.source === 'game_text'); assert.ok(l.length >= 7);
@@ -101,7 +133,9 @@ test('the list of what changed names no winner and no survivor', () => {
   assert.equal(compare(side(0), side(1), 'winner')[0].length, 1); assert.deepEqual(changes([side(0), side(1)], () => 'x'), ['better: x damage total, right in 0% of runs, now 100%']);
 });
 test('the chosen targets are scored against the rules, without Sona and without the main score', () => {
-  const all = openings(), s = score(all, judged()); assert.equal(s.cases, 169); assert.equal(s.sim, 169); assert.equal(s['fewest hexes, then Tanks up to half a hex further'], 169); assert.ok(!all.some(o => o.unit === 'Sona')); assert.ok(judged().every(j => j.target));
+  const run = Fight.prototype.run; Fight.prototype.run = () => assert.fail('a fight was run'); let all; try { all = openings(); } finally { Fight.prototype.run = run; } // no rule of the sim may have a say in this test (agrim, December 29, 2026)
+  const s = score(all, judged()); assert.equal(s.cases, 169); assert.equal(s.sim, 169); assert.equal(s['the same, without Assassins last'], 167);
+  const rule = 'straight line only, Tanks up to half a hex further', other = CHANGED.map(([, how]) => score(openings(undefined, how), judged())); assert.deepEqual(other.map(o => [o.cases, o[rule]]), [[160, 160], [164, 163], [169, 169], [169, 169]]); assert.equal(s['fewest hexes, then Tanks up to half a hex further'], 169); assert.ok(!all.some(o => o.unit === 'Sona')); assert.ok(judged().every(j => j.target));
   assert.equal(RIVALS['fewest hexes, then Tanks up to half a hex further']([{ hex: 'a', role: 'Fighter', hexes: 4, line: 3.46 }, { hex: 'b', role: 'Tank', hexes: 4, line: 3.85 }])[0].hex, 'b');
   assert.equal(RIVALS['fewest hexes, then Tanks up to half a hex further']([{ hex: 'a', role: 'Fighter', hexes: 4, line: 3.46 }, { hex: 'b', role: 'Tank', hexes: 4, line: 4 }])[0].hex, 'a');
   assert.equal(readHexGames(FIGHTS).reduce((n, j) => n + Object.keys(j.real.judged).length, 0), 26);

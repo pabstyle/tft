@@ -19,8 +19,14 @@ Points 1 to 6 count the first 74. The 95 judged after them fit too.
 
 **One rule covers 2 to 5:** go by straight-line distance. Everyone within about half a hex of the closest counts as level. Among those take Tanks first and Assassins last, then the closest. It fits 169 of 169.
 
-- It is simpler than the sim's rule, which counts steps, then hexes, then distance, then looks again at the neighbours of its first pick. The two never contradict each other on all 1,073 recorded openings, so nothing recorded can tell them apart.
-- "Fewest hexes" isn't needed as a step of its own: with or without it the rule names the same enemies in all 1,073.
+What that count holds (`node tools/rival_targets.mjs`, no fight is run):
+
+- In 72 of the 169 the unit had a choice and the rule names a single enemy. In 7 only one enemy was in reach. In the other 90 it calls two or more equal, so any of them fits.
+- Without "Assassins last" it fits 167. Both misses pass over the same Briar (point 5).
+- It doesn't hang on how far units reach, which is unproven: 160 of 160 with exactly their range, 169 of 169 with 1.25 times. With 1.1 times it fits 163 of 164, because Zeri in 6-5 of game 3 took a Tank 4.58 away over a Fighter at 4.36, further than 1.1 times her range.
+
+- It is simpler than the sim's rule, which counts steps, then hexes, then distance, then looks again at the neighbours of its first pick. The two never contradict each other on all 1,069 recorded openings, so nothing recorded can tell them apart.
+- "Fewest hexes" isn't needed as a step of its own: with or without it the rule names the same enemies in all 1,069.
 - What agrim's answers do rule out: the closest whatever the role (149 of 169), the nearest Tank in reach (165), and Tanks first among everyone the same number of hexes away (166).
 
 ## What "level" means

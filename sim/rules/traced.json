@@ -1,5 +1,5 @@
 {
-  "tick_rate": {"entry":"f8e9e0257ea5","readings":"e3b0c44298fc","sim":"7a3a1d833319"},
+  "tick_rate": {"entry":"f8e9e0257ea5","readings":"e3b0c44298fc","sim":"fb29912a8a60"},
   "hex_size": {"entry":"3788dd2a97fc","readings":"e1def7c51be9","sim":"ea59f95889e5"},
   "move_speed": {"entry":"0542907c0e85","readings":"0556fda11579","sim":"2f7ebd6dd17a"},
   "move_speed_bonus_fighter_assassin": {"entry":"cb5e46aa2e4d","readings":"ec02d5689229","sim":"7f69e72c6b56"},
@@ -10,7 +10,7 @@
   "first_step_switches": {"entry":"bafa4bac44ce","readings":"13162eeca45e","sim":"accd2496fc46"},
   "first_step_waits_for_shorter_way": {"entry":"3d05708c5ba6","readings":"16d45ca38760","sim":"706aebdbbdbb"},
   "leave_hex_when_moving": {"entry":"67dadd3bccb8","readings":"16d45ca38760","sim":"931cfef26762"},
-  "targeting": {"entry":"2752dfd9140d","readings":"7465414eeec9","sim":"713163c0a414"},
+  "targeting": {"entry":"c84f112727ed","readings":"7465414eeec9","sim":"f1e8f48f1b46"},
   "targeting_distance_tolerance": {"entry":"1fed112bf788","readings":"6fe46a9072ff","sim":"556d0e760600"},
   "first_target_before_moving": {"entry":"156cc4ee4d5a","readings":"521dc396a78e","sim":"accd2496fc46"},
   "keep_target_reached": {"entry":"cd68b72f71e6","readings":"9099484ac915","sim":"da734e1b5892"},
@@ -65,5 +65,6 @@
   "overtime_heal_floor": {"entry":"af99dd2785cb","readings":"6fe46a9072ff","sim":"2e762585f996"},
   "overtime_cc_immune": {"entry":"be2dd3c75842","readings":"6fe46a9072ff","sim":"127e3aa192e5"},
   "overtime_move_speed": {"entry":"b683579aa7d7","readings":"6fe46a9072ff","sim":"737c2b9463d4"},
-  "overtime_first_step": {"entry":"d6765428336c","readings":"6fe46a9072ff","sim":"73484d584c2c"}
+  "overtime_first_step": {"entry":"d6765428336c","readings":"6fe46a9072ff","sim":"73484d584c2c"},
+  "code": {"src/batch.js":"8ffa5e529e3c","src/engine.js#on":"8005c28fb550","src/engine.js#fire":"dab14e7f6eec","src/engine.js#onTeam":"e23c603a1e10","src/engine.js#fireTeam":"074b174b2359","src/engine.js#mod":"09397d17d1e2","src/engine.js#decaying":"b5f5b35d0726","src/engine.js#refreshHp":"573fb95aa1b7","src/engine.js#durability":"57968c1d32d4","src/engine.js#adBonus":"d6299239f4c0","src/engine.js#apBonus":"d7f29f943d92","src/engine.js#ad":"2490c7aba9e3","src/engine.js#ap":"a83144d0e1dc","src/engine.js#attackDamage":"3490934b7078","src/engine.js#range":"f50b1305348c","src/engine.js#inRange":"8db5dd94e69b","src/engine.js#maxMana":"c58edb8a0079","src/engine.js#frac":"4ecfed1d8d5c","src/engine.js#shieldTotal":"fe21a29f4caa","src/engine.js#every":"8d7b744fe388","src/engine.js#ev":"5854c3b1e87b","src/engine.js#enemies":"793e19805b1c","src/engine.js#allies":"febd9bf43bbd","src/engine.js#targetable":"e18a54da9b74","src/engine.js#dist":"e43a2594ad71","src/engine.js#within":"813d3ef66d1f","src/engine.js#enemiesNear":"233ee95f852f","src/engine.js#nearest":"b6de112f4770","src/engine.js#freeHexBeside":"2fbdbbd779dd","src/engine.js#freeHexBehind":"1f5ff3f19674","src/engine.js#farthest":"b4cc5c377732","src/engine.js#onLine":"842e9305efcc","src/engine.js#cone":"17b4d2421235","src/engine.js#freeHexNear":"8940fc9ce352","src/engine.js#dash":"435bb3917f6c","src/engine.js#hover":"c68a98be3b29","src/engine.js#defer":"7e8e4d4c730c","src/engine.js#_sum":"8371b84391cd","src/engine.js#heal":"477f2f4a0add","src/engine.js#shield":"b2d52f689ef8","src/engine.js#credit":"d457fa1eadff","src/engine.js#execute":"82fee8aae2bb","src/engine.js#kill":"948664643fa1","src/engine.js#revive":"14b1c05f9f5f","src/engine.js#finish":"7633225ef904","src/engine.js#debuff":"56573819ae8a","src/engine.js#ccImmune":"cfb2ebf8ceb2","src/engine.js#unstoppable":"cd0cd5aebb9a","src/engine.js#untargetable":"eec0bff82c77","src/engine.js#taunt":"1783781d1ebc","src/engine.js#cleanse":"10811a38ebb8","src/engine.js#flood":"230c291961ae","src/engine.js#hexesInReach":"b238d21b5320","src/engine.js#stepsTo":"de45c7b4224f","src/engine.js#noteTarget":"394b0e075438","src/engine.js#switchFirstTargets":"04da71079087","src/engine.js#beforeSwitches":"363c1ad115b8","src/engine.js#shorterWayOpened":"109ca8e32644","src/engine.js#route":"818193e968db","src/engine.js#_back":"82a07aa855ee","src/engine.js#aboutToCast":"a9b1b1506d43","src/engine.js#aboutToJump":"f31fed4f1dae","src/engine.js#tryCast":"993f6136afcb","src/engine.js#keepCasting":"15dbfbae8b42","src/engine.js#simulateAttack":"5f5de1c677a4","src/engine.js#frame":"7c64328db0b5","src/engine.js":"4bf6ea480d76","src/hex.js":"f3ae57d83ef8","src/lineup.js":"56acb8688553","src/load.js":"19702909bd94","src/rng.js":"6d19a7df3ee8","src/setup.js":"8e3ed7cd9ea2"}
 }
