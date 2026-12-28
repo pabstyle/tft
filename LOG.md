@@ -4,6 +4,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 28, 2026
 
+**First targets will be judged by agrim, not by an AI** (agrim: reading fights by eye can't be automated with LLMs)
+- 100 are drawn at random from the 594 units in the two new games, and agrim judges them in batches of 20. Until then no targeting rule changes on AI reads. What already rests on them, the tie rule above all, is listed [here](research/discussion/2026-12-28-what-rests-on-ai-reads.md).
+
 **Gemini can read fights, slowly** (trial agrim asked for)
 - It read 5-1 of the Ashe and Lulu game without seeing Codex's answers. Checked on the frames, Health and damage totals are all right, and 50 of 52 casts. Four of 14 first hits and one death are off, and it was sure of them. Places were checked by eye, and most first targets only by Codex agreeing. It is several times slower than Codex and used 7% of a week's limit, clips included ([scores](research/discussion/2026-12-27-gemini-trial.md)).
 - It showed that Codex had mixed up two enemies in that fight (0021): Annie has Lucian's casts and Health. That is corrected in the scoring data.
