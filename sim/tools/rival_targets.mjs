@@ -1,4 +1,5 @@
 // Which targeting rules do agrim's judged targets tell apart? (Codex's review of pull request 124, December 28, 2026)
+// Reads the targets drawn at random and the ones chosen for the judging session, so its shares compare rules and don't say how good the sim is.
 //   node tools/rival_targets.mjs [OUT.json]
 // For every unit on the recorded boards that starts with an enemy in reach: whom each rule names before anyone moves. Several names mean the rule calls them equal, so ties stay out of it.
 // A case only says something about a rule where another rule names someone else. OUT.json gets every opening, to draw cases from.
@@ -7,15 +8,20 @@ import { DIST, X, Y } from '../src/hex.js'; import { loadPatch, loadRules } from
 import { addExtras, LATE_ITEMS } from '../predictions/extras.mjs'; import { hexName } from './hex_games.mjs'; import { FIGHTS } from './sources.mjs';
 
 export const GAMES = { 2: 'blind_2026-12-23', 3: 'blind_2026-12-23b', 4: 'blind_2026-12-23c', 5: 'blind_2026-12-23d', 6: 'blind_2026-12-24', 14: 'blind_2026-12-24b', 15: 'blind_2026-12-26', 16: 'blind_2026-12-26b' };
-const keep = (l, f, tol = 0) => { const m = Math.min(...l.map(f)); return l.filter(x => f(x) <= m + tol + 1e-9); }, role = x => x.role === 'Tank' ? 0 : x.role === 'Assassin' ? 2 : 1, line = l => keep(l, x => x.line, 0.05), hexes = l => keep(l, x => x.hexes);
+const keep = (l, f, tol = 0) => { const m = Math.min(...l.map(f)); return l.filter(x => f(x) <= m + tol + 1e-9); }, role = x => x.role === 'Tank' ? 0 : x.role === 'Assassin' ? 2 : 1, line = l => keep(l, x => x.line, 0.05), hexes = l => keep(l, x => x.hexes), near = l => keep(l, x => x.line, 0.5);
 /** Each takes the enemies in reach and returns those it calls equal. */
 export const RIVALS = {
   'nearest Tank in reach': l => { const tanks = l.filter(x => x.role === 'Tank'); return line(hexes(tanks.length ? tanks : l)); },
   'fewest hexes, then Tanks': l => line(keep(hexes(l), role)),
   'closest, whatever the role': l => line(hexes(l)),
+  // The next two were read off agrim's 74 openings: a Tank wins up to 0.39 hexes further away than the closest, and loses from 0.54 on. Nothing between was seen.
+  'fewest hexes, then Tanks up to half a hex further': l => line(keep(near(hexes(l)), role)),
+  'straight line only, Tanks up to half a hex further': l => line(keep(near(l), role)),
 };
 /** Whom the sim's own code picks, over many coin flips, with everyone's Health level: every enemy it can name. */
 const DRAWS = 24;
+/** Sona has no attack of her own: her notes hit for her, so she has no first target (agrim, December 29, 2026). */
+const NO_ATTACK = ['Sona'];
 export function openings(games = GAMES) {
   const own = TARGETING[loadRules().set19.rules.targeting.value], id = loadRules().set19.rules.targeting.value, out = []; let log = null;
   TARGETING[id] = (S, u, cands) => {
@@ -34,7 +40,7 @@ export function openings(games = GAMES) {
       const round = f.slice(0, 3); if (LATE_ITEMS?.[folder]?.[round]) continue; log = new Map();
       const S = build(prepare(addExtras(JSON.parse(readFileSync(path.join(FIGHTS, folder, f))), folder, round), loadPatch('19.2b'), loadRules(), {}), 1, true), units = S.units.slice(), seen = log; S.run(); log = null;
       const names = Object.fromEntries(units.map(u => [hexName(u.startHex), u.name]));
-      for (const u of units) { const o = seen.get(u.i); if (o) out.push({ game: +g, round, hex: hexName(u.startHex), unit: u.name, names, ...o, ...Object.fromEntries(Object.entries(RIVALS).map(([k, r]) => [k, r(o.inReach).map(x => x.hex)])) }); }
+      for (const u of units) { const o = seen.get(u.i); if (o && !NO_ATTACK.includes(u.name)) out.push({ game: +g, round, hex: hexName(u.startHex), unit: u.name, names, ...o, ...Object.fromEntries(Object.entries(RIVALS).map(([k, r]) => [k, r(o.inReach).map(x => x.hex)])) }); }
     }
   } finally { TARGETING[id] = own; }
   return out;
@@ -45,7 +51,7 @@ export function score(all, judged) {
   const l = judged.map(j => [j, all.find(o => o.game === j.game && o.round === j.round && o.hex === j.hex)]).filter(([, o]) => o), of = k => l.filter(([j, o]) => o[k].includes(j.target)).length;
   return { cases: l.length, onlyOne: l.filter(([, o]) => o.inReach.length === 1).length, sim: of('sim'), ...Object.fromEntries(Object.keys(RIVALS).map(k => [k, of(k)])) };
 }
-export const judged = () => JSON.parse(readFileSync(path.join(FIGHTS, 'first_targets_by_agrim.json')));
+export const judged = () => ['first_targets_by_agrim.json', 'first_targets_chosen.json'].flatMap(f => JSON.parse(readFileSync(path.join(FIGHTS, f)))).filter(j => j.target);
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const all = openings(), s = score(all, judged()); if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(all));

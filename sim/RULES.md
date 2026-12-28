@@ -8,7 +8,7 @@ agrim's bar (December 29, 2026): "proof needs to be something not taken lightly.
 
 | Question | Yes for |
 |---|---|
-| Does Riot state it, or did agrim judge the cases? | 10 |
+| Does Riot state it, or did agrim judge the cases? | 11 |
 | Is every reading under it checked, down to the boards? | 4 |
 | Does Riot state the rule itself, or was it tested on games recorded after it was written down? | 8 |
 | Does the sim do only what the source says, with nothing of ours added? Asked of 7 rules from Riot | 3 |
@@ -35,7 +35,7 @@ Every case also stands on the board it was read from: who stood where, with whic
 | `patch_18_3`: Riot's 18.3 notes | Riot | Read on Riot's page, December 29, 2026 | 4 | 19 |
 | `places`: Places in the first 5 seconds, from the Health bars | script | **no** | 7 | 19 |
 | `tockers`: agrim's Tocker's Trials runs. The places are a script's, the boards and notes an AI's | script and AI | **no** | 5 | 18 |
-| `agrim_targets`: agrim's 26 judged first targets. Whom each unit goes for is agrim's. Who stands where, with which stars, is an AI's | agrim | agrim judged every one | 2 | 17 |
+| `agrim_targets`: agrim's 85 judged first targets: 26 from before and 59 chosen for the judging session. Whom each unit goes for is agrim's. Who stands where, with which stars, is an AI's | agrim | agrim judged every one | 3 | 17 |
 | `whole_sim`: How well the whole sim scored with and without the rule, so every rule that was switched on that day is in it. Nobody wrote down which | nothing | **no** | 6 | 17 |
 | `codex_0017`: Codex's finding 0017: openings of games 15 and 16 | AI | **no** | 1 | 17 |
 | `codex_0020`: Codex's finding 0020: first targets, third round | AI | **no** | 1 | 17 |
@@ -104,13 +104,14 @@ The sim does more than Riot's sentence says, the sentence is from an older set o
 | `extra_precision_crit_damage` (0.1) | A second Precision gives 10% crit damage | The game's keyword text: "Extra Precision grants 10% Critical Strike Damage". **Ours: That a third and a fourth give 10% each as well. 17.1 says it "can stack with multiple sources", but that was Damage Amp and on the old engine** | Riot | `game_text`, `old_patch_notes` | stated: not needed | yes: Riot's text gives the number |  |  | an info panel with three sources of Precision |
 | `three_star_5_cost_bonus` | 3-star five-costs get 20 Mana regeneration and can't be stopped | Patch 15.1 notes, an older set | Riot | `old_patch_notes` | stated: never | **no**: Notes of an earlier set, not looked at since |  |  | rare. Leave it |
 
-## agrim said or judged it: 3
+## agrim said or judged it: 4
 
 Leads from agrim, or cases agrim judged that leave another rule open.
 
 | Rule | What the sim does | Cases | Read by | Readings | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|---|
-| `targeting` (steps_then_distance_then_role) | Closest enemy by steps, then by straight line. A Tank next to the closest counts first | agrim's 26 judged targets. The sim is right on 22, walkers included. **What breaks a full tie is a rule of its own, and it fails (see the end)**. **Unexplained: 4 of agrim's 26 targets are misses, and not all are explained** | agrim | `agrim_targets`, `old_patch_notes`, `patch_18_3`, `tftips` | only in used recordings: yes: units drawn at random from games recorded after the rule | **no**: In all 15 judged openings with an enemy in reach the target is a Tank, five had nobody else to choose, and "the nearest Tank in reach" fits all 15 as well. Riot's 15.1 notes speak against that one: a Tank goes first when the distance is equal. "Ignore roles" fits 14. In the walking cases other rules decide too |  | `range_multiplier`, `first_target_before_moving` | judge clips where the rules name different enemies (the third part of the session) |
+| `targeting` (steps_then_distance_then_role) | Closest enemy by steps, then by straight line. A Tank next to the closest counts first | agrim's 85 judged targets. The sim allows 73 of the 74 openings with an enemy in reach. In a random draw, walkers included, it is right on 22 of 26. **What breaks a full tie is a rule of its own, and it fails (see the end)**. **Unexplained: 4 of agrim's 26 random targets and 1 of the 59 chosen ones are misses, and not all are explained** | agrim | `agrim_targets`, `old_patch_notes`, `patch_18_3`, `tftips` | only in used recordings: yes: units drawn at random from games recorded after the rule | **no**: A simpler rule fits the same 73: closest in a straight line, where everyone within half a hex counts as level and Tanks go first. It never contradicts the sim in 1,073 openings, so the recordings can't tell them apart. What agrim's targets do rule out: the nearest Tank in reach (66 of 74), Tanks first among equal hexes (70) and ignoring roles (59). In the walking cases other rules decide too |  | `range_multiplier`, `first_target_before_moving` | agrim checks the starting hexes of the openings that decide it, then new games |
+| `first_target_before_moving` (true) | The first target is picked before anyone moves | 20 of 20 openings agrim judged, chosen because the closest enemy changes with the first steps. Before that, 2-5 of the first recording and 23 of 28 disputed openings read by Codex (0020) | agrim | `agrim_targets`, `first_recording`, `codex_0020`, `old_patch_notes`, `patch_18_3` | only in used recordings: yes, on fights it didn't come from | **no**: All 20 attackers shoot from range, and 18.3 says melee openings had bugs. Where units stand after the first steps came from the sim |  | `targeting`, `path_direction_order` | the same for melee units, on new games |
 | `untargetable_blocks_damage` (false) | Untargetable units still take damage | agrim said so. **Unexplained: The game's files hold a line that says otherwise: "Untargetable units won't be affected by enemy Attacks or Abilities unless they've already been hit by them." It may be left over from an older set** | agrim | `agrim_untargetable`, `patch_19_1` | agrim knows it, no case judged: never | **no**: Both can be true if the damage came from something that had hit before. The sim lets every area ability hurt an untargetable unit. Riot's 19.1 notes speak of units "untargetable to attacks", so there may be more than one kind |  |  | judge clips: a new area ability lands on a unit that is untargetable |
 | `shield_blocks_mana` (true) | No Mana while a unit's own shield is up | agrim confirmed it. Five casts of four champions, from their bars. **Unexplained: One K'Sante cast stayed blocked 0.8s after his shield, and nobody knows why** | agrim | `agrim_shield`, `mana_bars` | agrim knows it, no case judged: the fights it came from | **no**: A block that lasts as long as the cast would fit most of the same bars |  | `mana_per_attack` | judge clips: a shield that breaks early, and one that outlasts the cast |
 
@@ -146,13 +147,12 @@ Nobody has checked a random sample of the script's readings yet. A script measur
 | `trait_clock_start` (0.1) | Traits that pay every few seconds count from 0.1s | Six payouts of Beach Pop in two fights | script | `first_recording` | no: the fights it came from | yes: Timed directly | yes: ±0.033s, has to show 0.1s |  | new games: the first payouts |
 | `fighter_attack_speed_by_stage` | Fighters gain 5, 10, 20, 30, 30% Attack Speed in stages 2 to 6 | 53 Fighters, from their bars. Riot says 5 to 30%. Stages 1 and 7 aren't measured | script | `mana_bars`, `game_text` | no: the fights it came from | **no**: What is left over once the sim's other Attack Speed is taken off, so a missing item or trait bonus looks the same |  | `mana_per_attack` | agrim reads Attack Speed off a Fighter's info panel in each stage |
 
-## Seen only by an AI: 14
+## Seen only by an AI: 13
 
 Nothing but an AI looking at the picture supports it.
 
 | Rule | What the sim does | Cases | Read by | Readings | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|---|
-| `first_target_before_moving` (true) | The first target is picked before anyone moves | 2-5 of the first recording, and 23 of 28 disputed openings read by Codex (0020) | AI | `first_recording`, `codex_0020`, `old_patch_notes`, `patch_18_3` | only in used recordings: yes, on fights it didn't come from, but only by AI | **no**: Where units stand after the first steps came from the sim |  | `targeting`, `path_direction_order` | judge clips: openings where the enemy that was closest changes with the first steps |
 | `keep_target_reached` (true) | A unit that has reached its target keeps it when others come closer | One: Swain stays on Katarina with Lillia beside him (3-1 of the first recording) | AI | `first_recording` | no: never | **no**: One case |  | `targeting` | judge clips: an enemy steps up closer than the target |
 | `attack_waits_for_walker` (true) | A unit waits until a walking target has arrived before it swings | One: Katarina waits for Nasus (2-2 of the first recording) | AI | `first_recording` | no: never | **no**: One case. Her swing may have started late for another reason |  | `attack_windup` | judge clips |
 | `opening_teleport_at` (0.1) | Evelynn vanishes 0.1s into the fight | 4 openings, on frames | AI | `first_recording` | no: the fights it came from | yes: Timed directly | yes: ±0.033s, has to show 0.1s |  | judge clips of Evelynn's openings |
@@ -205,7 +205,7 @@ Who breaks ties, what happens after a kill, and where single champions go. None 
 
 | Rule | What the sim does | Cases | Read by | Readings | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|---|
-| Full tie | Two enemies equal in everything: the one with less Health | 42 of 67 openings read by Codex (0010, 0012). **Right in 1 of the 5 full ties agrim has judged (Vi E17). Wrong for Lulu A36, Taric A35, Twisted Fate E42 and Lucian E47** | AI | `codex_0010`, `codex_0012`, `agrim_targets`, `old_patch_notes` | only in used recordings: barely better than a coin | **no**: Right in 1 of 5. Before 15.1, Riot says, two units equally far away were "a 50/50 toss up". 15.1 put roles first and says nothing about equal roles |  |  | judge clips of ties |
+| Full tie | Two enemies equal in everything: the one with less Health | 42 of 67 openings read by Codex (0010, 0012). **Right in 18 of the 29 full ties agrim has judged, 15 of the 20 drawn for it** | AI | `codex_0010`, `codex_0012`, `agrim_targets`, `old_patch_notes` | only in used recordings: barely better than a coin, on agrim's ties too | **no**: Nothing tried settles the ties, and a coin flip fits too. Before 15.1, Riot says, two units equally far away were "a 50/50 toss up". 15.1 put roles first and says nothing about equal roles |  |  | replay one identical tie several times in Tocker's Trials |
 | After a kill | On to the closest enemy | About 22 of 24 walks read by Codex (0022) | AI | `codex_0022` | no: the fights it came from | **no**: Closest by steps or by line isn't told apart |  |  | judge clips |
 | Target leaps away | A melee unit walks after it at once | 7 of 7 (0011) | AI | `codex_0011` | no: the fights it came from | **no**: Which other rules would fit hasn't been worked out |  |  | judge clips |
 | When a taunt ends | The unit stays on the taunter | Every readable case fits all three options | nothing | `taunts` | no cases: never | **no**: Which other rules would fit hasn't been worked out |  |  | judge clips |

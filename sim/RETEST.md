@@ -1,6 +1,14 @@
 # The big judging session
 
-**On hold** (agrim, December 28, 2026) until pull request 124 is settled.
+agrim judged blocks 1 (its first 20), 2 and 2b on December 29, 2026. The other blocks aren't drawn yet.
+
+| Block | Result |
+|---|---|
+| 1, ties | No rule found. Less Health is right in 15 of 20, and 18 of 29 with the older ties. Next: replay one tie several times in Tocker's Trials, before drawing the other 20 |
+| 2, first steps | The enemy closest before anyone moves in 20 of 20, all of them ranged units |
+| 2b, rules that disagree | 19 usable, because Sona has no attack of her own. The sim's rule allows 18, "fewest hexes, then Tanks" 15, "nearest Tank in reach" 11, "closest, whatever the role" 6. The one miss is being checked on clips of its own |
+
+What the targets show without starting from the sim's rules is in [this note](../research/discussion/2026-12-29-what-agrims-targets-show.md). It gives a simpler rule that fits just as well.
 
 A plan for testing the unproven rules in [RULES.md](RULES.md), written December 28, 2026, before any of these cases was judged. agrim judges short clips, as with the first targets. The page never shows what the sim or an AI says.
 
@@ -35,7 +43,7 @@ A rule is **proven** when all of this holds. Anything less is unproven, however 
 | 2 and 3 | At least 59 judged cases without a miss, and in some of them each rival has to lose | None wrong in 59 means, 19 times in 20, that fewer than 1 in 20 are exceptions. 20 without a miss still allows 1 in 7. One case can sink a rival we know, but only many cases guard against the one nobody thought of |
 | 4 | An explanation counts only once it has passed on cases of its own | Otherwise every miss can be explained away |
 | 4 | Rules about chance get a fixed test, written down before the cases are drawn | A 25% crit chance has no single case that breaks it |
-| 5 | agrim also checks the boards of the cases in a proof, as far as the rule depends on them | All 26 judged targets are scored on boards an AI read. Without this nothing but Riot's text can ever be proven |
+| 5 | agrim also checks the boards of the cases in a proof, as far as the rule depends on them | All of agrim's judged targets are scored on boards an AI read. Without this nothing but Riot's text can ever be proven |
 
 Two costs to know. A rare thing, such as one champion's shield, may never reach 59 cases and then stays unproven. And because of point 5, rules have to be proven from the bottom up: 16 of the 67 stand on `targeting`.
 

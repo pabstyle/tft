@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 29, 2026
 
+**agrim judged 60 first targets, and they give a simpler targeting rule** (agrim: get rules "by just looking at ground truths")
+- Read off the targets alone: go by straight-line distance, count everyone within about half a hex of the closest as level, and take Tanks first. It fits 73 of the 74 openings with an enemy in reach. So does the sim's longer rule, and on 1,073 recorded openings the two never contradict each other. The three other rules on the table are out.
+- Units pick before anyone moves in 20 of 20, all of them ranged. Exact ties have no rule yet: less Health is right in 18 of 29. Sona doesn't count, because she has no attack of her own (agrim).
+- Nothing is proven and the sim is unchanged. The starting hexes were read by an AI. Details: [what agrim's targets show](research/discussion/2026-12-29-what-agrims-targets-show.md).
+
 **None of the 67 rules counts as proven any more** (agrim: proof "should be close to irrefutable", because a shaky rule spreads into errors that are "immensely difficult to trace back")
 - All 8 had a step nobody had checked or something of ours added to Riot's words. Riot's role and keyword text is now compared word for word with the game's files and stays the foundation. The patch notes were read again on Riot's own pages, and all quotes hold. 18.3 is new to us: targeting is meant to be the same as before the engine changed, but bugs had altered whom melee units target at the start, and no later note says they were fixed. So the older notes stay leads, and so does "no new target after a stun", the closest to proof. What each rule lacks, and a proposed standard for proof that agrim hasn't confirmed, is in [RETEST.md](sim/RETEST.md).
 - The game's files hold a line that speaks against damage reaching untargetable units. It may be from an older set, so the rule stays as it is until agrim has judged a clip.
