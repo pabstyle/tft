@@ -19,7 +19,7 @@ A plan for testing the unproven rules in [RULES.md](RULES.md), written December 
 
 ## Correct readings don't clear a rule
 
-agrim, December 28, 2026: it isn't as simple as the old rules being fine if the boards were read correctly. A rule may have been fitted to that very fight, may be one of several that fit, or may hide the error of another rule. So:
+agrim, December 28, 2026: it isn't as simple as the old rules being fine if the boards were read correctly. A rule may have been fitted to that very fight, may be one of several that fit, or may hide the error of another rule. The four points below are Claude's answer to that, for agrim to confirm or change:
 
 1. **Old fights can throw a rule out or choose between rules, but not prove one.** Every recording so far has been used for tuning. Proof needs games recorded after the rule and its rivals are written down.
 2. **Each decision is tested from the recorded situation**, not from where the sim has got to by then. An earlier mistake in the sim can then neither help nor hurt a rule. Where the situation can't be read without the sim, the case is left out.
