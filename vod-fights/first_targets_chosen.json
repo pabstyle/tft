@@ -58,5 +58,18 @@
   {"n": 57, "game": 6, "round": "5-1", "unit": "Janna", "hex": "A45", "target": "E12", "part": 3},
   {"n": 58, "game": 3, "round": "5-5", "unit": "Syndra", "hex": "E41", "target": "A15", "part": 3},
   {"n": 59, "game": 15, "round": "5-1", "unit": "Neeko", "hex": "E42", "target": "A15", "part": 3},
-  {"n": 60, "game": 3, "round": "6-5", "unit": "Sona", "hex": "A45", "target": null, "part": 3, "note": "No attack in the clip. agrim: \"sona is unique\". She has no attack of her own, so she can't test a targeting rule"}
+  {"n": 60, "game": 3, "round": "6-5", "unit": "Sona", "hex": "A45", "target": null, "part": 3, "note": "No attack in the clip. agrim: \"sona is unique\". She has no attack of her own, so she can't test a targeting rule"},
+  {"n": 61, "game": 14, "round": "4-6", "unit": "Bard", "hex": "A45", "target": "E14", "part": 4},
+  {"n": 62, "game": 14, "round": "6-3", "unit": "Mel", "hex": "A42", "target": "E15", "part": 4},
+  {"n": 63, "game": 14, "round": "6-5", "unit": "Mel", "hex": "A43", "target": "E15", "part": 4},
+  {"n": 64, "game": 14, "round": "6-6", "unit": "Mel", "hex": "A43", "target": "E15", "part": 4},
+  {"n": 65, "game": 14, "round": "6-5", "unit": "Kayle", "hex": "A44", "target": "E14", "part": 5},
+  {"n": 66, "game": 14, "round": "7-1", "unit": "Yorick", "hex": "A14", "target": "E14", "part": 5},
+  {"n": 67, "game": 3, "round": "6-5", "unit": "Zeri", "hex": "A47", "target": "E22", "part": 5},
+  {"n": 68, "game": 14, "round": "6-3", "unit": "Bard", "hex": "A44", "target": "E14", "part": 5},
+  {"n": 69, "game": 14, "round": "6-6", "unit": "Yorick", "hex": "A14", "target": "E14", "part": 5},
+  {"n": 70, "game": 14, "round": "7-1", "unit": "Kayle", "hex": "A44", "target": "E14", "part": 5},
+  {"n": 71, "game": 14, "round": "6-3", "unit": "Galio", "hex": "A14", "target": "E15", "part": 5},
+  {"n": 72, "game": 14, "round": "6-6", "unit": "Kayle", "hex": "A44", "target": "E14", "part": 5},
+  {"n": 73, "game": 14, "round": "6-5", "unit": "Yorick", "hex": "A14", "target": "E14", "part": 5}
 ]

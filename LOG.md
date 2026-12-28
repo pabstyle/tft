@@ -4,9 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 29, 2026
 
-**agrim judged 60 first targets, and they give a simpler targeting rule** (agrim: get rules "by just looking at ground truths")
-- Read off the targets alone: go by straight-line distance, count everyone within about half a hex of the closest as level, and take Tanks first. It fits 73 of the 74 openings with an enemy in reach. So does the sim's longer rule, and on 1,073 recorded openings the two never contradict each other. The three other rules on the table are out.
-- Units pick before anyone moves in 20 of 20, all of them ranged. Exact ties have no rule yet: less Health is right in 18 of 29. Sona doesn't count, because she has no attack of her own (agrim).
+**agrim judged 73 first targets, and they give a simpler targeting rule** (agrim: get rules "by just looking at ground truths")
+- Read off the targets alone: go by straight-line distance, count everyone within about half a hex of the closest as level, and take Tanks first. It fits all 87 openings with an enemy in reach. The three other rules on the table are out.
+- The sim's longer rule gets 81 of 87. All 6 misses come from one wrong value: it doesn't treat a Training Dummy as a Tank, and the game's own data says it is one. With that corrected it gets 87 too, and the two rules never contradict each other on 1,073 recorded openings. Not corrected yet, because agrim froze the sim.
+- Units pick before anyone moves in 20 of 20, all of them ranged. Exact ties have no rule yet: less Health is right in 19 of 34. Sona doesn't count, because she has no attack of her own (agrim).
 - Nothing is proven and the sim is unchanged. The starting hexes were read by an AI. Details: [what agrim's targets show](research/discussion/2026-12-29-what-agrims-targets-show.md).
 
 **None of the 67 rules counts as proven any more** (agrim: proof "should be close to irrefutable", because a shaky rule spreads into errors that are "immensely difficult to trace back")
