@@ -132,6 +132,21 @@ So cost and stars may look close only because they mostly go along with joining 
 
 **Active traits** (agrim's question), on the same 78 ties, with the traits worked out from the boards an AI read. The attacked Tank had more active traits than the other in 25, fewer in 26 and as many in 27. Added up by how far each trait is levelled it is 25, 27 and 26. Sharing traits with the attacker gives 13, 10 and 55. No single trait decides it either: Juggernaut, Frontman and Heartsteel are close to even, and the lopsided ones rest on few pairs. Rock was passed over 7 of 7 times, but in only 3 pairs of one game, and the other Tank had joined later in all 7. An active K/DA was passed over 7 of 8, but agrim pointed out that Leona, who is K/DA, was picked several times: with or without the trait active, the K/DA Tank was attacked in 5 of the 17 ties where only one was K/DA. This was looked at after the answers, and with that many traits a few lopsided ones are expected.
 
+**Rules with several steps and odd tiebreakers** (agrim's question). A script tried every rule of one, two and three steps from 44 features: side, direction around the attacker, who has how many friends or enemies near, stars, cost, items, every stat, traits, name order, the order in the game's data and more. It also tried two steps that differ by a condition, such as which team the attacker is on or whether it is a magic champion. Joining later isn't among them, because it is only known for agrim's team. The same search was run on random answers 300 times, with repeated pairs kept together:
+
+| Search | Best on the 78 ties | Random answers, middle and top 5% |
+|---|---|---|
+| One step | 57 (base Armor, then half of its 10 levels) | 49.5 and 54 |
+| Two steps | 61 | 54.5 and 59 |
+| Three steps | 62 | 57.5 and 62 |
+| Two steps, split by a condition | 64 | 62 and 65 |
+
+- None fits all 78, and more steps gain no more than they do on random answers.
+- The best three-step rule learned from the first 42 ties fit 38 of them and got 14 of the 36 new ones. So searching old ties for something complex finds rules that don't hold.
+- Base Armor is cost under another name: 52 right, 16 wrong, 10 level, and it never points the other way than cost.
+- A property that belongs to the champion alone can't decide it, because three pairs went both ways within one game: K'Sante and Leona, Lillia and Nasus, Thresh and a Training Dummy.
+- Cost leans the same way in both halves (24 to 9, then 23 to 8). A plain coin doesn't do that easily. It fits a rule that goes along with cost, and joining later is one.
+
 **Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. So the next step is normal games in which it is known when each of agrim's Tanks was bought.
 
 ## Nobody in reach (11)
