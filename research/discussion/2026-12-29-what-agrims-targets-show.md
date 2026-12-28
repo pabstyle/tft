@@ -130,6 +130,8 @@ Six ideas were tried, so one passing by luck isn't rare. The marks only asked wh
 
 So cost and stars may look close only because they mostly go along with joining later. The one tie against "later" is the same in both rows, Sett in 4 3-6. 5 and 3 ties are too few to be sure. The best two other features used one after the other get 54 of 72, which random answers also reach now and then when that many pairs are tried. New games should count the ties where the later Tank is cheaper or has more stars apart from the rest.
 
+**Active traits** (agrim's question), on the same 78 ties, with the traits worked out from the boards an AI read. The attacked Tank had more active traits than the other in 25, fewer in 26 and as many in 27. Added up by how far each trait is levelled it is 25, 27 and 26. Sharing traits with the attacker gives 13, 10 and 55. No single trait decides it either: Juggernaut, Frontman and Heartsteel are close to even, and the lopsided ones rest on few pairs. Rock was passed over 7 of 7 times, but in only 3 pairs, and K/DA 7 of 8. This was looked at after the answers, and with that many traits a few lopsided ones are expected.
+
 **Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. So the next step is normal games in which it is known when each of agrim's Tanks was bought.
 
 ## Nobody in reach (11)
