@@ -79,6 +79,18 @@ The game's data also calls Pentakill's ghouls and the Iron Maiden Tanks (`DA_Rol
 
 agrim guessed the idea was about dummies, but had judged the nine clips before saying so.
 
+## Melee units: an open question
+
+agrim, December 29, 2026: melee targeting is unknown. This is about units that start next to two enemies, before anyone moves. 22 of the 87 do.
+
+- **A Tank beside someone who isn't:** the Tank, 2 of 2 (Yorick in 15 4-1, Elise in 15 2-5). Too few for a rule.
+- **Two Tanks:** 20 cases and no rule. Seen from the unit's own team, 10 took the one on the left and 10 the one on the right.
+- **What agrim noticed while judging:** item count, star level and unit cost weren't a consistent deciding factor, and "it could well be a 50/50". This is an observation, not a settled rule.
+- **Checked on the boards:** items don't decide it (more items 4 times, fewer 7, the same 9), and neither does cost (the more expensive 12, the cheaper 5, the same 3). Stars and Health get a test of their own on 40 openings nobody has judged yet. What is expected there was written down before, outside this repo.
+- Riot's 18.3 notes say bugs had changed whom melee units target at the start, and no later note says they were fixed.
+
+Setting up the same tie between two Tanks several times in Tocker's Trials would show whether one board always gives the same pick.
+
 ## Exactly level (32 of the 87)
 
 No rule found. In the 20 drawn for this, the target was always one of the level enemies. The sim's guess, less Health, is right in 15 of those 20, but only in 19 of 34 judged ties altogether. The best other feature, fewer stars, got 14 of 18 on the ties up to then. Out of about 17 features tried, coin flips would give one that good about 8% of the time. A coin flip fits too: Riot called it "a 50/50 toss up" before 15.1. Replaying one identical tie several times in Tocker's Trials would show whether it is chance.
