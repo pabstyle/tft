@@ -71,5 +71,11 @@
   {"n": 70, "game": 14, "round": "7-1", "unit": "Kayle", "hex": "A44", "target": "E14", "part": 5},
   {"n": 71, "game": 14, "round": "6-3", "unit": "Galio", "hex": "A14", "target": "E15", "part": 5},
   {"n": 72, "game": 14, "round": "6-6", "unit": "Kayle", "hex": "A44", "target": "E14", "part": 5},
-  {"n": 73, "game": 14, "round": "6-5", "unit": "Yorick", "hex": "A14", "target": "E14", "part": 5}
+  {"n": 73, "game": 14, "round": "6-5", "unit": "Yorick", "hex": "A14", "target": "E14", "part": 5},
+  {"n": 74, "game": 14, "round": "6-2", "unit": "Miss Fortune", "hex": "E41", "target": "A15", "part": 6},
+  {"n": 75, "game": 6, "round": "3-6", "unit": "Leona", "hex": "A15", "target": "E14", "part": 6, "note": "agrim knew before answering that neither choice is a Tank"},
+  {"n": 76, "game": 3, "round": "5-5", "unit": "Nidalee", "hex": "E22", "target": "A15", "part": 6, "note": "agrim knew before answering what each meaning of level expects"},
+  {"n": 77, "game": 15, "round": "5-1", "unit": "Lucian", "hex": "E41", "target": "A15", "part": 6},
+  {"n": 78, "game": 6, "round": "5-1", "unit": "Wukong", "hex": "A15", "target": "E14", "part": 6},
+  {"n": 79, "game": 3, "round": "6-5", "unit": "Kai'Sa", "hex": "E41", "target": "A15", "part": 6}
 ]

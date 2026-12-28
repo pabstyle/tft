@@ -42,7 +42,7 @@
  },
  "files": [
   {"files": "first_targets_by_agrim.json", "read": {"whom a unit attacks first": "agrim"}, "note": "Batch 1: 20 units drawn at random from the 594 in games 15 and 16. 5-1: six from agrim's sample of Gemini's reads"},
-  {"files": "first_targets_chosen.json", "read": {"whom a unit attacks first": "agrim"}, "note": "The judging session of December 29, 73 clips. Chosen because rules disagree or can't decide (part 1: full ties, 2: the closest enemy changes with the first steps, 3: targeting rules differ, 4 and 5: the one miss of part 3, a Training Dummy), so the share the sim gets right says which rule is better, not how good the sim is. Kept out of mechanics.mjs for that reason"},
+  {"files": "first_targets_chosen.json", "read": {"whom a unit attacks first": "agrim"}, "note": "The judging session of December 29, 79 clips. Chosen because rules disagree or can't decide (part 1: full ties, 2: the closest enemy changes with the first steps, 3: targeting rules differ, 4 and 5: the one miss of part 3, a Training Dummy, 6: what counts as level, and Assassins), so the share the sim gets right says which rule is better, not how good the sim is. Kept out of mechanics.mjs for that reason"},
   {"files": "YYYY-MM-DD_round.json", "read": {"boards": "ai", "results in vod": "ai"}, "note": "First recording. agrim confirmed the units"},
   {"files": "blind_*/round.json", "read": {"champions, stars, items, hexes": "ai"}, "note": "agrim named the units nobody could name in games 15 and 16, and a script matched the item icons in the older ones. Everything in the scores stands on these boards"},
   {"files": "blind_*/dropped/*", "read": {"boards": "ai"}, "note": "Rounds agrim said to leave out"},
