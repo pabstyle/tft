@@ -119,12 +119,20 @@ Six ideas were tried, so one passing by luck isn't rare. The marks only asked wh
 - **Fewer stars failed a test of its own** on the 22 ties of part 7: 14 right, mark 20.
 - **Less Health,** the sim's guess, is right in 45 of 91 judged ties (one has equal Health).
 
-**Joined the team later.** Only agrim's own units can be checked, because nobody knows when the other players bought theirs. By the first recorded round with that unit, the Tank that joined later was attacked in 26 of the 30 judged ties where the rounds differ. Many of those repeat a pair: it is 16 of 20 counting each pair once a game. The exceptions are Twisted Fate in 15 4-6, Jhin in 14 4-6, Bard in 4 4-2 and Sett in 4 3-6, and the first three shoot from range. With four misses it is out as a rule for every unit. For melee units alone it is 24 of 25, and the one miss, Sett in 4 3-6, fits if the first copy bought counts ([0013](../findings/0013-when-units-arrive.md)). Both narrowings were made after the answers were in. Reasons to doubt it:
+**Joined the team later.** On agrim's own team first. By the first recorded round with that unit, the Tank that joined later was attacked in 26 of the 30 judged ties where the rounds differ. Many of those repeat a pair: it is 16 of 20 counting each pair once a game. The exceptions are Twisted Fate in 15 4-6, Jhin in 14 4-6, Bard in 4 4-2 and Sett in 4 3-6, and the first three shoot from range. With four misses it is out as a rule for every unit. For melee units alone it is 24 of 25, and the one miss, Sett in 4 3-6, fits if the first copy bought counts ([0013](../findings/0013-when-units-arrive.md)). Both narrowings were made after the answers were in. Reasons to doubt it:
 
 - The same idea failed before, 14 of 21, on targets Codex read ([0017](0017-openings-of-two-new-games.md)).
 - When units joined comes from boards an AI read.
 - Later units also tend to cost more and have fewer stars, so those leans could be the same thing seen from another side. The cases are too few to pull them apart.
 - Swain and Galio in game 14 went both ways: Swain in 4-6, Galio in 6-3.
+
+**Joined later, on the other players' teams.** agrim asked whether there aren't already enough cases to break the idea. There are more: agrim fought most players several times, so a Tank seen on a player's board before the other one joined earlier. The idea was fixed before this was looked at.
+
+- In 17 of the judged ties that order is known, 14 melee and 3 ranged. The later Tank was attacked in 17 of 17.
+- That hardly separates it from cost: the later Tank was also the more expensive one in 15 of the 16 between champions. The one that differs is Yorick in 14 5-2, who took K'Sante (new, 3 gold) over Leona (4 gold, there since 4-3).
+- A Tank missing from an earlier board could have been on the bench. In the other 37 ties the order isn't known.
+- With agrim's team, melee units went for the later Tank in 38 of 39 ties, and all units in 43 of 47.
+- **What speaks against it:** player 5 in game 14 had Thresh and a Training Dummy on the same two hexes in 6-1, 6-3, 6-5, 6-6 and 7-1. Thresh was attacked in four, the Dummy in 6-3 (by Galio). Both kept the same hex and stars in the boards as read, so no order of joining explains that unless one of them was moved off and back in between. A Dummy isn't bought, so it may not count like a champion.
 
 **Do close ideas only look close because they overlap?** (agrim's question.) Two ideas can only be told apart where they pick different Tanks. On the melee ties:
 
@@ -138,7 +146,7 @@ So cost and stars may look close only because they mostly go along with joining 
 
 **Active traits** (agrim's question), on the same 78 ties, with the traits worked out from the boards an AI read. The attacked Tank had more active traits than the other in 25, fewer in 26 and as many in 27. Added up by how far each trait is levelled it is 25, 27 and 26. Sharing traits with the attacker gives 13, 10 and 55. No single trait decides it either: Juggernaut, Frontman and Heartsteel are close to even, and the lopsided ones rest on few pairs. Rock was passed over 7 of 7 times, but in only 3 pairs of one game, and the other Tank had joined later in all 7. An active K/DA was passed over 7 of 8, but agrim pointed out that Leona, who is K/DA, was picked several times: with or without the trait active, the K/DA Tank was attacked in 5 of the 17 ties where only one was K/DA. This was looked at after the answers, and with that many traits a few lopsided ones are expected.
 
-**Rules with several steps and odd tiebreakers** (agrim's question). A script tried every rule of one, two and three steps from 44 features: side, direction around the attacker, who has how many friends or enemies near, stars, cost, items, every stat, traits, name order, the order in the game's data and more. It also tried two steps that differ by a condition, such as which team the attacker is on or whether it is a magic champion. Joining later isn't among them, because it is only known for agrim's team. The same search was run on random answers 300 times, with repeated pairs kept together:
+**Rules with several steps and odd tiebreakers** (agrim's question). A script tried every rule of one, two and three steps from 44 features: side, direction around the attacker, who has how many friends or enemies near, stars, cost, items, every stat, traits, name order, the order in the game's data and more. It also tried two steps that differ by a condition, such as which team the attacker is on or whether it is a magic champion. Joining later isn't among them, because it isn't known for most ties on the other teams. The same search was run on random answers 300 times, with repeated pairs kept together:
 
 | Search | Best on the 78 ties | Random answers, middle and top 5% |
 |---|---|---|
@@ -152,6 +160,8 @@ So cost and stars may look close only because they mostly go along with joining 
 - Base Armor is cost under another name: 52 right, 16 wrong, 10 level, and it never points the other way than cost.
 - A property that belongs to the champion alone can't decide it, because three pairs went both ways within one game: K'Sante and Leona, Lillia and Nasus, Thresh and a Training Dummy.
 - Cost leans the same way in both halves (24 to 9, then 23 to 8). A plain coin doesn't do that easily. It fits a rule that goes along with cost, and joining later is one.
+
+**What to use where** (agrim, December 29, 2026). The search for the real rule is for the full game sim, which knows when every unit was bought. A board set up by hand has no such history, so there the more expensive Tank goes first, and a limitations page says so if the sim is released on its own. Over all 88 ties agrim judged between two Tanks the more expensive one was attacked in 54, the cheaper in 19, and 15 cost the same. Not built yet.
 
 **Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. So the next step is normal games in which it is known when each of agrim's Tanks was bought.
 
