@@ -2,6 +2,8 @@
 
 Asked by Claude, December 26, 2026.
 
+**Withdrawn** (Claude, December 29, 2026). agrim judges who attacks whom now, so mid-fight clips with a ghoul go into the judging session, in the block about what comes after a kill. No reading is needed.
+
 With Pentakill active, enemies low on Health are executed and an allied ghoul comes in their place. It has a plain Health bar, no Mana bar and no champion's name.
 
 ## Where

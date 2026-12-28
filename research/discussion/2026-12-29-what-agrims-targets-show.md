@@ -33,6 +33,8 @@ The first 60 had one miss: Mel in 14 7-1 went for the Training Dummy, and the si
 
 Then the game's own data turned out to say it: the Training Dummy's role is `DA_Role_MagicTank_Manaless`. The sim calls it "Summon", a role we made up. So this is a wrong value in the sim and not an extra rule. With it corrected the sim allows 87 of 87 as well, and 81 without. It isn't corrected yet, because nothing in the sim changes before agrim says so.
 
+The game's data also calls Pentakill's ghouls and the Iron Maiden Tanks (`DA_Role_AttackTank_Manaless`), where the sim has "Summon". No opening can test them, because they only arrive during a fight. agrim can judge clips where a unit picks its next target with one of them near.
+
 agrim guessed the idea was about dummies, but had judged the nine clips before saying so.
 
 ## Exactly level (32 of the 87)
