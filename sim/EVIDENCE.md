@@ -1,5 +1,7 @@
 # What each rule rests on
 
+**Read [RULES.md](RULES.md) first** (agrim, December 28, 2026). It lists all 67 general rules by who read their cases, and only agrim's judgement, Riot's text and numbers on the screen prove a rule. By that standard 13 are proven. The levels below say how directly a case shows a rule, not whether anyone can trust the reading. The plan for testing the rest is [RETEST.md](RETEST.md).
+
 agrim, December 25, 2026: who wins is not the ground truth for a rule. So every rule here, kept or dropped, is graded by the best evidence it has. The five levels are from a review by Astra that agrim passed on:
 
 1. **Direct observations**: the size of a hit, Mana gained, time between attacks, walking speed.
@@ -64,7 +66,7 @@ Values and sources are in [rules/set19.json](rules/set19.json). The readings beh
 | A melee unit walks at once when its target leaps away | 7 of 7 clear cases, read blind by Codex ([0011](../research/discussion/0011-target-leaps-away.md)) | 2 |
 | Jax jumps when his Mana is full and his target is more than 1 hex away | agrim's rule. That a jump costs no extra time rests on one jump: damage 0.47s after his last attack, against 0.46 to 0.50 in 8 casts without one (damage panel, 3-3 of the second recording). How far and where he lands are guesses, asked in [0018](../research/requests/0018-jax-casts.md). It is rare, 67 of 5,314 casts in the sim's runs of recorded fights, and moves far fewer readings than luck does | 1, one case |
 | Locke lands behind the farthest enemy, not in front | 12 of 14 landings, 10 of 12 in normal games, none held back ([readings](../vod-fights/locke_landing_2026-12-26.md)) | 2 |
-| A full targeting tie goes to less Health | 42 of 67 openings, read blind by Codex ([0012](../research/discussion/0012-first-targets-2.md)), and 7 of 10 ties read earlier. Better than a coin, but not the real rule. More gold gets 43 of 58 and isn't clearly better | 2, weak |
+| A full targeting tie goes to less Health | 42 of 67 openings, read blind by Codex ([0012](../research/discussion/0012-first-targets-2.md)), and 7 of 10 ties read earlier. Better than a coin, but not the real rule. More gold gets 43 of 58 and isn't clearly better. Of five such ties agrim has judged, it is right in one | 2, weak, failing |
 | Bard's wave through most enemies, who gets Rakan's feathers, prismatic Ionic Spark's fans, Seraphine's bonus notes, Nunu's ball | Damage totals | 4, weak |
 | `contractKills` (Dr. Mundo) | One heal | 4, weak |
 | Pentakill's ghouls hit like a 1-star at every step | Their row in the damage panel, 11 fights: 2,502 in all, 2,456 in the sim, though single fights are off by about a third. In 4-1 of the Kayle game, the one at (5), 290 against 322; 2-star ghouls would do about 480. It isn't certain that the row holds only their attacks | 4, weak |

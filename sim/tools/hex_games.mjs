@@ -39,11 +39,12 @@ export function readingOf(round, first = false) {
   }));
 }
 export function readHexGames(fights, { first = false, follow = false } = {}) {
-  return HEX_FOLDERS.flatMap(folder => {
+  const judged = first ? [] : JSON.parse(readFileSync(path.join(fights, 'first_targets_by_agrim.json'))); // agrim's answers go before any other reading
+  return HEX_FOLDERS.flatMap((folder, k) => {
     const file = path.join(fights, folder, 'readings.json'); if (!existsSync(file)) return [];
     const rounds = JSON.parse(readFileSync(file));
     return readdirSync(path.join(fights, folder)).map(f => /^(\d-\d)\.json$/.exec(f)?.[1]).filter(r => rounds[r] && (!follow || rounds[r].winner)).sort()
-      .map(round => ({ folder, round, hexes: true, follow, real: { winner: rounds[round].winner, length: rounds[round].length, units: readingOf(rounds[round], first) } }));
+      .map(round => ({ folder, round, hexes: true, follow, real: { winner: rounds[round].winner, length: rounds[round].length, units: readingOf(rounds[round], first), judged: Object.fromEntries(judged.filter(j => j.game === 15 + k && j.round === round).map(j => [j.hex, j.target])) } }));
   });
 }
 
@@ -132,7 +133,9 @@ export function measureHexGame(real, seen, { folder, runs, lengths, wins, follow
     }
     if (follow) continue;
     if (r.step) add(2, 'first step', `${u} first step`, 0.4, share(o.step, h => h === r.step));
-    if (r.target?.length) add(2, r.target.length === 1 ? 'first target' : 'first target, one of two', `${u} attacks ${r.target.join(' or ')} first`, r.hits ?? 1, share(o.target, h => r.target.includes(h)));
+    const judged = real.judged?.[s];
+    if (judged) add(2, 'first target, judged by agrim', `${u} attacks ${judged} first`, r.hits ?? 1, share(o.target, h => h === judged));
+    else if (r.target?.length) add(2, r.target.length === 1 ? 'first target' : 'first target, one of two', `${u} attacks ${r.target.join(' or ')} first`, r.hits ?? 1, share(o.target, h => r.target.includes(h)));
     if (r.hits != null) within(1, 'first attack lands', `${u} first attack lands`, r.hits, far(o.lands, r.hits + ZERO), 0.1);
     const casts = (r.casts ?? []).map(c => c + ZERO), sim = o.casts.filter(c => c.length).map(c => c[0]);
     if (casts.length) { const m = sim.length > runs / 2 ? middle(sim) : null; within(2, o.role === 'Tank' ? 'first cast, Tanks' : 'first cast, others', `${u} first cast`, m == null ? casts[0] : Math.min(m, casts[0]), m == null ? null : Math.abs(m - casts[0]), 0.35); }

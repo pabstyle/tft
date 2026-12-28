@@ -6,12 +6,12 @@ Claude, December 28, 2026. agrim judged a random sample of reads and found a fir
 
 ## Batch 1: Codex holds up better than expected
 
-agrim judged the first 20, blind (December 28). The answers are in [first_targets_by_agrim.json](../../vod-fights/first_targets_by_agrim.json), without one unit that is in an open request.
+agrim judged the first 20, blind (December 28). The answers are in [first_targets_by_agrim.json](../../vod-fights/first_targets_by_agrim.json).
 
-- **Codex:** 18 of 18 first targets right. One more it had called unreadable, between two enemies, and agrim's answer is one of the two.
-- **The sim:** 17 of 19. Twisted Fate E42 in 15's 4-1 goes for Yorick A15, not A17. Taric A41 in 15's 3-1 goes for Annie E12, not E13. Both have now been judged by agrim, so the sim is what's wrong.
+- **Codex:** 19 of 19 first targets right. One more it had called unreadable, between two enemies, and agrim's answer is one of the two.
+- **The sim:** 17 of 20. Lulu A36 in 16's 4-6 goes for Galio E12, not E13. Twisted Fate E42 in 15's 4-1 goes for Yorick A15, not A17. Taric A41 in 15's 3-1 goes for Annie E12, not E13. All three have now been judged by agrim, so the sim is what's wrong.
 
-So Codex's first targets are mostly sound, and Lucian's was an exception. With none wrong in 18 the true error rate can still be up to about 15%. The sample says nothing about the ties below, which are chosen for being hard to tell apart and come from other recordings.
+So Codex's first targets are mostly sound, and Lucian's was an exception. With none wrong in 19 the true error rate can still be up to about 15%. The sample says nothing about the ties below, which are chosen for being hard to tell apart and come from other recordings.
 
 ## Exposed: an AI said who did what, or where
 
@@ -25,6 +25,8 @@ So Codex's first targets are mostly sound, and Lucian's was an exception. With n
 | Where Briar, Rakan, Nidalee, Aurora, Zac and Rell land | 0019 and 0022, 2 to 25 casts each |
 | Where Lucian and Kayn go | agrim's rules, but the counts that back them are AI reads |
 | The sim's 81% first targets, 92% first steps and 58 to 88% places in the two new games | 0017, 0021, 0022 |
+
+**With the six from 5-1, agrim has judged 26, and what goes wrong is mostly ties.** All 15 units that start with an enemy in reach took the closest one, or a Tank next to it, as the rule says. Five of the 26 had two enemies equal in everything, and the sim's last step, less Health, is right for one of them (Vi E17 in 15's 5-2). It is wrong for Lulu A36, Taric A35, Twisted Fate E42 and Lucian E47, though Taric ends up on the right one after his first steps. How each rule stands is in [RULES.md](../../sim/RULES.md).
 
 **The tie rule is the one to check next.** About 25 traits were tried and none fitted much better than a coin. If some of those targets were misread, no rule could have fitted, and a right one may have been thrown away.
 

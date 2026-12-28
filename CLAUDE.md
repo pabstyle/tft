@@ -13,6 +13,8 @@ Dates are agrim's, in Sydney time. Commit rules and test commands are in `README
 
 Never keep, drop, rank or leave alone a sim rule because of who wins or what the sim's odds are (agrim, December 25, 2026). Read what the rule is about from a recording, then compare with `node tools/mechanics.mjs --before origin/main` in `sim/`, which reports hits, attack times, targets, steps and casts first and winners last. Run it with `--noise` too: a change no bigger than luck makes says nothing. The tool has its own tests, so add one when you change what it measures. If the recordings can't settle it, say so. The levels and every rule's grade are in `sim/EVIDENCE.md`: update it when a rule changes. Don't use the sim's odds to call a real result lucky or unlikely.
 
+A reading counts only if agrim judged it or the number is printed on the screen (agrim, December 28, 2026). A script's readings count once agrim has checked a random sample of them, and an AI's never do, however many AIs agree. Label new readings in `vod-fights/sources.json`. What each rule rests on is in `sim/rules/evidence.json`: update it when a rule changes, then run `node tools/rules_table.mjs` in `sim/` to rewrite `sim/RULES.md`. `mechanics.mjs` prints what counts as the main score and the rest below it.
+
 ## Branch names
 
 Name each new branch after the change it holds, such as `sim/shyvana-dragon-attacks`, never the default `claude/project-thread-xxxx` (agrim, December 25, 2026). Leave merged branches alone.

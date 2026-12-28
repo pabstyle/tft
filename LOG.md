@@ -4,9 +4,17 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 28, 2026
 
+**Only 13 of the sim's 67 general rules are proven** (agrim asked for an overhaul: bad data may be holding up bad rules)
+- Every reading now says who made it: agrim, the screen, a script or an AI ([sources.json](vod-fights/sources.json)). Only agrim and numbers on the screen count. A script's readings count once agrim has checked a random sample of them, which hasn't happened for any yet.
+- [sim/RULES.md](sim/RULES.md) lists all 67 rules with their cases: 13 proven, 25 measured by a script, 11 seen only by an AI, 13 copied from a website and 5 guessed. The sim itself plays exactly as before.
+- agrim's 26 judged first targets support the main targeting rule: all 15 units that start with an enemy in reach took the closest, or a Tank next to it. The rule for full ties is right in only one of the five they cover.
+- `mechanics.mjs` prints what counts as the main score, from all games, and the rest under it with who read it.
+- agrim will test the unproven rules in one big session. The blocks, the draw and the pass marks are fixed beforehand ([plan](sim/RETEST.md)).
+- Codex's findings 0018 and 0023 to 0026 are merged but not scored, because they are an AI's reading of who does what.
+
 **First targets will be judged by agrim, not by an AI** (agrim: reading fights by eye can't be automated with LLMs)
 - 100 are drawn at random from the 594 units in the two new games, and agrim judges them in batches of 20. Until then no targeting rule changes on AI reads. What already rests on them is listed [here](research/discussion/2026-12-28-what-rests-on-ai-reads.md).
-- Batch 1: Codex's reads hold up, 18 of 18 right (one unit is left out for now, and one Codex couldn't read). The sim has 17 of 19. The tie cases are harder and still unchecked.
+- Batch 1: Codex's reads hold up, 19 of 19 right, and one it couldn't read. The sim has 17 of 20. The tie cases are harder and still unchecked.
 
 **Gemini can read fights, slowly** (trial agrim asked for)
 - It read 5-1 of the Ashe and Lulu game without seeing Codex's answers. Checked on the frames, Health and damage totals are all right, and 50 of 52 casts. Four of 14 first hits and one death are off, and it was sure of them. Places were checked by eye, and most first targets only by Codex agreeing. It is several times slower than Codex and used 7% of a week's limit, clips included ([scores](research/discussion/2026-12-27-gemini-trial.md)).

@@ -6,9 +6,12 @@
 //   node tools/mechanics.mjs --first                              the earliest difference in every fight, which is where to look next
 //   node tools/mechanics.mjs --noise                              the same code with other luck: how much moves without any change. Read better / worse against it
 //   node tools/mechanics.mjs --games                              the games Codex read hex by hex (15 and 16) instead of the older ones. Goes with everything above
+//   node tools/mechanics.mjs --trusted                            the main score alone: only what agrim judged or the screen prints, from all games. The others print it first too
 //     --reading first                                             as handed in blind, without the corrections made later
 //     --follow                                                    casts, deaths and the places at 4.5s as recorded. Whom units go for, how they move and what stuns or moves them is still the sim's
 // --runs 40   --only 23d/5-3,24b/6-5   --changed: list each measurement that moved
+//
+// Who read what is in vod-fights/sources.json (agrim, December 28, 2026). Only what agrim judged and what the screen prints counts, and a script's readings once agrim has checked a random sample.
 //
 // The five levels are Astra's, passed on by agrim. The further down, the more unrelated errors can produce or hide the same number:
 // 1 direct observations, 2 single decisions, 3 sequences, 4 totals, 5 outcomes. Don't argue for or against a rule from level 5.
@@ -16,7 +19,7 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync, symlinkSync
 import { execFileSync } from 'node:child_process';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism, tmpdir } from 'node:os';
-import { playHexGame, readHexGames } from './hex_games.mjs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import { playHexGame, readHexGames } from './hex_games.mjs'; import { NAMES, SOURCES, counts, readBy } from './sources.mjs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SIM = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), FIGHTS = path.join(SIM, '../vod-fights');
 const FOLDERS = ['blind_2026-12-23', 'blind_2026-12-23b', 'blind_2026-12-23c', 'blind_2026-12-23d', 'blind_2026-12-24', 'blind_2026-12-24b'], PANEL = ['R2', 'R3', 'R4', 'R5', 'R6', 'R7'];
@@ -186,23 +189,23 @@ export async function runSide(side, jobs, runs) {
   })));
   return out;
 }
-const KINDS = [[0, 'recorded cast'], [0, 'recorded death'], [0, 'still seen alive'], [0, 'recorded place at 4.5s'], [1, 'first attack'], [1, 'first attack lands'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'first target'], [2, 'first target, one of two'], [2, 'target at 2.5s'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [2, 'first cast, Tanks'], [2, 'first cast, others'],
+const KINDS = [[0, 'recorded cast'], [0, 'recorded death'], [0, 'still seen alive'], [0, 'recorded place at 4.5s'], [1, 'first attack'], [1, 'first attack lands'], [1, 'time between attacks'], [1, 'attack speed'], [1, 'hit size'], [2, 'first target, judged by agrim'], [2, 'first target'], [2, 'first target, one of two'], [2, 'target at 2.5s'], [2, 'first step'], [2, 'place at 1s'], [2, 'first cast'], [2, 'first cast, Tanks'], [2, 'first cast, others'],
   [3, 'still on its first hex'], [3, 'place at 2.5s'], [3, 'place at 4.5s'], [3, 'place at 7s'], [3, 'place at 10s'], [3, 'time between casts'], [3, 'order of deaths'],
   [4, 'time of death'], [4, 'Health at 5s'], [4, 'Health at 10s'], [4, 'Health at 15s'], [4, 'damage at 5s'], [4, 'damage at 10s'], [4, 'damage total'], [4, 'blocked total'], [4, 'healing and shields total'], [4, 'length'], [5, 'lives or dies'], [5, 'winner']];
 const LEVELS = ['Taken from the recording (has to be 100%)', '1. Direct observations', '2. Single decisions', '3. Sequences', '4. Totals', '5. Outcomes (never a reason for a rule)'];
 const UNIT = { 'first attack': 's', 'first attack lands': 's', 'time between attacks': 's', 'first cast': 's', 'first cast, Tanks': 's', 'first cast, others': 's', 'time between casts': 's', 'time of death': 's', length: 's' };
 const tidy = (kind, x) => x == null ? '' : UNIT[kind] ? `${x.toFixed(2)}s` : `${(100 * x).toFixed(0)}%`;
 
-function table(sides, names) {
-  console.log(`| | ${names.map(n => `${n}: right | usual error`).join(' | ')} |${sides.length > 1 ? ' better / worse |' : ''}\n|---|${names.map(() => '---|---|').join('')}${sides.length > 1 ? '---|' : ''}`);
+function table(sides, names, games) {
+  console.log(`| | ${games == null ? '' : 'Read by | '}${names.map(n => `${n}: right | usual error`).join(' | ')} |${sides.length > 1 ? ' better / worse |' : ''}\n|---|${games == null ? '' : '---|'}${names.map(() => '---|---|').join('')}${sides.length > 1 ? '---|' : ''}`);
   let level = -1;
   for (const [l, kind] of KINDS) {
     const lists = shared(sides, kind).map(s => s.flat()); if (!lists.some(x => x.length)) continue;
-    if (l !== level) { level = l; console.log(`| **${LEVELS[l]}** |${names.map(() => ' | |').join('')}${sides.length > 1 ? ' |' : ''}`); }
+    if (l !== level) { level = l; console.log(`| **${LEVELS[l]}** |${games == null ? '' : ' |'}${names.map(() => ' | |').join('')}${sides.length > 1 ? ' |' : ''}`); }
     const cells = lists.map(x => { const n = x.reduce((a, r) => a + r.ok, 0), off = x.filter(r => r.off != null).map(r => r.off); return `${n.toFixed(0)} of ${x.length} (${(100 * n / Math.max(1, x.length)).toFixed(1)}%) | ${tidy(kind, middle(off))}`; });
     let moved = '';
     if (sides.length > 1) { const [b, w] = compare(...sides, kind); moved = ` ${b.length} / ${w.length} |`; }
-    console.log(`| ${kind[0].toUpperCase() + kind.slice(1)} | ${cells.join(' | ')} |${moved}`);
+    console.log(`| ${kind[0].toUpperCase() + kind.slice(1)} | ${games == null ? '' : `${NAMES[readBy(kind, games)]} | `}${cells.join(' | ')} |${moved}`);
   }
 }
 /** One kind of measurement, fight by fight, without units that stand still in the recording and in every version compared. */
@@ -230,7 +233,10 @@ export const earlierAttack = rows => { const t = earliest(rows)[0]?.t ?? 99; ret
 
 async function main() {
   const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; }, runs = +opt('--runs', 40), only = opt('--only')?.split(',');
-  const games = args.includes('--games'), all = games ? readHexGames(FIGHTS, { first: opt('--reading') === 'first', follow: args.includes('--follow') }) : readRecordings();
+  const games = args.includes('--games'), trusted = args.includes('--trusted'), follow = args.includes('--follow'), blind = opt('--reading') === 'first';
+  if (trusted && (follow || blind || args.includes('--first'))) throw new Error('--trusted is a score of its own and goes with none of --follow, --reading and --first');
+  const split = !follow && !blind && !args.includes('--first'); // the main score takes what counts from every game, whichever of them the rest of the report is about
+  const all = split ? [...readRecordings(), ...readHexGames(FIGHTS)] : games ? readHexGames(FIGHTS, { first: blind, follow }) : readRecordings();
   const jobs = all.filter(j => !only || only.includes(`${j.folder.slice(14)}/${j.round}`)), temps = [];
   const side = x => {
     if (x == null) return { root: SIM, rules: {} }; if (x.startsWith('{')) return { root: SIM, rules: JSON.parse(x) };
@@ -245,8 +251,12 @@ async function main() {
       for (const [i, l] of now.map((rows, i) => [i, earliest(rows)]).filter(([, l]) => l.length).sort((a, b) => a[1][0].t - b[1][0].t)) console.log(`| ${name(i)} | ${l[0].t.toFixed(1)}s | ${l[0].what} | ${l.slice(1, 4).map(r => `${r.what} (${r.t.toFixed(1)}s)`).join(', ')} | ${(a => a ? `${a.what} at ${a.t.toFixed(1)}s, by ${a.off.toFixed(2)}s` : '')(earlierAttack(now[i]))} |`);
       console.log(`\nNothing different: ${now.map((rows, i) => rows.length && !earliest(rows).length ? name(i) : null).filter(Boolean).join(', ') || 'no fight'}`); return;
     }
-    console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. ${games ? 'Read blind, but rules have been changed because of them since' : 'All of them have been used for tuning'}, so this is no blind result.\n`);
-    table(sides, args.includes('--noise') ? ['Other seeds', 'Now'] : sides.length > 1 ? ['Before', 'After'] : ['Now']);
+    const names = args.includes('--noise') ? ['Other seeds', 'Now'] : sides.length > 1 ? ['Before', 'After'] : ['Now'], about = games ? 'Read blind, but rules have been changed because of them since' : 'All of them have been used for tuning';
+    if (split) {
+      const rest = sides.map(s => s.map((rows, i) => rows.filter(r => !!jobs[i].hexes === games && !counts(r.kind, games)))), judged = sides.map(s => s.map((rows, i) => rows.filter(r => counts(r.kind, !!jobs[i].hexes))));
+      console.log(`## Main score: judged by agrim or printed on screen${SOURCES.checked.length ? `, or by a script that agrim checked (${SOURCES.checked.join(', ')})` : ''}\n\n${judged.at(-1).filter(r => r.length).length} fights, ${runs} runs each. Not a blind result.\n`); table(judged, names);
+      if (!trusted && rest.at(-1).some(r => r.length)) { console.log(`\n## Not checked by agrim yet: doesn't count for or against a rule\n\n${rest.at(-1).filter(r => r.length).length} fights. ${about}.\n`); table(rest, names, games); }
+    } else { console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. ${about}, so this is no blind result.\n`); table(sides, names, games); }
     if (args.includes('--changed') && sides.length > 1) for (const [, kind] of KINDS) { const [b, w] = compare(...sides, kind); for (const [word, l] of [['better', b], ['worse', w]]) for (const { i, was, now: r } of l) console.log(`${word}: ${name(i)} ${r.what}, ${was.off != null ? `off by ${tidy(kind, was.off)}, now ${tidy(kind, r.off)}` : `right in ${(100 * was.ok).toFixed(0)}% of runs, now ${(100 * r.ok).toFixed(0)}%`}`); }
   } finally { for (const d of temps) rmSync(d, { recursive: true, force: true }); }
 }

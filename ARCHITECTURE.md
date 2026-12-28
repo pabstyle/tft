@@ -51,7 +51,7 @@ MetaTFT's file, Riot's notes, agrim's reference          agrim's recordings
 ## Inside the simulator
 
 - **Numbers** (`sim/patches/`) are frozen per patch, so an old recording is always run with its own patch.
-- **Rules** (`sim/rules/`), such as targeting and Mana, are versioned apart from the numbers. Each one is marked with where it came from: Riot, agrim, measured, inferred or guessed.
+- **Rules** (`sim/rules/`), such as targeting and Mana, are versioned apart from the numbers. Each one is marked with where it came from: Riot, agrim, measured, inferred or guessed. `rules/evidence.json` says which cases each one stands on and who read them, and `tools/rules_table.mjs` writes [sim/RULES.md](sim/RULES.md) from it.
 - **Engine** (`sim/src/engine.js`, `targeting.js`) runs one fight from a seed. The same seed gives the same fight.
 - **Decisions**: when a target, hex, attack or ability becomes final, and what can undo it, is in [sim/DECISIONS.md](sim/DECISIONS.md). An ability is final once the Mana bar empties; a stun doesn't stop it. A test checks after every tick that the event log, the counters and the board agree.
 - **Content** (`sim/src/content/`) has the code for champions, items, traits and augments. Every augment in the game data is either built or listed as having no effect in a fight ([sim/AUGMENTS.md](sim/AUGMENTS.md)). A champion without its own code gets a simple stand-in, so a fight always runs. What a trait puts on the board before a fight (Beach Pop's instruments, the Infernal Idol) is placed by `traitSummons` in `sim/src/setup.js`, which the app's editor uses too. Units can also join during a fight (Pentakill's ghouls).
@@ -65,7 +65,7 @@ The app packs this same engine into the page, so the page and the command line f
 1. Boards are read from a recording, on both sides, including augments.
 2. The sim's predictions are saved and committed.
 3. Only then are the results read and scored.
-4. Fights are judged by their events, from single hits and decisions down to totals. Who wins is reported last and is never a reason for a rule (agrim). `sim/tools/mechanics.mjs` (with `--games` for the two games Codex read hex by hex, in each folder's `readings.json`) compares two versions that way and lists the first difference in every fight, which sets what to work on. [sim/EVIDENCE.md](sim/EVIDENCE.md) grades every rule.
+4. Fights are judged by their events, from single hits and decisions down to totals. Who wins is reported last and is never a reason for a rule (agrim). `sim/tools/mechanics.mjs` (with `--games` for the two games Codex read hex by hex, in each folder's `readings.json`) compares two versions that way and lists the first difference in every fight, which sets what to work on. Its main score takes only what agrim judged and what the screen prints ([`vod-fights/sources.json`](vod-fights/sources.json) says who read what), and the rest is printed below it. [sim/RULES.md](sim/RULES.md) says which rules are proven that way, [sim/EVIDENCE.md](sim/EVIDENCE.md) has the details, and [sim/RETEST.md](sim/RETEST.md) is the plan for testing the others with agrim.
 5. The misses lead to fixes. From then on those fights count as used, and a fair test needs a new recording.
 
 Rounds where an item goes on a champion mid-fight are left out (agrim's rule).

@@ -1,0 +1,31 @@
+# The big judging session
+
+A plan for testing the unproven rules in [RULES.md](RULES.md), written December 28, 2026, before any of these cases was judged. agrim judges short clips, as with the first targets. The page never shows what the sim or an AI says.
+
+**160 cases in six blocks.** agrim's first 20 took about 9 minutes, so all of it is roughly 75. Each block stands on its own, so it can stop after any of them.
+
+| | Block | Cases | What it settles |
+|---|---|---|---|
+| 1 | Full ties: two enemies exactly as close | 40, drawn at random from the 67 openings with a tie that Codex read (0010, 0012 and the six before) | Whether the reads were wrong or the rule is. The first 20 are for finding a rule, the other 20 only for testing it |
+| 2 | The closest enemy changes with the first steps | 20, drawn from the openings where "before anyone moves" and "after the first steps" name different enemies | `first_target_before_moving` |
+| 3 | Where units stand | 20, drawn from the script's places: 10 at 1s, 10 at 4.5s, only units that moved | Whether the script's places count: walking speeds, reach, contested hexes, equal ways |
+| 4 | After a kill | 20, drawn from kills after which the attacker has two enemies or more left to choose from | Who comes next |
+| 5 | Casts and attacks | 40, drawn from the script's readings: 20 casts, 20 attacks | Whether the script's times count: most Mana and swing rules |
+| 6 | Small rules seen once or twice | 20: five each for a target that others step closer than, a walker that arrives, Mana while stunned, and a stun during an ability | `keep_target_reached`, `attack_waits_for_walker`, `mana_while_stunned`, `stun_interrupts_cast` |
+
+## Fixed before anyone judges
+
+- **Drawing.** A script draws every block with a fixed seed, and the list is saved before the page is made. Nobody swaps a case out. If agrim can't tell, the case is dropped and the next one drawn takes its place.
+- **No case a rule came from.** Fights that made a rule can't test it. Block 1 can't avoid fights used before, so its second half is only scored once a rule is written down.
+- **A script's readings** (blocks 3 and 5) count from then on if at least 19 of 20 are right: the same hex, or within 0.1s. At 18 or fewer that kind stays out until the script is fixed and passes a new draw.
+- **A rule** (blocks 1, 2, 4 and 6) is proven at 90% right or more, and only if it also beats the simplest other rule on the same cases. At 75% or less it is out. In between it stays unproven and gets more cases.
+- **The simplest rule** that takes over from one that fails, marked as a guess: a coin flip for ties, whoever is closest at that moment for targets.
+- 20 of 20 right still leaves room for up to 14% wrong, and 5 of 5 for up to 45%. So block 6 can throw a rule out, but it can't prove one.
+
+## Not in the session
+
+- **Read off an info panel in game:** Fighter Attack Speed by stage, the Attack Speed cap, crit chance over 100%. One number each.
+- **Boards in Tocker's Trials**, where the same fight can be set up twice: when a hex becomes free, keeping off a teammate's spot, a shooter exactly at the edge of its reach.
+- **One long fight** for the overtime rules. All of them come from a website.
+- **Single champions** come last, because where they go depends on everything above. Findings 0018 (Jax) and 0023 (Gwen) are where to start.
+- **The other 80 random first targets** measure how good the sim is, not why. They can be done at any time.
