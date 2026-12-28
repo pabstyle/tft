@@ -101,7 +101,7 @@ test('the list of what changed names no winner and no survivor', () => {
   assert.equal(compare(side(0), side(1), 'winner')[0].length, 1); assert.deepEqual(changes([side(0), side(1)], () => 'x'), ['better: x damage total, right in 0% of runs, now 100%']);
 });
 test('the chosen targets are scored against the rules, without Sona and without the main score', () => {
-  const all = openings(), s = score(all, judged()); assert.equal(s.cases, 87); assert.equal(s.sim, 87); assert.equal(s['fewest hexes, then Tanks up to half a hex further'], 87); assert.ok(!all.some(o => o.unit === 'Sona')); assert.ok(judged().every(j => j.target));
+  const all = openings(), s = score(all, judged()); assert.equal(s.cases, 93); assert.equal(s.sim, 93); assert.equal(s['fewest hexes, then Tanks up to half a hex further'], 93); assert.ok(!all.some(o => o.unit === 'Sona')); assert.ok(judged().every(j => j.target));
   assert.equal(RIVALS['fewest hexes, then Tanks up to half a hex further']([{ hex: 'a', role: 'Fighter', hexes: 4, line: 3.46 }, { hex: 'b', role: 'Tank', hexes: 4, line: 3.85 }])[0].hex, 'b');
   assert.equal(RIVALS['fewest hexes, then Tanks up to half a hex further']([{ hex: 'a', role: 'Fighter', hexes: 4, line: 3.46 }, { hex: 'b', role: 'Tank', hexes: 4, line: 4 }])[0].hex, 'a');
   assert.equal(readHexGames(FIGHTS).reduce((n, j) => n + Object.keys(j.real.judged).length, 0), 26);
