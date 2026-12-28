@@ -142,7 +142,7 @@ So cost and stars may look close only because they mostly go along with joining 
 | Two steps, split by a condition | 64 | 62 and 65 |
 
 - None fits all 78, and more steps gain no more than they do on random answers.
-- The best three-step rule learned from the first 42 ties fit 38 of them and got 14 of the 36 new ones. So searching old ties for something complex finds rules that don't hold.
+- The best three-step rule learned from the first 42 ties fit 34 of them and got 14 of the 36 new ones. So searching old ties for something complex finds rules that don't hold.
 - Base Armor is cost under another name: 52 right, 16 wrong, 10 level, and it never points the other way than cost.
 - A property that belongs to the champion alone can't decide it, because three pairs went both ways within one game: K'Sante and Leona, Lillia and Nasus, Thresh and a Training Dummy.
 - Cost leans the same way in both halves (24 to 9, then 23 to 8). A plain coin doesn't do that easily. It fits a rule that goes along with cost, and joining later is one.
