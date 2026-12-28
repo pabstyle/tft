@@ -155,6 +155,8 @@ So cost and stars may look close only because they mostly go along with joining 
 - A property that belongs to the champion alone can't decide it, because three pairs went both ways within one game: K'Sante and Leona, Lillia and Nasus, Thresh and a Training Dummy.
 - Cost leans the same way in both halves (24 to 9, then 23 to 8). A plain coin doesn't do that easily. It fits a rule that goes along with cost, and joining later is one.
 
+**What to use where** (agrim, December 29, 2026). The search for the real rule is for the full game sim, which knows when every unit was bought. A board set up by hand has no such history, so there the more expensive Tank goes first, and a limitations page says so if the sim is released on its own. Over all 88 ties agrim judged between two Tanks the more expensive one was attacked in 54, the cheaper in 19, and 15 cost the same. Not built yet.
+
 **Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. So the next step is normal games in which it is known when each of agrim's Tanks was bought.
 
 ## Nobody in reach (11)
