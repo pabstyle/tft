@@ -22,13 +22,11 @@ export const RIVALS = {
 const DRAWS = 24;
 /** Sona has no attack of her own: her notes hit for her, so she has no first target (agrim, December 29, 2026). */
 const NO_ATTACK = ['Sona'];
-/** Where the sim's role differs from the game's own data, the rules below get the game's (game-data/snapshots/metatft: DA_Role_MagicTank_Manaless). */
-const GAME_ROLE = { 'Training Dummy': 'Tank' };
 export function openings(games = GAMES) {
   const own = TARGETING[loadRules().set19.rules.targeting.value], id = loadRules().set19.rules.targeting.value, out = []; let log = null;
   TARGETING[id] = (S, u, cands) => {
     if (log && !log.has(u.i)) {
-      const near = cands.filter(c => c.steps === 0).map(c => ({ hex: hexName(c.e.startHex), role: GAME_ROLE[c.e.name] ?? c.e.role, hexes: DIST[u.hex][c.e.hex], line: Math.hypot(X[u.hex] - X[c.e.hex], Y[u.hex] - Y[c.e.hex]) })), picks = new Set();
+      const near = cands.filter(c => c.steps === 0).map(c => ({ hex: hexName(c.e.startHex), role: c.e.role, hexes: DIST[u.hex][c.e.hex], line: Math.hypot(X[u.hex] - X[c.e.hex], Y[u.hex] - Y[c.e.hex]) })), picks = new Set();
       if (near.length) {
         const was = u.prevTarget, hp = cands.map(c => c.e.hp); cands.forEach(c => c.e.hp = 1); for (let k = 0; k < DRAWS; k++) { u.prevTarget = null; picks.add(hexName(own({ R: S.R, rand: () => (k + 0.5) / DRAWS }, u, cands).e.startHex)); }
         u.prevTarget = was; cands.forEach((c, i) => c.e.hp = hp[i]);

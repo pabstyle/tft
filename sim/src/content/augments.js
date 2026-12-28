@@ -30,7 +30,7 @@ const holds = (u, item) => u.items.some(i => i.replace(/^Radiant /, '') === item
 /** Which ally gets the orb is a guess: the nearest one to the body that is missing Health. */
 const healingOrbs = amount => (S, { units, v }) => S.onTeam(units[0].team, 'enemyDeath', e => { const a = S.nearest(e, S.within(e.hex, v('HexRange'), units[0].team).filter(k => k.hp < k.maxHp))[0]; if (a) S.heal(null, a, v(amount)); });
 /** Training Dummies, and The Tower. Source: game-data/data/other_units.json. They can't move or attack, and their team hasn't lost while one stands (guess). */
-export const DUMMY = { name: 'Training Dummy', role: 'Summon', hp: 650, ad: 50, attackSpeed: 0.4, armor: 30, mr: 30, range: 1, canAttack: false, summoned: true };
+export const DUMMY = { name: 'Training Dummy', role: 'Tank', hp: 650, ad: 50, attackSpeed: 0.4, armor: 30, mr: 30, range: 1, canAttack: false, summoned: true };
 export const TOWER = { ...DUMMY, name: 'The Tower', hp: 600 };
 export const AUGMENTS = {
   ...MORE,
