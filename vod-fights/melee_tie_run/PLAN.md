@@ -13,7 +13,7 @@ agrim: work out the melee choice first, because walking units build on it. A uni
 | Inner or outer hex | The letter changes after 2-6 |
 | A coin flip | About half and half on all of these |
 
-**Marks, fixed now.** 12 or 13 of 13 the same way: that explanation goes on to the next test. A coin does that for one explanation about 1 time in 300. 11 or fewer: it doesn't decide by itself. A coin flip is never proven by one run. If nothing reaches 12, a second identical run is needed: an identical tie that goes differently shows luck.
+**Marks, fixed now.** 12 or 13 of 13 the same way: that explanation goes on to the next test. A coin does that for one explanation about 1 time in 300, and for any of the three about 1 time in 100. 11 or fewer: it doesn't decide by itself. A coin flip is never proven by one run. If nothing reaches 12, a second identical run is needed: an identical tie that goes differently shows luck.
 
 **Who reads it:** agrim judges each first target from clips. Rakan's clones in 2-10 are left out if it isn't clear who is real.
 
