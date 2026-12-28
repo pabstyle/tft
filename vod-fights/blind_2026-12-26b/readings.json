@@ -205,7 +205,8 @@
     },
     "corrected": {
       "A22": {"legs": [{"how": "walk", "sure": true, "at": [[4.35, "A22"], [4.8, "A13"]]}, {"how": "walk", "sure": true, "at": [[7.5, "A13"], [7.9, "E15"]]}]},
-      "E14": {"places": {"7": ["E14"], "10": ["E14"]}}
+      "E14": {"places": {"7": ["E14"], "10": ["E14"]}, "dies": 15.37, "casts": [9.65, 15.33], "health": {"5": 94, "10": 65, "15": 12}},
+      "E47": {"target": ["A14"], "sure": "sure", "dies": 17.58, "casts": [3.08, 5.77, 8.52, 12.12, 14.67, 17.45], "castsUnsure": false, "health": {"5": 100, "10": 100, "15": 100}}
     }},
   "5-2": {"read": "opening and result", "winner": "a", "length": 23.242,
     "units": {

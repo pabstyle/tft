@@ -15,7 +15,7 @@ Frames below are the recording's.
 - **Judged by eye:** starting hexes and places, against a grid of the hexes. A second look can disagree.
 - **Not checked beyond agreement:** most first targets. Nothing on screen gives them.
 
-I had seen Gemini's answers before measuring, so this wasn't blind. agrim is judging a random sample of 24 reads without seeing the answers, and the result will be added here.
+I had seen Gemini's answers before measuring, so this wasn't blind. agrim then judged a random sample without seeing the answers (below). For what a frame shows, agrim's judgement is the ground truth, over Gemini's, Codex's and mine.
 
 ## The fight
 
@@ -24,7 +24,7 @@ I had seen Gemini's answers before measuring, so this wasn't blind. agrim is jud
 | Start, end, who still stands | all | frames | | |
 | Starting hexes | 14 of 14 | eye | 14 | Pass |
 | First steps, and places at 1, 2.5, 4.5, 7 and 10s | all 14 units | eye | 90% | Pass |
-| First targets | 13 of 13, one of which Codex couldn't read. One more is in an open request, so it is left out for now | mostly agreement only | 90% | Pass |
+| First targets | 12 of 13, one of which Codex couldn't read. One more is in an open request, so it is left out for now | agrim for 6 of them, the rest mostly agreement only | 90% | Pass so far |
 | Casts | 50 of 52 | Mana bar | 90% | Pass |
 | Health at 5, 10 and 15s | 34 of 34, two more given as unreadable | bar length | 85% | Pass |
 | Damage totals | 42 of 42 | panel | 95% | Pass |
@@ -38,6 +38,26 @@ The 50 casts are each within 2 frames of the bar emptying, and the Health values
 - **First hits of Lucian, Shyvana, Galio and Mel.** It saw the jumps in the damage panel and gave them to the wrong units while rows were crossing. Lucian's is at 54353, Shyvana's 54361, Galio's 54364 and Mel's 54374. Gemini is 9 to 14 frames off. Codex has the first three within 3 frames, and Mel's 19 early. For the ten units Gemini got right it is within a frame, closer than Codex.
 - **Both casts of Shyvana.** Her bar is partly behind the opponent's name tag. Her Mana is still filling at Gemini's first time (54720), and her second cast empties it at 55150, not 55133. Its notes say the bar "empties cleanly" at both, and it doesn't. The cast fields had no place for doubt, which is the request's fault.
 - **Braum's death**, 13 frames early. His Health is nearly gone at 54754, but his bar stays until 54767.
+
+## agrim's blind sample
+
+24 of Gemini's reads, drawn at random within each kind, on a page that didn't hold its answers. Places were drawn only from units that move. agrim left one blank (Braum's death).
+
+| Kind | Gemini right | |
+|---|---|---|
+| First targets | 5 of 6 | Lucian attacks Annie A14, not Taric A22 |
+| Places | 5 of 5 | |
+| Casts | 3 of 4 | Shyvana's second is at 55150, as measured |
+| Health | 3 of 3 | within 2 points |
+| Deaths | 1 of 1 | |
+| First hits | 2 of 2 | within a frame |
+| Damage totals | 2 of 2 | |
+
+- **Lucian's first target is a mistake Gemini and Codex share** (0017 has Taric too, "fairly sure"), so comparing the two could never show it. After agrim's answer I followed his pink shot: it flies from E47 past Galio into Annie's bubble at about 54349, and nothing of it reaches Taric. The simulator also picks Taric, so it had been counted right for a wrong target.
+- agrim put Mel's cast 3 frames after Gemini. The bar is full at 55209 and empty at 55210, Gemini's frame, so I count it as right.
+- 21 of 23 is a small sample. The true share of wrong reads could be anywhere from about 1% to 28%.
+
+`readings.json` now holds Lucian's real first target, and the swap below is put right there too.
 
 ## The clips
 
@@ -57,7 +77,7 @@ In [0021](../findings/0021-results-of-two-new-games.md), 5-1 of game 16, the ene
 | Annie E14 | 9.65, 15.33 | 94, 65, 12 | 15.37 |
 | Lucian E47 | 3.08, 5.77, 8.52, 12.12, 14.67, 17.45 | 100, 100, 100 | 17.58 |
 
-0022 had already put Annie back on E14. The damage totals are right. I noticed it only because a second reader disagreed, so the same may have happened in other fights. `readings.json` still has the mix-up.
+0022 had already put Annie back on E14. The damage totals are right. I noticed it only because a second reader disagreed, so the same may have happened in other fights.
 
 ## Speed and usage
 
@@ -67,4 +87,4 @@ In [0021](../findings/0021-results-of-two-new-games.md), 5-1 of game 16, the ene
 
 ## What I'd use it for
 
-As a second reader, not instead of Codex: for casts, Health and totals, and probably places and first targets, above all where units with plain bars are easy to mix up. Not yet for when single hits land, or for bars behind a name tag. This is one fight, so the next one it reads should be checked the same way.
+As a second reader, not instead of Codex: for casts, Health and totals, and probably places, above all where units with plain bars are easy to mix up. Not yet for first targets, when single hits land, or for bars behind a name tag. This is one fight, so the next one it reads should be checked the same way.
