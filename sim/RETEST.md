@@ -6,8 +6,8 @@ A plan for testing the unproven rules in [RULES.md](RULES.md), written December 
 
 | | Block | Cases | What it settles |
 |---|---|---|---|
-| 1 | Full ties: two enemies exactly as close | 40, drawn at random from the 67 openings with a tie that Codex read (0010, 0012 and the six before) | Whether the reads were wrong or the rule is. The first 20 are for finding a rule, the other 20 only for testing it |
-| 2 | The closest enemy changes with the first steps | 20, drawn from the openings where "before anyone moves" and "after the first steps" name different enemies | `first_target_before_moving` |
+| 1 | Full ties: two enemies exactly as close | 40, drawn from 104 units on the boards of seven games that start in reach of two enemies the rule calls equal | Which tie rule is right, if any. The first 20 are for finding one, the other 20 only for testing it |
+| 2 | The closest enemy changes with the first steps | 20, drawn from 139 units that start in reach, for which "before anyone moves" and "after the first steps" name different enemies | `first_target_before_moving` |
 | 3 | Where units stand | 20, drawn from the script's places: 10 at 1s, 10 at 4.5s, only units that moved | Whether the script's places count: walking speeds, reach, contested hexes, equal ways |
 | 4 | After a kill | 20, drawn from kills after which the attacker has two enemies or more left to choose from | Who comes next |
 | 5 | Casts and attacks | 40, drawn from the script's readings: 20 casts, 20 attacks | Whether the script's times count: most Mana and swing rules |
@@ -17,6 +17,7 @@ A plan for testing the unproven rules in [RULES.md](RULES.md), written December 
 
 - **Drawing.** A script draws every block with a fixed seed, and the list is saved before the page is made. Nobody swaps a case out. If agrim can't tell, the case is dropped and the next one drawn takes its place.
 - **No case a rule came from.** Fights that made a rule can't test it. Block 1 can't avoid fights used before, so its second half is only scored once a rule is written down.
+- **Blocks 1 and 2 are drawn** (seed 20261228), from the boards and not from what an AI could read, so hard cases aren't left out. The second recording isn't in it, because its video isn't in the shared folder. Evelynn, Gwen, Nunu and Training Dummies are left out, because they open with a move of their own or don't attack. For block 2 the first steps are the sim's.
 - **A script's readings** (blocks 3 and 5) count from then on if at least 19 of 20 are right: the same hex, or within 0.1s. At 18 or fewer that kind stays out until the script is fixed and passes a new draw.
 - **A rule** (blocks 1, 2, 4 and 6) is proven at 90% right or more, and only if it also beats the simplest other rule on the same cases. At 75% or less it is out. In between it stays unproven and gets more cases.
 - **The simplest rule** that takes over from one that fails, marked as a guess: a coin flip for ties, whoever is closest at that moment for targets.
