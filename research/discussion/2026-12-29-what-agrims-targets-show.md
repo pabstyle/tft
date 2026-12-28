@@ -19,7 +19,7 @@ Points 1 to 6 count the first 74. The 13 judged after them fit too.
 
 **One rule covers 2 to 5:** go by straight-line distance. Everyone within about half a hex of the closest counts as level. Among those take Tanks first and Assassins last, then the closest. It fits 87 of 87.
 
-- It is simpler than the sim's rule, which counts steps, then hexes, then distance, then looks again at the neighbours of its first pick. Once the Training Dummy has the right role (below), the two never contradict each other on all 1,073 recorded openings, so nothing recorded can tell them apart.
+- It is simpler than the sim's rule, which counts steps, then hexes, then distance, then looks again at the neighbours of its first pick. The two never contradict each other on all 1,073 recorded openings, so nothing recorded can tell them apart.
 - "Fewest hexes" isn't needed as a step of its own: with or without it the rule names the same enemies in all 1,073.
 - What agrim's answers do rule out: the closest whatever the role (71 of 87), the nearest Tank in reach (83), and Tanks first among everyone the same number of hexes away (84).
 
@@ -31,7 +31,7 @@ The first 60 had one miss: Mel in 14 7-1 went for the Training Dummy, and the si
 - **Four where Thresh is slightly closer than the Dummy:** Thresh in 4 of 4. So a Dummy isn't picked ahead of everyone.
 - **Five more next to it:** four are exactly level between Thresh and the Dummy (Thresh three times, the Dummy once), and Zeri in 3 6-5 took Ekko, a Tank level with the Dummy, over Qiyana, who was closer. All fit.
 
-Then the game's own data turned out to say it: the Training Dummy's role is `DA_Role_MagicTank_Manaless`. The sim calls it "Summon", a role we made up. So this is a wrong value in the sim and not an extra rule. With it corrected the sim allows 87 of 87 as well, and 81 without. It isn't corrected yet, because nothing in the sim changes before agrim says so.
+Then the game's own data turned out to say it: the Training Dummy's role is `DA_Role_MagicTank_Manaless`. The sim calls it "Summon", a role we made up. So this is a wrong value in the sim and not an extra rule. With it corrected the sim allows 87 of 87 as well, and 81 without. agrim approved the correction on December 29.
 
 The game's data also calls Pentakill's ghouls and the Iron Maiden Tanks (`DA_Role_AttackTank_Manaless`), where the sim has "Summon". No opening can test them, because they only arrive during a fight. agrim can judge clips where a unit picks its next target with one of them near.
 

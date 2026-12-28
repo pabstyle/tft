@@ -4,7 +4,7 @@ import { Fight } from '../src/engine.js';
 import { fromSeat, DIST, X, Y, N, NEIGHBOURS, direction } from '../src/hex.js';
 import { loadFight, loadPatch, loadRules } from '../src/load.js';
 import { resolveRules, build, prepare, simplified, traitSummons } from '../src/setup.js';
-import { statLine } from '../src/content/items.js';
+import { statLine } from '../src/content/items.js'; import { DUMMY, TOWER } from '../src/content/augments.js';
 import { parseAbility, READING_IDS } from '../src/content/standin.js';
 import { lineUp, readLuck } from '../src/lineup.js';
 import { runMany, summarise, compare } from '../src/batch.js';
@@ -644,6 +644,9 @@ test('the Manager Emblem gives 2 Mana a second, and 20% of the Mana spent to who
 test('Strange Duet II counts only allies who stand in pairs with nobody else beside them', () => {
   const S = board({ augments: ['Strange Duet II'], units: [[1, 1], [1, 2], [1, 4], [1, 5], [1, 6], [4, 7]].map(([row, col], k) => ({ champion: ['Sett', 'Jax', 'Olaf', 'Braum', 'Illaoi', 'Zoe'][k], row, col })) }, wall), was = S.units.map(u => u.s.amp); S.fireTeam(0, 'start');
   assert.deepEqual(S.units.slice(0, 6).map((u, k) => +(u.s.amp - was[k]).toFixed(2)), [0.08, 0.08, 0, 0, 0, 0]);
+});
+test("A Training Dummy and The Tower are Tanks, as in the game's data (agrim's judged openings in evidence.test.mjs need it)", () => {
+  assert.equal(DUMMY.role, 'Tank'); assert.equal(TOWER.role, 'Tank');
 });
 test('A Training Dummy stands still, and with Sacrificial Dummy it takes its team\'s damage at 60% Durability', () => {
   const S = board(wall, { augments: ['Sacrificial Dummy'], others: [{ name: 'Training Dummy', star: 2, row: 4, col: 4, items: ["Giant's Belt"] }], units: [{ champion: 'Jax', star: 2, row: 1, col: 4 }] }), d = S.units.find(u => u.name === 'Training Dummy'), j = S.units[1]; assert.equal(d.maxHp, 650 * 1.8 + 150);
