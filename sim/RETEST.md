@@ -4,7 +4,7 @@ agrim judged blocks 1 (its first 20), 2 and 2b on December 29, 2026. The other b
 
 | Block | Result |
 |---|---|
-| 1, ties | No rule found. Less Health is right in 15 of 20, but only 32 of 56 with the other judged ties. Fewer stars failed a test of its own (14 of 22, mark 20). Next: replay one tie at least 8 times in Tocker's Trials, before drawing the other 20 |
+| 1, ties | No rule found. Less Health is right in 15 of 20, but only 32 of 56 with the other judged ties. Fewer stars failed a test of its own (14 of 22, mark 20). Next: 36 unjudged ties from normal games. Tocker's Trials is out for this, because its enemies differ (agrim) |
 | What "level" means | Six more clips. A Tank counts as level up to a fixed gap, between 0.39 and 0.54 hexes, and not up to a percentage: one clip decides that (Nidalee in 3 5-5), and agrim knew what each meaning expected there. A Fighter was picked over an Assassin 2 of 2, both times the same Briar |
 | Melee openings | 64 judged units start next to two enemies. A Tank beside someone who isn't was attacked 20 of 20, 18 of them in a test whose mark was all 18. A Fighter beside an Assassin 2 of 2. Between two Tanks nothing decides the 42 cases, so that is the tie question above |
 | 2, first steps | The enemy closest before anyone moves in 20 of 20, all of them ranged units |
