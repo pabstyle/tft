@@ -23,6 +23,48 @@ Points 1 to 6 count the first 74. The 13 judged after them fit too.
 - "Fewest hexes" isn't needed as a step of its own: with or without it the rule names the same enemies in all 1,073.
 - What agrim's answers do rule out: the closest whatever the role (71 of 87), the nearest Tank in reach (83), and Tanks first among everyone the same number of hexes away (84).
 
+## What "level" means
+
+agrim, December 29, 2026: "equal" needs to be defined much more explicitly.
+
+- **Distance** is the straight line from the middle of one hex to the middle of the other. Two neighbouring hexes are 1 apart. It is taken from the starting hexes, before anyone moves.
+- **The closest distance** is that of the enemy with the shortest line, whatever its role.
+- **Level** means no more than X further than the closest distance. X is somewhere from 0.39 up to, but not including, 0.54. Nobody has a case between, so the 0.5 in the tools is a round number and not a finding.
+- **Exactly level** is the same distance to the hundredth. That is what the tie question below is about.
+
+Only a few distances exist on the board, so agrim's cases come down to these. "Closer" is always a unit that isn't a Tank.
+
+| Closer unit | Tank | Further by | Times as far | Who was attacked |
+|---|---|---|---|---|
+| 3.46 | 3.61 | 0.14 | 1.04 | The Tank, 7 of 7 |
+| 4.36 | 4.58 | 0.22 | 1.05 | The Tank, 1 of 1 |
+| 3.61 | 4.00 | 0.39 | 1.11 | The Tank, 6 of 6 |
+| 3.46 | 4.00 | 0.54 | 1.15 | Not the Tank, 3 of 3 |
+| 3.00 | 3.61 | 0.61 | 1.20 | Not the Tank, 1 of 1 |
+
+The meanings "level" could have, on the 87 openings:
+
+| Level means | Fits | Ruled out by |
+|---|---|---|
+| Exactly the same straight-line distance | 71 | All 14 cases in the first three rows, and Draven in 6 3-6 and Janna in 6 5-1 |
+| The same number of hexes | 84 | Jinx in 4 4-2, Draven in 6 3-6, Janna in 6 5-1: the Tank was as many hexes away and still lost |
+| The same distance after rounding to whole hexes | 77 | 10 cases |
+| Up to X further, X from 0.39 to 0.54 | 87 | Nothing yet |
+| Up to K times as far, K from 1.11 to 1.15 | 87 | Nothing yet |
+
+So a fixed gap and a gap that grows with distance both fit. They part where the closer unit is very near: 1.73 against 2.00 is only 0.27 further, but 1.15 times as far. One recorded opening has that, and agrim gets it as a clip.
+
+Pairs nobody has recorded, each needing a board set up for it:
+
+| Closer unit | Tank | Further by | Times as far | What it settles |
+|---|---|---|---|---|
+| 4.58 | 5.00 | 0.42 | 1.09 | X above or below 0.42 |
+| 3.00 | 3.46 | 0.46 | 1.15 | X above or below 0.46 |
+| 4.00 | 4.36 | 0.36 | 1.09 | Whether hexes count first: the Tank is within the gap but one hex further away |
+| 4.00 | 4.58 | 0.58 | 1.15 | A fixed gap against one that grows |
+
+The sim uses neither. It lets a Tank go first when it is as many hexes away as the closest unit and stands on a hex next to it. That gives the same enemy in all recorded openings, but not in the third row here, nor for a Tank that is level without standing next to the closer unit.
+
 ## A Training Dummy is a Tank
 
 The first 60 had one miss: Mel in 14 7-1 went for the Training Dummy, and the sim named Thresh, a Tank slightly further away. The idea, "a Dummy counts like a Tank", was written down before any more clips were judged.
