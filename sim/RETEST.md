@@ -43,7 +43,7 @@ A rule is **proven** when all of this holds. Anything less is unproven, however 
 | 2 and 3 | At least 59 judged cases without a miss, and in some of them each rival has to lose | None wrong in 59 means, 19 times in 20, that fewer than 1 in 20 are exceptions. 20 without a miss still allows 1 in 7. One case can sink a rival we know, but only many cases guard against the one nobody thought of |
 | 4 | An explanation counts only once it has passed on cases of its own | Otherwise every miss can be explained away |
 | 4 | Rules about chance get a fixed test, written down before the cases are drawn | A 25% crit chance has no single case that breaks it |
-| 5 | agrim also checks the boards of the cases in a proof, as far as the rule depends on them | All of agrim's judged targets are scored on boards an AI read. Without this nothing but Riot's text can ever be proven |
+| 5 | agrim also checks the boards of the cases in a proof, as far as the rule depends on them | An AI read all the boards. agrim trusts its starting hexes (December 29, 2026), after 478 units shown at their hexes in the judging clips without one off. Stars and items are still unchecked |
 
 Two costs to know. A rare thing, such as one champion's shield, may never reach 59 cases and then stays unproven. And because of point 5, rules have to be proven from the bottom up: 16 of the 67 stand on `targeting`.
 

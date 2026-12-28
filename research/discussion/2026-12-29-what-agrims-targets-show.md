@@ -4,7 +4,7 @@ agrim, December 29, 2026: get rules "by just looking at ground truths". So this 
 
 **Cases:** 98 targets agrim judged: 26 from before ([first_targets_by_agrim.json](../../vod-fights/first_targets_by_agrim.json)) and 72 chosen for the session ([first_targets_chosen.json](../../vod-fights/first_targets_chosen.json)). A Sona clip is left out, because she has no attack of her own. In 87 the unit starts with an enemy in reach. In 11 it has to walk first.
 
-**What isn't agrim's:** who stands on which hex. An AI read those boards, and every distance below depends on them. Roles are the game's own.
+**What isn't agrim's:** who stands on which hex. An AI read those boards, and every distance below depends on them. agrim trusts the starting hexes: the clips showed 478 units at theirs, and none looked off. Roles are the game's own.
 
 ## With an enemy in reach (87)
 
@@ -47,4 +47,4 @@ The same rule, from where units start, names the target in 7 of 11. The misses a
 
 ## What this doesn't prove
 
-The rule was read off these same cases, from recordings the sim was tuned on. Many cases were chosen because rules disagree on them, so the shares compare rules and don't say how good one is. The next steps are agrim checking the starting hexes of the openings in 2 to 5, then new games. `node tools/rival_targets.mjs` in `sim/` prints the counts for the rules.
+The rule was read off these same cases, from recordings the sim was tuned on. Many cases were chosen because rules disagree on them, so the shares compare rules and don't say how good one is. The next step is new games, with melee units among them. `node tools/rival_targets.mjs` in `sim/` prints the counts for the rules.
