@@ -20,19 +20,19 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync, symlinkSync
 import { execFileSync } from 'node:child_process';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism, tmpdir } from 'node:os';
-import { playHexGame, readHexGames } from './hex_games.mjs'; import { NAMES, SOURCES, counts, readBy } from './sources.mjs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import { playHexGame, readHexGames } from './hex_games.mjs'; import { NAMES, PANELS, SOURCES, counts, readBy } from './sources.mjs'; import { exactTies } from './rival_targets.mjs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SIM = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), FIGHTS = path.join(SIM, '../vod-fights');
-const FOLDERS = ['blind_2026-12-23', 'blind_2026-12-23b', 'blind_2026-12-23c', 'blind_2026-12-23d', 'blind_2026-12-24', 'blind_2026-12-24b'], PANEL = ['R2', 'R3', 'R4', 'R5', 'R6', 'R7'];
+const FOLDERS = Object.keys(PANELS);
 const ZERO = 0.1; // the recording's clock starts this much before the sim's
 const PLACES = [0.4, 1, 2.5, 4.5];
 const short = name => name.replace(/ \(.*/, '').replace('Infernal ', ''); // "Akali (True Damage)" is "Akali" in the results
 const middle = l => l.length ? l.slice().sort((a, b) => a - b)[l.length >> 1] : null;
 
 // ---- what the recording shows ----------------------------------------------------------------
-function readResults(folder) {
+function readResults(folder, read) {
   const rounds = {};
-  for (const part of readFileSync(path.join(FIGHTS, folder, 'RESULTS.md'), 'utf8').split(/\n## /).slice(1)) {
+  for (const part of read(path.join(FIGHTS, folder, 'RESULTS.md')).split(/\n## /).slice(1)) {
     const m = /^(\d-\d), ([ab]) wins, ~?([\d.]+)s/.exec(part); if (!m) continue;
     const units = {}, twice = new Set();
     let heads = null; // the first table with these columns. Older results have more tables below it
@@ -54,22 +54,23 @@ function readResults(folder) {
   }
   return rounds;
 }
-const csv = file => { const [head, ...l] = readFileSync(file, 'utf8').trim().split(/\r?\n/), names = head.split(','); return l.map(x => Object.fromEntries(x.split(',').map((v, i) => [names[i], v]))); };
+const csv = text => { const [head, ...l] = text.trim().split(/\r?\n/), names = head.split(','); return l.map(x => Object.fromEntries(x.split(',').map((v, i) => [names[i], v]))); };
 const unitKey = s => { const m = /^(.+) \(([ab])\)$/.exec(s); return m ? `${m[2]} ${short(m[1])}` : null; };
 
-export function readRecordings() {
-  const jobs = [], gaps = csv(path.join(FIGHTS, 'attack_gaps.csv')); // from attack_gaps.mjs
-  FOLDERS.forEach((folder, k) => {
-    const rounds = readResults(folder);
-    for (const c of csv(path.join(FIGHTS, folder, 'routes_first_5s.csv'))) {
+/** `read`: for the test that each kind really comes from the files sources.json names. */
+export function readRecordings(read = f => readFileSync(f, 'utf8')) {
+  const jobs = [], gaps = csv(read(path.join(FIGHTS, 'attack_gaps.csv'))); // from attack_gaps.mjs
+  FOLDERS.forEach(folder => {
+    const rounds = readResults(folder, read);
+    for (const c of csv(read(path.join(FIGHTS, folder, 'routes_first_5s.csv')))) {
       const u = unitKey(c.unit); if (!rounds[c.round] || !u || c.how !== 'seen' || c.fit > 0.12) continue; // a path that doesn't fit the hexes was misread
       ((rounds[c.round].places[u]) ??= {})[(+c.time).toFixed(1)] = [+c.hx, 4 * Math.sqrt(3) / 2 - c.hy];
     }
     for (const f of readdirSync(path.join(FIGHTS, 'panels'))) {
-      const m = new RegExp(`_${PANEL[k]}_(\\d-\\d)\\.csv$`).exec(f); if (!m || !rounds[m[1]]) continue;
+      const m = new RegExp(`_${PANELS[folder]}_(\\d-\\d)\\.csv$`).exec(f); if (!m || !rounds[m[1]]) continue;
       // A unit's first row holds everything before the panel was opened, and a jump after an unread stretch can hold several hits.
       const seen = new Set();
-      for (const c of csv(path.join(FIGHTS, 'panels', f))) { const u = unitKey(c.unit); if (seen.has(u) && !(+c.unread > 0.1) && +c.jump >= 15) (rounds[m[1]].hits[u] ??= []).push([+c.seconds + ZERO, +c.jump]); seen.add(u); }
+      for (const c of csv(read(path.join(FIGHTS, 'panels', f)))) { const u = unitKey(c.unit); if (seen.has(u) && !(+c.unread > 0.1) && +c.jump >= 15) (rounds[m[1]].hits[u] ??= []).push([+c.seconds + ZERO, +c.jump]); seen.add(u); }
     }
     for (const c of gaps) if (c.folder === folder && rounds[c.round]) (rounds[c.round].gaps[unitKey(c.unit)] ??= []).push([+c.time, +c.gap]);
     for (const r in rounds) if (existsSync(path.join(FIGHTS, folder, `${r}.json`))) jobs.push({ folder, round: r, real: rounds[r] });
@@ -236,6 +237,12 @@ export const earliest = rows => rows.filter(r => r.t < 99 && r.level > 1 && !r.s
 /** The first attack in a fight that is off and comes before that. A small error in time, but it can be where the rest starts. */
 export const earlierAttack = rows => { const t = earliest(rows)[0]?.t ?? 99; return rows.filter(r => /attack/.test(r.kind) && r.level === 1 && r.off != null && UNIT[r.kind] === 's' && r.ok < 0.5 && r.t < t).sort((a, b) => a.t - b.t)[0]; };
 
+/** The judged targets apart from exact ties. No rule for ties holds (agrim's 91), so what the sim gets right there is luck and says nothing about its targeting. */
+export function withoutTies(sides, jobs, names, ties = exactTies()) {
+  const tied = (i, r) => ties.has(`${jobs[i].folder} ${jobs[i].round} ${r.key.split(' ')[0]}`), of = (s, f) => { const l = s.flatMap((rows, i) => rows.filter(r => r.kind === 'first target, judged by agrim' && f(i, r))); return `${l.reduce((a, r) => a + r.ok, 0).toFixed(0)} of ${l.length}`; };
+  return `First targets without exact ties, which no known rule decides: ${sides.map((s, k) => `${names[k]} ${of(s, (i, r) => !tied(i, r))}`).join(', ')}. The exact ties: ${sides.map((s, k) => `${names[k]} ${of(s, tied)}`).join(', ')}.`;
+}
+
 async function main() {
   const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; }, runs = +opt('--runs', 40), only = opt('--only')?.split(',');
   const games = args.includes('--games'), trusted = args.includes('--trusted'), follow = args.includes('--follow'), blind = opt('--reading') === 'first';
@@ -260,7 +267,7 @@ async function main() {
     let rest, judged;
     if (split) {
       rest = sides.map(s => s.map((rows, i) => rows.filter(r => !!jobs[i].hexes === games && !counts(r.kind, games, jobs[i].folder)))); judged = sides.map(s => s.map((rows, i) => rows.filter(r => counts(r.kind, !!jobs[i].hexes, jobs[i].folder))));
-      console.log(`## Main score: judged by agrim${SOURCES.checked.length ? `, or by a script that agrim checked (${SOURCES.checked.map(c => `${c.kind}, ${c.right} of ${c.of}`).join('; ')})` : ''}\n\n${judged.at(-1).filter(r => r.length).length} fights, ${runs} runs each. Not a blind result. The boards the sim plays from were read by an AI, so a miss can also be a wrong board.\n`); table(judged, names);
+      console.log(`## Main score: judged by agrim${SOURCES.checked.length ? `, or by a script that agrim checked (${SOURCES.checked.map(c => `${c.kind}, ${c.right} of ${c.of}`).join('; ')})` : ''}\n\n${judged.at(-1).filter(r => r.length).length} fights, ${runs} runs each. Not a blind result. The boards the sim plays from were read by an AI, so a miss can also be a wrong board.\n`); table(judged, names); console.log(`\n${withoutTies(judged, jobs, names)}`);
       if (!trusted && rest.at(-1).some(r => r.length)) { console.log(`\n## Not checked by agrim yet: doesn't count for or against a rule\n\n${rest.at(-1).filter(r => r.length).length} fights. ${about}.\n`); table(rest, names, games); }
     } else { console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. ${about}, so this is no blind result.\n`); table(sides, names, games); }
     if (args.includes('--changed') && sides.length > 1) for (const [title, part] of split ? [['Changed in the main score', judged], ...trusted ? [] : [["Changed in what agrim hasn't checked: doesn't count for or against a rule", rest]]] : [['Changed', sides]]) {

@@ -45,6 +45,8 @@ export function openings(games = GAMES) {
   } finally { TARGETING[id] = own; }
   return out;
 }
+/** Units whose first pick is an exact tie, in the two games agrim's random targets come from. Nobody knows what decides those. */
+export const exactTies = () => new Set(openings({ 15: GAMES[15], 16: GAMES[16] }).filter(o => o.sim.length > 1).map(o => `${GAMES[o.game]} ${o.round} ${o.hex}`));
 export const apart = (o, k) => !o.sim.some(h => o[k].includes(h));
 /** For each rule, how many of the judged openings it allows. */
 export function score(all, judged) {

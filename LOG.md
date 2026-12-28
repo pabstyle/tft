@@ -4,6 +4,11 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 29, 2026
 
+**Two holes in the evidence tools are closed** (found by Codex's review, passed on by agrim)
+- Turning the Health tie-break around made 25 of agrim's 26 random targets right instead of 22, and nothing asked anyone to read the targeting rule again. The tool followed a rule's name, and the targeting code doesn't carry it. It now follows that code too, and lists any change to general sim code that belongs to no single rule. Champion, item, trait and augment files are only followed where they name a rule. The list starts from today's code, which doesn't mean anyone has checked that code.
+- A script could be approved with the hash of an unrelated file. A check now has to name exactly the files its measurement is read from. No script was approved, so no result is affected.
+- The main score now shows exact ties apart: 22 of 23 without them, and 0 of 3 ties. No rule for ties holds, so those three say nothing about the rest of the targeting. The 169 of 169 never used the tie-break. The sim plays as before, less Health included, until agrim decides otherwise.
+
 **agrim judged 155 first targets, and they give a simpler targeting rule** (agrim: get rules "by just looking at ground truths")
 - Read off the targets alone: go by straight-line distance, count everyone within about half a hex of the closest as level, and take Tanks first. It fits all 169 openings with an enemy in reach. The three other rules on the table are out.
 - The sim's longer rule gets 163 of 169. All 6 misses come from one wrong value: it doesn't treat a Training Dummy as a Tank, and the game's own data says it is one. With that corrected it gets 169 too, and the two rules never contradict each other on 1,073 recorded openings. agrim approved the correction, the only change to the frozen sim so far. The Tower is built on the Dummy and becomes a Tank with it, as in the game's data. Other measurements in the 11 fights with a Dummy move no more than luck does. Pentakill's ghouls and the Iron Maiden have the same wrong role. Request 0015 to Codex about the ghouls is withdrawn, because agrim judges targets now.

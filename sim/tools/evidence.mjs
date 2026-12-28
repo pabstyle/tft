@@ -3,6 +3,7 @@
 //   node tools/evidence.mjs                          every rule that is proven, or was until something changed, and every rule to read again
 //   node tools/evidence.mjs --impact NAME            everything built on a rule or a source, so it is known what falls with it
 //   node tools/evidence.mjs --reread RULE...         after reading these rules, their readings and their code again: takes the traces in rules/traced.json anew
+//   node tools/evidence.mjs --reread code            the same for general code that belongs to no single rule, such as finding a way
 //   node tools/evidence.mjs --confirm RULE           after reading both again: takes the fingerprint anew. Refused if the check fails. Then run tools/rules_table.mjs
 import { createHash } from 'node:crypto'; import { globSync, readFileSync, writeFileSync } from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Fight } from '../src/engine.js'; import { DIST, N, X, Y, fromSeat } from '../src/hex.js'; import { loadRules } from '../src/load.js'; import { resolveRules } from '../src/setup.js';
@@ -80,9 +81,12 @@ export const builtOn = (name, rules, sources = SOURCES) => [...Object.keys(rules
 
 // ---- traces: every rule, proven or not, with a hash of its entry, its value, its readings' files and its code ----
 const ROOT = path.join(SIM, '..'), sha = x => createHash('sha256').update(x).digest('hex').slice(0, 12), CODE = globSync('src/**/*.js', { cwd: SIM }).map(f => f.replaceAll('\\', '/')).sort();
-/** The code that uses a rule: the whole method in the engine, or the lines that name it elsewhere. */
-export function usesOf(rule, source = read) {
-  const out = [], word = new RegExp(`\\b${rule}\\b`), bare = x => x.replace(/(^|\s)\/\/.*$/, '');
+const bare = x => x.replace(/(^|\s)\/\/.*$/, ''), tight = t => t.split('\n').map(bare).join('').replace(/\s+/g, '');
+/** The code that uses a rule: the whole method in the engine, or the lines that name it elsewhere. Two ways round the name are followed too, because a change there went unnoticed (Codex's review, December 29, 2026):
+ *  a value that is the name of a method, as with the targeting rules, brings the whole file that holds the method, and a field of the engine set from the rule brings every method that uses the field. */
+export function usesOf(rule, source = read, value = JSON.parse(read('rules/set19.json')).rules[rule]?.value) {
+  const out = [], field = new RegExp(`this\\.(\\w+) = [^;]*\\brules\\.${rule}\\b`).exec(source('src/engine.js'))?.[1], word = new RegExp(`\\b${rule}\\b${field ? `|\\b(this|S)\\.${field}\\b` : ''}`);
+  if (typeof value === 'string') for (const f of CODE) if (new RegExp(`^\\s+${value.replace(/\W/g, '\\$&')}\\(.*\\{`, 'm').test(source(f))) out.push(`${f}: ${tight(source(f))}`);
   for (const f of CODE) {
     const l = source(f).split('\n'), names = new Set();
     l.forEach((x, i) => {
@@ -98,9 +102,22 @@ const filesOf = s => (s.files ?? []).flatMap(p => { const l = globSync(p, { cwd:
 export function traces(rules, { sources = SOURCES, values = JSON.parse(read('rules/set19.json')).rules, source = read, file = f => readFileSync(path.join(ROOT, f)) } = {}) {
   const of = Object.fromEntries(Object.entries(sources).map(([k, s]) => [k, sha([JSON.stringify(s), ...filesOf(s).map(f => f.replaceAll('\\', '/') + sha(file(f)))].join())]));
   return Object.fromEntries(Object.entries(rules).map(([k, { verified, ...r }]) => {
-    const readings = Object.keys(sources).filter(s => sourcesUnder(k, rules, sources).has(s)); return [k, { entry: sha(JSON.stringify(r)), readings: sha(readings.map(s => of[s]).join()), sim: sha(JSON.stringify([values[k].value, usesOf(k, source)])) }];
+    const readings = Object.keys(sources).filter(s => sourcesUnder(k, rules, sources).has(s)); return [k, { entry: sha(JSON.stringify(r)), readings: sha(readings.map(s => of[s]).join()), sim: sha(JSON.stringify([values[k].value, usesOf(k, source, values[k].value)])) }];
   }));
 }
+const METHOD = /^  (\w+)\(.*\{/;
+/** The general code that no rule's trace holds, with a hash for each part, so that nothing in the sim can change unseen. Champions, items, traits and augments (src/content) aren't general rules and stay out. */
+export function unfollowed(rules, source = read, values = JSON.parse(read('rules/set19.json')).rules) {
+  const held = new Set(Object.keys(rules).flatMap(k => usesOf(k, source, values[k].value).map(x => x.split(': ')[0]))), out = {};
+  for (const f of CODE.filter(f => !f.startsWith('src/content/'))) {
+    if (f !== 'src/engine.js') { if (!held.has(f) || !Object.keys(rules).some(k => usesOf(k, source, values[k].value).includes(`${f}: ${tight(source(f))}`))) out[f] = sha(tight(source(f))); continue; }
+    let rest = tight(source(f)); for (const n of new Set(source(f).split('\n').flatMap(x => METHOD.exec(x)?.[1] ?? []))) { const c = codeOf(`${f}#${n}`, source(f)); rest = rest.replace(c, () => ''); if (!held.has(`${f}#${n}`)) out[`${f}#${n}`] = sha(c); }
+    out[f] = sha(rest);
+  }
+  return out;
+}
+/** Parts of it that changed, came or went since somebody last read them. */
+export function codeToReread(rules, was = JSON.parse(read(TRACES)).code ?? {}, source = read) { const now = unfollowed(rules, source); return [...new Set([...Object.keys(now), ...Object.keys(was)])].filter(k => now[k] !== was[k]).sort(); }
 /** The sources a rule reads itself, with the sources under those. What reaches it through another rule is that rule's change. */
 function sourcesUnder(k, rules, sources) { const seen = new Set(), go = s => { if (sources[s] && !seen.has(s)) { seen.add(s); (sources[s].on ?? []).forEach(go); } }; (rules[k].readings ?? []).forEach(go); return seen; }
 /** Rules that changed since somebody last read them, and with each the rules built on it. */
@@ -143,11 +160,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`${l.filter(k => rules[k]).length} of ${Object.keys(rules).length} rules stand on ${x}`); for (const k of l) console.log(`  ${rules[k] ? 'rule' : 'source'} ${k}${direct(k)}`);
   } else {
     if (j > 0) {
-      const l = process.argv.slice(j + 1), now = traces(rules), was = JSON.parse(read(TRACES)); if (!l.length || l.some(k => !rules[k])) throw new Error('name the rules that were read again');
-      for (const k of l) was[k] = now[k]; writeFileSync(path.join(SIM, TRACES), `{\n${Object.keys(rules).filter(k => was[k]).map(k => `  "${k}": ${JSON.stringify(was[k])}`).join(',\n')}\n}\n`);
+      const l = process.argv.slice(j + 1), now = traces(rules), was = JSON.parse(read(TRACES)); if (!l.length || l.some(k => k !== 'code' && !rules[k])) throw new Error('name the rules that were read again');
+      for (const k of l) was[k] = k === 'code' ? unfollowed(rules) : now[k]; writeFileSync(path.join(SIM, TRACES), `{\n${[...Object.keys(rules), 'code'].filter(k => was[k]).map(k => `  "${k}": ${JSON.stringify(was[k])}`).join(',\n')}\n}\n`);
     }
     const v = Object.entries(verdicts(rules)); for (const [k, x] of v) if (!x.missing.length || x.lapsed) console.log(`${k}: ${x.missing.length ? `lapsed, ${x.missing.join(', ')}` : 'proven'}`);
     console.log(`${v.filter(([, x]) => !x.missing.length).length} of ${v.length} rules are proven`);
+    const c = codeToReread(rules); if (c.length) console.log(`General code that no rule's trace holds has changed: ${c.join(', ')}. Read it, decide which rules it touches, then --reread code`);
     for (const [k, x] of Object.entries(toReread(rules))) console.log(`Read ${k} again: ${x.changed.join(', ')} changed.${x.above.length ? ` Built on it: ${x.above.join(', ')}` : ''}`);
   }
 }
