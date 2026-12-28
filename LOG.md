@@ -2,6 +2,15 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 29, 2026
+
+**None of the 67 rules counts as proven any more** (agrim: proof "should be close to irrefutable", because a shaky rule spreads into errors that are "immensely difficult to trace back")
+- All 8 had a step nobody had checked or something of ours added to Riot's words. Riot's role and keyword text is now compared word for word with the game's files and stays the foundation. The patch notes are leads until someone reads the sentences on Riot's pages. What each rule lacks, and a proposed standard for proof that agrim hasn't confirmed, is in [RETEST.md](sim/RETEST.md).
+- The game's files hold a line that speaks against damage reaching untargetable units. It may be from an older set, so the rule stays as it is until agrim has judged a clip.
+- The panel's end totals no longer count, because a script or an AI copied them. The main score is agrim's 26 targets alone, 22 right, on boards an AI read. A script's sample now has to be 59 of 59, not 19 of 20.
+- Every rule now names the readings and rules it rests on, and `node tools/evidence.mjs --impact NAME` shows what falls with one. A test names each rule whose entry, readings or code changed, and everything above it. Not covered: which rules were switched on while another was tuned, because nobody wrote that down.
+- The sim plays exactly as before.
+
 ## December 28, 2026
 
 **Only 8 of the sim's 67 general rules are proven** (agrim asked for an overhaul: bad data may be holding up bad rules)

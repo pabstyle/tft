@@ -6,7 +6,7 @@
 //   node tools/mechanics.mjs --first                              the earliest difference in every fight, which is where to look next
 //   node tools/mechanics.mjs --noise                              the same code with other luck: how much moves without any change. Read better / worse against it
 //   node tools/mechanics.mjs --games                              the games Codex read hex by hex (15 and 16) instead of the older ones. Goes with everything above
-//   node tools/mechanics.mjs --trusted                            the main score alone: only what agrim judged or the screen prints, from all games. The others print it first too
+//   node tools/mechanics.mjs --trusted                            the main score alone: only what agrim judged, from all games. The others print it first too
 //     --reading first                                             as handed in blind, without the corrections made later
 //     --follow                                                    casts, deaths and the places at 4.5s as recorded. Whom units go for, how they move and what stuns or moves them is still the sim's
 // --runs 40   --only 23d/5-3,24b/6-5   --changed: list each measurement that moved, what counts apart from what doesn't. Never who lives or wins, and with --trusted only what counts
@@ -260,7 +260,7 @@ async function main() {
     let rest, judged;
     if (split) {
       rest = sides.map(s => s.map((rows, i) => rows.filter(r => !!jobs[i].hexes === games && !counts(r.kind, games, jobs[i].folder)))); judged = sides.map(s => s.map((rows, i) => rows.filter(r => counts(r.kind, !!jobs[i].hexes, jobs[i].folder))));
-      console.log(`## Main score: judged by agrim or printed on screen${SOURCES.checked.length ? `, or by a script that agrim checked (${SOURCES.checked.map(c => `${c.kind}, ${c.right} of ${c.of}`).join('; ')})` : ''}\n\n${judged.at(-1).filter(r => r.length).length} fights, ${runs} runs each. Not a blind result.\n`); table(judged, names);
+      console.log(`## Main score: judged by agrim${SOURCES.checked.length ? `, or by a script that agrim checked (${SOURCES.checked.map(c => `${c.kind}, ${c.right} of ${c.of}`).join('; ')})` : ''}\n\n${judged.at(-1).filter(r => r.length).length} fights, ${runs} runs each. Not a blind result. The boards the sim plays from were read by an AI, so a miss can also be a wrong board.\n`); table(judged, names);
       if (!trusted && rest.at(-1).some(r => r.length)) { console.log(`\n## Not checked by agrim yet: doesn't count for or against a rule\n\n${rest.at(-1).filter(r => r.length).length} fights. ${about}.\n`); table(rest, names, games); }
     } else { console.log(`${now.filter(r => r.length).length} fights, ${runs} runs each. ${about}, so this is no blind result.\n`); table(sides, names, games); }
     if (args.includes('--changed') && sides.length > 1) for (const [title, part] of split ? [['Changed in the main score', judged], ...trusted ? [] : [["Changed in what agrim hasn't checked: doesn't count for or against a rule", rest]]] : [['Changed', sides]]) {

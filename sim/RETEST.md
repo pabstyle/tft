@@ -17,6 +17,43 @@ A plan for testing the unproven rules in [RULES.md](RULES.md), written December 
 | 5 | Casts and attacks | 40, drawn from the script's readings: 20 casts, 20 attacks | Whether the script's times count. It clears no rule by itself |
 | 6 | Small rules seen once or twice | 20: five each for a target that others step closer than, a walker that arrives, Mana while stunned, and a stun during an ability | `keep_target_reached`, `attack_waits_for_walker`, `mana_while_stunned`, `stun_interrupts_cast` |
 
+## What proof takes
+
+**Proposed, not confirmed by agrim** (December 29, 2026). agrim: "proof needs to be something not taken lightly. it should be close to irrefutable." The coordinator proposed the first five points, and Claude the changes in the second table.
+
+A rule is **proven** when all of this holds. Anything less is unproven, however likely it looks.
+
+1. Riot states exactly this rule for the current engine, or cases agrim judged show it.
+2. Those cases come from games recorded after the rule and its rivals were written down.
+3. For every other rule we can think of, there are cases where it predicts something else.
+4. No exceptions. One clear miss takes the status away until it is explained.
+5. Nothing it rests on is unproven or unchecked.
+
+| Point | What Claude would add | Why |
+|---|---|---|
+| 1 | What the sim adds to Riot's sentence is a rule of its own. Riot's words are read on the page or in the game's files, never through a summary. What agrim remembers is a lead, what agrim judges on a clip is a case | All four rules from the game's own text do a little more than the text says. The game's files also hold a line that speaks against agrim's rule on untargetable units |
+| 2 and 3 | At least 59 judged cases without a miss, and in some of them each rival has to lose | None wrong in 59 means, 19 times in 20, that fewer than 1 in 20 are exceptions. 20 without a miss still allows 1 in 7. One case can sink a rival we know, but only many cases guard against the one nobody thought of |
+| 4 | An explanation counts only once it has passed on cases of its own | Otherwise every miss can be explained away |
+| 4 | Rules about chance get a fixed test, written down before the cases are drawn | A 25% crit chance has no single case that breaks it |
+| 5 | agrim also checks the boards of the cases in a proof, as far as the rule depends on them | All 26 judged targets are scored on boards an AI read. Without this nothing but Riot's text can ever be proven |
+
+Two costs to know. A rare thing, such as one champion's shield, may never reach 59 cases and then stays unproven. And because of point 5, rules have to be proven from the bottom up: 16 of the 67 stand on `targeting`.
+
+**None of the 67 rules pass today**, down from 8:
+
+| Rule | What it lacks |
+|---|---|
+| `mana_per_attack` | Riot's text gives 5, 7 and 10. The 0 for Specialists is ours |
+| `caster_mana_regen` | Riot's text says "Gain 2 Mana Regen". That it means every second is ours |
+| `assassin_reduction` | Riot's text gives the 15%. Letting true damage through in full, and multiplying with other reductions, is ours |
+| `extra_precision_crit_damage` | Riot's text gives the 10%. Giving it again for a third and fourth is ours |
+| `retarget_after_cc` | Closest to proof. Riot states it for this engine and the sim adds nothing, but the sentence was read through a tool that sums pages up |
+| `shield_blocks_mana` | agrim's word and five casts off a script's bars. One K'Sante cast stayed blocked 0.8s after his shield |
+| `untargetable_blocks_damage` | agrim's word. A line in the game's files says untargetable units aren't affected unless they had already been hit. It may be left over from an older set |
+| `durability_stacking` | An AI read the 19%, on one panel |
+
+**A script's readings** used to count at 19 of 20. That leaves room for more than 1 in 5 wrong, so the mark is now 59 of 59, and one mistake means fixing the script and drawing again. Even then they only count for the score. A proof uses cases agrim judged one by one.
+
 ## Correct readings don't clear a rule
 
 agrim, December 28, 2026: it isn't as simple as the old rules being fine if the boards were read correctly. A rule may have been fitted to that very fight, may be one of several that fit, or may hide the error of another rule. The four points below are Claude's answer to that, for agrim to confirm or change:
@@ -47,8 +84,8 @@ They answer different questions, so none stands in for another (Codex's first re
 - **No case a rule came from.** Fights that made a rule can't test it. Block 1 can't avoid fights used before. So once its first 20 are in, the new rule is written down, and the 20 for the test are drawn from the ties left, where that rule and the next best one name different enemies.
 - **Block 2b is drawn** (seed 20261229) with `tools/rival_targets.mjs`. The sim and "the nearest Tank" disagree in 10 of 1,075 openings. Two of those are in the second recording, whose video isn't in the shared folder. In four of the 8 left the closer enemy is a Training Dummy, so those are also counted apart: a rule could treat dummies in its own way.
 - **Block 1's first 20 and block 2 are drawn** (seed 20261228), from the boards and not from what an AI could read, so hard cases aren't left out. The second recording isn't in it, because its video isn't in the shared folder. Evelynn, Gwen, Nunu and Training Dummies are left out, because they open with a move of their own or don't attack. For block 2 the first steps are the sim's.
-- **A copied number or a script's readings** (blocks 0, 3 and 5) count from then on, for the recordings the sample came from and the file as it was then, if at least 19 of 20 are right: the same number, the same hex, or within 0.1s. At 18 or fewer that kind stays out until the script is fixed and passes a new draw.
-- **A rule** (blocks 1, 2, 2b, 4 and 6) passes at 90% right or more, and only if it also beats the simplest other rule on the same cases. Passing makes it the rule to test on new games, and it is proven only when it passes there too. At 75% or less it is out. In between it stays unproven and gets more cases.
+- **A copied number or a script's readings** (blocks 0, 3 and 5) count for the score from then on, for the recordings the sample came from and the file as it was then, if 59 of 59 are right (proposed): the same number, the same hex, or within 0.1s. After one mistake that kind stays out until the script is fixed and passes a new draw. These blocks were planned with 20 each, so they have to grow before the session starts, or they can only show that a script is bad.
+- **A rule** (blocks 1, 2, 2b, 4 and 6) passes at 90% right or more, and only if it also beats the simplest other rule on the same cases. Passing makes it the rule to test on new games. It is proven only by the standard above. At 75% or less it is out. In between it stays unproven and gets more cases.
 - **Judged right isn't proven yet.** The cases also have to rule out the other rules, and every question in [RULES.md](RULES.md) needs an answer.
 - **The simplest rule** that takes over from one that fails, marked as a guess: a coin flip for ties, whoever is closest at that moment for targets.
 - 20 of 20 right still leaves room for up to 14% wrong, and 5 of 5 for up to 45%. So block 6 can throw a rule out, but it can't prove one.
