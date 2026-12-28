@@ -120,6 +120,16 @@ Six ideas were tried, so one passing by luck isn't rare. The marks only asked wh
 - Later units also tend to cost more and have fewer stars, so those leans could be the same thing seen from another side. The cases are too few to pull them apart.
 - Swain and Galio in game 14 went both ways: Swain in 4-6, Galio in 6-3.
 
+**Do close ideas only look close because they overlap?** (agrim's question.) Two ideas can only be told apart where they pick different Tanks. On the melee ties:
+
+| Two ideas | Same pick | Different picks | The second one says nothing |
+|---|---|---|---|
+| Joined later, more expensive | 14 of 14 right | Later 4, more expensive 1 | Later 6 of 6 |
+| Joined later, fewer stars | 11 of 11 right | Later 2, fewer stars 1 | Later 11 of 11 |
+| More expensive, fewer stars | 24 of 30 right | More expensive 3, fewer stars 1 | More expensive 20 of 30 |
+
+So cost and stars may look close only because they mostly go along with joining later. The one tie against "later" is the same in both rows, Sett in 4 3-6. 5 and 3 ties are too few to be sure. The best two other features used one after the other get 54 of 72, which random answers also reach now and then when that many pairs are tried. New games should count the ties where the later Tank is cheaper or has more stars apart from the rest.
+
 **Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. So the next step is normal games in which it is known when each of agrim's Tanks was bought.
 
 ## Nobody in reach (11)
