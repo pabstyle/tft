@@ -13,6 +13,11 @@ Plays a board against a board, many times, and shows the spread of results. Plai
     node ../app/build.mjs                                  # the app, with the board editor (--patch, --fight)
     npm test                                               # all tests, about 20 seconds
     node tools/mechanics.mjs --before origin/main          # before and after a change, from single hits down to winners: use this to accept or drop a rule
+    node tools/mechanics.mjs --trusted                     # the main score alone: what agrim judged, from all games
+    node tools/evidence.mjs                                # the proven rules (none yet), and every rule to read again because its entry, readings or code changed
+    node tools/evidence.mjs --impact targeting             # everything built on a rule or a reading, so it is known what falls with it
+    node tools/rival_targets.mjs                           # which targeting rules agrim's judged targets can tell apart
+    node tools/rules_table.mjs                             # writes RULES.md, what every rule rests on, from rules/evidence.json
     node tools/mechanics.mjs --noise                       # how much moves by luck alone, to read a before and after against
     node tools/mechanics.mjs --first                       # the first thing that goes wrong in every recorded fight
     node tools/mechanics.mjs --games                       # the same for games 15 and 16, read hex by hex by Codex. Goes with --before, --noise and --first

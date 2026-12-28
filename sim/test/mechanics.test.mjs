@@ -82,7 +82,7 @@ test('hex by hex, a sim that does what was recorded is right in every row, and a
 test('with --follow, every cast, death and place at 4.5s that was read is the recorded one, in every fight', async () => {
   const taken = (await play(readHexGames(FIGHTS_DIR, { follow: true }), { runs: 3 })).map(rows => rows.filter(r => r.level === 0)), n = {}; assert.equal(taken.length, 35);
   for (const r of taken.flat()) { n[r.kind] = (n[r.kind] ?? 0) + 1; assert.ok(r.ok > 0.999, `${r.kind}: ${r.what} in ${r.ok} of runs`); }
-  assert.deepEqual(n, { 'recorded place at 4.5s': 480, 'recorded cast': 1175, 'recorded death': 280, 'still seen alive': 225 });
+  assert.deepEqual(n, { 'recorded place at 4.5s': 480, 'recorded cast': 1178, 'recorded death': 280, 'still seen alive': 225 });
 });
 test('a cast, death or place that --follow fails to keep is reported', async () => {
   const [job] = hexJobs({ follow: true }, ['6-5']), load = f => import(`../${f}`), [{ prepare, build }, { loadPatch, loadRules }, { X, Y }, { addExtras }] = await Promise.all(['src/setup.js', 'src/load.js', 'src/hex.js', 'predictions/extras.mjs'].map(load));

@@ -35,3 +35,7 @@ Yes, early on. Among units with at least 100 damage by 5s, damage at 5s is withi
 By the end of the fight that lead is gone: 33% of 242 units with a right opening have the right final damage. Units that opened right still go wrong later, with places falling from 64% at 7s to 54% at 10s. So what comes after the opening is the bigger gap now: whom a unit goes for when its target dies, and how it walks there.
 
 With a right opening, the damage at 5s isn't too high or too low overall (middle 1.01 of the real one). Some champions look off in the few cases there are: Lulu 0.5 to 0.7 (3), Jax 0.8 to 0.9 (3), Seraphine 1.2 (4).
+
+## Claude, December 28, 2026: two units mixed up in 16's 5-1
+
+The enemy Annie (E14) has Lucian's casts, Health and exit there, and Lucian (E47) has Annie's Health. The frames and the right values are in the [Gemini trial](2026-12-27-gemini-trial.md), which is how it came up. The scores above still hold the mix-up; `readings.json` has it under `corrected` since December 28. It is two of 505 units, but nobody has checked the other fights for the same thing.
