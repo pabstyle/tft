@@ -2,13 +2,13 @@
 
 agrim, December 29, 2026: get rules "by just looking at ground truths". So this starts from whom each unit attacked first, not from the sim's rules.
 
-**Cases:** 104 targets agrim judged: 26 from before ([first_targets_by_agrim.json](../../vod-fights/first_targets_by_agrim.json)) and 78 chosen for the session ([first_targets_chosen.json](../../vod-fights/first_targets_chosen.json)). A Sona clip is left out, because she has no attack of her own. In 93 the unit starts with an enemy in reach. In 11 it has to walk first.
+**Cases:** 144 targets agrim judged: 26 from before ([first_targets_by_agrim.json](../../vod-fights/first_targets_by_agrim.json)) and 118 chosen for the session ([first_targets_chosen.json](../../vod-fights/first_targets_chosen.json)). A Sona clip is left out, because she has no attack of her own. In 133 the unit starts with an enemy in reach. In 11 it has to walk first.
 
 **What isn't agrim's:** who stands on which hex. An AI read those boards, and every distance below depends on them. agrim trusts the starting hexes: the clips showed 478 units at theirs, and none looked off. Roles are the game's own.
 
-## With an enemy in reach (93)
+## With an enemy in reach (133)
 
-Points 1 to 6 count the first 74. The 19 judged after them fit too.
+Points 1 to 6 count the first 74. The 59 judged after them fit too.
 
 1. **Nobody ever skips a closer hex.** The target is one of the enemies the fewest hexes away in 74 of 74. In 33 of them somebody further away was in reach too.
 2. **A Tank wins if it is only slightly further.** Measured in a straight line, a Tank beat a closer unit that isn't one 13 times, from up to 0.39 hexes further away. From 0.54 further it lost 3 times out of 3 (Jinx in 4 4-2, Draven in 6 3-6, Janna in 6 5-1). Nothing between was seen.
@@ -17,11 +17,11 @@ Points 1 to 6 count the first 74. The 19 judged after them fit too.
 5. **Assassins come last.** Four cases now, but all pass over the same Briar on player 5's board, in two fights of the sixth recording. In the two newest, Leona in 3-6 and Wukong in 5-1 stand next to both Briar and Camille, a Fighter, and both took Camille. Camille stood on the same side both times, so side could explain it too. Still a hint.
 6. **The choice is made before anyone moves.** In 20 of 20 clips chosen for it, the unit attacked the enemy that was closest at the start, not the one closest after the first steps. All 20 shoot from range, and where units stood after their steps came from the sim.
 
-**One rule covers 2 to 5:** go by straight-line distance. Everyone within about half a hex of the closest counts as level. Among those take Tanks first and Assassins last, then the closest. It fits 93 of 93.
+**One rule covers 2 to 5:** go by straight-line distance. Everyone within about half a hex of the closest counts as level. Among those take Tanks first and Assassins last, then the closest. It fits 133 of 133.
 
 - It is simpler than the sim's rule, which counts steps, then hexes, then distance, then looks again at the neighbours of its first pick. The two never contradict each other on all 1,073 recorded openings, so nothing recorded can tell them apart.
 - "Fewest hexes" isn't needed as a step of its own: with or without it the rule names the same enemies in all 1,073.
-- What agrim's answers do rule out: the closest whatever the role (73 of 93), the nearest Tank in reach (89), and Tanks first among everyone the same number of hexes away (90).
+- What agrim's answers do rule out: the closest whatever the role (113 of 133), the nearest Tank in reach (129), and Tanks first among everyone the same number of hexes away (130).
 
 ## What "level" means
 
@@ -43,15 +43,15 @@ Only a few distances exist on the board, so agrim's cases come down to these. "C
 | 3.46 | 4.00 | 0.54 | 1.15 | Not the Tank, 3 of 3 |
 | 3.00 | 3.61 | 0.61 | 1.20 | Not the Tank, 1 of 1 |
 
-The meanings "level" could have, on the 93 openings:
+The meanings "level" could have, on the 133 openings:
 
 | Level means | Fits | Ruled out by |
 |---|---|---|
-| Exactly the same straight-line distance | 73 | All 18 cases in the first four rows, and Draven in 6 3-6 and Janna in 6 5-1 |
-| The same number of hexes | 90 | Jinx in 4 4-2, Draven in 6 3-6, Janna in 6 5-1: the Tank was as many hexes away and still lost |
-| The same distance after rounding to whole hexes | 83 | 10 cases |
-| Up to X further, X from 0.39 to 0.54 | 93 | Nothing yet |
-| Up to K times as far, whatever K is | 92 at best | Nidalee in 3 5-5 against the three at 3.46 and 4.00: the same 1.15 times as far, and only Nidalee's Tank won |
+| Exactly the same straight-line distance | 113 | All 18 cases in the first four rows, and Draven in 6 3-6 and Janna in 6 5-1 |
+| The same number of hexes | 130 | Jinx in 4 4-2, Draven in 6 3-6, Janna in 6 5-1: the Tank was as many hexes away and still lost |
+| The same distance after rounding to whole hexes | 123 | 10 cases |
+| Up to X further, X from 0.39 to 0.54 | 133 | Nothing yet |
+| Up to K times as far, whatever K is | 132 at best | Nidalee in 3 5-5 against the three at 3.46 and 4.00: the same 1.15 times as far, and only Nidalee's Tank won |
 
 So it is a fixed gap and not a percentage. That rests on one clip: Nidalee in 3 5-5 took Leona, a Tank 2.00 away, over Nunu at 1.73. 2.00 is exactly as many times 1.73 as 4.00 is of 3.46, and at 3.46 against 4.00 the Tank lost three times. agrim had been told what each meaning expects there before answering, so that answer isn't blind. It would be worth repeating on a board set up for it.
 
@@ -75,28 +75,33 @@ The first 60 had one miss: Mel in 14 7-1 went for the Training Dummy, and the si
 - **Four where Thresh is slightly closer than the Dummy:** Thresh in 4 of 4. So a Dummy isn't picked ahead of everyone.
 - **Five more next to it:** four are exactly level between Thresh and the Dummy (Thresh three times, the Dummy once), and Zeri in 3 6-5 took Ekko, a Tank level with the Dummy, over Qiyana, who was closer. All fit.
 
-Then the game's own data turned out to say it: the Training Dummy's role is `DA_Role_MagicTank_Manaless`. The sim calls it "Summon", a role we made up. So this is a wrong value in the sim and not an extra rule. With it corrected the sim allows 93 of 93 as well, and 87 without. agrim approved the correction on December 29.
+Then the game's own data turned out to say it: the Training Dummy's role is `DA_Role_MagicTank_Manaless`. The sim calls it "Summon", a role we made up. So this is a wrong value in the sim and not an extra rule. With it corrected the sim allows 133 of 133 as well, and 127 without. agrim approved the correction on December 29.
 
 The game's data also calls Pentakill's ghouls and the Iron Maiden Tanks (`DA_Role_AttackTank_Manaless`), where the sim has "Summon". No opening can test them, because they only arrive during a fight. agrim can judge clips where a unit picks its next target with one of them near.
 
 agrim guessed the idea was about dummies, but had judged the nine clips before saying so.
 
-## Melee units: an open question
+## Melee units
 
-agrim, December 29, 2026: melee targeting is unknown. This is about units that start next to two enemies, before anyone moves. 24 of the 93 do.
+agrim, December 29, 2026: melee targeting is unknown. This is about units that start next to two enemies, before anyone moves. 64 of the 133 do. For 40 of them the tests and pass marks were written down, outside this repo, before agrim judged them.
 
-- **A Tank beside someone who isn't:** the Tank, 2 of 2 (Yorick in 15 4-1, Elise in 15 2-5). Too few for a rule.
+- **A Tank beside someone who isn't goes first: 20 of 20**, in 13 fights. 18 are from the new test, whose mark was all 18. Both stand exactly 1 hex away, so distance can't explain it, and neither does toughness: the Tank had more Health in 13 and more Armor in 13. agrim knew that this was being tested, and had seen it go that way twice.
 - **A Fighter beside an Assassin:** the Fighter, 2 of 2, the same two champions both times (Leona in 6 3-6, Wukong in 6 5-1).
-- **Two Tanks:** 20 cases and no rule. Seen from the unit's own team, 10 took the one on the left and 10 the one on the right.
-- **What agrim noticed while judging:** item count, star level and unit cost weren't a consistent deciding factor, and "it could well be a 50/50". This is an observation, not a settled rule.
-- **Checked on the boards:** items don't decide it (more items 4 times, fewer 7, the same 9), and neither does cost (the more expensive 12, the cheaper 5, the same 3). Stars and Health get a test of their own on 40 openings nobody has judged yet. What is expected there was written down before, outside this repo.
-- Riot's 18.3 notes say bugs had changed whom melee units target at the start, and no later note says they were fixed.
+- **Two Tanks:** 42 cases and no rule (next section).
 
-Setting up the same tie between two Tanks several times in Tocker's Trials would show whether one board always gives the same pick.
+Riot's 18.3 notes say bugs had changed whom melee units target at the start. On these boards (19.2b) melee units follow the same rule as ranged ones.
 
-## Exactly level (34 of the 93)
+## Exactly level (56 of the 133)
 
-No rule found. In the 20 drawn for this, the target was always one of the level enemies. The sim's guess, less Health, is right in 15 of those 20, but only in 19 of 34 judged ties altogether. The best other feature, fewer stars, got 14 of 18 on the ties up to then. Out of about 17 features tried, coin flips would give one that good about 8% of the time. A coin flip fits too: Riot called it "a 50/50 toss up" before 15.1. Replaying one identical tie several times in Tocker's Trials would show whether it is chance.
+No rule found. The target was always one of the level enemies.
+
+- **What agrim noticed while judging:** item count, star level and unit cost weren't a consistent deciding factor, and "it could well be a 50/50".
+- **Fewer stars, tested on new cases: out.** In the first 20 melee ties the Tank with fewer stars was attacked in 13 of the 14 where stars differ. On 22 new ones it was 14. The mark was 20 to pass, and 16 or fewer to throw it out. So agrim was right about stars, and the first 14 were luck or a side effect.
+- **Every other single feature has many exceptions too.** For the 42 melee ties, the attacked Tank against the other one: further right 24, left 18. More Health 16, less 26. More items 10, fewer 16, the same 16. More expensive 24, cheaper 9, the same 9.
+- **The sim's guess, less Health,** is right in 32 of 56 judged ties.
+- **Whoever joined agrim's team last** fits 17 of the 21 ties of agrim's own units where one joined in an earlier round. It was looked at after the answers were in, by the first recorded round with that unit, and the same idea failed a test before (14 of 21, [0017](0017-openings-of-two-new-games.md)). So it is a lead and not a rule.
+
+**Is it a coin flip?** Not shown either way. When the same two Tanks were level again in a later fight, the choice mostly stayed the same: Braum over Sett 3 of 3, Garen over Yorick 3 of 3, Olaf over Taric 2 of 2, Yorick over Kennen 2 of 2, Thresh over a Training Dummy 3 of 4, Lillia and Nasus once each. A fair coin would rarely be that steady, but this was noticed afterwards, and it could be a hidden fixed order. Riot called equal distance "a 50/50 toss up" before 15.1. Playing one identical tie at least 8 times in Tocker's Trials separates the two: a coin gives the same target 8 times in 1 of 128 tries.
 
 ## Nobody in reach (11)
 
@@ -104,4 +109,4 @@ The same rule, from where units start, names the target in 7 of 11. The misses a
 
 ## What this doesn't prove
 
-The rule was read off these same cases, from recordings the sim was tuned on. Many cases were chosen because rules disagree on them, so the shares compare rules and don't say how good one is. The next step is new games, with melee units among them. `node tools/rival_targets.mjs` in `sim/` prints the counts for the rules.
+The rule was read off these same cases, from recordings the sim was tuned on. Many cases were chosen because rules disagree on them, so the shares compare rules and don't say how good one is. The next step is new games. `node tools/rival_targets.mjs` in `sim/` prints the counts for the rules.
