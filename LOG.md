@@ -31,13 +31,14 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Codex's findings 0018 and 0023 to 0026 are merged but not scored, because they are an AI's reading of who does what.
 
 **First targets will be judged by agrim, not by an AI** (agrim: reading fights by eye can't be automated with LLMs)
+- agrim chose fewer cases that can be trusted over many doubtful ones: "far fewer cases, sure, but the cases will actually be consistent now".
 - 100 are drawn at random from the 594 units in the two new games, and agrim judges them in batches of 20. Until then no targeting rule changes on AI reads. What already rests on them is listed [here](research/discussion/2026-12-28-what-rests-on-ai-reads.md).
 - Batch 1: Codex's reads hold up, 19 of 19 right, and one it couldn't read. The sim has 17 of 20. The tie cases are harder and still unchecked.
 
 **Gemini can read fights, slowly** (trial agrim asked for)
 - It read 5-1 of the Ashe and Lulu game without seeing Codex's answers. Checked on the frames, Health and damage totals are all right, and 50 of 52 casts. Four of 14 first hits and one death are off, and it was sure of them. Places were checked by eye, and most first targets only by Codex agreeing. It is several times slower than Codex and used 7% of a week's limit, clips included ([scores](research/discussion/2026-12-27-gemini-trial.md)).
 - It showed that Codex had mixed up two enemies in that fight (0021): Annie has Lucian's casts and Health. That is corrected in the scoring data.
-- agrim judged a random sample of its reads blind, because two readers agreeing proves nothing, and is the ground truth for what a frame shows. 21 of 23 were right. One of the two mistakes, Lucian's first target, Codex and the sim had made as well, so it had counted as a hit for the sim.
+- Claude had first scored it largely by whether it agreed with Codex. agrim challenged that ("how are you verifying these? what is your ground truth?") and asked for "random sampling of these reads for me to judge". So agrim judged a random sample blind, because two readers agreeing proves nothing, and is the ground truth for what a frame shows. 21 of 23 were right. One of the two mistakes, Lucian's first target, Codex and the sim had made as well, so it had counted as a hit for the sim.
 
 ## December 27, 2026
 

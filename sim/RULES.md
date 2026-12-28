@@ -4,6 +4,8 @@ Written by `node tools/rules_table.mjs` from [rules/evidence.json](rules/evidenc
 
 **0 of 67 general rules are proven.** Unproven doesn't mean wrong, and a correct board or a correct reading doesn't clear a rule: nearly every rule was tuned on these same fights with the others switched on, so one can hide the error of another. How the rest get tested is in [RETEST.md](RETEST.md).
 
+**Who did what.** agrim called for this overhaul on December 28, 2026, because the sim might hold a lot of data that reinforces bad rules. agrim also asked for random samples of the AI reads to judge, chose fewer consistent cases over many doubtful ones, set the bar below, and judged the first targets. Claude traced the rules, wrote the tools and tables and worked the targeting rule out of agrim's answers. Codex reviewed the first versions and found that a trusted reading alone doesn't settle a rule.
+
 agrim's bar (December 29, 2026): "proof needs to be something not taken lightly. it should be close to irrefutable", because "if something even has a chance of being shaky, then that can spread into an error that reveals itself too late and is immensely difficult to trace back". So a rule with any unchecked step isn't proven. The questions below are Claude's and the coordinator's proposal for that bar, which agrim hasn't confirmed ([RETEST.md](RETEST.md)). A good answer to one says nothing about the next:
 
 | Question | Yes for |
