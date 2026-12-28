@@ -55,7 +55,7 @@ The 50 casts are each within 2 frames of the bar emptying, and the Health values
 
 - **Lucian's first target is a mistake Gemini and Codex share** (0017 has Taric too, "fairly sure"), so comparing the two could never show it. After agrim's answer I followed his pink shot: it flies from E47 past Galio into Annie's bubble at about 54349, and nothing of it reaches Taric. The simulator also picks Taric, so it had been counted right for a wrong target.
 - agrim put Mel's cast 3 frames after Gemini. The bar is full at 55209 and empty at 55210, Gemini's frame, so I count it as right.
-- 21 of 23 is a small sample. The true share of wrong reads could be anywhere from about 1% to 28%.
+- The sample is 24 of 230 reads, and not in proportion: 6 of 13 first targets, 5 of 66 places (from the 13 of units that move), 4 of 52 casts, 3 of 34 Health values, 1 of 9 deaths, 2 of 14 first hits and 2 of 42 totals were judged. So 21 of 23 isn't an overall accuracy, and each kind is too small for a rate of its own.
 
 `readings.json` now holds Lucian's real first target, and the swap below is put right there too.
 
