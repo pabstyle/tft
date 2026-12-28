@@ -10,7 +10,9 @@ agrim judged blocks 1 (its first 20), 2 and 2b on December 29, 2026. The other b
 
 What the targets show without starting from the sim's rules is in [this note](../research/discussion/2026-12-29-what-agrims-targets-show.md). It gives a simpler rule that fits just as well.
 
-A plan for testing the unproven rules in [RULES.md](RULES.md), written December 28, 2026, before any of these cases was judged. agrim judges short clips, as with the first targets. The page never shows what the sim or an AI says.
+agrim called for the overhaul this belongs to (December 28, 2026), and to judge the cases in person instead of leaving them to an AI. Who did what is in [RULES.md](RULES.md).
+
+This is Claude's plan for testing the unproven rules, written December 28, 2026, before any of these cases was judged. agrim judges short clips, as with the first targets. The page never shows what the sim or an AI says.
 
 **180 cases in seven blocks.** agrim's first 20 took about 9 minutes, so all of it is roughly 85. Each block stands on its own, so it can stop after any of them.
 
