@@ -2,7 +2,7 @@
 
 Written by `node tools/rules_table.mjs` from [rules/evidence.json](rules/evidence.json). Change it there. Nothing here changes what the sim does.
 
-**7 of 67 general rules are proven.** Unproven doesn't mean wrong, and a correct board or a correct reading doesn't clear a rule: nearly every rule was tuned on these same fights with the others switched on, so one can hide the error of another. How the rest get tested is in [RETEST.md](RETEST.md).
+**8 of 67 general rules are proven.** Unproven doesn't mean wrong, and a correct board or a correct reading doesn't clear a rule: nearly every rule was tuned on these same fights with the others switched on, so one can hide the error of another. How the rest get tested is in [RETEST.md](RETEST.md).
 
 agrim's standard (December 28, 2026, sharpened the same day after two reviews by Codex) asks separate questions, and a good answer to one says nothing about the next:
 
@@ -10,7 +10,7 @@ agrim's standard (December 28, 2026, sharpened the same day after two reviews by
 |---|---|
 | Can the reading be trusted? agrim judged it, Riot wrote it, the number is on the screen, or agrim checked a random sample of the script's readings | 13 |
 | Was it tested on games recorded after it was written down? Or does agrim, Riot or the screen state the rule itself | 11 |
-| Do they rule out every simpler rule we know of? | 17 |
+| Do they rule out every simpler rule we know of? | 18 |
 | Is the measurement fine enough for the difference it has to show? Asked of 14 rules that rest on a measured size | 5 |
 | Are the sim's own rules that were used to get there proven too? Asked of 24 | 4 |
 
@@ -18,12 +18,25 @@ A proven rule also has a check in [tools/evidence.mjs](tools/evidence.mjs) that 
 
 Every case also stands on the board it was read from: who stood where, with which stars and items. Those boards were read by AIs, and agrim corrected the names nobody was sure of.
 
-## Proven: 7
+## What Riot states about targeting and movement
+
+The foundation (agrim, December 28, 2026: "we have the basic few rules that are basically confirmed by riot as a foundation to build on"). Riot's part holds until a later note or a recording contradicts it. What the sim adds stays unproven, so a rule isn't proven because Riot states a part of it. The game moved to a new engine in 18.1, so notes from before that are the first to doubt.
+
+| Patch | What Riot says | Does the sim do it? | What we added, unproven | Rule |
+|---|---|---|---|---|
+| [18.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-1/) | "Units will no longer retarget after returning from Crowd Control." | yes | Nothing | `retarget_after_cc` (proven) |
+| [15.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025), old engine | Of two units equally far away: "Tanks > Fighters/Makersman/Caster/Specialists > Assassins". This set's role text still says that Tanks are more likely to be targeted | yes | How distance is measured (steps, then hexes, then a straight line, within 0.05), that a Tank as many hexes away goes before a straighter line, and what breaks a full tie | `targeting` |
+| [15.4](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-4-notes), old engine | "we've updated ranged champions to target before Melee champions move" | yes | That melee units pick before anyone moves too | `first_target_before_moving` |
+| [17.1](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-17-1/), old engine | "When a champion's current target leaves their Attack Range, they will search for another target within range before moving up to 1-hex to follow the initial target." | only the first half | That a target may step 0.25 hexes out of reach first. Riot doesn't mention it | `target_leash` |
+| [16.2](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-2/), old engine | "Fighters gain increased Move Speed", in a note on Singed | yes | How much (180), and that Assassins get it too | `move_speed_bonus_fighter_assassin` |
+
+## Proven: 8
 
 Every question below is answered, and the sim's code passes a check on the rule's own cases.
 
 | Rule | What the sim does | Cases | Read by | Tested on other cases | Rules out the others | Precise enough | Built on | How to settle it |
 |---|---|---|---|---|---|---|---|---|
+| `retarget_after_cc` (false) | A unit doesn't pick a new target after a stun | Patch 18.1 notes, the first on the new engine. No note up to 19.2 changes it | Riot | stated: not needed. Nobody has looked at it in a recording | yes: Riot states the rule itself |  |  | judge clips of stunned units |
 | `untargetable_blocks_damage` (false) | Untargetable units still take damage | agrim said so | agrim | stated: not needed | yes: agrim stated the rule itself |  |  |  |
 | `mana_per_attack` | 5, 7 or 10 Mana per attack by role | Riot's role text | Riot | stated: not needed | yes: Riot's text gives the numbers |  |  |  |
 | `caster_mana_regen` (2) | Casters gain 2 Mana a second | Riot's role text | Riot | stated: not needed | yes: Riot's text gives the number |  |  |  |
@@ -32,7 +45,7 @@ Every question below is answered, and the sim's code passes a check on the rule'
 | `assassin_reduction` (0.15) | Assassins take 15% less damage | Riot's role text | Riot | stated: not needed | yes: Riot's text gives the number |  |  |  |
 | `extra_precision_crit_damage` (0.1) | A second Precision gives 10% crit damage | Riot's keyword text | Riot | stated: not needed | yes: Riot's text gives the number |  |  |  |
 
-## The reading can be trusted, the rule isn't settled: 6
+## The reading can be trusted, the rule isn't settled: 5
 
 agrim, Riot or the screen stands behind the cases, but they leave another rule open or came from an older set.
 
@@ -40,7 +53,6 @@ agrim, Riot or the screen stands behind the cases, but they leave another rule o
 |---|---|---|---|---|---|---|---|---|
 | `hex_size` (214.5) | A hex is 214.5 units wide | Riot's data gives Kayn's ability as 2 hexes and as 429 units | Riot | stated: not needed | **no**: One ability. Its length needn't be exactly the two hexes in its text |  |  | a second ability with a length in both hexes and units |
 | `targeting` (steps_then_distance_then_role) | Closest enemy by steps, then by straight line. A Tank next to the closest counts first | agrim's 26 judged targets. The sim is right on 22, walkers included. **What breaks a full tie is a rule of its own, and it fails (see the end)** | agrim | only in used recordings: yes: units drawn at random from games recorded after the rule | **no**: In all 15 judged openings with an enemy in reach the target is a Tank, five had nobody else to choose, and "the nearest Tank in reach" fits all 15 as well. Riot's 15.1 notes speak against that one: a Tank goes first when the distance is equal. "Ignore roles" fits 14. In the walking cases other rules decide too |  |  | judge clips where the rules name different enemies (the third part of the session) |
-| `retarget_after_cc` (false) | A unit doesn't pick a new target after a stun | Patch 18.1 notes | Riot | stated: never looked at in a recording | **no**: Notes of an earlier set, not looked at since |  |  | judge clips of stunned units |
 | `ability_crit_roll` (per_hit) | Each hit of an ability rolls its own crit | Damage numbers of Syndra's casts in 3-6 of the third recording: first hit and bounce differ | number on screen | no: the fights it came from | **no**: One champion in one fight. Her bounce may be a case of its own |  |  | damage numbers of other champions' abilities |
 | `panel_counts_overkill` (true) | The damage panel counts damage past zero Health | 3,129 damage on 2,950 Health (2-3 of the first recording) | number on screen | no: the fights it came from | **no**: Healing or shields nobody saw would raise the total too |  |  | a kill with one big hit and the panel open |
 | `three_star_5_cost_bonus` | 3-star five-costs get 20 Mana regeneration and can't be stopped | Patch 15.1 notes, an older set | Riot | stated: never | **no**: Notes of an earlier set, not looked at since |  |  | rare. Leave it |

@@ -7,7 +7,7 @@ export const SOURCE = { agrim: 'agrim', riot: 'Riot', printed: 'number on screen
 export const INDEPENDENT = { stated: 'stated', 'new games': 'yes, on new games', 'held out': 'only in used recordings', 'same cases': 'no', none: 'no cases' };
 const cell = x => String(x ?? '').replaceAll('|', '/'), tick = b => b ? 'yes' : '**no**';
 const precise = r => !r.precision ? '' : enough(r.precision) == null ? '**not known**' : `${enough(r.precision) ? 'yes' : '**no**'}: ±${r.precision.error}${r.precision.unit}, has to show ${r.precision.needs}${r.precision.unit}`;
-export function render({ rules, others } = json('rules/evidence.json'), values = json('rules/set19.json').rules) {
+export function render({ rules, foundation, others } = json('rules/evidence.json'), values = json('rules/set19.json').rules) {
   const v = verdicts(rules), all = Object.entries(rules), of = f => all.filter(([k, r]) => f(r, v[k])), n = f => of(f).length;
   const groups = [
     ['Proven', (r, x) => !x.missing.length, "Every question below is answered, and the sim's code passes a check on the rule's own cases."],
@@ -40,6 +40,14 @@ agrim's standard (December 28, 2026, sharpened the same day after two reviews by
 A proven rule also has a check in [tools/evidence.mjs](tools/evidence.mjs) that runs the sim's code on its cases, and a fingerprint of the cases and of that code. When either changes, the rule drops to "Lapsed" by itself, and the tests fail until someone has read both again.
 
 Every case also stands on the board it was read from: who stood where, with which stars and items. Those boards were read by AIs, and agrim corrected the names nobody was sure of.
+
+## What Riot states about targeting and movement
+
+The foundation (agrim, December 28, 2026: "we have the basic few rules that are basically confirmed by riot as a foundation to build on"). Riot's part holds until a later note or a recording contradicts it. What the sim adds stays unproven, so a rule isn't proven because Riot states a part of it. The game moved to a new engine in 18.1, so notes from before that are the first to doubt.
+
+| Patch | What Riot says | Does the sim do it? | What we added, unproven | Rule |
+|---|---|---|---|---|
+${foundation.map(f => `| [${f.patch}](${f.link})${+f.patch < 18 ? ', old engine' : ''} | ${cell(f.riot)} | ${f.sim} | ${cell(f.ours)} | ${f.rules.map(k => `\`${k}\`${v[k].missing.length ? '' : ' (proven)'}`).join(', ')} |`).join('\n')}
 ${groups.map(([name, f, text]) => `\n## ${name}: ${n(f)}\n\n${text}\n\n${head}\n${of(f).map(([k, r]) => line(`\`${k}\`${value(k)}`, r, v[k])).join('\n')}\n`).join('')}
 ## Rules outside set19.json: ${others.length}
 

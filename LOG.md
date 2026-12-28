@@ -4,9 +4,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## December 28, 2026
 
-**Only 7 of the sim's 67 general rules are proven** (agrim asked for an overhaul: bad data may be holding up bad rules)
+**Only 8 of the sim's 67 general rules are proven** (agrim asked for an overhaul: bad data may be holding up bad rules)
 - Every reading now says who made it: agrim, the screen, a script, a script with an AI's corrections in it, or an AI ([sources.json](vod-fights/sources.json)). Only agrim and numbers on the screen count. A script's readings count once agrim has checked a random sample, only for the recordings the sample came from. That hasn't happened for any yet.
 - [sim/RULES.md](sim/RULES.md) lists all 67 rules with their cases. The first version called 13 proven because their readings could be trusted. Codex's review showed that a trusted reading doesn't settle a rule: all 15 of agrim's judged openings with an enemy in reach also fit "the nearest Tank in reach". So 6 of the 13 are open again, the main targeting rule among them.
+- agrim: the few rules Riot confirms are the foundation to build on. RULES.md now lists what Riot's patch notes state about targeting and movement apart from what the sim adds. That proves one more rule, no new target after crowd control (18.1). The sim does only half of 17.1: when a target steps out of reach and nobody else is in reach, it picks again instead of following for a hex.
 - A rule drops out of "proven" by itself when its cases, its code or a rule under it changes.
 - `mechanics.mjs` prints what counts as the main score, from all games, and the rest under it. After Codex's review its list of changes no longer mixes the two or names winners, the 4,956 hit sizes don't count (they are worked out from two totals), and neither do casts and deaths, because AI corrections were typed over some of them. What is left is agrim's 26 targets and the end totals of the panel. The sim itself plays exactly as before.
 - agrim: old rules aren't fine just because the boards were read correctly. 30 rules were only tested on the fights they came from, and rules tuned together can hide each other's errors. So the plan now uses old fights only to throw rules out or choose between them, needs new games for proof, and tests tangled rules as a group.

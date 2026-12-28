@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 import { FIGHTS, NAMES, SOURCES, counts, readBy } from '../tools/sources.mjs'; import { INDEPENDENT, SOURCE, render } from '../tools/rules_table.mjs';
-import { CHECKS, check, codeOf, engineRules, verdicts } from '../tools/evidence.mjs'; import { RIVALS, judged, openings, score } from '../tools/rival_targets.mjs';
+import { CHECKS, RIOT_CHECKS, check, codeOf, engineRules, verdicts } from '../tools/evidence.mjs'; import { RIVALS, judged, openings, score } from '../tools/rival_targets.mjs';
 import { changes, compare, kinds } from '../tools/mechanics.mjs'; import { hexNumber, readHexGames } from '../tools/hex_games.mjs';
 
 const read = f => readFileSync(fileURLToPath(new URL(f, import.meta.url)), 'utf8'), evidence = JSON.parse(read('../rules/evidence.json')), rules = JSON.parse(read('../rules/set19.json')).rules;
@@ -59,8 +59,12 @@ test('two rules that rest on each other prove neither, and tidying code up chang
   const src = '  f(x) { // why\n    return x;\n  }\n  g() { return 1; }', ref = 'src/engine.js#f'; assert.equal(codeOf(ref, src), codeOf(ref, '  f(x) {\n      return x; // because\n  }\n')); assert.notEqual(codeOf(ref, src), codeOf(ref, src.replace('return x', 'return 2')));
 });
 test('every check can fail: with the rule changed, the engine no longer does what the cases say', () => {
-  const wrong = { untargetable_blocks_damage: true, shield_blocks_mana: false, durability_stacking: 'add', mana_per_attack: { ...rules.mana_per_attack.value, Caster: 8 }, caster_mana_regen: 3, assassin_reduction: 0.1, extra_precision_crit_damage: 0.2 };
+  const wrong = { untargetable_blocks_damage: true, shield_blocks_mana: false, durability_stacking: 'add', mana_per_attack: { ...rules.mana_per_attack.value, Caster: 8 }, retarget_after_cc: true, caster_mana_regen: 3, assassin_reduction: 0.1, extra_precision_crit_damage: 0.2 };
   for (const k in CHECKS) { assert.equal(check(k), null, k); assert.ok(check(k, { ...engineRules(), [k]: wrong[k] }), k); }
+});
+test("Riot's part of the foundation holds in the engine, and what the sim adds to it isn't proven by it", () => {
+  const v = verdicts(evidence.rules); for (const f of evidence.foundation) { assert.ok(f.patch && f.link && f.riot && f.sim && f.ours && f.rules.every(k => rules[k]), f.patch); if (f.ours !== 'Nothing') for (const k of f.rules) assert.ok(v[k].missing.length, k); }
+  RIOT_CHECKS.role_order(engineRules()); assert.throws(() => { for (let i = 0; i < 9; i++) RIOT_CHECKS.role_order({ ...engineRules(), targeting: 'steps_then_distance' }); });
 });
 test("the targeting rule stays open as long as another rule allows all of agrim's targets too", () => {
   const s = score(openings({ 15: 'blind_2026-12-26', 16: 'blind_2026-12-26b' }), judged()); assert.ok(s.cases >= 15); if (Object.keys(RIVALS).some(k => s[k] >= s.sim)) assert.equal(evidence.rules.targeting.settles, false);
