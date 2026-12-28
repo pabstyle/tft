@@ -1,7 +1,7 @@
 // The recordings Codex read hex by hex (games 15 and 16, December 26), for mechanics.mjs --games. Not a tool of its own.
 //
 // A unit is known by its starting hex, as in research/requests/0005: A25 is agrim's row 2, column 5, and E25 the same for the enemy, each from its own view.
-// vod-fights/<folder>/readings.json holds what was read: `units` as first handed in (0017 and 0021), and in `corrected` what 0022 changed later. What gets a row
+// vod-fights/<folder>/readings.json holds what was read: `units` as first handed in (0017 and 0021), and in `corrected` what 0022, agrim and measured frames changed later. What gets a row
 // is decided by the reading alone, before any score: a unit that couldn't be read has none, and one that could be either of two is counted apart.
 import { readFileSync, readdirSync, existsSync } from 'node:fs'; import path from 'node:path'; import { X, Y } from '../src/hex.js';
 

@@ -38,4 +38,4 @@ With a right opening, the damage at 5s isn't too high or too low overall (middle
 
 ## Claude, December 28, 2026: two units mixed up in 16's 5-1
 
-The enemy Annie (E14) has Lucian's casts, Health and exit there, and Lucian (E47) has Annie's Health. The frames and the right values are in the [Gemini trial](2026-12-27-gemini-trial.md), which is how it came up. The scores above and `readings.json` still hold the mix-up. It is two of 505 units, but nobody has checked the other fights for the same thing.
+The enemy Annie (E14) has Lucian's casts, Health and exit there, and Lucian (E47) has Annie's Health. The frames and the right values are in the [Gemini trial](2026-12-27-gemini-trial.md), which is how it came up. The scores above still hold the mix-up; `readings.json` has it under `corrected` since December 28. It is two of 505 units, but nobody has checked the other fights for the same thing.
