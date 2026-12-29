@@ -1,6 +1,6 @@
 # Which of two tied Tanks a melee unit attacks
 
-**No rule yet.** "The Tank agrim first bought later" is right in 64 of 67 new cases and has 3 clear misses. No version tried explains them without failing somewhere else. Nothing is added to the sim.
+**No rule yet.** "The Tank agrim first bought later" is right in 64 of 67 new cases and has 3 clear misses. The leading idea, further down, leaves 2 of them and still needs a new game. Nothing is added to the sim.
 
 **Cases:** three new games agrim recorded on December 29, 2026, with every tie where a melee unit of another player starts next to two of agrim's Tanks: [two_tank_ties.json](../../vod-fights/two_tank_ties.json). agrim judged whom each unit attacked. The boards, stars and the times of purchases, sales and merges were read by Claude. One clip was dropped, because agrim saw that only one of the two Tanks stood in the front row. What each idea expected was written down, outside this repo, before agrim judged. Copies, sales and merges were read afterwards, so every idea about them was fitted to known answers.
 
@@ -30,6 +30,19 @@
 | A hidden list of agrim's units, the one further back is attacked | Game 18, all 12 versions |
 
 **The hidden list:** every unit takes a place in a list. The 12 versions, written down before the log was made, are three ways to fill and close gaps (a new unit takes the first free place; it joins the end and the rest close up; it joins the end and the last one moves into the gap) times four ways to merge (the merged Tank keeps the place of its first copy, its last copy, the copy on the board, or gets a new one). Claude logged about 60 purchases, sales and merges in game 18 up to 4-6 and tried 24 orders where the stills leave the order open. Every version misses at least one of agrim's answers in every order. Ten miss only the Swain and Illaoi tie in 4-6. Because all of them fail there, games 17 and 19 weren't logged.
+
+## The leading idea (agrim, December 30)
+
+**The Tank agrim first bought later is attacked, counting from the first copy ever bought, even if it was sold again.** It is right in 65 of 67. agrim: "the rule fits too well in all the other cases for this to be something to throw it out". So it stays the leading idea, but it isn't a rule yet.
+
+- **Sold copies (agrim's idea):** in game 19 a Swain was bought at 4:48 and sold by 5:04, long before the copy that stayed. Counted from there, Swain is older than Braum, and 6-1 fits. This was found after the answer was known.
+- **Bought, not put on the board:** where the two orders differ, the one bought later was attacked. Game 17: Rell was bought first but placed after Yorick, and Yorick was attacked in all six ties. Game 18: Braum was attacked over Olaf twice and over Swain four times, though the other one was placed later. Claude read the times from stills and didn't follow every later swap.
+
+**Open exception: Illaoi in game 18, 4-6 and 5-2.** Illaoi was bought after Swain, but Swain was attacked. agrim confirmed the order: two Swains, two Illaois, Swain's upgrade, Illaoi's upgrade. agrim's idea is that an upgrade on the bench puts a Tank behind: Illaoi was upgraded there, Swain on the board. Then all 67 fit, but only these two fights test it. Illaoi was also taken off the board and put back around that upgrade, which could be the cause instead.
+
+**Tests for the next game:**
+1. Buy X, sell it, buy Y, buy X again. The leading idea says Y is attacked. Counting only copies that stayed says X.
+2. Buy A, then B. Fight with both side by side, then with B moved to the bench and back, then with B upgraded on the bench. The step where the target switches is the cause.
 
 ## What would help
 

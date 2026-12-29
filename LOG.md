@@ -2,6 +2,12 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 30, 2026
+
+**The leading idea for two tied Tanks: the one agrim first bought later is attacked** (agrim's decision to keep it)
+- Counted from the first copy ever bought, sold ones included, it is right in 65 of 67. It goes by when a Tank was bought, not when it was put on the board.
+- The two misses are one Illaoi. agrim's idea is that upgrading on the bench puts a Tank behind, but two fights can't show it. It isn't a rule until a new game tests it: [two tied Tanks](research/discussion/2026-12-29-two-tied-tanks.md).
+
 ## December 29, 2026
 
 **Which of two tied Tanks a melee unit attacks is still open** (agrim judged 67 more ties, from three new games)
