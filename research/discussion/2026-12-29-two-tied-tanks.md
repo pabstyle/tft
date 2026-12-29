@@ -43,6 +43,8 @@
 - **Upgraded on the bench, so it goes behind (agrim's idea):** it fixes both fights, because Illaoi was upgraded on the bench and Swain on the board. But it fails in game 17, 5-6: Rell was upgraded on the bench at 25:26 and Swain on the board at about 29:21, and Rell was attacked.
 - **Taken off the board and put back:** Illaoi was, but so was Rell in game 17, around that upgrade. It fails on the same fight.
 
+**Decision (agrim, December 30):** "if this is unreplicatable then we leave it at that". So no more ideas are fitted to these two fights. The same order, the older Tank upgraded first and the later one after it, came up in at least 8 other ties (Braum over Swain in game 18, Braum over Illaoi in game 19), and the later one was attacked each time. The two misses stay on record, and a new miss of this kind reopens the question.
+
 **Tests for the next game:**
 1. Buy X, sell every copy, buy Y, buy X again. The leading idea says Y is attacked. Counting only copies that stayed says X.
 2. Own A, then buy B, then buy a second A and put it on the board in place of the first. If the order belongs to the champion, B is attacked. If it belongs to the unit, A is. In these three games a newer copy was bought but never swapped in.
