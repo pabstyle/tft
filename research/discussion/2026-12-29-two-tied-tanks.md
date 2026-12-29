@@ -38,11 +38,14 @@
 - **Sold copies (agrim's idea):** in game 19 a Swain was bought at 4:48 and sold by 5:04, long before the copy that stayed. Counted from there, Swain is older than Braum, and 6-1 fits. This was found after the answer was known.
 - **Bought, not put on the board:** where the two orders differ, the one bought later was attacked. Game 17: Rell was bought first but placed after Yorick, and Yorick was attacked in all six ties. Game 18: Braum was attacked over Olaf twice and over Swain four times, though the other one was placed later. Claude read the times from stills and didn't follow every later swap.
 
-**Open exception: Illaoi in game 18, 4-6 and 5-2.** Illaoi was bought after Swain, but Swain was attacked. agrim confirmed the order: two Swains, two Illaois, Swain's upgrade, Illaoi's upgrade. agrim's idea is that an upgrade on the bench puts a Tank behind: Illaoi was upgraded there, Swain on the board. Then all 67 fit, but only these two fights test it. Illaoi was also taken off the board and put back around that upgrade, which could be the cause instead.
+**Open exception: Illaoi in game 18, 4-6 and 5-2.** Illaoi was bought after Swain, but Swain was attacked. agrim confirmed the order: two Swains, two Illaois, Swain's upgrade, Illaoi's upgrade. Nothing tried explains it.
+
+- **Upgraded on the bench, so it goes behind (agrim's idea):** it fixes both fights, because Illaoi was upgraded on the bench and Swain on the board. But it fails in game 17, 5-6: Rell was upgraded on the bench at 25:26 and Swain on the board at about 29:21, and Rell was attacked.
+- **Taken off the board and put back:** Illaoi was, but so was Rell in game 17, around that upgrade. It fails on the same fight.
 
 **Tests for the next game:**
-1. Buy X, sell it, buy Y, buy X again. The leading idea says Y is attacked. Counting only copies that stayed says X.
-2. Buy A, then B. Fight with both side by side, then with B moved to the bench and back, then with B upgraded on the bench. The step where the target switches is the cause.
+1. Buy X, sell every copy, buy Y, buy X again. The leading idea says Y is attacked. Counting only copies that stayed says X.
+2. Own A, then buy B, then buy a second A and put it on the board in place of the first. If the order belongs to the champion, B is attacked. If it belongs to the unit, A is. In these three games a newer copy was bought but never swapped in.
 
 ## What would help
 
