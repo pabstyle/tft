@@ -50,6 +50,13 @@
 
 **A list rebuilt before every fight (December 30):** agrim finds this plausible. Its simplest form, a fixed place for each champion, is ruled out: over all 145 judged ties between two Tanks, nine pairs went both ways. The order they arrived in does matter. Three pairs of agrim's own Tanks arrived in opposite orders in different games, and the later one was attacked each time: Braum and Olaf (game 14 against 18 and 19), Ekko and Taric (14 against 15), Illaoi and Swain (18, 3-1 and 3-3, against 19). For games 14 and 15 the order is the first round a Tank is on the board, read by an AI. So a rebuilt list has to read something each Tank carries from when it arrived.
 
+**A remembered place (agrim's idea, December 30):** the list is rebuilt every fight, a new Tank takes place 1 and pushes the others down, and a Tank that sat out a fight comes back at the number it had. In game 18 Swain was second to Illaoi, sat out 3-5 to 3-7 while Braum took the first place, and came back second, now above Illaoi. That gives the order agrim judged.
+
+- As it stands it fits all 67 ties, if a returning Tank is put back before any newcomers. It then fails in game 4, 3-6: Taric went through the same steps (second to Annie, sat out 2-2 while Elise joined, back at second), and agrim judged Annie attacked.
+- With one addition it fits both: Illaoi and Swain, or Annie and Taric, now hold the *same* number, and of those the one on agrim's right is attacked. No melee tie in any game clearly breaks this, though 8 older ones can't be decided. Three ties of ranged units do, as with every idea so far.
+- The addition was made after seeing these fights, and only three fights (two pairs of Tanks) need it, so it isn't evidence yet. Claude read who sat out from stills.
+- **Test:** let A and B fight together, bench the older one (A) for a whole fight in which a new Tank joins, then bring it back beside B. The one on the right should be attacked, and swapping their sides should swap the target. "First bought later" says B both times.
+
 **Decision (agrim, December 30):** "if this is unreplicatable then we leave it at that". So no more ideas are fitted to these two fights. The same order, the older Tank upgraded first and the later one after it, came up in at least 8 other ties (Braum over Swain in game 18, Braum over Illaoi in game 19), and the later one was attacked each time. The two misses stay on record, and a new miss of this kind reopens the question.
 
 **Tests for the next game:**

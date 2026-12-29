@@ -7,6 +7,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **The leading idea for two tied Tanks: the one agrim first bought later is attacked** (agrim's decision to keep it)
 - Counted from the first copy ever bought, sold ones included, it is right in 65 of 67. It goes by when a Tank was bought, not when it was put on the board.
 - The two misses are one Illaoi, and nothing tried explains them. agrim's idea that upgrading on the bench puts a Tank behind was dropped: Rell in game 17 was upgraded there and still attacked over Swain. agrim: if it can't be replicated, "we leave it at that". It isn't a rule until a new game tests it: [two tied Tanks](research/discussion/2026-12-29-two-tied-tanks.md).
+- agrim's new idea explains the Illaoi misses: the game remembers each Tank's place, and a Tank that sat out a fight comes back at its old number. It needs one addition to fit an older game, so a new game has to test it. The steps are in the same file.
 
 ## December 29, 2026
 
