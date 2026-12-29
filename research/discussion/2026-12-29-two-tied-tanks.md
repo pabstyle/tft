@@ -1,0 +1,36 @@
+# Which of two tied Tanks a melee unit attacks
+
+**No rule yet.** "The Tank agrim first bought later" is right in 64 of 67 new cases and has 3 clear misses. No version tried explains them without failing somewhere else. Nothing is added to the sim.
+
+**Cases:** three new games agrim recorded on December 29, 2026, with every tie where a melee unit of another player starts next to two of agrim's Tanks: [two_tank_ties.json](../../vod-fights/two_tank_ties.json). agrim judged whom each unit attacked. The boards, stars and the times of purchases, sales and merges were read by Claude. One clip was dropped, because agrim saw that only one of the two Tanks stood in the front row. What each idea expected was written down, outside this repo, before agrim judged. Copies, sales and merges were read afterwards, so every idea about them was fitted to known answers.
+
+## First bought later
+
+| Game | Right | |
+|---|---|---|
+| 17 | 24 of 24 | The dearer Tank only 10 of 21, so cost isn't behind it |
+| 18 | 10 of 12 | Misses: 4-6 E15 and 5-2 E14, Swain over Illaoi. In 3-1 and 3-3 it was Illaoi over Swain |
+| 19 | 30 of 31 | Miss: 6-1 E15, Braum over Swain |
+
+- All 3 misses are between two upgraded Tanks, so upgrades may matter (agrim: "it may have something to do with an upgrade override").
+- Playing away from home isn't the reason: Swain beat Illaoi at home and away in game 19.
+- The Infernal Idol was attacked over Olaf and Braum every time. It is assumed to be a Tank.
+- Many cases repeat a pair, so 67 is not 67 independent tests.
+
+## What was tried and fails
+
+| Idea | Fails on |
+|---|---|
+| Any upgrade makes a Tank new | Game 18: Illaoi was upgraded after Swain, and Swain was attacked |
+| Only an upgrade on the board does | Game 19: 25 of 31. Game 4, 3-6: Taric was upgraded on the board before the fight, and Annie was attacked |
+| The upgraded Tank counts from its first, second or last copy | Game 18: each of Illaoi's copies came after the matching one of Swain |
+| The last copy bought counts, spares included | Game 17: a spare Rell was bought before 5-1, and Yorick was attacked in 5-1, 5-2, 5-3 and 5-5 |
+| Once both are upgraded, more stars and then higher cost | 12 of the 29 older ties between two upgraded Tanks |
+| The one moved last, or put on the board last | Game 18, 4-3: Braum over Swain, who was moved after Braum. Game 17: Yorick over Rell, who was put on the board last |
+| A hidden list of agrim's units, the one further back is attacked | Game 18, all 12 versions |
+
+**The hidden list:** every unit takes a place in a list. The 12 versions, written down before the log was made, are three ways to fill and close gaps (a new unit takes the first free place; it joins the end and the rest close up; it joins the end and the last one moves into the gap) times four ways to merge (the merged Tank keeps the place of its first copy, its last copy, the copy on the board, or gets a new one). Claude logged about 60 purchases, sales and merges in game 18 up to 4-6 and tried 24 orders where the stills leave the order open. Every version misses at least one of agrim's answers in every order. Ten miss only the Swain and Illaoi tie in 4-6. Because all of them fail there, games 17 and 19 weren't logged.
+
+## What would help
+
+A game with two upgraded Tanks side by side in many rounds. Three misses are too few to choose an exact version: the next idea can fit them by luck, so any that does needs a new game before it counts.
