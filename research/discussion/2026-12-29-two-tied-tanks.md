@@ -48,6 +48,8 @@
 
 **The two misses came with a swap of sides (December 30):** agrim asked whether the wording hides the answer. "Flipped" did. In 3-1 and 3-3 Illaoi stood on agrim's right of Swain and was attacked. In 4-6 and 5-2 Swain stood on the right and was attacked. So for this pair the right one was attacked all four times, and nothing need have happened to Illaoi. Side alone is no rule: it gets 36 of 67, and six other pairs met on both sides and kept the same target. Any new test of sales, upgrades or bench trips has to keep both Tanks on the same hexes. The cleanest test is to swap only the sides between two fights.
 
+**A list rebuilt before every fight (December 30):** agrim finds this plausible. Its simplest form, a fixed place for each champion, is ruled out: over all 145 judged ties between two Tanks, nine pairs went both ways. The order they arrived in does matter. Three pairs of agrim's own Tanks arrived in opposite orders in different games, and the later one was attacked each time: Braum and Olaf (game 14 against 18 and 19), Ekko and Taric (14 against 15), Illaoi and Swain (18, 3-1 and 3-3, against 19). For games 14 and 15 the order is the first round a Tank is on the board, read by an AI. So a rebuilt list has to read something each Tank carries from when it arrived.
+
 **Decision (agrim, December 30):** "if this is unreplicatable then we leave it at that". So no more ideas are fitted to these two fights. The same order, the older Tank upgraded first and the later one after it, came up in at least 8 other ties (Braum over Swain in game 18, Braum over Illaoi in game 19), and the later one was attacked each time. The two misses stay on record, and a new miss of this kind reopens the question.
 
 **Tests for the next game:**
