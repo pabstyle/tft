@@ -46,6 +46,8 @@
 
 **The Swain that was upgraded was the second one:** agrim remembered swapping in a later Swain, and the recording shows it. The first Swain left the board at 14:13. The second went on at 17:10 and was upgraded there. The two were swapped on the bench at 15:13, which Claude checked frame by frame. Both are older than Illaoi, so this doesn't explain the misses. The 12 hidden lists were run again with this correction, and all still fail.
 
+**The two misses came with a swap of sides (December 30):** agrim asked whether the wording hides the answer. "Flipped" did. In 3-1 and 3-3 Illaoi stood on agrim's right of Swain and was attacked. In 4-6 and 5-2 Swain stood on the right and was attacked. So for this pair the right one was attacked all four times, and nothing need have happened to Illaoi. Side alone is no rule: it gets 36 of 67, and six other pairs met on both sides and kept the same target. Any new test of sales, upgrades or bench trips has to keep both Tanks on the same hexes. The cleanest test is to swap only the sides between two fights.
+
 **Decision (agrim, December 30):** "if this is unreplicatable then we leave it at that". So no more ideas are fitted to these two fights. The same order, the older Tank upgraded first and the later one after it, came up in at least 8 other ties (Braum over Swain in game 18, Braum over Illaoi in game 19), and the later one was attacked each time. The two misses stay on record, and a new miss of this kind reopens the question.
 
 **Tests for the next game:**
