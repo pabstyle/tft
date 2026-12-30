@@ -171,7 +171,8 @@ So cost and stars may look close only because they mostly go along with joining 
 - In 3 ranged ones it does choose: the straighter Tank was attacked by Zeri (3 6-5) and Jhin (14 4-6), not by Lucian (16 5-1).
 - agrim then judged the 8 others with a clip ([answers](../../vod-fights/ranged_ties_by_agrim.json)), with the expected answers written down first and the starting hexes checked by eye. The straighter Tank: 6 of 8, or 8 of 11 with the three above. The 8 are only 5 different pairs.
 - The clearest miss: agrim's Jinx on A47 faced K'Sante on E14 and Galio on E22 twice. In 5-6 she attacked Galio, in 6-1 K'Sante. So champions and hexes can't decide it, even together. Both Tanks had gone from 2 to 3 stars and Galio had other items.
-- The other miss is Jinx in 5-3. agrim named Rell, who starts further away than the two tied Tanks, and was asked to look at the shot again.
+- The other miss is Jinx in 5-3, who attacked Yorick and not Swain. agrim first said Rell, was shown the path of the shot, and corrected it: "clearly yorick".
+- In all 8 the target was one of the two tied Tanks, as the rule above says.
 
 ## Nobody in reach (11)
 
