@@ -197,7 +197,10 @@ So cost and stars may look close only because they mostly go along with joining 
 
 - **This doesn't test agrim's idea.** agrim meant it for ranged ties, in place of "in front", and not as a replacement for the melee tiebreak. Every fight in the table except the first is a melee tie. For melee it shows only that the visible order isn't the tiebreak (2 of 7).
 - For ranged ties there is one case, the one the idea was read from. In the four other ranged ties at home (3 6-5 Zeri, 14 4-5 Mel, 16 4-6 Lulu and Ziggs) at least one of the two Tanks wasn't seen appearing. So the idea is open.
-- agrim also says the reading of these clips is wrong. What exactly is still to be cleared up, so don't build on the table.
+- agrim: in the early rounds units don't load in at different times, so the melee fights in the table from stages 2 and 3 say even less.
+- **What agrim meant is batches.** They sent a clip of an older set (Set 14, round 5-1), where the visiting team clearly arrives in three groups: 5 units, 2 units about 0.8 seconds later, and 1 unit about 0.7 seconds after that (read by an AI). The groups aren't simply left to right or front to back: the last unit lands between units of the first group.
+- agrim's guess is that the new engine dropped the animation while the logic behind it may still be there. In 8 later fights with a ranged tie from our games, the whole team arrives to stay within a frame or two. The flash just before may be what is left of the batches: in 4 5-6 it shows four groups within 4 frames. That is a guess.
+- The clip shows no order of buying and no judged target, and it is another set and engine, so it is a lead and not a case.
 - The order was read by an AI, and it is what the screen shows. An order the server keeps to itself can't be seen this way.
 
 ## Nobody in reach (11)
