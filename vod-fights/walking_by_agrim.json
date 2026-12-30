@@ -1,5 +1,5 @@
 {
- "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12 and tie11 (December 31). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
+ "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11 and ways12 (December 31). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
  "units": [
   {"page": "walk11", "game": 15, "round": "3-1", "unit": "Taric", "hex": "A41", "attacks": "Annie", "note": "i think its walking towards illaoi and then kennen takes its spot, so it has to recalc (this is just my guess) and it goes to annie (who is most likely the same distance away from illaoi). its not so clear whether he retargets or is on annie from the start since he has to walk right for them both"},
   {"page": "walk11", "game": 15, "round": "3-2", "unit": "Kennen", "hex": "A45", "attacks": "Gragas", "note": "walks up taking the left path (which is closer to yorick) but im unsure if this is because that is just how units walk up in a straight line (taking leftmost path of equal hexes or if it is because he targeted yorick). gragas then takes a forward hex blocking the path to yorick and kennen then just hits gragas"},
@@ -46,7 +46,20 @@
   {"page": "tie11", "game": 14, "round": "6-1", "unit": "Galio", "hex": "E35", "attacks": "Locke", "question": "closer in a straight line or not", "note": "downright, right, and hits locke"},
   {"page": "tie11", "game": 5, "round": "2-6", "unit": "Katarina", "hex": "E45", "attacks": "Illaoi", "question": "Tank or not", "note": "downleft, left, dl dr dl dr r to hit illaoi"},
   {"page": "tie11", "game": 4, "round": "5-3", "unit": "Olaf", "hex": "E43", "attacks": "Elise", "question": "closer in a straight line or not", "note": "dl dl ul dl l dl dr to hit elise, really weird pathing. it first gets blocked by locke, and i think the dl  after the ul is just a pathing rule it has follow (like it hs to take rightmost path in case of a tie or something like that)"},
+  {"page": "ways12", "game": 5, "round": "4-6", "unit": "Braum", "hex": "A43", "attacks": "K'Sante", "question": "which of two equally short ways", "note": "ur ul, then reaches ksante"},
+  {"page": "ways12", "game": 14, "round": "4-3", "unit": "Yone", "hex": "E43", "attacks": "Locke", "question": "which of two equally short ways", "note": "dr  dr and then reaches locke"},
+  {"page": "ways12", "game": 4, "round": "3-5", "unit": "Kayn", "hex": "E43", "attacks": "Briar", "question": "which of two equally short ways", "note": "dr, and then briar walks up to him (who he targets)"},
+  {"page": "ways12", "game": 15, "round": "6-2", "unit": "Garen", "hex": "A34", "attacks": "Dr. Mundo", "question": "which of two equally short ways", "note": "ul, and then meets mundo"},
+  {"page": "ways12", "game": 14, "round": "5-3", "unit": "Kennen", "hex": "E43", "attacks": "Galio", "question": "which of two equally short ways", "note": "dr and chooses to target galio over locke (both 1 hex away)"},
+  {"page": "ways12", "game": 3, "round": "5-5", "unit": "Jax", "hex": "A44", "attacks": "Renekton", "question": "which of two equally short ways", "note": "ur ur and reaches renekton"},
+  {"page": "ways12", "game": 14, "round": "5-2", "unit": "Sett", "hex": "E41", "attacks": "Galio", "question": "which of two equally short ways", "note": "dl and reaches galio"},
+  {"page": "ways12", "game": 15, "round": "2-5", "unit": "Kennen", "hex": "E43", "attacks": "Ekko", "question": "which of two equally short ways", "note": "dr dl dl and hits ekko"},
+  {"page": "ways12", "game": 4, "round": "6-2", "unit": "Tibbers", "hex": "A36", "attacks": "Olaf", "question": "which of two equally short ways", "note": "ul and meets olaf"},
+  {"page": "ways12", "game": 14, "round": "5-2", "unit": "Kayn", "hex": "E43", "attacks": "Galio", "question": "which of two equally short ways", "note": "dr and meets galio"},
+  {"page": "ways12", "game": 5, "round": "5-1", "unit": "Braum", "hex": "A43", "attacks": "Leona", "question": "which of two equally short ways", "note": "ur ur and meets leona"},
+  {"page": "ways12", "game": 15, "round": "2-3", "unit": "Jax", "hex": "E32", "attacks": "Qiyana", "question": "which of two equally short ways", "note": "dr dl and meets qiyana"},
   {"page": "chat", "game": 14, "round": "6-1", "unit": "Galio", "hex": "E35", "note": "galio cant reach yorick because my locke takes that spot"},
-  {"page": "chat", "game": 6, "round": "6-1", "unit": "Rell", "hex": "A31", "note": "its because evelynn took her next spot and evelynns passive makes her unhityable at the start, so she has to walk around"}
+  {"page": "chat", "game": 6, "round": "6-1", "unit": "Rell", "hex": "A31", "note": "its because evelynn took her next spot and evelynns passive makes her unhityable at the start, so she has to walk around"},
+  {"page": "chat", "game": 3, "round": "4-6", "unit": "Camille", "hex": "A33", "note": "camille takes the ur hex instead of ul which i think are both three hexes away from taric. at the beginning, camille takes the ul path, but she now takes the ur path rather than just sticking to one solid rule"}
  ]
 }

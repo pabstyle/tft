@@ -8,6 +8,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim asked for critical cases, where two explanations send the unit to different hexes. They judged 12, with the expected answers written down first. Fewest steps beat the straight line 6 of 6, and units that lost their spot looked for a new enemy 4 of 4.
 - It isn't a rule yet: five older games, and one other idea (the shortest line to a free spot) loses only one of the 12. Nothing in the sim changes.
 - agrim then judged 11 ties on steps. The enemy closer in a straight line was taken 4 of 4 (two more clips couldn't be used), and with that level too, the Tank 5 of 5. That closer goes before Tank rests on one clip. Details: [whom a unit walks to](research/discussion/2026-12-31-whom-a-unit-walks-to.md).
+- Which of two equally short ways a unit takes has no fixed side. agrim saw Camille go left and then right in one walk, and of 12 first steps they judged, the best idea (left on the home player's screen) fits 8.
 
 ## December 30, 2026
 

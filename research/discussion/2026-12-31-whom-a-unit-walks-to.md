@@ -1,6 +1,6 @@
 # Whom a unit walks to when nobody is in reach
 
-By Claude, from agrim's notes on 45 melee units, and one on Rell (December 30 and 31, 2026): [walking_by_agrim.json](../../vod-fights/walking_by_agrim.json). The sim wasn't used. Nothing in it changes.
+By Claude, from agrim's notes on 57 melee units, and a few later ones (December 30 and 31, 2026): [walking_by_agrim.json](../../vod-fights/walking_by_agrim.json). The sim wasn't used. Nothing in it changes.
 
 **Hypothesis:** a unit walks to the enemy it can reach in the fewest steps. A step is one hex, onto a hex that no unit holds, up to a free hex beside the enemy. When its spot or way is taken, it works this out again and may change target. With the same number of steps it takes the enemy closer in a straight line, and if those are level too, the Tank.
 
@@ -41,4 +41,20 @@ They gave the idea, so they don't test it. In most of those clips "walks to the 
 - The moments were found with places a script read and boards an AI read.
 - All of them are from older games, and nearly all from the first 5 seconds.
 - **Closer before Tank** needs more clips than the one.
-- Which of two equally short ways a unit takes is open.
+- Which of two equally short ways a unit takes is open: see below.
+
+## Which of two equally short ways (page ways12): no fixed side
+
+agrim judged 12 first steps where a unit has two equally short ways to the same enemy and no ally wants either hex. The ideas were written down first.
+
+| Idea | Right |
+|---|---|
+| left on the home player's screen | 8 of 12 |
+| left on the unit's own player's screen | 8 of 12 |
+| left on agrim's screen | 3 of 12 |
+
+None is a rule. Before that, agrim found one unit that goes both ways in one walk: Camille in 4-6 of game 3 steps up-left first and up-right next, and each was one of two equal ways.
+
+- A script's readings of 114 such steps in games 3 to 6 and 14 (not judged) say the same: left on the home player's screen fits 86. Trying every fixed order of the six directions, in three kinds of path search, reaches 87 at most. So the side is a tendency there, and something else decides too.
+- In away fights, units starting in the back row went right on agrim's screen in all 17 of the script's steps, and in all 6 that agrim judged. At home the script has 14 left and 3 right, and agrim judged 1 left and 2 right. Noticed after the answers, so it is only a lead.
+- Does a hex count as taken while an ally walks into it, even if the ally will be gone in time? One clip suggests yes (Briar, 4-2 of game 3, at 0.5s), found after its answer was known. agrim: a unit moving out of a hex doesn't block the one behind it.
