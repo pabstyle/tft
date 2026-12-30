@@ -1,5 +1,5 @@
 {
- "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11, ways12, same8 and same20 (December 31; the last two have two units per clip). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
+ "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11, ways12, same8, same20 and same27 (December 31; the last three have two units per clip). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
  "units": [
   {"page": "walk11", "game": 15, "round": "3-1", "unit": "Taric", "hex": "A41", "attacks": "Annie", "note": "i think its walking towards illaoi and then kennen takes its spot, so it has to recalc (this is just my guess) and it goes to annie (who is most likely the same distance away from illaoi). its not so clear whether he retargets or is on annie from the start since he has to walk right for them both"},
   {"page": "walk11", "game": 15, "round": "3-2", "unit": "Kennen", "hex": "A45", "attacks": "Gragas", "note": "walks up taking the left path (which is closer to yorick) but im unsure if this is because that is just how units walk up in a straight line (taking leftmost path of equal hexes or if it is because he targeted yorick). gragas then takes a forward hex blocking the path to yorick and kennen then just hits gragas"},
@@ -89,6 +89,33 @@
   {"page": "same20", "game": 3, "round": "6-5", "unit": "Ekko / Evelynn", "hex": "E22 / E23", "question": "who gets the hex both want", "note": "evelynn teleports so this isnt a valid case"},
   {"page": "same20", "game": 15, "round": "5-3", "unit": "Mordekaiser / Tibbers", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "Mordekaiser"},
   {"page": "same20", "game": 15, "round": "5-6", "unit": "Smeech / Nunu & Willump", "hex": "E36 / E37", "question": "who gets the hex both want", "note": "nunu is unique because he can go through units"},
-  {"page": "same20", "game": 14, "round": "4-2", "unit": "Olaf / Renekton", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "olaf"}
+  {"page": "same20", "game": 14, "round": "4-2", "unit": "Olaf / Renekton", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "olaf"},
+  {"page": "same27", "game": 14, "round": "6-1", "unit": "Galio / K'Sante", "hex": "E35 / E36", "question": "who gets the hex both want", "note": "K'Sante"},
+  {"page": "same27", "game": 6, "round": "3-6", "unit": "Elise / K'Sante", "hex": "A24 / E15", "question": "who gets the hex both want", "note": "K'Sante"},
+  {"page": "same27", "game": 15, "round": "5-6", "unit": "Olaf / Viego", "hex": "A42 / A43", "question": "who gets the hex both want", "note": "NEITHER go for that hex"},
+  {"page": "same27", "game": 4, "round": "3-1", "unit": "Annie / Taric", "hex": "E22 / E33", "question": "who gets the hex both want", "note": "not clear if they contest"},
+  {"page": "same27", "game": 3, "round": "4-2", "unit": "Ekko / Galio", "hex": "E44 / E45", "question": "who gets the hex both want", "note": "kennen and galio claim both of ekko's forward hexes"},
+  {"page": "same27", "game": 15, "round": "6-1", "unit": "Mordekaiser / Nasus", "hex": "A26 / E11", "question": "who gets the hex both want", "note": "Nasus"},
+  {"page": "same27", "game": 5, "round": "4-2", "unit": "K'Sante / Taric", "hex": "E16 / E17", "question": "who gets the hex both want", "note": "no conest"},
+  {"page": "same27", "game": 6, "round": "5-1", "unit": "Lee Sin / Nasus", "hex": "A26 / E11", "question": "who gets the hex both want", "note": "Nasus"},
+  {"page": "same27", "game": 14, "round": "6-2", "unit": "Swain / Smeech", "hex": "A32 / A33", "question": "who gets the hex both want", "note": "dunno if contest"},
+  {"page": "same27", "game": 5, "round": "3-1", "unit": "Elise / Ekko", "hex": "A25 / E12", "question": "who gets the hex both want", "note": "Ekko"},
+  {"page": "same27", "game": 6, "round": "5-6", "unit": "Rell / Leona", "hex": "A31 / A32", "question": "who gets the hex both want", "note": "leona"},
+  {"page": "same27", "game": 15, "round": "6-2", "unit": "Mordekaiser / Lillia", "hex": "A26 / E12", "question": "who gets the hex both want", "note": "Lillia"},
+  {"page": "same27", "game": 4, "round": "5-5", "unit": "K'Sante / Yorick", "hex": "A24 / E15", "question": "who gets the hex both want", "note": "Yorick"},
+  {"page": "same27", "game": 3, "round": "6-1", "unit": "Qiyana / K'Sante", "hex": "E42 / E43", "question": "who gets the hex both want", "note": "unclear if contest"},
+  {"page": "same27", "game": 16, "round": "6-2", "unit": "Taric / Infernal Idol", "hex": "A24 / E13", "question": "who gets the hex both want", "note": "Infernal Idol"},
+  {"page": "same27", "game": 5, "round": "4-3", "unit": "Kayn / Yone", "hex": "E37 / E46", "question": "who gets the hex both want", "note": "no contest"},
+  {"page": "same27", "game": 15, "round": "4-5", "unit": "Akali (True Damage) / Tibbers", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "Akali (True Damage)"},
+  {"page": "same27", "game": 3, "round": "3-3", "unit": "Infernal Idol / Olaf", "hex": "A34 / A35", "question": "who gets the hex both want", "note": "olaf and camille with both forward hexes of infernal idol."},
+  {"page": "same27", "game": 6, "round": "4-1", "unit": "Illaoi / Renekton", "hex": "A24 / E15", "question": "who gets the hex both want", "note": "Renekton"},
+  {"page": "same27", "game": 14, "round": "6-6", "unit": "Galio / K'Sante", "hex": "E35 / E36", "question": "who gets the hex both want", "note": "unclear if there is a contest"},
+  {"page": "same27", "game": 3, "round": "5-5", "unit": "Vi / Galio", "hex": "A13 / A23", "question": "who gets the hex both want", "note": "Vi"},
+  {"page": "same27", "game": 15, "round": "5-6", "unit": "Mordekaiser / Galio", "hex": "A26 / E11", "question": "who gets the hex both want", "note": "Galio"},
+  {"page": "same27", "game": 6, "round": "5-3", "unit": "Swain / Garen", "hex": "E33 / E34", "question": "who gets the hex both want", "note": "unclear if contest"},
+  {"page": "same27", "game": 5, "round": "3-2", "unit": "Illaoi / Illaoi", "hex": "A15 / E22", "question": "who gets the hex both want", "note": "my illaoi"},
+  {"page": "same27", "game": 4, "round": "5-6", "unit": "Zac / Taric", "hex": "E24 / E33", "question": "who gets the hex both want", "note": "neither"},
+  {"page": "same27", "game": 3, "round": "4-2", "unit": "Olaf / Camille", "hex": "A32 / A33", "question": "who gets the hex both want", "note": "cant tell if contested"},
+  {"page": "same27", "game": 15, "round": "6-5", "unit": "Mordekaiser / Dr. Mundo", "hex": "A26 / E12", "question": "who gets the hex both want", "note": "mundo", "general_note": "the with the same row tests is that i cant tell you confidently \"this unit won\"  because it is just as plausible that they didnt want that hex (for ex if ul for unit a is the one being \"contested\" and  it goes ur, i have no way of knowing if it went ur because it lost the ul fight or if it was just always going to go ur). its most clear when one unit is forced to take a longer path because they lost the hex, because then it is clear that they needed the hex for the shortest path and so there really was a contest there"}
  ]
 }

@@ -88,3 +88,46 @@ None is a rule. Before that, agrim found one unit that goes both ways in one wal
 - 7 of the 9 in different rows are between one of agrim's units and an opponent's. The same order holds there, whoever's arena it is.
 - In 5 clips they didn't contest it. In 2 the pair doesn't count: Evelynn teleports, and Nunu walks through units (both agrim).
 - Open: how a unit picks when others move at the same moment. Viego (6-1 of game 15) takes a hex Garen is only just leaving, as Briar did with Shyvana's. But Nasus (4-6 of game 14, noticed by agrim) loses one hex to Galio and then the next to K'Sante, though he is further right than K'Sante. That fits asking for one hex at a time, and not picking in turn.
+
+### 27 more, and agrim's test for a real contest (page same27)
+
+agrim judged 27 more starts and named a winner in 16, all 16 as expected (written down first). In the other 11 they saw no contest or couldn't tell. 10 of the 27 are from games 14 to 16.
+
+agrim then set the test that counts from here on: "its most clear when one unit is forced to take a longer path because they lost the hex, because then it is clear that they needed the hex for the shortest path and so there really was a contest there". A loser with another way just as short may never have wanted the hex.
+
+So all judged contests of the three pages were counted again. One counts only if the loser's fewest steps to **any** enemy go up without the hex, also when the hexes of units that walk off count as free. 22 of 33 pass, and this replaces the counts above:
+
+| Who gets it | Right |
+|---|---|
+| In different rows: the row nearer the middle | 14 of 14 (12 between enemies) |
+| In one row: further right on their own player's screen | 8 of 8 (all allies) |
+| In one row: further right on the home player's screen | 5 of 8 |
+| In one row: further right on agrim's screen | 5 of 8 |
+
+- This test was made after the answers were known, but it uses no idea about who wins.
+- Two units in equally near rows of opposite sides haven't been judged.
+
+| Fight | Hex | Got it | Lost it | Loser's steps with or without it | |
+|---|---|---|---|---|---|
+| 4 3-6 | E16 | Elise E26 | Olaf E25 | 1 or 2 | one row, allies |
+| 4 5-3 | E13 | Rell E23 | Swain E22 | 1 or 2 | one row, allies |
+| 6 5-2 | A14 | Illaoi A24 | Galio A23 | 1 or 2 | one row, allies |
+| 6 5-3 | A14 | Illaoi A24 | Galio A23 | 1 or 2 | one row, allies |
+| 6 5-6 | A21 | Leona A32 | Rell A31 | 2 or 3 | one row, allies |
+| 14 6-1 | A22 | Smeech A33 | Swain A32 | 2 or 3 | one row, allies |
+| 14 6-3 | E25 | K'Sante E36 | Galio E35 | 2 or 3 | one row, allies |
+| 15 5-6 | A32 | Olaf A42 | Rell A41 | 3 or 4 | one row, allies |
+| 3 5-5 | A14 | Vi A13 | Galio A23 | 2 or 3 | different rows, allies |
+| 4 5-5 | A14 | Yorick E15 | K'Sante A24 | 1 or 2 | different rows, enemies |
+| 5 3-1 | A16 | Ekko E12 | Elise A25 | 1 or 2 | different rows, enemies |
+| 5 3-2 | E13 | Illaoi A15 | Illaoi E22 | 1 or 2 | different rows, enemies |
+| 6 3-6 | A14 | K'Sante E15 | Elise A24 | 1 or 2 | different rows, enemies |
+| 6 4-1 | A14 | Renekton E15 | Illaoi A24 | 1 or 2 | different rows, enemies |
+| 14 3-3 | E14 | Taric A15 | Galio E24 | 1 or 2 | different rows, enemies |
+| 14 3-5 | E13 | Illaoi A16 | Annie E23 | 1 or 2 | different rows, enemies |
+| 14 4-2 | E13 | Olaf A16 | Renekton E23 | 1 or 2 | different rows, enemies |
+| 14 7-1 | A15 | Locke A16 | Smeech A24 | 1 or 2 | different rows, allies |
+| 15 3-5 | E13 | Qiyana A16 | Swain E23 | 1 or 2 | different rows, enemies |
+| 15 4-5 | E13 | Akali (True Damage) A16 | Tibbers E23 | 1 or 2 | different rows, enemies |
+| 15 5-3 | E13 | Mordekaiser A16 | Tibbers E23 | 1 or 2 | different rows, enemies |
+| 16 6-2 | A15 | Infernal Idol E13 | Taric A24 | 1 or 2 | different rows, enemies |
