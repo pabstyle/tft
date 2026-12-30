@@ -6,7 +6,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **A hypothesis for whom a unit walks to when nobody is in reach: the enemy it can reach in the fewest steps, going round other units, worked out again when its spot is taken**
 - agrim asked for critical cases, where two explanations send the unit to different hexes. They judged 12, with the expected answers written down first. Fewest steps beat the straight line 6 of 6, and units that lost their spot looked for a new enemy 4 of 4.
-- It isn't a rule yet: five older games, and one other idea (the shortest line to a free spot) loses only one of the 12. What breaks a tie on steps is open. Nothing in the sim changes. Details: [whom a unit walks to](research/discussion/2026-12-31-whom-a-unit-walks-to.md).
+- It isn't a rule yet: five older games, and one other idea (the shortest line to a free spot) loses only one of the 12. Nothing in the sim changes.
+- agrim then judged 11 ties on steps. The enemy closer in a straight line was taken 4 of 4 (two more clips couldn't be used), and with that level too, the Tank 5 of 5. That closer goes before Tank rests on one clip. Details: [whom a unit walks to](research/discussion/2026-12-31-whom-a-unit-walks-to.md).
 
 ## December 30, 2026
 

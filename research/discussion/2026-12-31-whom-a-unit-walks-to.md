@@ -1,8 +1,8 @@
 # Whom a unit walks to when nobody is in reach
 
-By Claude, from agrim's notes on 34 melee units, and one on Rell (December 30 and 31, 2026): [walking_by_agrim.json](../../vod-fights/walking_by_agrim.json). The sim wasn't used. Nothing in it changes.
+By Claude, from agrim's notes on 45 melee units, and one on Rell (December 30 and 31, 2026): [walking_by_agrim.json](../../vod-fights/walking_by_agrim.json). The sim wasn't used. Nothing in it changes.
 
-**Hypothesis:** a unit walks to the enemy it can reach in the fewest steps. A step is one hex, onto a hex that no unit holds, up to a free hex beside the enemy. When its spot or way is taken, it works this out again and may change target.
+**Hypothesis:** a unit walks to the enemy it can reach in the fewest steps. A step is one hex, onto a hex that no unit holds, up to a free hex beside the enemy. When its spot or way is taken, it works this out again and may change target. With the same number of steps it takes the enemy closer in a straight line, and if those are level too, the Tank.
 
 This is not a rule yet. See "What is weak".
 
@@ -14,11 +14,22 @@ agrim asked for "critical cases where there is a binary between two potential ex
 |---|---|---|
 | Fewest steps | Closest in a straight line | Fewest steps 6 of 6 |
 | Looks again when its spot is taken | Keeps its target and walks round | Looks again 4 of 4 |
-| A Tank first when the steps are equal | Being a Tank doesn't matter | The Tank 2 of 2, but see below |
+| A Tank first when the steps are equal | Being a Tank doesn't matter | The Tank 2 of 2 |
 
-- **Tanks don't come first.** In game 16 (5-2, 5-3 and 5-6), two Olafs and an Infernal Idol went for Ziggs over Annie, a Tank, with the same number of steps. It is one opponent with almost the same board each time.
 - **A unit that can't be hit still blocks its hex**, and nobody walks to it. That is agrim's explanation of Rell in 6-1 of game 6, where Evelynn stood on Rell's next spot.
 - **Turning with nothing in the way** never came up: in none of the 982 steps would it have changed the direction.
+
+## Ties on steps (page tie11)
+
+Eleven units with two enemies the same number of steps away, in different directions. The expected answers were written down first again.
+
+| Question | agrim's notes |
+|---|---|
+| Is the one closer in a straight line taken? | 4 of 4 that can be used |
+| Level on both, is the Tank taken? | 5 of 5, and Qiyana in 6-1 of game 6 makes 6 |
+
+- **Two of the six straight-line clips can't be used.** Mordekaiser in 4-6 of game 4 had Rapid Firecannon, so 2 range (agrim). Galio in 6-1 of game 14 went away from the closest, Olaf, but K'Sante beside him set off at the same moment for the only hex on the 3-step way to Olaf. That was found after the answer, so it explains the clip and proves nothing.
+- **Closer before Tank rests on one clip:** Olaf in 5-2 of game 16 took Ziggs over Annie, a Tank, who was as many steps away but further in a straight line. The same choice in 5-3 and 5-6 is no tie: a teammate took the spot beside Annie at the first step, which left her further away.
 
 ## The first two pages (walk11, walk12)
 
@@ -28,5 +39,6 @@ They gave the idea, so they don't test it. In most of those clips "walks to the 
 
 - **Another idea nearly fits:** the shortest straight line to a free hex beside an enemy. It loses only Briar in 4-2 of game 3. No other unit in the 982 steps separates the two.
 - The moments were found with places a script read and boards an AI read.
-- All of them are from older games, and only the first 5 seconds.
-- **Which enemy it takes when two are equally many steps away** is open.
+- All of them are from older games, and nearly all from the first 5 seconds.
+- **Closer before Tank** needs more clips than the one.
+- Which of two equally short ways a unit takes is open.
