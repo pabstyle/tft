@@ -176,3 +176,5 @@ Nine moments in games 3, 4, 5 and 14, found in places a script read. What each i
 - These five aren't in the counts for first steps.
 
 **Nothing new for three other questions.** The start of every fight in games 2 to 6, 14 to 19, 21 and the four of December 27 was searched. No ranged unit had a Tank between 0.39 and 0.54 further than the closest enemy. No further opening has an Assassin level with someone who is neither a Tank nor an Assassin. No melee start tests closer before Tank.
+
+**Walking speed.** agrim noticed by themselves, in 4 3-6, that Briar moves "noticeably faster than elise". They start side by side and walk the same way. Followed by their Health bars, Briar (an Assassin) needs 19 frames for the second hex and Elise (a Tank) 25, at 60 frames a second. `node tools/walk_speed.mjs --champions` reads Fighters and Assassins at about 690 and everyone else at about 510. No Tank with 20 or more readings is outside 495 to 519, so the role seems to decide and not the champion. The clip is one of those the script had read before.
