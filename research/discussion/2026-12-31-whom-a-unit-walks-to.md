@@ -157,17 +157,21 @@ It adds little: the same two units stood on the same two hexes in 5-2 and 5-3 of
 
 An ID handed out when a unit is bought would let the older unit win every time, or the newer one every time. Same-row contests between allies where the boards show which of the two came first:
 
-| Fight | Got the hex | Lost it | Who was on the team first |
+| Fight | Got the hex | Lost it | Who came first |
 |---|---|---|---|
-| 6 5-2, 5-3, 5-5 | Illaoi (since 3-1) | Galio (since 4-5, bought in 4-2) | the winner |
-| 6 5-6 | Leona (since 3-1) | Rell (since 5-6) | the winner |
-| 14 6-1 | Smeech (since 6-1) | Swain (since 3-5) | the loser |
-| 6 3-5, weaker | Jax (since 3-2) | Illaoi (since 3-1) | the loser |
+| 6 5-2, 5-3, 5-5 | Illaoi (bought at 518 s) | Galio (1115 s) | the winner |
+| 6 5-6 | Leona (573 s) | Rell (1706 s) | the winner |
+| 15 5-6 | Olaf (by 1391 s at the latest) | Rell (1418 s) | the winner |
+| 14 6-1 | Smeech (1768 s) | Swain (571 s) | the loser |
+| 6 3-5, weaker | Jax (665 s) | Illaoi (518 s) | the loser |
 | 14 4-6, opponents, weaker | Galio (not there in 2-6) | Nasus (there in 2-6) | the loser |
 
-- **Speed may explain two rows** (agrim: "we know smeech is faster"). Smeech and Jax aren't Tanks and may be faster than the Tank they beat. agrim is reading the Smeech clip again. Without those two, "older wins" fits every row on agrim's own team, and only the weak Galio and Nasus row speaks against it. So an ID isn't ruled out.
-- With all rows counted, neither direction fits, and "further right on their own player's screen" does. The two weaker rows don't pass agrim's test for a real contest.
-- The order is the first recorded round on the board, so a unit that sat on the bench first could change a row. If Smeech was bought before 3-5, the first three rows would all fit "older wins". The other pairs don't show who came first.
+Claude read the seconds from the shop with a script and by eye; agrim hasn't checked them. The script can miss a purchase, but only an earlier copy of Smeech, Rell or Galio would change a row.
+
+- **Neither "older wins" nor "newer wins" fits alone.** On agrim's own team the older unit won three pairs and the newer one two. "Further right on their own player's screen" fits all five.
+- **One mixed idea also fits all five: the faster unit first, then the older one** (agrim: "we know smeech is faster"). Smeech and Jax are the two newer winners, and neither is a Tank; in the other three pairs both are Tanks. It was put together after the results, so it needs a new test. agrim is reading the Smeech clip again, so what Claude saw there is not written here.
+- In 3-5 of game 6 it wasn't a race to the hex: Jax and Illaoi start in the same frame, and Illaoi turns away two frames later, when Jax is still far from it (Claude's reading). That rules out "whoever arrives first" there, not "the faster one chooses first".
+- **The test that separates them:** ranged units on A13 and A15, A14 empty, two melee units on A23 and A24. With the older Tank on the left, position says the right one gets A14 and an ID says the left one. With a Fighter on the left and a Tank on the right, position says the Tank and "faster first" the Fighter. The recordings used so far hold no two Tanks with the older one on the left, and no Fighter on the left of a Tank, that pass agrim's test.
 - An ID can't replace the row rule either, unless the unit nearer the middle happened to have the right ID in all 37. It could still settle something that position leaves open.
 
 ## After the first step (page recheck9)
