@@ -10,7 +10,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim then judged 11 ties on steps. The enemy closer in a straight line was taken 4 of 4 (two more clips couldn't be used), and with that level too, the Tank 5 of 5. That closer goes before Tank rests on one clip. Details: [whom a unit walks to](research/discussion/2026-12-31-whom-a-unit-walks-to.md).
 - Which of two equally short ways a unit takes has no fixed side. agrim saw Camille go left and then right in one walk, and of 12 first steps they judged, the best idea (left on the home player's screen) fits 8.
 - When two allies in a row want the same hex, the one further right on their own player's screen got it in all 5 contests agrim judged. A script had read the same from older games. In 20 more clips, 19 of them from games the idea didn't come from, all 13 contests fit as well, 9 of them between different rows, where the row nearer the middle goes first. agrim also settled that a hex is taken from the moment a unit sets off for it.
-- agrim judged 27 more and set a stricter test: a contest counts only if the loser needed the hex, so that losing it made its path longer. Of all the contests judged so far 22 pass, and the order holds in all 22: 14 of 14 in different rows and 8 of 8 in one row. This replaces the counts above.
+- agrim judged 27 more, and all 16 contests in them fit. In different rows that makes 22 of 22. For one row agrim set a stricter test: it counts only if the loser needed the hex, so that losing it made its path longer. 8 same-row contests pass, and all 8 fit.
 
 ## December 30, 2026
 

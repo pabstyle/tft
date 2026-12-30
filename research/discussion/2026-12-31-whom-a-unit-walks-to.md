@@ -93,9 +93,11 @@ None is a rule. Before that, agrim found one unit that goes both ways in one wal
 
 agrim judged 27 more starts and named a winner in 16, all 16 as expected (written down first). In the other 11 they saw no contest or couldn't tell. 10 of the 27 are from games 14 to 16.
 
-agrim then set the test that counts from here on: "its most clear when one unit is forced to take a longer path because they lost the hex, because then it is clear that they needed the hex for the shortest path and so there really was a contest there". A loser with another way just as short may never have wanted the hex.
+agrim's doubt about the same-row clips: "it is just as plausible that they didnt want that hex". What makes one clear: "its most clear when one unit is forced to take a longer path because they lost the hex, because then it is clear that they needed the hex for the shortest path and so there really was a contest there". A loser with another way just as short may never have wanted the hex.
 
-So all judged contests of the three pages were counted again. One counts only if the loser's fewest steps to **any** enemy go up without the hex, also when the hexes of units that walk off count as free. 22 of 34 pass, and this replaces the counts above. The other 12 went as expected too (22 of 22 in different rows, 12 of 12 in one row with them), but are weaker proof:
+agrim meant this for same row only ("my point was about same row"). Claude also applied it to different rows, because the same doubt can arise there. So for different rows the full count is 22 of 22, all judged by agrim, and the stricter count below is Claude's.
+
+All judged contests of the three pages were counted again. One counts only if the loser's fewest steps to **any** enemy go up without the hex, also when the hexes of units that walk off count as free. 22 of 34 pass, and this replaces the counts above. The other 12 went as expected too (22 of 22 in different rows, 12 of 12 in one row with them), but are weaker proof:
 
 | Who gets it | Right |
 |---|---|
