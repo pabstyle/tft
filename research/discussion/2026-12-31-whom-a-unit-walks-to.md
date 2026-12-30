@@ -95,7 +95,7 @@ agrim judged 27 more starts and named a winner in 16, all 16 as expected (writte
 
 agrim then set the test that counts from here on: "its most clear when one unit is forced to take a longer path because they lost the hex, because then it is clear that they needed the hex for the shortest path and so there really was a contest there". A loser with another way just as short may never have wanted the hex.
 
-So all judged contests of the three pages were counted again. One counts only if the loser's fewest steps to **any** enemy go up without the hex, also when the hexes of units that walk off count as free. 22 of 33 pass, and this replaces the counts above:
+So all judged contests of the three pages were counted again. One counts only if the loser's fewest steps to **any** enemy go up without the hex, also when the hexes of units that walk off count as free. 22 of 34 pass, and this replaces the counts above. The other 12 went as expected too (22 of 22 in different rows, 12 of 12 in one row with them), but are weaker proof:
 
 | Who gets it | Right |
 |---|---|
