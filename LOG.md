@@ -11,6 +11,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - Which of two equally short ways a unit takes has no fixed side. agrim saw Camille go left and then right in one walk, and of 12 first steps they judged, the best idea (left on the home player's screen) fits 8.
 - When two allies in a row want the same hex, the one further right on their own player's screen got it in all 5 contests agrim judged. A script had read the same from older games. In 20 more clips, 19 of them from games the idea didn't come from, all 13 contests fit as well, 9 of them between different rows, where the row nearer the middle goes first. agrim also settled that a hex is taken from the moment a unit sets off for it.
 - agrim judged 27 more, and all 16 contests in them fit. In different rows that makes 22 of 22. For one row agrim set a stricter test: it counts only if the loser needed the hex, so that losing it made its path longer. 8 same-row contests pass, and all 8 fit.
+- 20 more from the four December 27 games, picked so that both units need the hex. 17 count and all fit, which makes 37 of 37 in different rows and 10 of 10 in one row. Three were left out because a script read a hex wrong, which agrim spotted. Same row needs more cases, so a test game was suggested.
 
 ## December 30, 2026
 

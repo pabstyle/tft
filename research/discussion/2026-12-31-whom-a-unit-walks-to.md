@@ -133,3 +133,16 @@ All judged contests of the three pages were counted again. One counts only if th
 | 15 4-5 | E13 | Akali (True Damage) A16 | Tibbers E23 | 1 or 2 | different rows, enemies |
 | 15 5-3 | E13 | Mordekaiser A16 | Tibbers E23 | 1 or 2 | different rows, enemies |
 | 16 6-2 | A15 | Infernal Idol E13 | Taric A24 | 1 or 2 | different rows, enemies |
+
+### 20 where both units need the hex (page need20)
+
+From the four games of December 27, which hadn't been used for this. In each clip both units need more steps without the hex. The expected answers were written down first. agrim named a winner in 18, all 18 as expected.
+
+| Who gets it | Right here | With the earlier pages |
+|---|---|---|
+| In different rows: the row nearer the middle | 15 of 15 | 37 of 37 |
+| In one row, by agrim's test: further right on their own player's screen | 2 of 2 | 10 of 10 |
+
+- Three clips are left out, because a script read a hex wrong. The Infernal Idol is taller than the others, so its Health bar sits higher and it was read one row too near the middle (agrim, on 6-5 of the fourth game). Its place in 6-1 has the same error, found after agrim's note, so Olaf had no rival there. agrim also saw that Olaf in 5-1 of the third game isn't on E15.
+- The 15 aren't 15 different set-ups: Taric on the same hex against Swain or Illaoi is four of them.
+- A page of 15 more same-row pairs was dropped. Only one of the two needed the hex there, and agrim showed on the first clip why that proves nothing: "how do you know that taric wasnt always just going to go dl?"
