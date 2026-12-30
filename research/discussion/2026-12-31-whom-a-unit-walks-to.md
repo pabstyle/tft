@@ -70,6 +70,21 @@ None is a rule. Before that, agrim found one unit that goes both ways in one wal
 | further right on agrim's screen | 3 of 5 |
 
 - Camille over Olaf (4-6 of game 3) fits the first idea too, but was known before.
-- The idea isn't new. It came from Tocker's Trials and a script's readings of older games, these two among them (`sim/STATUS.md`). All 5 are among the script's 19 cases, so they confirm its readings and don't add new ones. Game 14 wasn't used to find the idea, and agrim hasn't judged its contests yet.
-- For neighbours, "further right" is the same as "the one that steps forward and left". Which row goes first isn't tested here.
+- The idea isn't new. It came from Tocker's Trials and a script's readings of older games, these two among them (`sim/STATUS.md`). All 5 are among the script's 19 cases, so they confirm its readings and don't add new ones.
+- For neighbours, "further right" is the same as "the one that steps forward and left". Which row goes first is tested on the next page.
 - Of the other three, one is Briar (4-3 of game 4), who steps onto the hex Shyvana leaves at that moment, and two are pairs of ranged units.
+
+### 20 more, from games the idea didn't come from (page same20)
+
+19 clips are from games 14 to 16. The expected answers were written down first, though a script had read game 14's paths before. agrim saw 13 contests, and all 13 went as expected.
+
+| Who gets it | Right here | With same8 |
+|---|---|---|
+| In different rows: the row nearer the middle | 9 of 9 | 9 of 9 |
+| In one row: further right on their own player's screen | 4 of 4 | 9 of 9 |
+| In one row: further right on the home player's screen | 1 of 4 | 5 of 9 |
+| In one row: further right on agrim's screen | 2 of 4 | 5 of 9 |
+
+- 7 of the 9 in different rows are between one of agrim's units and an opponent's. The same order holds there, whoever's arena it is.
+- In 5 clips they didn't contest it. In 2 the pair doesn't count: Evelynn teleports, and Nunu walks through units (both agrim).
+- Open: how a unit picks when others move at the same moment. Viego (6-1 of game 15) takes a hex Garen is only just leaving, as Briar did with Shyvana's. But Nasus (4-6 of game 14, noticed by agrim) loses one hex to Galio and then the next to K'Sante, though he is further right than K'Sante. That fits asking for one hex at a time, and not picking in turn.

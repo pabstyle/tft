@@ -1,5 +1,5 @@
 {
- "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11, ways12 and same8 (December 31; same8 has two allies per clip). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
+ "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11, ways12, same8 and same20 (December 31; the last two have two units per clip). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
  "units": [
   {"page": "walk11", "game": 15, "round": "3-1", "unit": "Taric", "hex": "A41", "attacks": "Annie", "note": "i think its walking towards illaoi and then kennen takes its spot, so it has to recalc (this is just my guess) and it goes to annie (who is most likely the same distance away from illaoi). its not so clear whether he retargets or is on annie from the start since he has to walk right for them both"},
   {"page": "walk11", "game": 15, "round": "3-2", "unit": "Kennen", "hex": "A45", "attacks": "Gragas", "note": "walks up taking the left path (which is closer to yorick) but im unsure if this is because that is just how units walk up in a straight line (taking leftmost path of equal hexes or if it is because he targeted yorick). gragas then takes a forward hex blocking the path to yorick and kennen then just hits gragas"},
@@ -69,6 +69,26 @@
   {"page": "same8", "game": 16, "round": "3-5", "unit": "Yunara / Jinx", "hex": "E46 / E47", "question": "who gets the hex both want", "note": "dont think they contest"},
   {"page": "same8", "game": 6, "round": "5-3", "unit": "Galio / Illaoi", "hex": "A23 / A24", "question": "who gets the hex both want", "note": "illaoi"},
   {"page": "same8", "game": 4, "round": "5-2", "unit": "Miss Fortune / Jinx", "hex": "A46 / A47", "question": "who gets the hex both want", "note": "they dont contest"},
-  {"page": "chat", "unit": "any", "note": "im 99 % sure that if an ally is walking into a hex then it counts as taken. because two units cannot occupy the same hex, and units never ever ever half walk into a hex and then go back. they always make a decision before entering the hex"}
+  {"page": "chat", "unit": "any", "note": "im 99 % sure that if an ally is walking into a hex then it counts as taken. because two units cannot occupy the same hex, and units never ever ever half walk into a hex and then go back. they always make a decision before entering the hex"},
+  {"page": "same20", "game": 15, "round": "5-3", "unit": "Olaf / Viego", "hex": "A42 / A43", "question": "who gets the hex both want", "note": "dont think they contest"},
+  {"page": "same20", "game": 14, "round": "3-3", "unit": "Taric / Galio", "hex": "A15 / E24", "question": "who gets the hex both want", "note": "Taric"},
+  {"page": "same20", "game": 14, "round": "6-3", "unit": "Galio / K'Sante", "hex": "E35 / E36", "question": "who gets the hex both want", "note": "K'Sante"},
+  {"page": "same20", "game": 15, "round": "3-2", "unit": "Kennen / Ekko", "hex": "A45 / A46", "question": "who gets the hex both want", "note": "dont think they conetst"},
+  {"page": "same20", "game": 15, "round": "5-6", "unit": "Mordekaiser / Leona", "hex": "A26 / E12", "question": "who gets the hex both want", "note": "Leona"},
+  {"page": "same20", "game": 14, "round": "4-6", "unit": "Nasus / Galio", "hex": "E43 / E44", "question": "who gets the hex both want", "note": "galio, but i think nasus also loses the batle for the hex to the right of that one with ksante"},
+  {"page": "same20", "game": 14, "round": "7-1", "unit": "Locke / Smeech", "hex": "A16 / A24", "question": "who gets the hex both want", "note": "locke"},
+  {"page": "same20", "game": 15, "round": "6-6", "unit": "Nasus / Kennen", "hex": "E16 / E17", "question": "who gets the hex both want", "note": "dont htink they contest"},
+  {"page": "same20", "game": 14, "round": "3-5", "unit": "Illaoi / Annie", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "illaoi"},
+  {"page": "same20", "game": 14, "round": "6-1", "unit": "Swain / Smeech", "hex": "A32 / A33", "question": "who gets the hex both want", "note": "smeech"},
+  {"page": "same20", "game": 15, "round": "5-6", "unit": "Rell / Olaf", "hex": "A41 / A42", "question": "who gets the hex both want", "note": "olaf"},
+  {"page": "same20", "game": 15, "round": "3-5", "unit": "Qiyana / Swain", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "qiyana"},
+  {"page": "same20", "game": 14, "round": "6-6", "unit": "Nasus / Smeech", "hex": "E32 / E33", "question": "who gets the hex both want", "note": "dont think tis contested"},
+  {"page": "same20", "game": 14, "round": "3-3", "unit": "Amumu / Kayn", "hex": "E17 / E25", "question": "who gets the hex both want", "note": "amumu"},
+  {"page": "same20", "game": 15, "round": "6-1", "unit": "Olaf / Viego", "hex": "A42 / A43", "question": "who gets the hex both want", "note": "neither go to that hex"},
+  {"page": "same20", "game": 16, "round": "5-1", "unit": "Taric / Galio", "hex": "A22 / E17", "question": "who gets the hex both want", "note": "galio"},
+  {"page": "same20", "game": 3, "round": "6-5", "unit": "Ekko / Evelynn", "hex": "E22 / E23", "question": "who gets the hex both want", "note": "evelynn teleports so this isnt a valid case"},
+  {"page": "same20", "game": 15, "round": "5-3", "unit": "Mordekaiser / Tibbers", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "Mordekaiser"},
+  {"page": "same20", "game": 15, "round": "5-6", "unit": "Smeech / Nunu & Willump", "hex": "E36 / E37", "question": "who gets the hex both want", "note": "nunu is unique because he can go through units"},
+  {"page": "same20", "game": 14, "round": "4-2", "unit": "Olaf / Renekton", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "olaf"}
  ]
 }
