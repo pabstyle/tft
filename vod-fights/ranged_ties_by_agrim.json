@@ -5,6 +5,6 @@
   {"n": 4, "game": 6, "round": "4-5", "unit": "Mel", "hex": "E46", "target": "A23", "tied": ["A15", "A23"], "straighter": "A23"},
   {"n": 5, "game": 4, "round": "5-3", "unit": "Jinx", "hex": "A47", "target": "E14", "tied": ["E14", "E22"], "straighter": "E22", "note": "agrim first said Rell on E23, then looked again: clearly Yorick"},
   {"n": 6, "game": 6, "round": "5-3", "unit": "Tristana", "hex": "E46", "target": "A23", "tied": ["A15", "A23"], "straighter": "A23"},
-  {"n": 7, "game": 4, "round": "6-1", "unit": "Jinx", "hex": "A47", "target": "E14", "tied": ["E14", "E22"], "straighter": "E22"},
+  {"n": 7, "game": 4, "round": "6-1", "unit": "Jinx", "hex": "A47", "target": "E14", "tied": ["E14", "E22"], "straighter": "E22", "note": "agrim: a ghost board, so it doesn't count"},
   {"n": 8, "game": 6, "round": "5-2", "unit": "Zeri", "hex": "E46", "target": "A23", "tied": ["A15", "A23"], "straighter": "A23"}
 ]

@@ -170,9 +170,33 @@ So cost and stars may look close only because they mostly go along with joining 
 - In 87 of the 90 ties judged before, both sides are equally far off straight ahead, the melee ones included, so this says nothing about them. There is no previous target at the start either.
 - In 3 ranged ones it does choose: the straighter Tank was attacked by Zeri (3 6-5) and Jhin (14 4-6), not by Lucian (16 5-1).
 - agrim then judged the 8 others with a clip ([answers](../../vod-fights/ranged_ties_by_agrim.json)), with the expected answers written down first and the starting hexes checked by eye. The straighter Tank: 6 of 8, or 8 of 11 with the three above. The 8 are only 5 different pairs.
-- The clearest miss: agrim's Jinx on A47 faced K'Sante on E14 and Galio on E22 twice. In 5-6 she attacked Galio, in 6-1 K'Sante. So champions and hexes can't decide it, even together. Both Tanks had gone from 2 to 3 stars and Galio had other items.
-- The other miss is Jinx in 5-3, who attacked Yorick and not Swain. agrim first said Rell, was shown the path of the shot, and corrected it: "clearly yorick".
+- One miss doesn't count: agrim's Jinx on A47 faced K'Sante on E14 and Galio on E22 twice, and attacked Galio in 5-6 and K'Sante in 6-1. agrim pointed out that 6-1 is a ghost board, "which are known to be buggy". Without it the straighter Tank is 8 of 10.
+- The new miss that counts is Jinx in 5-3, who attacked Yorick and not Swain. agrim first said Rell, was shown the path of the shot, and corrected it: "clearly yorick".
 - In all 8 the target was one of the two tied Tanks, as the rule above says.
+
+**Ghost boards, and the same Tanks on the same hexes** (December 31). A ghost board is a copy of another player's team, used when an odd number of players is left. agrim spotted one in 4 6-1. The signs in the frames: no opponent's tactician in the arena, an odd number of players alive, and the whole team appearing almost at once. 14 5-2 and 14 6-3 show the same signs. That is an AI's reading, and agrim hasn't confirmed those two.
+
+- In all judged ties between two Tanks, the two-Tank test games included, 30 setups with the same two Tanks on the same two hexes came up more than once in a game, 81 ties together. The attacker often differs.
+- 28 of the 30 went the same way every time. The two that changed are Jinx in 4 6-1 and Galio in 14 6-3 (the Training Dummy over Thresh), and both changes are on those ghost boards.
+- With those two ties left out, all 49 repeats went the same way as the first time. So in normal fights this is no coin flip: something fixed decides it.
+- This was counted after the answers were known, and only the 24 home fights, 4 6-1 and the fights of games 17 to 19 were looked at for ghosts. A new flip in a normal fight would break it.
+- It also weakens two points above: Thresh and the Training Dummy no longer speak against "joined later", and they are no longer a pair that went both ways.
+
+**Does the order units spawn in decide it?** (agrim's idea, December 31.) At 60 frames a second each unit of the visiting team shows for a frame or so, disappears, and comes back with everyone else about two thirds of a second later. What was expected, written down before any other fight was read: the Tank that appears first is attacked.
+
+| Fight | First to appear | Second | Attacked |
+|---|---|---|---|
+| 4 5-6 Jinx (the fight the idea was read from) | Galio | K'Sante | first |
+| 5 3-1 Illaoi | Gragas | Kennen | second |
+| 5 3-5 Illaoi | Gragas | Lillia | second |
+| 14 2-2 Braum | Olaf | Elise | second |
+| 14 6-6 Yorick | Training Dummy | Thresh | second |
+| 15 3-6 Akali | Lillia | Leona | second |
+| 15 3-6 Kennen | Leona | K'Sante | first |
+| 15 5-1 Yorick | Leona | Rell | first |
+
+- 3 of 8, so neither the first nor the last to appear is the rule. In the other home fights the two showed on the same frame, or one of them wasn't seen.
+- The order was read by an AI, and it is what the screen shows. An order the server keeps to itself can't be seen this way.
 
 ## Nobody in reach (11)
 
