@@ -28,7 +28,7 @@ Eleven units with two enemies the same number of steps away, in different direct
 | Is the one closer in a straight line taken? | 4 of 4 that can be used |
 | Level on both, is the Tank taken? | 5 of 5, and Qiyana in 6-1 of game 6 makes 6 |
 
-- **Two of the six straight-line clips can't be used.** Mordekaiser in 4-6 of game 4 had Rapid Firecannon, so 2 range (agrim). Galio in 6-1 of game 14 went away from the closest, Olaf, but K'Sante beside him set off at the same moment for the only hex on the 3-step way to Olaf. That was found after the answer, so it explains the clip and proves nothing.
+- **Two of the six straight-line clips can't be used.** Mordekaiser in 4-6 of game 4 had Rapid Firecannon, so 2 range (agrim). With 2 range Shyvana was the fewest steps away, and he hit her. Galio in 6-1 of game 14 went to Locke instead of the closest, Olaf. agrim: "galio cant reach yorick because my locke takes that spot". Counted from the hex Locke sets off for, Locke is 2 steps away, Olaf 3 or 4 and Yorick 5, so it is no tie either. But Locke and Galio set off at the same moment, and it was worked out after the answer.
 - **Closer before Tank rests on one clip:** Olaf in 5-2 of game 16 took Ziggs over Annie, a Tank, who was as many steps away but further in a straight line. The same choice in 5-3 and 5-6 is no tie: a teammate took the spot beside Annie at the first step, which left her further away.
 
 ## The first two pages (walk11, walk12)

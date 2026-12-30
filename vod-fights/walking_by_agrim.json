@@ -46,6 +46,7 @@
   {"page": "tie11", "game": 14, "round": "6-1", "unit": "Galio", "hex": "E35", "attacks": "Locke", "question": "closer in a straight line or not", "note": "downright, right, and hits locke"},
   {"page": "tie11", "game": 5, "round": "2-6", "unit": "Katarina", "hex": "E45", "attacks": "Illaoi", "question": "Tank or not", "note": "downleft, left, dl dr dl dr r to hit illaoi"},
   {"page": "tie11", "game": 4, "round": "5-3", "unit": "Olaf", "hex": "E43", "attacks": "Elise", "question": "closer in a straight line or not", "note": "dl dl ul dl l dl dr to hit elise, really weird pathing. it first gets blocked by locke, and i think the dl  after the ul is just a pathing rule it has follow (like it hs to take rightmost path in case of a tie or something like that)"},
+  {"page": "chat", "game": 14, "round": "6-1", "unit": "Galio", "hex": "E35", "note": "galio cant reach yorick because my locke takes that spot"},
   {"page": "chat", "game": 6, "round": "6-1", "unit": "Rell", "hex": "A31", "note": "its because evelynn took her next spot and evelynns passive makes her unhityable at the start, so she has to walk around"}
  ]
 }
