@@ -182,6 +182,9 @@ So cost and stars may look close only because they mostly go along with joining 
 - This was counted after the answers were known, and only the 24 home fights, 4 6-1 and the fights of games 17 to 19 were looked at for ghosts. A new flip in a normal fight would break it.
 - It also weakens two points above: Thresh and the Training Dummy no longer speak against "joined later", and they are no longer a pair that went both ways.
 
+- **What that leaves for ranged ties.** agrim: the batches were only ever an explanation for Jinx's change, and a buggy ghost board explains it just as well. So nothing needs spawn order now.
+- Ranged ties between two of agrim's Tanks where one joined the team later: the later one was attacked in 7 of 10. The misses are Twisted Fate in 15 4-6 (Yorick over Rell), Jhin in 14 4-6 (Swain over Galio) and Bard in 4 4-2 (Elise over Rell). The opponent's tactician is there in the first two, and Bard's was an away fight, so ghosts don't explain them. When a Tank joined is the first recorded round it is on the board, except in game 6, where the purchases were read by an AI. A Tank could have sat on the bench before that.
+
 **Does the order units spawn in decide it?** (agrim's idea, December 31.) At 60 frames a second each unit of the visiting team shows for a frame or so, disappears, and comes back with everyone else about two thirds of a second later. What was expected, written down before any other fight was read: the Tank that appears first is attacked.
 
 | Fight | First to appear | Second | Attacked |
