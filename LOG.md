@@ -2,7 +2,19 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 30, 2026
+
+**The leading idea for two tied Tanks: the one agrim first bought later is attacked** (agrim's decision to keep it)
+- Counted from the first copy ever bought, sold ones included, it is right in 65 of 67. It goes by when a Tank was bought, not when it was put on the board.
+- The two misses are one Illaoi, and nothing tried explains them. agrim's idea that upgrading on the bench puts a Tank behind was dropped: Rell in game 17 was upgraded there and still attacked over Swain. agrim: if it can't be replicated, "we leave it at that". It isn't a rule until a new game tests it: [two tied Tanks](research/discussion/2026-12-29-two-tied-tanks.md).
+- agrim's new idea explains the Illaoi misses: the game remembers each Tank's place, and a Tank that sat out a fight comes back at its old number. It needs one addition to fit an older game, so a new game has to test it. The steps are in the same file.
+
 ## December 29, 2026
+
+**Which of two tied Tanks a melee unit attacks is still open** (agrim judged 67 more ties, from three new games)
+- "The Tank first bought later" is right in 64 of 67. That is the closest so far, but a rule can't miss, so nothing is added. In the first game it was right 24 of 24, where the dearer Tank was right 10 of 21.
+- All 3 misses are between two upgraded Tanks. agrim suggested that an upgrade overrides the order. Every version tried fails somewhere, and so do all 12 versions of a hidden list whose freed places are used again.
+- Details and the failed ideas: [two tied Tanks](research/discussion/2026-12-29-two-tied-tanks.md). The cases: [two_tank_ties.json](vod-fights/two_tank_ties.json).
 
 **Foundational rules are tested without the sim** (agrim: "the sim is only really necessary when checking implementation right")
 - A sim test runs dozens of unproven rules at once, so its result can't be pinned on one. A tool that reran the sim with each of them changed was started and dropped.
