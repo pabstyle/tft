@@ -195,7 +195,9 @@ So cost and stars may look close only because they mostly go along with joining 
 | 15 3-6 Kennen | Leona | K'Sante | first |
 | 15 5-1 Yorick | Leona | Rell | first |
 
-- 3 of 8, so neither the first nor the last to appear is the rule. In the other home fights the two showed on the same frame, or one of them wasn't seen.
+- **This doesn't test agrim's idea.** agrim meant it for ranged ties, in place of "in front", and not as a replacement for the melee tiebreak. Every fight in the table except the first is a melee tie. For melee it shows only that the visible order isn't the tiebreak (2 of 7).
+- For ranged ties there is one case, the one the idea was read from. In the four other ranged ties at home (3 6-5 Zeri, 14 4-5 Mel, 16 4-6 Lulu and Ziggs) at least one of the two Tanks wasn't seen appearing. So the idea is open.
+- agrim also says the reading of these clips is wrong. What exactly is still to be cleared up, so don't build on the table.
 - The order was read by an AI, and it is what the screen shows. An order the server keeps to itself can't be seen this way.
 
 ## Nobody in reach (11)
