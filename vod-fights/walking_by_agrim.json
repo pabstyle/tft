@@ -1,5 +1,5 @@
 {
- "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11, ways12, same8, same20, same27 and need20 (December 31; the last four have two units per clip; need20 names the recording instead of a game number). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
+ "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11, ways12, same8, same20, same27, need20 and one6 (December 31; the last five have two units per clip; need20 names the recording instead of a game number). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
  "units": [
   {"page": "walk11", "game": 15, "round": "3-1", "unit": "Taric", "hex": "A41", "attacks": "Annie", "note": "i think its walking towards illaoi and then kennen takes its spot, so it has to recalc (this is just my guess) and it goes to annie (who is most likely the same distance away from illaoi). its not so clear whether he retargets or is on annie from the start since he has to walk right for them both"},
   {"page": "walk11", "game": 15, "round": "3-2", "unit": "Kennen", "hex": "A45", "attacks": "Gragas", "note": "walks up taking the left path (which is closer to yorick) but im unsure if this is because that is just how units walk up in a straight line (taking leftmost path of equal hexes or if it is because he targeted yorick). gragas then takes a forward hex blocking the path to yorick and kennen then just hits gragas"},
@@ -136,6 +136,7 @@
   {"page": "need20", "game": "2026-12-27 18-37-53", "round": "4-2", "unit": "Locke / Swain", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "Locke"},
   {"page": "need20", "game": "2026-12-27 18-03-22", "round": "4-6", "unit": "Taric / Swain", "hex": "A24 / E15", "question": "who gets the hex both want", "note": "Swain"},
   {"page": "need20", "game": "2026-12-27 01-51-17", "round": "4-6", "unit": "Kennen / Taric", "hex": "A16 / E23", "question": "who gets the hex both want", "note": "Kennen"},
-  {"page": "need20", "game": "2026-12-27 18-03-22", "round": "5-3", "unit": "Taric / Swain", "hex": "A24 / E15", "question": "who gets the hex both want", "note": "Swain"}
+  {"page": "need20", "game": "2026-12-27 18-03-22", "round": "5-3", "unit": "Taric / Swain", "hex": "A24 / E15", "question": "who gets the hex both want", "note": "Swain"},
+  {"page": "one6", "game": 6, "round": "5-5", "unit": "Galio / Illaoi", "hex": "A23 / A24", "question": "who gets the hex both want", "note": "illaoi wins"}
  ]
 }

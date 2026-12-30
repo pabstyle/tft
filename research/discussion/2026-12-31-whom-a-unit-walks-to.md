@@ -146,3 +146,7 @@ From the four games of December 27, which hadn't been used for this. In each cli
 - Three clips are left out, because a script read a hex wrong. The Infernal Idol is taller than the others, so its Health bar sits higher and it was read one row too near the middle (agrim, on 6-5 of the fourth game). Its place in 6-1 has the same error, found after agrim's note, so Olaf had no rival there. agrim also saw that Olaf in 5-1 of the third game isn't on E15.
 - The 15 aren't 15 different set-ups: Taric on the same hex against Swain or Illaoi is four of them.
 - A page of 15 more same-row pairs was dropped. Only one of the two needed the hex there, and agrim showed on the first clip why that proves nothing: "how do you know that taric wasnt always just going to go dl?"
+
+### One more same-row contest (page one6)
+
+agrim asked for more. The search covered games 3 to 6 and 14 to 19, the four games of December 27 and the test game of December 30, with ranged units too. Only one new pair passes agrim's test: Galio on A23 and Illaoi on A24 in game 6, 5-5, both needing A14. agrim: "illaoi wins", as expected, so one row stands at 11 of 11. The order it tests was written down long before, but Claude had already watched this clip when writing down the expected answer. These games are used up for this question.
