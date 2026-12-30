@@ -15,6 +15,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - A search of the remaining fights gave one more same-row contest, and agrim's answer fits: 11 of 11 in one row, though this pair had been judged on the same hexes twice before, so they are 9 different pairs. The games so far are used up for this, so more cases need new games.
 - agrim's idea that a unit checks its path again at the middle of every hex fits 4 of 4 clips, where a unit that only reacts when blocked would have walked on. After the first step, the unit that is there first gets the hex, and the first-step order decides when they are level: 5 of 5, though those two parts were joined after the answers.
 - agrim asked to look at the role page of tftips.app. It says Fighters and Assassins walk faster too, without a number, and its targeting page puts closer before Tank. Neither is proof. A board that separates its Tank rule from ours is written down for a later game.
+- agrim read the site's "in front of the unit" as the enemy a unit is facing. On 8 ranged ties they judged, the Tank straighter ahead was attacked in 6, and one pair on the same hexes went both ways in two rounds, so it isn't the rule ([details](research/discussion/2026-12-29-what-agrims-targets-show.md)).
 - agrim saw Briar walk faster than Elise, which agrees with the script's readings that Fighters and Assassins are about a third faster than everyone else.
 
 ## December 30, 2026

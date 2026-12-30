@@ -165,6 +165,14 @@ So cost and stars may look close only because they mostly go along with joining 
 
 **Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. Normal games in which it is known when each of agrim's Tanks was bought followed: [two tied Tanks](2026-12-29-two-tied-tanks.md).
 
+**The Tank "in front"?** (December 31.) For full ties tftips.app puts the enemy "in front of the unit" first, then the previous target. agrim's best guess is that it means the enemy the unit is facing. Units are assumed to face straight ahead when a fight starts.
+
+- In 87 of the 90 ties judged before, both sides are equally far off straight ahead, the melee ones included, so this says nothing about them. There is no previous target at the start either.
+- In 3 ranged ones it does choose: the straighter Tank was attacked by Zeri (3 6-5) and Jhin (14 4-6), not by Lucian (16 5-1).
+- agrim then judged the 8 others with a clip ([answers](../../vod-fights/ranged_ties_by_agrim.json)), with the expected answers written down first and the starting hexes checked by eye. The straighter Tank: 6 of 8, or 8 of 11 with the three above. The 8 are only 5 different pairs.
+- The clearest miss: agrim's Jinx on A47 faced K'Sante on E14 and Galio on E22 twice. In 5-6 she attacked Galio, in 6-1 K'Sante. So champions and hexes can't decide it, even together. Both Tanks had gone from 2 to 3 stars and Galio had other items.
+- The other miss is Jinx in 5-3. agrim named Rell, who starts further away than the two tied Tanks, and was asked to look at the shot again.
+
 ## Nobody in reach (11)
 
 The same rule, from where units start, names the target in 7 of 11. The misses are K'Sante in 15 6-6, Kennen in 15 3-2, Taric in 15 3-1 and Jax in 15 6-5. In all four the nearest enemy is 4 or 5 hexes away. That is too few to read a rule from.
