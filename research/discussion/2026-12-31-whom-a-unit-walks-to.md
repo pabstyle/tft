@@ -70,6 +70,6 @@ None is a rule. Before that, agrim found one unit that goes both ways in one wal
 | further right on agrim's screen | 3 of 5 |
 
 - Camille over Olaf (4-6 of game 3) fits the first idea too, but was known before.
-- The idea isn't new. It came from Tocker's Trials and a script's readings of older games, these two among them (`sim/STATUS.md`). So this confirms with agrim's eyes what the script read, and isn't a test on unseen fights.
+- The idea isn't new. It came from Tocker's Trials and a script's readings of older games, these two among them (`sim/STATUS.md`). All 5 are among the script's 19 cases, so they confirm its readings and don't add new ones. Game 14 wasn't used to find the idea, and agrim hasn't judged its contests yet.
 - For neighbours, "further right" is the same as "the one that steps forward and left". Which row goes first isn't tested here.
 - Of the other three, one is Briar (4-3 of game 4), who steps onto the hex Shyvana leaves at that moment, and two are pairs of ranged units.
