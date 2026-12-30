@@ -13,6 +13,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim judged 27 more, and all 16 contests in them fit. In different rows that makes 22 of 22. For one row agrim set a stricter test: it counts only if the loser needed the hex, so that losing it made its path longer. 8 same-row contests pass, and all 8 fit.
 - 20 more from the four December 27 games, picked so that both units need the hex. 17 count and all fit, which makes 37 of 37 in different rows and 10 of 10 in one row. Three were left out because a script read a hex wrong, which agrim spotted. Same row needs more cases, so a test game was suggested.
 - A search of the remaining fights gave one more same-row contest, and agrim's answer fits: 11 of 11 in one row, though this pair had been judged on the same hexes twice before, so they are 9 different pairs. The games so far are used up for this, so more cases need new games.
+- agrim's idea that a unit checks its path again at the middle of every hex fits 4 of 4 clips, where a unit that only reacts when blocked would have walked on. After the first step, the unit that is there first gets the hex, and the first-step order decides when they are level: 5 of 5, though those two parts were joined after the answers.
 
 ## December 30, 2026
 

@@ -152,3 +152,27 @@ From the four games of December 27, which hadn't been used for this. In each cli
 agrim asked for more. The search covered games 3 to 6 and 14 to 19, the four games of December 27 and the test game of December 30, with ranged units too. Only one new pair passes agrim's test: Galio on A23 and Illaoi on A24 in game 6, 5-5, both needing A14. agrim: "illaoi wins", as expected, so one row stands at 11 of 11. The order it tests was written down long before, but Claude had already watched this clip when writing down the expected answer. These games are used up for this question.
 
 It adds little: the same two units stood on the same two hexes in 5-2 and 5-3 of that game, which agrim had judged already. The 11 cases hold 9 different pairs.
+
+## After the first step (page recheck9)
+
+Nine moments in games 3, 4, 5 and 14, found in places a script read. What each idea expects was written down before agrim judged. The frames up to each moment were checked by eye, and four other moments were left out because the script had a place wrong.
+
+**Does a unit check its path again at every hex?** agrim's idea: "each unit checks if their path is still good once they reach the center of a hex". In four clips the old path was no longer the best, but its next hex was still free. A unit that only reacts when it is blocked would walk on. All four turned: Olaf (3 3-6), Viego (4 2-3), Elise (4 3-6) and Smeech (14 6-5). So "keeps its path until it is blocked" is out, and agrim's idea fits 4 of 4.
+
+**Who gets a hex later in the fight?** Two ideas were written down: the order of the first step (row nearer the middle, then the ally further right on their own player's screen), and whoever is there first. agrim named the winner, and a script followed the Health bars to see when each unit reached the middle of the hex before.
+
+| Clip | Hex | Winner | Loser | Who was there first | First-step order says |
+|---|---|---|---|---|---|
+| 3 2-6 | E22 | Qiyana | Gragas | Qiyana, by about 0.1 s | Gragas |
+| 3 5-6 | A12 | Gragas | Galio | Gragas, by about 0.06 s | Galio |
+| 3 4-3 | E24 | K'Sante | Swain | level | K'Sante |
+| 3 5-6 | A15 | Vi | Jax | level, within a frame or two | Vi |
+| 5 4-5 | E13 | Braum | Olaf | level | Braum |
+
+- Neither idea fits all five by itself: the order fits 3. "First there gets it, and the first-step order when they are level" fits 5 of 5. The two parts were written down before, but they were put together after the answers.
+- Two clips can't settle how small a lead is enough. The arrival times are a script's.
+- agrim on Qiyana: "just faster for some reason". She is a Fighter and Gragas a Tank, and Fighters walk faster in earlier script readings.
+- agrim on 5 4-5: "olaf literally does a double take". His Health bar moves about 4 pixels towards E13 for two or three frames and then goes the other way. So the loser seems to set off before it knows that the hex is gone, and then picks again. That is one clip.
+- These five aren't in the counts for first steps.
+
+**Nothing new for three other questions.** The start of every fight in games 2 to 6, 14 to 19, 21 and the four of December 27 was searched. No ranged unit had a Tank between 0.39 and 0.54 further than the closest enemy. No further opening has an Assassin level with someone who is neither a Tank nor an Assassin. No melee start tests closer before Tank.
