@@ -1,7 +1,7 @@
 {
-"about": "Melee units of other players that start next to two of agrim's Tanks, in three games of December 29, 2026. target: whom agrim saw attacked first. The rest was read by Claude: who stands where, and first_owned, the second of the recording in which agrim first got a copy that stayed. first_bought_and_sold: an earlier first copy that was sold again.",
-"recordings": {"17": "2026-12-29 16-17-46.mp4", "18": "2026-12-29 16-54-42.mp4", "19": "2026-12-29 17-35-19.mp4"},
-"first_owned": {"17": {"Annie": 0, "Olaf": 112, "Kobuko": 668, "Swain": 720, "Rell": 1102, "Yorick": 1117}, "18": {"Swain": 18, "Olaf": 90, "Illaoi": 365, "Braum": 838}, "19": {"Illaoi": 18, "Olaf": 28, "Sett": 77, "Renekton": 643, "Galio": 663, "Braum": 982, "Swain": 1004, "Infernal Idol": 1023}},
+"about": "Melee units of other players that start next to two of agrim's Tanks, in three games of December 29, 2026, and one of December 30 (21, played to test the ideas). target: whom agrim saw attacked first. The rest was read by Claude: who stands where, and first_owned, the second of the recording in which agrim first got a copy that stayed. first_bought_and_sold: an earlier first copy that was sold again.",
+"recordings": {"17": "2026-12-29 16-17-46.mp4", "18": "2026-12-29 16-54-42.mp4", "19": "2026-12-29 17-35-19.mp4", "21": ["2026-12-30 20-02-49.mp4", "2026-12-30 20-08-13.mp4"]},
+"first_owned": {"17": {"Annie": 0, "Olaf": 112, "Kobuko": 668, "Swain": 720, "Rell": 1102, "Yorick": 1117}, "18": {"Swain": 18, "Olaf": 90, "Illaoi": 365, "Braum": 838}, "19": {"Illaoi": 18, "Olaf": 28, "Sett": 77, "Renekton": 643, "Galio": 663, "Braum": 982, "Swain": 1004, "Infernal Idol": 1023}, "21": {"Taric": 22, "Elise": 100, "Lillia": 188}},
 "first_bought_and_sold": {"19": {"Swain": 288}},
 "cases": [
   {"game": 17, "round": "4-6", "hex": "E14", "target": "A14", "attacked": "Yorick", "other_hex": "A15", "other": "Rell"},
@@ -70,6 +70,11 @@
   {"game": 19, "round": "5-6", "hex": "E15", "target": "A14", "attacked": "Braum", "other_hex": "A13", "other": "Olaf"},
   {"game": 19, "round": "5-3", "hex": "E15", "target": "A14", "attacked": "Braum", "other_hex": "A13", "other": "Olaf"},
   {"game": 19, "round": "3-5", "hex": "E12", "target": "A17", "attacked": "Sett", "other_hex": "A16", "other": "Illaoi"},
-  {"game": 19, "round": "4-6", "hex": "E14", "target": "A14", "attacked": "Infernal Idol", "other_hex": "A15", "other": "Braum"}
+  {"game": 19, "round": "4-6", "hex": "E14", "target": "A14", "attacked": "Infernal Idol", "other_hex": "A15", "other": "Braum"},
+  {"game": 21, "round": "2-1", "hex": "E13", "target": "A16", "attacked": "Elise", "other_hex": "A15", "other": "Taric"},
+  {"game": 21, "round": "2-2", "hex": "E13", "target": "A15", "attacked": "Lillia", "other_hex": "A16", "other": "Elise"},
+  {"game": 21, "round": "2-3", "hex": "E14", "target": "A15", "attacked": "Elise", "other_hex": "A14", "other": "Taric"},
+  {"game": 21, "round": "2-5", "hex": "E13", "target": "A16", "attacked": "Lillia", "other_hex": "A15", "other": "Elise"},
+  {"game": 21, "round": "2-6", "hex": "E13", "target": "A15", "attacked": "Elise", "other_hex": "A16", "other": "Taric"}
 ]
 }
