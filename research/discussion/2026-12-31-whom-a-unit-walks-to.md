@@ -57,4 +57,19 @@ None is a rule. Before that, agrim found one unit that goes both ways in one wal
 
 - A script's readings of 114 such steps in games 3 to 6 and 14 (not judged) say the same: left on the home player's screen fits 86. Trying every fixed order of the six directions, in three kinds of path search, reaches 87 at most. So the side is a tendency there, and something else decides too.
 - In away fights, units starting in the back row went right on agrim's screen in all 17 of the script's steps, and in all 6 that agrim judged. At home the script has 14 left and 3 right, and agrim judged 1 left and 2 right. Noticed after the answers, so it is only a lead.
-- Does a hex count as taken while an ally walks into it, even if the ally will be gone in time? One clip suggests yes (Briar, 4-2 of game 3, at 0.5s), found after its answer was known. agrim: a unit moving out of a hex doesn't block the one behind it.
+- A hex counts as taken from the moment an ally sets off for it (agrim, "99 % sure": two units can't share a hex, and none ever walks half into one and goes back). A hex an ally is leaving is free at once. That this also holds for hexes further along the path is assumed, from one clip (Briar, 4-2 of game 3).
+
+## Who gets a hex that two allies want (page same8)
+
+8 starts where two neighbours in a row have the same hex as their only shortest way. agrim judged who gets it, with the ideas written down first. In 5 the two contest it.
+
+| Idea | Right |
+|---|---|
+| further right on the units' own player's screen | 5 of 5 |
+| further right on the home player's screen | 4 of 5 |
+| further right on agrim's screen | 3 of 5 |
+
+- Camille over Olaf (4-6 of game 3) fits the first idea too, but was known before.
+- The idea isn't new. It came from Tocker's Trials and a script's readings of older games, these two among them (`sim/STATUS.md`). So this confirms with agrim's eyes what the script read, and isn't a test on unseen fights.
+- For neighbours, "further right" is the same as "the one that steps forward and left". Which row goes first isn't tested here.
+- Of the other three, one is Briar (4-3 of game 4), who steps onto the hex Shyvana leaves at that moment, and two are pairs of ranged units.

@@ -1,5 +1,5 @@
 {
- "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11 and ways12 (December 31). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
+ "about": "agrim's notes on melee units that start with no enemy in reach, word for word. Pages: walk11 and walk12 (December 30, 2026), crit12, tie11, ways12 and same8 (December 31; same8 has two allies per clip). hex is where the unit starts. attacks is whom agrim says it attacks first. question is the either-or the clip was picked for.",
  "units": [
   {"page": "walk11", "game": 15, "round": "3-1", "unit": "Taric", "hex": "A41", "attacks": "Annie", "note": "i think its walking towards illaoi and then kennen takes its spot, so it has to recalc (this is just my guess) and it goes to annie (who is most likely the same distance away from illaoi). its not so clear whether he retargets or is on annie from the start since he has to walk right for them both"},
   {"page": "walk11", "game": 15, "round": "3-2", "unit": "Kennen", "hex": "A45", "attacks": "Gragas", "note": "walks up taking the left path (which is closer to yorick) but im unsure if this is because that is just how units walk up in a straight line (taking leftmost path of equal hexes or if it is because he targeted yorick). gragas then takes a forward hex blocking the path to yorick and kennen then just hits gragas"},
@@ -60,6 +60,15 @@
   {"page": "ways12", "game": 15, "round": "2-3", "unit": "Jax", "hex": "E32", "attacks": "Qiyana", "question": "which of two equally short ways", "note": "dr dl and meets qiyana"},
   {"page": "chat", "game": 14, "round": "6-1", "unit": "Galio", "hex": "E35", "note": "galio cant reach yorick because my locke takes that spot"},
   {"page": "chat", "game": 6, "round": "6-1", "unit": "Rell", "hex": "A31", "note": "its because evelynn took her next spot and evelynns passive makes her unhityable at the start, so she has to walk around"},
-  {"page": "chat", "game": 3, "round": "4-6", "unit": "Camille", "hex": "A33", "note": "camille takes the ur hex instead of ul which i think are both three hexes away from taric. at the beginning, camille takes the ul path, but she now takes the ur path rather than just sticking to one solid rule"}
+  {"page": "chat", "game": 3, "round": "4-6", "unit": "Camille", "hex": "A33", "note": "camille takes the ur hex instead of ul which i think are both three hexes away from taric. at the beginning, camille takes the ul path, but she now takes the ur path rather than just sticking to one solid rule"},
+  {"page": "same8", "game": 6, "round": "5-2", "unit": "Galio / Illaoi", "hex": "A23 / A24", "question": "who gets the hex both want", "note": "Illaoi"},
+  {"page": "same8", "game": 4, "round": "3-6", "unit": "Olaf / Elise", "hex": "E25 / E26", "question": "who gets the hex both want", "note": "Elise"},
+  {"page": "same8", "game": 4, "round": "4-3", "unit": "Briar / Rell", "hex": "A25 / A26", "question": "who gets the hex both want", "note": "they dont want the same hex at the same time"},
+  {"page": "same8", "game": 4, "round": "5-3", "unit": "Swain / Rell", "hex": "E22 / E23", "question": "who gets the hex both want", "note": "Rell"},
+  {"page": "same8", "game": 6, "round": "3-5", "unit": "Illaoi / Jax", "hex": "A25 / A26", "question": "who gets the hex both want", "note": "Jax"},
+  {"page": "same8", "game": 16, "round": "3-5", "unit": "Yunara / Jinx", "hex": "E46 / E47", "question": "who gets the hex both want", "note": "dont think they contest"},
+  {"page": "same8", "game": 6, "round": "5-3", "unit": "Galio / Illaoi", "hex": "A23 / A24", "question": "who gets the hex both want", "note": "illaoi"},
+  {"page": "same8", "game": 4, "round": "5-2", "unit": "Miss Fortune / Jinx", "hex": "A46 / A47", "question": "who gets the hex both want", "note": "they dont contest"},
+  {"page": "chat", "unit": "any", "note": "im 99 % sure that if an ally is walking into a hex then it counts as taken. because two units cannot occupy the same hex, and units never ever ever half walk into a hex and then go back. they always make a decision before entering the hex"}
  ]
 }
