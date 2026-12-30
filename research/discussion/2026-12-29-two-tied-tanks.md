@@ -1,6 +1,6 @@
 # Which of two tied Tanks a melee unit attacks
 
-**No rule yet.** "The Tank agrim first bought later" is right in 64 of 67 new cases and has 3 clear misses. The leading idea, further down, leaves 2 of them and still needs a new game. Nothing is added to the sim.
+**No rule yet.** The leading idea is "the Tank agrim first bought later is attacked", counted from the first copy ever bought. It is right in 72 of 74 cases, including all 7 of a [test game](#the-test-game-december-30) played to break it. The 2 misses, both in game 18, are unexplained. Nothing is added to the sim.
 
 **Cases:** three new games agrim recorded on December 29, 2026, with every tie where a melee unit of another player starts next to two of agrim's Tanks: [two_tank_ties.json](../../vod-fights/two_tank_ties.json). agrim judged whom each unit attacked. The boards, stars and the times of purchases, sales and merges were read by Claude. One clip was dropped, because agrim saw that only one of the two Tanks stood in the front row. What each idea expected was written down, outside this repo, before agrim judged. Copies, sales and merges were read afterwards, so every idea about them was fitted to known answers.
 
@@ -62,6 +62,25 @@
 **Tests for the next game:**
 1. Buy X, sell every copy, buy Y, buy X again. The leading idea says Y is attacked. Counting only copies that stayed says X.
 2. Own A, then buy B, then buy a second A and put it on the board in place of the first. If the order belongs to the champion, B is attacked. If it belongs to the unit, A is. It happened once in these games, with Swain in game 18, but it tests nothing there: the newer Swain (4:24) is still older than Illaoi (6:06), and Braum came after both.
+
+## The test game (December 30)
+
+agrim played game 21 to test the remembered place: Taric (bought first) and Elise fought together in 2-1, Taric sat out 2-2 while Lillia (bought last) joined, then Taric came back. All three cost 1 and had one star. What each idea expects was written down, outside this repo, before agrim judged.
+
+| Fight | Taric stands | agrim saw attacked | First bought later | Remembered place, then the right | Coming back pushes the other down, or counts as new |
+|---|---|---|---|---|---|
+| 2-3 E14 | left of Elise | Elise | Elise | Elise | Taric |
+| 2-6 E13 | right of Elise | Elise | Elise | Taric | Taric |
+| 3-1 E14 | right of Elise | Elise | Elise | Taric | Taric |
+| 3-1 E13 | left of Lillia | Lillia | Lillia | Lillia | Lillia if it pushes down, Taric if it counts as new |
+
+- **The remembered place fails with "the one on the right" as its addition,** in 2-6 and 3-1. The two versions that need no addition fail in all three ties with Elise.
+- **Not ruled out:** a remembered place where higher cost settles a shared number. It also fits the three older fights, and both Tanks cost 1 here.
+- The other three melee ties fit every idea: 2-1 Elise over Taric, 2-2 and 2-5 Lillia over Elise. In 2-5 a unit that looks like Zoe, so ranged, also attacked Elise over Taric. In 3-5 a unit Claude couldn't name attacked Elise, with Taric on the right. Neither is in the list of melee cases.
+- Taric stayed bought first and was put back on the board last, so this is more evidence that buying counts and placing doesn't.
+- **It isn't an exact copy of game 18.** There Swain sat out three fights, and both Tanks were upgraded.
+
+Game 20, earlier that evening, tested nothing: no enemy started in front of the two Tanks that mattered.
 
 ## What would help
 
