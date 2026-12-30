@@ -77,6 +77,7 @@
   {"game": 21, "round": "2-5", "hex": "E13", "target": "A16", "attacked": "Lillia", "other_hex": "A15", "other": "Elise"},
   {"game": 21, "round": "2-6", "hex": "E13", "target": "A15", "attacked": "Elise", "other_hex": "A16", "other": "Taric"},
   {"game": 21, "round": "3-1", "hex": "E14", "target": "A14", "attacked": "Elise", "other_hex": "A15", "other": "Taric"},
-  {"game": 21, "round": "3-1", "hex": "E13", "target": "A16", "attacked": "Lillia", "other_hex": "A15", "other": "Taric"}
+  {"game": 21, "round": "3-1", "hex": "E13", "target": "A16", "attacked": "Lillia", "other_hex": "A15", "other": "Taric"},
+  {"game": 21, "round": "3-5", "hex": "E14", "target": "A14", "attacked": "Elise", "other_hex": "A15", "other": "Taric"}
 ]
 }
