@@ -12,7 +12,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - When two allies in a row want the same hex, the one further right on their own player's screen got it in all 5 contests agrim judged. A script had read the same from older games. In 20 more clips, 19 of them from games the idea didn't come from, all 13 contests fit as well, 9 of them between different rows, where the row nearer the middle goes first. agrim also settled that a hex is taken from the moment a unit sets off for it.
 - agrim judged 27 more, and all 16 contests in them fit. In different rows that makes 22 of 22. For one row agrim set a stricter test: it counts only if the loser needed the hex, so that losing it made its path longer. 8 same-row contests pass, and all 8 fit.
 - 20 more from the four December 27 games, picked so that both units need the hex. 17 count and all fit, which makes 37 of 37 in different rows and 10 of 10 in one row. Three were left out because a script read a hex wrong, which agrim spotted. Same row needs more cases, so a test game was suggested.
-- A search of the remaining fights gave one more same-row contest, and agrim's answer fits: 11 of 11 in one row. The games so far are used up for this, so more cases need new games.
+- A search of the remaining fights gave one more same-row contest, and agrim's answer fits: 11 of 11 in one row, though this pair had been judged on the same hexes twice before, so they are 9 different pairs. The games so far are used up for this, so more cases need new games.
 
 ## December 30, 2026
 

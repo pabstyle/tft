@@ -150,3 +150,5 @@ From the four games of December 27, which hadn't been used for this. In each cli
 ### One more same-row contest (page one6)
 
 agrim asked for more. The search covered games 3 to 6 and 14 to 19, the four games of December 27 and the test game of December 30, with ranged units too. Only one new pair passes agrim's test: Galio on A23 and Illaoi on A24 in game 6, 5-5, both needing A14. agrim: "illaoi wins", as expected, so one row stands at 11 of 11. The order it tests was written down long before, but Claude had already watched this clip when writing down the expected answer. These games are used up for this question.
+
+It adds little: the same two units stood on the same two hexes in 5-2 and 5-3 of that game, which agrim had judged already. The 11 cases hold 9 different pairs.
