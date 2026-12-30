@@ -165,7 +165,8 @@ An ID handed out when a unit is bought would let the older unit win every time, 
 | 6 3-5, weaker | Jax (since 3-2) | Illaoi (since 3-1) | the loser |
 | 14 4-6, opponents, weaker | Galio (not there in 2-6) | Nasus (there in 2-6) | the loser |
 
-- Neither direction fits all of them, and "further right on their own player's screen" does. The two weaker rows don't pass agrim's test for a real contest.
+- **Speed may explain two rows** (agrim: "we know smeech is faster"). Smeech and Jax aren't Tanks and may be faster than the Tank they beat. agrim is reading the Smeech clip again. Without those two, "older wins" fits every row on agrim's own team, and only the weak Galio and Nasus row speaks against it. So an ID isn't ruled out.
+- With all rows counted, neither direction fits, and "further right on their own player's screen" does. The two weaker rows don't pass agrim's test for a real contest.
 - The order is the first recorded round on the board, so a unit that sat on the bench first could change a row. If Smeech was bought before 3-5, the first three rows would all fit "older wins". The other pairs don't show who came first.
 - An ID can't replace the row rule either, unless the unit nearer the middle happened to have the right ID in all 37. It could still settle something that position leaves open.
 
