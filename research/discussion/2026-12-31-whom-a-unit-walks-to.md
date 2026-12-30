@@ -153,6 +153,22 @@ agrim asked for more. The search covered games 3 to 6 and 14 to 19, the four gam
 
 It adds little: the same two units stood on the same two hexes in 5-2 and 5-3 of that game, which agrim had judged already. The 11 cases hold 9 different pairs.
 
+### Could an internal unit ID decide it instead? (agrim's question, December 31)
+
+An ID handed out when a unit is bought would let the older unit win every time, or the newer one every time. Same-row contests between allies where the boards show which of the two came first:
+
+| Fight | Got the hex | Lost it | Who was on the team first |
+|---|---|---|---|
+| 6 5-2, 5-3, 5-5 | Illaoi (since 3-1) | Galio (since 4-5, bought in 4-2) | the winner |
+| 6 5-6 | Leona (since 3-1) | Rell (since 5-6) | the winner |
+| 14 6-1 | Smeech (since 6-1) | Swain (since 3-5) | the loser |
+| 6 3-5, weaker | Jax (since 3-2) | Illaoi (since 3-1) | the loser |
+| 14 4-6, opponents, weaker | Galio (not there in 2-6) | Nasus (there in 2-6) | the loser |
+
+- Neither direction fits all of them, and "further right on their own player's screen" does. The two weaker rows don't pass agrim's test for a real contest.
+- The order is the first recorded round on the board, so a unit that sat on the bench first could change a row. If Smeech was bought before 3-5, the first three rows would all fit "older wins". The other pairs don't show who came first.
+- An ID can't replace the row rule either, unless the unit nearer the middle happened to have the right ID in all 37. It could still settle something that position leaves open.
+
 ## After the first step (page recheck9)
 
 Nine moments in games 3, 4, 5 and 14, found in places a script read. What each idea expects was written down before agrim judged. The frames up to each moment were checked by eye, and four other moments were left out because the script had a place wrong.
