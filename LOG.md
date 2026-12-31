@@ -2,6 +2,12 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 31, 2026
+
+**Reverse engineering the game client is advised against; public files gave two leads** (agrim asked whether AI reverse engineering can help build the sim)
+- Fights are probably worked out on Riot's servers, so the client may not hold the rules, and Riot's terms forbid decompiling it. Nothing was opened or changed.
+- The leads are the order of a fight's opening in the old engine's files, and attack launch times in a public Set 19 sim. Neither counts as evidence. Three public sims were read, and none has a better targeting rule than the one from agrim's answers: [the assessment](research/discussion/2026-12-31-reverse-engineering.md).
+
 ## December 30, 2026
 
 **The leading idea for two tied Tanks: the one agrim first bought later is attacked** (agrim's decision to keep it)
