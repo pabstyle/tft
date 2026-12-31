@@ -6,7 +6,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **Reverse engineering the game client is advised against; public files gave two leads** (agrim asked whether AI reverse engineering can help build the sim)
 - Fights are probably worked out on Riot's servers, so the client may not hold the rules, and Riot's terms forbid decompiling it. Nothing was opened or changed.
-- The leads are the order of a fight's opening in the old engine's files, and attack launch times in a public Set 19 sim. Neither counts as evidence. Three public sims were read, and none has a better targeting rule than the one from agrim's answers: [the assessment](research/discussion/2026-12-31-reverse-engineering.md).
+- The leads are the order of a fight's opening in the old engine's files, and attack launch times in a public Set 19 sim. Neither counts as evidence. Four public sims were read, and none has a better targeting rule than the one from agrim's answers: [the assessment](research/discussion/2026-12-31-reverse-engineering.md).
+- agrim asked about a tool that reverse engineers anything, most likely REA. It only reads code that is in the program, so it doesn't change the advice. Suggested instead: let code search for rules in agrim's judged cases and pick the boards that tell them apart.
 
 ## December 30, 2026
 
