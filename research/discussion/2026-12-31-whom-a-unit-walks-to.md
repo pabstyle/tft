@@ -206,3 +206,20 @@ Nine moments in games 3, 4, 5 and 14, found in places a script read. What each i
 - It doesn't seem to say who gets a contested hex.
 
 **A board that tells "a Tank next to the closest" from "a Tank within half a hex".** No recorded opening does. Non-Tanks that aren't Assassins on A13 and A15, Tanks on A21 and A27, everyone else in rows 3 and 4. An enemy with range 5 in either back corner (E41 or E47) then has a non-Tank at 4.00 and a Tank at 4.36 that isn't next to it. It has to be a unit with range 5, because it isn't proven that range 4 reaches 4.36.
+
+## Six contests from an online VOD (page vod6)
+
+agrim asked whether online VODs are usable. One is, for starting hexes, steps and contests: a YouTube stream of December 30, patch 19.2b (`Oju9OeoLqXs`), at 1080p and 60 frames a second, with the same screen layout as agrim's own recordings. The four games in it have about 69 fights. Three hold a same-row contest on the first step where both units need the hex, and three more hold a contest on a later step. The boards were read by eye by Claude, and what each idea expects was written down before agrim judged.
+
+| Time | Hex | Wanted by | agrim: who got it | Expected |
+|---|---|---|---|---|
+| 20:22, first step | E15 | E24, E25 | E25 (K'Sante) | E25 |
+| 1:19:26, first step | A15 | A24, A25 | A25 (Galio) | A25 |
+| 1:27:26, first step | A15 | A24, A25 | A25 (Olaf) | A25 |
+| 1:53:45, later | A15 | A34, A35, A36 | A34 (Briar), "could easily be due to speed though" | A36, or a faster unit |
+| 2:01:08, later | A15 | A35, A36 | A36 (Galio) | A36 |
+| 2:02:11, later | A15 | A34, A35, A36 | A34 (K'Sante) | A36 |
+
+- **First step, one row: 3 of 3**, which makes 14 of 14 and 12 different pairs.
+- **Later steps: one miss.** At 2:02:11 K'Sante and Galio reach the hexes before A15 within about a frame of each other (Claude's reading), so the first-step order should have given it to Galio. Who was there first can't be read that finely. "First there, and the first-step order when level" was only put together after five answers, so it now stands at 6 of 7, with Briar's left out because of speed.
+- **Buying order, read by Claude, not checked by agrim.** At 1:19:26 the loser on A24 is Olaf, on the board since 1:13:04 at the latest. Galio was neither on the board nor on the bench at 1:17:05, and is on the board at 1:18:22. Both are Tanks. So the newer unit won, and neither "older first" nor "faster first, then older" fits. At 1:27:26 the loser on A24 is the Infernal Idol, which joined at 1:21:49, after Olaf. So the older one won there, against "newer first". That second one is weaker, because a summoned unit may not be numbered like a bought one.
