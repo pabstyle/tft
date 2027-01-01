@@ -155,7 +155,7 @@
   {"page": "vod6", "game": "vod-4", "round": "5-2", "vod_seconds": 7331.77, "unit": "K'Sante / ? / ?", "hex": "A34 / A35 / A36", "question": "who gets the hex both want, later step", "note": "A34 / A35 / A36 for A15: a34 ksante"},
   {"page": "vod6", "game": "vod-4", "round": "4-1", "vod_seconds": 6825.38, "unit": "Briar / Shyvana / Nasus", "hex": "A34 / A35 / A36", "question": "which way does each step first", "note": "briar goes ur shyvana goes r nasus goes ul"},
   {"page": "vod6", "game": "vod-4", "round": "5-2", "vod_seconds": 7331.77, "unit": "K'Sante / Dr. Mundo / Galio", "hex": "A34 / A35 / A36", "question": "which way does each step first", "note": "same as fight 4"},
-  {"page": "three2", "game": 4, "round": "5-1", "unit": "Jax / Vi / Swain", "hex": "E24 / E23 / E22", "question": "which way does each step first", "note": "Jax dr Vi r Swain dr"},
+  {"page": "three2", "game": 4, "round": "5-1", "unit": "Jax / Vi / Swain", "hex": "E24 / E23 / E22", "question": "which way does each step first", "note": "Jax dr Vi r Swain dr", "corrected": "Swain dl. Claude showed frames and read dl, agrim: you are correct"},
   {"page": "three2", "game": 6, "round": "6-1", "unit": "Rell / Leona / Galio", "hex": "A31 / A32 / A33", "question": "which way does each step first", "note": "Rell r Leona ul Galio ur"}
  ]
 }

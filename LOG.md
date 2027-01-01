@@ -5,7 +5,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 ## January 1, 2027
 
 **The rule for one row doesn't hold for three units side by side**
-- agrim judged the first steps of two fights from the online VOD where three units have two good hexes between them. Both times the middle one went without, and by "further right goes first" it should have been the left one. Two units in one row still fit 14 of 14. The best explanation so far is what the sim already does: all units pick at once, and one that loses its hex picks again. Two more clips from agrim's games lean the same way, with one step still to check ([details](research/discussion/2026-12-31-whom-a-unit-walks-to.md)).
+- agrim judged the first steps of two fights from the online VOD where three units have two good hexes between them. Both times the middle one went without, and by "further right goes first" it should have been the left one. Two units in one row still fit 14 of 14. The best explanation so far is what the sim already does: all units pick at once, and one that loses its hex picks again. Two more clips from agrim's games fit it too, so it is right in all 18 ([details](research/discussion/2026-12-31-whom-a-unit-walks-to.md)).
 
 ## December 31, 2026
 
