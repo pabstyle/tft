@@ -6,7 +6,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 **The rule for one row doesn't hold for three units side by side**
 - agrim judged the first steps of two fights from the online VOD where three units have two good hexes between them. Both times the middle one went without, and by "further right goes first" it should have been the left one. Two units in one row still fit 14 of 14. The best explanation so far is what the sim already does: all units pick at once, and one that loses its hex picks again. Two more clips from agrim's games fit it too, so it is right in all 18. agrim's guess is that the middle one tries up right first and loses it to the right one. In the clip that was measured it does set off one tick after the unit beside it ([details](research/discussion/2026-12-31-whom-a-unit-walks-to.md)).
-- Which of two equally short ways a unit takes: "left on the home player's screen" fits only 8 of 12, which agrim called awful. About half of the exceptions set off late, as a unit does that lost its first pick, and almost none of the others do. So late units no longer count for that question, and the rest of the exceptions are still open.
+- Which of two equally short ways a unit takes: "left on the home player's screen" fits only 8 of 12, which agrim called awful (9 of 12 after agrim corrected one). About half of the exceptions set off late, as a unit does that lost its first pick, and almost none of the others do. So late units no longer count for that question, and the rest of the exceptions are still open.
 
 ## December 31, 2026
 

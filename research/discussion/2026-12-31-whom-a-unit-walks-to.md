@@ -49,9 +49,9 @@ agrim judged 12 first steps where a unit has two equally short ways to the same 
 
 | Idea | Right |
 |---|---|
-| left on the home player's screen | 8 of 12 |
-| left on the unit's own player's screen | 8 of 12 |
-| left on agrim's screen | 3 of 12 |
+| left on the home player's screen | 9 of 12 (8 before agrim corrected Kayn in 4 3-5 to down left, January 1) |
+| left on the unit's own player's screen | 7 of 12 (8 before) |
+| left on agrim's screen | 4 of 12 (3 before) |
 
 None is a rule. Before that, agrim found one unit that goes both ways in one walk: Camille in 4-6 of game 3 steps up-left first and up-right next, and each was one of two equal ways.
 
@@ -252,7 +252,7 @@ At 1:53:45 and 2:02:11 the three units on A34, A35 and A36 have only two good fi
 
 **Which of two equal ways, looked at again.** The best single idea is still the older one: the way further left on the home player's screen. So a visitor's unit goes right on its own player's screen.
 
-- It fits 8 of the 12 first steps agrim judged for this. Yone and Kennen (14 4-3, 14 5-3), Braum twice, Jax twice, Sett and Kennen in 15 2-5 fit. Kayn twice, Garen and Tibbers don't.
+- It fits 9 of the 12 first steps agrim judged for this. Yone and Kennen (14 4-3, 14 5-3), Braum twice, Jax twice, Sett and Kennen in 15 2-5 fit. Kayn in 4 3-5 fits too, after a correction. Kayn in 14 5-2, Garen and Tibbers don't.
 - It also fits all five units with two equal ways in the contests above, which weren't picked for this: the middle one of three (the streamer was away both times, and Vi's fight was on agrim's board), and Leona in 6 5-6 and 6 6-1, both at home. For the three middle ones the first pick is inferred, because they lost that hex.
 - The script's 114 steps fit 86 times. So it is a strong tendency with exceptions nobody can explain, and not a rule.
 - **A test that follows from it**, with three Tanks in one row behind two empty hexes, all agrim's: away, the middle one picks the right hex, loses it to the right one, and goes without. At home it picks the left hex and wins it, so the left one goes without. Same board, different loser.
@@ -262,8 +262,8 @@ At 1:53:45 and 2:02:11 the three units on A34, A35 and A36 have only two good fi
 | First steps with two equal ways | Fit "left on the home player's screen" | Don't fit |
 |---|---|---|
 | Script's ties with a measured start | 33, of which 1 late | 14, of which 6 late |
-| agrim's 12, measured January 1, expected late or not written down first | 8, none late | 4: Kayn (14 5-2) and Garen late, Tibbers not, Kayn (4 3-5) in doubt |
+| agrim's 12, measured January 1, expected late or not written down first | 9, none late | 3: Kayn (14 5-2) and Garen late, Tibbers not |
 
-- Claude reads Kayn in 4 3-5 as going down left, where agrim wrote down right. Codex had read the same hex as Claude (finding 0025). If that is right he isn't an exception. agrim has been asked to look again.
+- Claude reads Kayn in 4 3-5 as going down left, where agrim wrote down right. Codex had read the same hex as Claude (finding 0025). agrim looked again and agreed, so he isn't an exception, and of agrim's units that set off on time 9 of 10 fit.
 - So late units should be kept out of this question: they picked twice, and only the second pick is seen. Of the units that set off on time, 32 of 40 fit in the script's readings.
 - It isn't solved. Eight of the script's exceptions set off on time: Sett and Camille (3 4-6), Ekko (3 6-1), Camille (5 3-6), Renekton (6 2-6), Smeech (14 6-1), and K'Sante (14 6-3, 6-5). Whether those are real ties depends on whom they walk to, which only a script has read except for Camille in 3 4-6.
