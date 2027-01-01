@@ -244,3 +244,8 @@ At 1:53:45 and 2:02:11 the three units on A34, A35 and A36 have only two good fi
 - 4 5-1, the opponent's Jax (E24), Vi (E23) and Swain (E22): agrim has Vi, the middle one, going sideways and Jax taking E14. agrim first wrote down right for Swain. Claude read down left from his Health bar and showed the frames, and agrim agreed. So Swain took E13 and Vi lost both hexes, to a Tank on her own left although she is a Fighter and faster.
 
 **Where the same-row rule stands:** two units 15 of 15, and with three units the middle one lost 3 of 3. "All pick at once, the one further right wins a clash, and the loser picks again" fits all 18. For three units it doesn't say beforehand whether the left or the middle one loses, because that depends on which of its two equal ways the middle one picks, and that is still open. It does say that the right one never loses.
+
+**agrim's guess for the middle one:** "the middle on tries to pick ur, loses to the one on the right, and by then, the one on the left has already claimed ul so its forced to find a different pathing".
+
+- The start times in 4 5-1 fit (Claude's measurement, from the Health bars at 60 frames a second): Swain sets off in the first frame of the fight and Vi two frames later. That is one tick, the delay a unit has in the sim when it lost its hex.
+- Up right, seen from the unit's own side, fits the middle one in 3 of 3. It can't be a fixed side for every unit: Leona went up left in 6 6-1, where up right was just as short by step count, and the earlier 12 judged ways had no fixed side either. What sets the side is open.
