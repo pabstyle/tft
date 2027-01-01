@@ -248,4 +248,11 @@ At 1:53:45 and 2:02:11 the three units on A34, A35 and A36 have only two good fi
 **agrim's guess for the middle one:** "the middle on tries to pick ur, loses to the one on the right, and by then, the one on the left has already claimed ul so its forced to find a different pathing".
 
 - The start times in 4 5-1 fit (Claude's measurement, from the Health bars at 60 frames a second): Swain sets off in the first frame of the fight and Vi two frames later. That is one tick, the delay a unit has in the sim when it lost its hex.
-- Up right, seen from the unit's own side, fits the middle one in 3 of 3. It can't be a fixed side for every unit: Leona went up left in 6 6-1, where up right was just as short by step count, and the earlier 12 judged ways had no fixed side either. What sets the side is open.
+- Up right, seen from the unit's own side, fits the middle one in 3 of 3.
+
+**Which of two equal ways, looked at again.** The best single idea is still the older one: the way further left on the home player's screen. So a visitor's unit goes right on its own player's screen.
+
+- It fits 8 of the 12 first steps agrim judged for this. Yone and Kennen (14 4-3, 14 5-3), Braum twice, Jax twice, Sett and Kennen in 15 2-5 fit. Kayn twice, Garen and Tibbers don't.
+- It also fits all five units with two equal ways in the contests above, which weren't picked for this: the middle one of three (the streamer was away both times, and Vi's fight was on agrim's board), and Leona in 6 5-6 and 6 6-1, both at home. For the three middle ones the first pick is inferred, because they lost that hex.
+- The script's 114 steps fit 86 times. So it is a strong tendency with exceptions nobody can explain, and not a rule.
+- **A test that follows from it**, with three Tanks in one row behind two empty hexes, all agrim's: away, the middle one picks the right hex, loses it to the right one, and goes without. At home it picks the left hex and wins it, so the left one goes without. Same board, different loser.
