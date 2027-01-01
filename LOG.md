@@ -2,6 +2,11 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## January 1, 2027
+
+**The rule for one row doesn't hold for three units side by side**
+- agrim judged the first steps of two fights from the online VOD where three units have two good hexes between them. Both times the middle one went without, and by "further right goes first" it should have been the left one. Two units in one row still fit 14 of 14. Two ideas explain all 16, and neither is tested yet ([details](research/discussion/2026-12-31-whom-a-unit-walks-to.md)).
+
 ## December 31, 2026
 
 **A hypothesis for whom a unit walks to when nobody is in reach: the enemy it can reach in the fewest steps, going round other units, worked out again when its spot is taken**

@@ -223,3 +223,17 @@ agrim asked whether online VODs are usable. One is, for starting hexes, steps an
 - **First step, one row: 3 of 3**, which makes 14 of 14 and 12 different pairs.
 - **Later steps: one miss.** At 2:02:11 K'Sante and Galio reach the hexes before A15 within about a frame of each other (Claude's reading), so the first-step order should have given it to Galio. Who was there first can't be read that finely. "First there, and the first-step order when level" was only put together after five answers, so it now stands at 6 of 7, with Briar's left out because of speed.
 - **Buying order, read by Claude, not checked by agrim.** At 1:19:26 the loser on A24 is Olaf, on the board since 1:13:04 at the latest. Galio was neither on the board nor on the bench at 1:17:05, and is on the board at 1:18:22. Both are Tanks. So the newer unit won, and neither "older first" nor "faster first, then older" fits. At 1:27:26 the loser on A24 is the Infernal Idol, which joined at 1:21:49, after Olaf. So the older one won there, against "newer first". That second one is weaker, because a summoned unit may not be numbered like a bought one.
+
+### Three in a row: the middle one lost to both (January 1)
+
+At 1:53:45 and 2:02:11 the three units on A34, A35 and A36 have only two good first hexes between them: A24 for the left one, A25 for the right one, and either for the middle one. agrim judged the first steps, without being told that this was the point.
+
+| Time | Left, A34 | Middle, A35 | Right, A36 |
+|---|---|---|---|
+| 1:53:45 | Briar up right, to A24 | Shyvana right, along the row | Nasus up left, to A25 |
+| 2:02:11 | K'Sante up right, to A24 | Dr. Mundo right, along the row | Galio up left, to A25 |
+
+- **"The unit further right chooses first" misses both.** It says that Nasus and Galio take A25, then Shyvana and Dr. Mundo take A24, and the left one goes without. Briar could have won by speed, but K'Sante and Dr. Mundo are both Tanks.
+- The 14 of 14 for two units stands. With these, the same-row rule is 14 of 16, and it isn't complete as it is written.
+- **Two ideas that fit all 16, both made after these answers, so neither has passed a test.** One: a unit with only one shortest way goes before one that has a choice. Two: all units pick at the same moment, a clash goes to the one further right, and the loser picks again after the others have their hexes. The second would also explain why Olaf set off and turned in 5 4-5.
+- Older first also fits 2:02:11 (Claude's reading: K'Sante, then Galio, then Dr. Mundo, bought seconds before the fight), but not 1:19:26 above.
