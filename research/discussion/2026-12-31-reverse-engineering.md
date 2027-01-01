@@ -2,7 +2,7 @@
 
 agrim asked on December 31, 2026. This was desk research: nothing on agrim's computer or in the game client was opened, and the sim is unchanged. Everything below is a lead, not evidence for a rule.
 
-**Answer: use what is already public, and don't take the client apart.** The fight rules are probably not in the client, and Riot's terms forbid it.
+**Answer: work from recordings, and don't take the client apart.** The fight rules are probably not in the client, and Riot's terms forbid it.
 
 ## Where fights run
 
@@ -15,6 +15,8 @@ agrim asked on December 31, 2026. This was desk research: nothing on agrim's com
 Riot's [terms](https://www.riotgames.com/en/terms-of-service?tab=t.0) (3.1) list "reverse engineer, decompile, derive source code from" as prohibited. 7.1 also bars programs that read the game's memory or intercept its traffic. What agrim's account would risk in practice wasn't found.
 
 ## Leads from public files
+
+**Off limits since January 2, 2027: don't use or test either lead.** agrim pointed out that these were judged more softly than decompiling the client. The first comes from unpacked game files, and the second probably does. Where MetaTFT gets its numbers is the same question, still open, to settle before anything goes public.
 
 **1. The order of a fight's opening.** The old engine's public files (CommunityDragon, `map22.bin.json`, build 16.24) hold these times. Build 15.24 has the same.
 
@@ -58,5 +60,5 @@ agrim asked about "a program that could basically reverse engineer anything". Th
 
 ## Next
 
-- Compare the seven far wind-ups with the recordings again. Either reading could be wrong.
-- If lead 1 is worth testing, look at whether ranged units turn or attack before melee units in the opening.
+- Nothing from the two leads. Wind-ups and opening order come from recordings only.
+- Before anything goes public: settle where the game numbers come from, and ask Riot about the "games and apps" line in its [fan policy](https://www.riotgames.com/en/legal).

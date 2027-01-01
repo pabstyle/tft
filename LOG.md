@@ -2,6 +2,11 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## January 2, 2027
+
+**The two leads from public game files are off limits** (agrim pointed out a double standard)
+- Decompiling the client was refused while files that others had unpacked were used. The opening times and attack launch times are no longer to be used or tested. MetaTFT's numbers raise the same question, which is still open: [the assessment](research/discussion/2026-12-31-reverse-engineering.md).
+
 ## December 31, 2026
 
 **Reverse engineering the game client is advised against; public files gave two leads** (agrim asked whether AI reverse engineering can help build the sim)
