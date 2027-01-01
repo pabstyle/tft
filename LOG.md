@@ -5,10 +5,10 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 ## January 2, 2027
 
 **A rule for which of two equally short ways a unit takes** (agrim: "search for any hypothesis worth investigating or better, a solution")
-- An ordinary outward search gets all 27 equal ways agrim has judged, among them the seven exceptions to "left on the home player's screen". It looks at neighbours in one fixed order and keeps the waiting hexes in a binary heap, so one free or taken hex nearby can turn the step round. That is why no left or right rule held.
+- An ordinary outward search gets 40 of the 41 equal ways to the nearest Tank that agrim's answers settle, among them the seven exceptions to "left on the home player's screen". A plain left-first order gets 28. It looks at neighbours in one fixed order and keeps the waiting hexes in a binary heap, so one free or taken hex nearby can turn the step round. That is why no left or right rule held.
 - Games 15 and 16 played no part in making it, and the prediction was written down first: 21 of 22. Changing any one part of it and fitting the rest again misses at least 14 of 223 ties, where this one misses 3.
 - agrim's guess about the middle one of three holds for whole openings. All units plan on the starting board. One whose hex was just taken, or that sees a shorter way, plans again and leaves a moment later with the others who had to. Played out from the starting board alone, 1,060 of 1,092 first steps are right.
-- It isn't proven, because most steps were read by a script or by Codex, and nothing in the sim changes. Which of two almost equally near Tanks a unit walks to is still open. The script's earlier counts for equal ways were off, because its boards lacked Infernal Idols and Training Dummies ([details](research/discussion/2027-01-02-equally-short-ways.md)).
+- It isn't proven, because most steps were read by a script or by Codex, and nothing in the sim changes. It has a known hole: five units in one layout step forward where it says sideways, and another 1.8 million versions didn't close it. Which of two exactly level Tanks a unit walks to is open too. "First bought later" fits 11 of 12 by Claude's reading of the shop. The script's earlier counts for equal ways were off, because its boards lacked Infernal Idols and Training Dummies ([details](research/discussion/2027-01-02-equally-short-ways.md)).
 
 ## January 1, 2027
 
