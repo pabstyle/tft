@@ -2,6 +2,11 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## January 3, 2027
+
+**"First bought later" doesn't work for ranged ties**
+- In three ranged ties the other Tank was attacked. The purchases are read now, and all three are real misses: the attacked Tank was bought first and fielded first, so "first fielded later", counted per copy, misses them too. Melee ties aren't affected ([details](research/discussion/2026-12-29-what-agrims-targets-show.md)).
+
 ## January 2, 2027
 
 **A rule for which of two equally short ways a unit takes** (agrim: "search for any hypothesis worth investigating or better, a solution")
