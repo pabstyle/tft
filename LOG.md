@@ -10,6 +10,8 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 - agrim's guess about the middle one of three holds for whole openings. All units plan on the starting board. One whose hex was just taken, or that sees a shorter way, plans again and leaves a moment later with the others who had to. Played out from the starting board alone, 1,060 of 1,092 first steps are right.
 - It isn't proven, because most steps were read by a script or by Codex, and nothing in the sim changes. It has a known hole: five units in one layout step forward where it says sideways, and another 1.8 million versions didn't close it. Which of two exactly level Tanks a unit walks to is open too. "First bought later" fits 11 of 12 by Claude's reading of the shop. The script's earlier counts for equal ways were off, because its boards lacked Infernal Idols and Training Dummies ([details](research/discussion/2027-01-02-equally-short-ways.md)).
 
+Codex [checked the installed TFT client's metadata and 11 match logs](research/discussion/2027-01-02-rea-movement.md). In 24 of 25 selected upgrades the actor name matched the preceding combat cue, against 20 of 25 for the first purchase. Two Braum names later appeared on Olaf and Gnar. The review also checked 75 targeting ties and 282 walking tracks. The Swain–Illaoi reversal and when walkers recalculate paths remain open.
+
 ## January 1, 2027
 
 **The rule for one row doesn't hold for three units side by side**
