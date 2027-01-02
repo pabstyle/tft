@@ -2,6 +2,10 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## January 2, 2027
+
+Codex [checked the installed TFT client's metadata and 11 match logs](research/discussion/2027-01-02-rea-movement.md). The client names a fielded-time sort and saved paths, but how basic attacks and walking use them remains open.
+
 ## December 30, 2026
 
 **The leading idea for two tied Tanks: the one agrim first bought later is attacked** (agrim's decision to keep it)
