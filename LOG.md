@@ -4,7 +4,7 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 
 ## January 2, 2027
 
-Codex [checked the installed TFT client's metadata and 11 match logs](research/discussion/2027-01-02-rea-movement.md). The client names a fielded-time sort and saved paths, but how basic attacks and walking use them remains open.
+Codex [checked the installed TFT client's metadata and 11 match logs](research/discussion/2027-01-02-rea-movement.md). In 24 of 25 selected upgrades the actor name matched the preceding combat cue, against 20 of 25 for the first purchase. Two Braum names later appeared on Olaf and Gnar. The review also checked 75 targeting ties and 282 walking tracks. The Swain–Illaoi reversal and when walkers recalculate paths remain open.
 
 ## December 30, 2026
 
