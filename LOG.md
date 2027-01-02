@@ -7,6 +7,9 @@ What was done, newest first. Dates are Sydney time. How the parts fit together i
 **"First bought later" doesn't work for ranged ties**
 - In three ranged ties the other Tank was attacked. The purchases are read now, and all three are real misses: the attacked Tank was bought first and fielded first, so "first fielded later", counted per copy, misses them too. Melee ties aren't affected ([details](research/discussion/2026-12-29-what-agrims-targets-show.md)).
 
+**Speed very likely isn't why a unit gets a hex** (agrim's judgement)
+- Tanks beat faster Fighters in all 7 judged contests where the Tank was nearer the middle, and once in one row. The one further right still fits all 15 pairs in one row. agrim's test rounds with two Tanks are next ([details](research/discussion/2026-12-31-whom-a-unit-walks-to.md)).
+
 ## January 2, 2027
 
 **A rule for which of two equally short ways a unit takes** (agrim: "search for any hypothesis worth investigating or better, a solution")
