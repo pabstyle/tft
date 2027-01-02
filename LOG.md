@@ -2,6 +2,25 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## December 31, 2026
+
+**A hypothesis for whom a unit walks to when nobody is in reach: the enemy it can reach in the fewest steps, going round other units, worked out again when its spot is taken**
+- agrim asked for critical cases, where two explanations send the unit to different hexes. They judged 12, with the expected answers written down first. Fewest steps beat the straight line 6 of 6, and units that lost their spot looked for a new enemy 4 of 4.
+- It isn't a rule yet: five older games, and one other idea (the shortest line to a free spot) loses only one of the 12. Nothing in the sim changes.
+- agrim then judged 11 ties on steps. The enemy closer in a straight line was taken 4 of 4 (two more clips couldn't be used), and with that level too, the Tank 5 of 5. That closer goes before Tank rests on one clip. Details: [whom a unit walks to](research/discussion/2026-12-31-whom-a-unit-walks-to.md).
+- Which of two equally short ways a unit takes has no fixed side. agrim saw Camille go left and then right in one walk, and of 12 first steps they judged, the best idea (left on the home player's screen) fits 8.
+- When two allies in a row want the same hex, the one further right on their own player's screen got it in all 5 contests agrim judged. A script had read the same from older games. In 20 more clips, 19 of them from games the idea didn't come from, all 13 contests fit as well, 9 of them between different rows, where the row nearer the middle goes first. agrim also settled that a hex is taken from the moment a unit sets off for it.
+- agrim judged 27 more, and all 16 contests in them fit. In different rows that makes 22 of 22. For one row agrim set a stricter test: it counts only if the loser needed the hex, so that losing it made its path longer. 8 same-row contests pass, and all 8 fit.
+- 20 more from the four December 27 games, picked so that both units need the hex. 17 count and all fit, which makes 37 of 37 in different rows and 10 of 10 in one row. Three were left out because a script read a hex wrong, which agrim spotted. Same row needs more cases, so a test game was suggested.
+- A search of the remaining fights gave one more same-row contest, and agrim's answer fits: 11 of 11 in one row, though this pair had been judged on the same hexes twice before, so they are 9 different pairs. The games so far are used up for this, so more cases need new games.
+- agrim's idea that a unit checks its path again at the middle of every hex fits 4 of 4 clips, where a unit that only reacts when blocked would have walked on. After the first step, the unit that is there first gets the hex, and the first-step order decides when they are level: 5 of 5, though those two parts were joined after the answers.
+- agrim asked to look at the role page of tftips.app. It says Fighters and Assassins walk faster too, without a number, and its targeting page puts closer before Tank. Neither is proof. A board that separates its Tank rule from ours is written down for a later game.
+- agrim read the site's "in front of the unit" as the enemy a unit is facing. On 8 ranged ties they judged, the Tank straighter ahead was attacked in 6. One of the two misses is on a ghost board, which agrim spotted, so it no longer counts. The other still does ([details](research/discussion/2026-12-29-what-agrims-targets-show.md)).
+- agrim's idea for ranged ties between two Tanks: the order units spawn in. It is still open: the first check used melee ties by mistake, and only one ranged tie shows both Tanks appearing. agrim: it was only meant to explain Jinx's change, and a buggy ghost board explains that just as well, so it is set aside. agrim sent an old Set 14 clip where a team clearly arrives in batches, so the order may still exist without being shown.
+- agrim's ghost board led to more: the same two Tanks on the same hexes came up again in 30 setups, and only two ever changed, both on what look like ghost boards. So in normal fights a tie is no coin flip ([details](research/discussion/2026-12-29-what-agrims-targets-show.md)).
+- agrim asked whether an internal unit ID could decide who gets a hex. Claude read when the units were bought: position fits all five pairs on agrim's team, and "older wins" fits three. The other two went to a unit that isn't a Tank and may be faster (agrim's point), so "faster first, then older" fits too. A board that separates them is written down for the next game ([details](research/discussion/2026-12-31-whom-a-unit-walks-to.md)).
+- agrim saw Briar walk faster than Elise, which agrees with the script's readings that Fighters and Assassins are about a third faster than everyone else.
+
 ## December 30, 2026
 
 **The leading idea for two tied Tanks: the one agrim first bought later is attacked** (agrim's decision to keep it)

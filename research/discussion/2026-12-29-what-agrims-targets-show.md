@@ -163,7 +163,48 @@ So cost and stars may look close only because they mostly go along with joining 
 
 **What to use where** (agrim, December 29, 2026). The search for the real rule is for the full game sim, which knows when every unit was bought. A board set up by hand has no such history, so there the more expensive Tank goes first, and a limitations page says so if the sim is released on its own. Over all 88 ties agrim judged between two Tanks the more expensive one was attacked in 54, the cheaper in 19, and 15 cost the same. Not built yet.
 
-**Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. Normal games in which it is known when each of agrim's Tanks was bought followed: [two tied Tanks](2026-12-29-two-tied-tanks.md).
+**Is it a coin flip?** Not shown either way. 9 of 11 repeats lies between the two marks. The two that changed are Kennen in 15 3-6 (Leona over K'Sante) and Thresh in 14 6-3 (Galio over Swain). Riot called equal distance "a 50/50 toss up" before 15.1. agrim (December 31): that "almost certainly doesnt mean theyre using an rng to decide it", so it isn't evidence for a coin flip. The repeats further down speak against one. Tocker's Trials could repeat one tie exactly, but agrim doesn't trust its enemies: of equally short ways they took the one further right on agrim's screen in 12 of 13 cases, which the other team in normal games doesn't do. Normal games in which it is known when each of agrim's Tanks was bought followed: [two tied Tanks](2026-12-29-two-tied-tanks.md).
+
+**The Tank "in front"?** (December 31.) For full ties tftips.app puts the enemy "in front of the unit" first, then the previous target. agrim's best guess is that it means the enemy the unit is facing. Units are assumed to face straight ahead when a fight starts.
+
+- In 87 of the 90 ties judged before, both sides are equally far off straight ahead, the melee ones included, so this says nothing about them. There is no previous target at the start either.
+- In 3 ranged ones it does choose: the straighter Tank was attacked by Zeri (3 6-5) and Jhin (14 4-6), not by Lucian (16 5-1).
+- agrim then judged the 8 others with a clip ([answers](../../vod-fights/ranged_ties_by_agrim.json)), with the expected answers written down first and the starting hexes checked by eye. The straighter Tank: 6 of 8, or 8 of 11 with the three above. The 8 are only 5 different pairs.
+- One miss doesn't count: agrim's Jinx on A47 faced K'Sante on E14 and Galio on E22 twice, and attacked Galio in 5-6 and K'Sante in 6-1. agrim pointed out that 6-1 is a ghost board, "which are known to be buggy". Without it the straighter Tank is 8 of 10.
+- The new miss that counts is Jinx in 5-3, who attacked Yorick and not Swain. agrim first said Rell, was shown the path of the shot, and corrected it: "clearly yorick".
+- In all 8 the target was one of the two tied Tanks, as the rule above says.
+
+**Ghost boards, and the same Tanks on the same hexes** (December 31). A ghost board is a copy of another player's team, used when an odd number of players is left. agrim spotted one in 4 6-1. The signs in the frames: no opponent's tactician in the arena, an odd number of players alive, and the whole team appearing almost at once. 14 5-2 and 14 6-3 show the same signs. That is an AI's reading, and agrim hasn't confirmed those two.
+
+- In all judged ties between two Tanks, the two-Tank test games included, 30 setups with the same two Tanks on the same two hexes came up more than once in a game, 81 ties together. The attacker often differs.
+- 28 of the 30 went the same way every time. The two that changed are Jinx in 4 6-1 and Galio in 14 6-3 (the Training Dummy over Thresh), and both changes are on those ghost boards.
+- With those two ties left out, all 49 repeats went the same way as the first time. So in normal fights this is no coin flip: something fixed decides it.
+- This was counted after the answers were known, and only the 24 home fights, 4 6-1 and the fights of games 17 to 19 were looked at for ghosts. A new flip in a normal fight would break it.
+- It also weakens two points above: Thresh and the Training Dummy no longer speak against "joined later", and they are no longer a pair that went both ways.
+
+- **What that leaves for ranged ties.** agrim: the batches were only ever an explanation for Jinx's change, and a buggy ghost board explains it just as well. So nothing needs spawn order now.
+- Ranged ties between two of agrim's Tanks where one joined the team later: the later one was attacked in 7 of 10. The misses are Twisted Fate in 15 4-6 (Yorick over Rell), Jhin in 14 4-6 (Swain over Galio) and Bard in 4 4-2 (Elise over Rell). The opponent's tactician is there in the first two, and Bard's was an away fight, so ghosts don't explain them. When a Tank joined is the first recorded round it is on the board, except in game 6, where the purchases were read by an AI. A Tank could have sat on the bench before that.
+
+**Does the order units spawn in decide it?** (agrim's idea, December 31.) At 60 frames a second each unit of the visiting team shows for a frame or so, disappears, and comes back with everyone else about two thirds of a second later. What was expected, written down before any other fight was read: the Tank that appears first is attacked.
+
+| Fight | First to appear | Second | Attacked |
+|---|---|---|---|
+| 4 5-6 Jinx (the fight the idea was read from) | Galio | K'Sante | first |
+| 5 3-1 Illaoi | Gragas | Kennen | second |
+| 5 3-5 Illaoi | Gragas | Lillia | second |
+| 14 2-2 Braum | Olaf | Elise | second |
+| 14 6-6 Yorick | Training Dummy | Thresh | second |
+| 15 3-6 Akali | Lillia | Leona | second |
+| 15 3-6 Kennen | Leona | K'Sante | first |
+| 15 5-1 Yorick | Leona | Rell | first |
+
+- **This doesn't test agrim's idea.** agrim meant it for ranged ties, in place of "in front", and not as a replacement for the melee tiebreak. Every fight in the table except the first is a melee tie. For melee it shows only that the visible order isn't the tiebreak (2 of 7).
+- For ranged ties there is one case, the one the idea was read from. In the four other ranged ties at home (3 6-5 Zeri, 14 4-5 Mel, 16 4-6 Lulu and Ziggs) at least one of the two Tanks wasn't seen appearing. So the idea is open.
+- agrim: in the early rounds units don't load in at different times, so the melee fights in the table from stages 2 and 3 say even less.
+- **What agrim meant is batches.** They sent a clip of an older set (Set 14, round 5-1), where the visiting team clearly arrives in three groups: 5 units, 2 units about 0.8 seconds later, and 1 unit about 0.7 seconds after that (read by an AI). The groups aren't simply left to right or front to back: the last unit lands between units of the first group.
+- agrim's guess is that the new engine dropped the animation while the logic behind it may still be there. In 8 later fights with a ranged tie from our games, the whole team arrives to stay within a frame or two. The flash just before may be what is left of the batches: in 4 5-6 it shows four groups within 4 frames. That is a guess.
+- The clip shows no order of buying and no judged target, and it is another set and engine, so it is a lead and not a case.
+- The order was read by an AI, and it is what the screen shows. An order the server keeps to itself can't be seen this way.
 
 ## Nobody in reach (11)
 
