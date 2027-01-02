@@ -49,9 +49,9 @@ agrim judged 12 first steps where a unit has two equally short ways to the same 
 
 | Idea | Right |
 |---|---|
-| left on the home player's screen | 8 of 12 |
-| left on the unit's own player's screen | 8 of 12 |
-| left on agrim's screen | 3 of 12 |
+| left on the home player's screen | 9 of 12 (8 before agrim corrected Kayn in 4 3-5 to down left, January 1) |
+| left on the unit's own player's screen | 7 of 12 (8 before) |
+| left on agrim's screen | 4 of 12 (3 before) |
 
 None is a rule. Before that, agrim found one unit that goes both ways in one walk: Camille in 4-6 of game 3 steps up-left first and up-right next, and each was one of two equal ways.
 
@@ -206,3 +206,73 @@ Nine moments in games 3, 4, 5 and 14, found in places a script read. What each i
 - It doesn't seem to say who gets a contested hex.
 
 **A board that tells "a Tank next to the closest" from "a Tank within half a hex".** No recorded opening does. Non-Tanks that aren't Assassins on A13 and A15, Tanks on A21 and A27, everyone else in rows 3 and 4. An enemy with range 5 in either back corner (E41 or E47) then has a non-Tank at 4.00 and a Tank at 4.36 that isn't next to it. It has to be a unit with range 5, because it isn't proven that range 4 reaches 4.36.
+
+## Six contests from an online VOD (page vod6)
+
+agrim asked whether online VODs are usable. One is, for starting hexes, steps and contests: a YouTube stream of December 30, patch 19.2b (`Oju9OeoLqXs`), at 1080p and 60 frames a second, with the same screen layout as agrim's own recordings. The four games in it have about 69 fights. Three hold a same-row contest on the first step where both units need the hex, and three more hold a contest on a later step. The boards were read by eye by Claude, and what each idea expects was written down before agrim judged.
+
+| Time | Hex | Wanted by | agrim: who got it | Expected |
+|---|---|---|---|---|
+| 20:22, first step | E15 | E24, E25 | E25 (K'Sante) | E25 |
+| 1:19:26, first step | A15 | A24, A25 | A25 (Galio) | A25 |
+| 1:27:26, first step | A15 | A24, A25 | A25 (Olaf) | A25 |
+| 1:53:45, later | A15 | A34, A35, A36 | A34 (Briar), "could easily be due to speed though" | A36, or a faster unit |
+| 2:01:08, later | A15 | A35, A36 | A36 (Galio) | A36 |
+| 2:02:11, later | A15 | A34, A35, A36 | A34 (K'Sante) | A36 |
+
+- **First step, one row: 3 of 3**, which makes 14 of 14 and 12 different pairs.
+- **Later steps: one miss.** At 2:02:11 K'Sante and Galio reach the hexes before A15 within about a frame of each other (Claude's reading), so the first-step order should have given it to Galio. Who was there first can't be read that finely. "First there, and the first-step order when level" was only put together after five answers, so it now stands at 6 of 7, with Briar's left out because of speed.
+- **Buying order, read by Claude, not checked by agrim.** At 1:19:26 the loser on A24 is Olaf, on the board since 1:13:04 at the latest. Galio was neither on the board nor on the bench at 1:17:05, and is on the board at 1:18:22. Both are Tanks. So the newer unit won, and neither "older first" nor "faster first, then older" fits. At 1:27:26 the loser on A24 is the Infernal Idol, which joined at 1:21:49, after Olaf. So the older one won there, against "newer first". That second one is weaker, because a summoned unit may not be numbered like a bought one.
+
+### Three in a row: the middle one lost to both (January 1)
+
+At 1:53:45 and 2:02:11 the three units on A34, A35 and A36 have only two good first hexes between them: A24 for the left one, A25 for the right one, and either for the middle one. agrim judged the first steps, without being told that this was the point.
+
+| Time | Left, A34 | Middle, A35 | Right, A36 |
+|---|---|---|---|
+| 1:53:45 | Briar up right, to A24 | Shyvana right, along the row | Nasus up left, to A25 |
+| 2:02:11 | K'Sante up right, to A24 | Dr. Mundo right, along the row | Galio up left, to A25 |
+
+- **"The unit further right chooses first" misses both.** It says that Nasus and Galio take A25, then Shyvana and Dr. Mundo take A24, and the left one goes without. Briar could have won by speed, but K'Sante and Dr. Mundo are both Tanks.
+- The 14 of 14 for two units stands. With these, the same-row rule is 14 of 16, and it isn't complete as it is written.
+- **Two ideas that fit all 16.** Neither was written down as a prediction for these fights. The second is what the sim already does, from agrim's Tocker's Trials runs ([STATUS.md](../../sim/STATUS.md)): a unit whose hex was taken tries again one tick later. One: a unit with only one shortest way goes before one that has a choice. Two: all units pick at the same moment, a clash goes to the one further right, and the loser picks again after the others have their hexes. The second would also explain why Olaf set off and turned in 5 4-5.
+- Older first also fits 2:02:11 (Claude's reading: K'Sante, then Galio, then Dr. Mundo, bought seconds before the fight), but not 1:19:26 above.
+
+**Two more clips from agrim's own games (page three2, January 1).** All recorded games were searched for three allies in one row with two good first hexes. Five were found. Three were dropped after a look at the frames: in game 2 (4-5 and 5-1) an enemy steps up to two of the three, and in 3 6-5 Evelynn teleports. Claude had seen frames of the other two before agrim judged.
+
+- 6 6-1: Rell (A31) goes right, Leona (A32) up left to A21, Galio (A33) up right. Galio never wants A22, so this is a pair, and the unit further right wins again. By steps alone Leona could also have gone to A22 and Rell only to A21, as in 6 5-6, which agrim had judged before with the same winner. That speaks against "a unit with one way goes before one with a choice". It fits "all pick at once, and the loser picks again".
+- 4 5-1, the opponent's Jax (E24), Vi (E23) and Swain (E22): agrim has Vi, the middle one, going sideways and Jax taking E14. agrim first wrote down right for Swain. Claude read down left from his Health bar and showed the frames, and agrim agreed. So Swain took E13 and Vi lost both hexes, to a Tank on her own left although she is a Fighter and faster.
+
+**Where the same-row rule stands:** two units 15 of 15, and with three units the middle one lost 3 of 3. "All pick at once, the one further right wins a clash, and the loser picks again" fits all 18. For three units it doesn't say beforehand whether the left or the middle one loses, because that depends on which of its two equal ways the middle one picks, and that is still open. It does say that the right one never loses.
+
+**agrim's guess for the middle one:** "the middle on tries to pick ur, loses to the one on the right, and by then, the one on the left has already claimed ul so its forced to find a different pathing".
+
+- The start times in 4 5-1 fit (Claude's measurement, from the Health bars at 60 frames a second): Swain sets off in the first frame of the fight and Vi two frames later. That is one tick, the delay a unit has in the sim when it lost its hex.
+- Up right, seen from the unit's own side, fits the middle one in 3 of 3.
+
+**Which of two equal ways, looked at again.** The best single idea is still the older one: the way further left on the home player's screen. So a visitor's unit goes right on its own player's screen.
+
+- It fits 9 of the 12 first steps agrim judged for this. Yone and Kennen (14 4-3, 14 5-3), Braum twice, Jax twice, Sett and Kennen in 15 2-5 fit. Kayn in 4 3-5 fits too, after a correction. Kayn in 14 5-2, Garen and Tibbers don't.
+- It also fits all five units with two equal ways in the contests above, which weren't picked for this: the middle one of three (the streamer was away both times, and Vi's fight was on agrim's board), and Leona in 6 5-6 and 6 6-1, both at home. For the three middle ones the first pick is inferred, because they lost that hex.
+- The script's 114 steps fit 86 times. So it is a strong tendency with exceptions nobody can explain, and not a rule.
+- **A test that follows from it**, with three Tanks in one row behind two empty hexes, all agrim's: away, the middle one picks the right hex, loses it to the right one, and goes without. At home it picks the left hex and wins it, so the left one goes without. Same board, different loser.
+
+**Are the exceptions units that lost their first pick?** agrim on the tendency above: "8/12 is awful". Their guess about the middle unit gives a reason for exceptions: a unit that loses its hex picks again, and sets off one tick or more later. That can be checked, because late starts were measured on December 25 for another question ([starts.csv](../../vod-fights/set_off_normal/starts.csv)).
+
+| First steps with two equal ways | Fit "left on the home player's screen" | Don't fit |
+|---|---|---|
+| Script's ties with a measured start | 33, of which 1 late | 14, of which 6 late |
+| agrim's 12, measured January 1, expected late or not written down first | 9, none late | 3: Kayn (14 5-2) and Garen late, Tibbers not |
+
+- Claude reads Kayn in 4 3-5 as going down left, where agrim wrote down right. Codex had read the same hex as Claude (finding 0025). agrim looked again and agreed, so he isn't an exception, and of agrim's units that set off on time 9 of 10 fit.
+- So late units should be kept out of this question: they picked twice, and only the second pick is seen. Of the units that set off on time, 32 of 40 fit in the script's readings.
+- It isn't solved. Eight of the script's exceptions set off on time: Sett and Camille (3 4-6), Ekko (3 6-1), Camille (5 3-6), Renekton (6 2-6), Smeech (14 6-1), and K'Sante (14 6-3, 6-5). Whether those are real ties depends on whom they walk to, which only a script has read except for Camille in 3 4-6.
+
+**The on-time exceptions are real (page exc12, January 1).** agrim judged seven of the eight, mixed with five steps that fit, without being told which was which. The eighth, Camille in 3 4-6, they had already found.
+
+- agrim's step is the script's in all 12. For each enemy agrim named, a script finds two equally short ways on the starting board, for all seven exceptions too. In 14 6-1 the board file has no name for the Training Dummy, only its place.
+- Said before they judged: if most of the seven are real ties, the idea is wrong or misses something big. They are, so "left on the home player's screen" is not the rule. It stays a tendency: 32 of 40 on-time steps in the script's readings, and the eight misses can't be put down to wrong readings.
+- The seven were picked because they don't fit, so 5 of 12 on this page is not a hit rate.
+- **Tried and dropped:** the side from which more of the equally near enemies can be reached. It came from these 12 (6 of the 7 where it says something). On steps that played no part in making it, it got 6 right and 5 wrong among on-time units, and 3 of 4 on agrim's earlier 12.
+- **Also no help:** whether the enemy stands to the left or the right. Among the on-time steps in the script's readings, the exceptions are 3 towards the enemy's side, 3 away from it and 2 straight ahead.
+- **The same start gives the same step.** Eight times, a unit of the same player started on the same hex in the same arena in two or more rounds with the same two ways open, and it took the same way each time (the script's readings, 18 steps, leaving out those known to start late). K'Sante in 14 6-3 and 6-5 is one of them, and is an exception both times. That speaks against a coin flip, but weakly, because most of them follow the tendency anyway.
