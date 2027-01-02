@@ -2,6 +2,12 @@
 
 What was done, newest first. Dates are Sydney time. How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## January 3, 2027
+
+**Units look for their path again at each hex** (an open question of pull request 135)
+- Where the old path was still open and a new search says another hex, units took the new one in 19 of 20 later steps. The client's saved path would then be replaced at each hex. This fits agrim's guess and the four clips agrim judged before.
+- Fielded time can't come before distance: six times a unit walked to the closer Tank although the other was fielded later. For Tanks exactly as far it is still possible, 3 of 3. It doesn't explain the steps the rule for equally short ways gets wrong. All steps were read by a script or by Codex ([details](research/discussion/2027-01-03-new-path-at-each-hex.md)).
+
 ## January 2, 2027
 
 **A rule for which of two equally short ways a unit takes** (agrim: "search for any hypothesis worth investigating or better, a solution")
