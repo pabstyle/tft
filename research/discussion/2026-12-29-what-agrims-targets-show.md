@@ -184,6 +184,15 @@ So cost and stars may look close only because they mostly go along with joining 
 
 - **What that leaves for ranged ties.** agrim: the batches were only ever an explanation for Jinx's change, and a buggy ghost board explains it just as well. So nothing needs spawn order now.
 - Ranged ties between two of agrim's Tanks where one joined the team later: the later one was attacked in 7 of 10. The misses are Twisted Fate in 15 4-6 (Yorick over Rell), Jhin in 14 4-6 (Swain over Galio) and Bard in 4 4-2 (Elise over Rell). The opponent's tactician is there in the first two, and Bard's was an away fight, so ghosts don't explain them. When a Tank joined is the first recorded round it is on the board, except in game 6, where the purchases were read by an AI. A Tank could have sat on the bench before that.
+- **The three misses stay misses when the purchases are read** (January 3, Claude's reading of the shop and bench, not checked by agrim). In each one the Tank that was attacked was bought first, and the copy on the board was also fielded first. So neither "first bought later" nor "each copy keeps its own first-fielded time" explains them, and the melee idea doesn't carry over to ranged units as it stands.
+
+| Fight | Attacker | Attacked, first bought | The other Tank, first bought | First on the board |
+|---|---|---|---|---|
+| 4 4-2 | Bard | Elise, by 207 s | Rell, 965 s | Elise (2-2), Rell (3-6) |
+| 14 4-6 | Jhin | Swain, 571 s | Galio, 1117 s | Swain (3-5), Galio (4-2) |
+| 15 4-6 | Twisted Fate | Yorick, 1027 s | Rell, 1418 s | Yorick (4-1), Rell (4-6) |
+
+- In game 14 a second Swain was bought at 1173 s, which could have been the same trick as in game 18. It wasn't: that copy sat on the bench from then until the 4-6 fight.
 
 **Does the order units spawn in decide it?** (agrim's idea, December 31.) At 60 frames a second each unit of the visiting team shows for a frame or so, disappears, and comes back with everyone else about two thirds of a second later. What was expected, written down before any other fight was read: the Tank that appears first is attacked.
 
